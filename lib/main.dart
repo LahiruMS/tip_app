@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tip_app/endpoints.dart';
+import 'package:tip_app/views/login/login.dart';
 
 void main() {
   runApp(const MyApp());
