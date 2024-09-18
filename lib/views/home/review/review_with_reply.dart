@@ -42,10 +42,15 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
           ),
           const SizedBox(width: 5.0),
           Expanded(
-            child: LinearProgressIndicator(
-              value: percentage / 100,
-              color: Colors.amber,
-              backgroundColor: Colors.grey[300],
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(13.0), // Add border radius here
+              child: LinearProgressIndicator(
+                value: percentage / 100,
+                color: Color(0xFFF4D11B),
+                backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+                minHeight: 8.0, // Height of the progress bar
+              ),
             ),
           ),
           const SizedBox(width: 15.0),
@@ -148,21 +153,31 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                                       ),
                                     ),
                                     SizedBox(height: validHeight * 0.02),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        _buildRatingStars(
-                                          ratingViewModel
-                                              .ratingSummary!.overallRating,
-                                        ),
-                                        const SizedBox(width: 7.0),
-                                        Text(
-                                          '${ratingViewModel.ratingSummary!.overallRating == "NaN" ? "0" : ratingViewModel.ratingSummary!.overallRating} out of 5',
-                                          style:
-                                              const TextStyle(fontSize: 15.0),
-                                        ),
-                                      ],
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors
+                                            .white, // Background color (#FFF)
+                                        borderRadius: BorderRadius.circular(
+                                            24.0), // Border radius
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16.0, vertical: 8.0),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          _buildRatingStars(
+                                            ratingViewModel
+                                                .ratingSummary!.overallRating,
+                                          ),
+                                          const SizedBox(width: 7.0),
+                                          Text(
+                                            '${ratingViewModel.ratingSummary!.overallRating == "NaN" ? "0" : ratingViewModel.ratingSummary!.overallRating} out of 5',
+                                            style:
+                                                const TextStyle(fontSize: 15.0),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                     SizedBox(height: validHeight * 0.02),
                                     Text(

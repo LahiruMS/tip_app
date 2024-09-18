@@ -16,6 +16,7 @@ import 'package:tipapp/views/signUp/sign_up.dart';
 import 'package:tipapp/widgets/home/dialog_utils.dart';
 import 'package:tipapp/widgets/home/item_main.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+import 'package:tipapp/widgets/logout-confirmation.dart';
 
 class HomePage extends StatelessWidget {
   final String userType;
@@ -61,10 +62,7 @@ class HomePage extends StatelessWidget {
         IconButton(
           icon: const Icon(Icons.logout, size: 30.0, color: Colors.black),
           onPressed: () async {
-            await loginViewModel.signOut();
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (context) => const LoginPage()),
-            );
+            SignOutDialog.show(context);
           },
         ),
       ],

@@ -8,6 +8,7 @@ import 'package:tipapp/viewModels/myProfile/view_profile_view_model.dart';
 import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+import 'package:tipapp/widgets/logout-confirmation.dart';
 import 'package:tipapp/widgets/myProfile/devider.dart';
 import 'package:tipapp/widgets/myProfile/row_of_fields_widget.dart';
 import 'package:tipapp/widgets/myProfile/text_field_widget.dart';
@@ -215,7 +216,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
 
           return SafeArea(
             child: Padding(
-              padding: EdgeInsets.all(screenWidth * 0.02),
+              padding: EdgeInsets.all(0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -223,305 +224,355 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                     child: LogoWithText(),
                   ),
                   SizedBox(height: screenHeight * 0.02),
+                  if (_isEditMode)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left:
+                              16.0, // Use a constant value or based on your design
+                          bottom:
+                              12.0, // You can adjust these based on your requirement
+                        ),
+                        child: Text(
+                          'Edit Profile',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
                   Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Center(
-                            child: GestureDetector(
-                              onTap: _isEditMode ? _pickImage : null,
-                              child: SizedBox(
-                                height: screenHeight * imageSize,
-                                width: screenHeight * imageSize,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(10.0),
-                                  child: _image != null
-                                      ? Image.file(
-                                          _image!,
-                                          fit: BoxFit.cover,
-                                        )
-                                      : profilePictureURL != null
-                                          ? Image.network(
-                                              profilePictureURL,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: _isEditMode ? Colors.white : Colors.transparent,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(screenWidth * 0.05),
+                          topRight: Radius.circular(screenWidth * 0.05),
+                        ),
+                      ),
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: _isEditMode
+                              ? EdgeInsets.zero
+                              : EdgeInsets.all(screenWidth * 0.04),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Center(
+                                  child: Padding(
+                                padding: EdgeInsets.only(
+                                  top: screenHeight * 0.01,
+                                  bottom: screenHeight * 0.01,
+                                ),
+                                child: GestureDetector(
+                                  onTap: _isEditMode ? _pickImage : null,
+                                  child: SizedBox(
+                                    height: screenHeight * imageSize,
+                                    width: screenHeight * imageSize,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10.0),
+                                      child: _image != null
+                                          ? Image.file(
+                                              _image!,
                                               fit: BoxFit.cover,
-                                              errorBuilder:
-                                                  (context, error, stackTrace) {
-                                                return Image.asset(
+                                            )
+                                          : profilePictureURL != null
+                                              ? Image.network(
+                                                  profilePictureURL,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      'lib/utils/home/myprofile.png',
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                )
+                                              : Image.asset(
                                                   'lib/utils/home/myprofile.png',
                                                   fit: BoxFit.cover,
-                                                );
-                                              },
-                                            )
-                                          : Image.asset(
-                                              'lib/utils/home/myprofile.png',
-                                              fit: BoxFit.cover,
-                                            ),
+                                                ),
+                                    ),
+                                  ),
+                                ),
+                              )),
+                              SizedBox(height: screenHeight * 0.04),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: screenWidth * 0.05),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    RowOfFields(
+                                      label1: 'User Name',
+                                      controller1: _controllers['userName']!,
+                                      label2: 'Name',
+                                      controller2: _controllers['name']!,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    const Text(
+                                      'Email',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
+                                      ),
+                                    ),
+                                    SizedBox(height: verticalSpacingEdit),
+                                    CustomTextField(
+                                      'Email',
+                                      _controllers['email']!,
+                                      readOnly: true,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    const Text(
+                                      'Address',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
+                                      ),
+                                    ),
+                                    SizedBox(height: verticalSpacingEdit),
+                                    CustomTextField(
+                                      'Address',
+                                      _controllers['address']!,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    const Text(
+                                      'Date of Birth',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
+                                      ),
+                                    ),
+                                    SizedBox(height: verticalSpacingEdit),
+                                    CustomTextField(
+                                      'Date of Birth',
+                                      _controllers['dob']!,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    const Text(
+                                      'Bio',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
+                                      ),
+                                    ),
+                                    SizedBox(height: verticalSpacingEdit),
+                                    CustomTextField(
+                                      'Bio',
+                                      _controllers['bio']!,
+                                      readOnly: !_isEditMode,
+                                      maxLength: 200,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    RowOfFields(
+                                      label1: 'Phone',
+                                      controller1: _controllers['phone']!,
+                                      label2: 'WhatsApp',
+                                      controller2: _controllers['whatsApp']!,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    RowOfFields(
+                                      label1: 'Country',
+                                      controller1: _controllers['country']!,
+                                      label2: 'City',
+                                      controller2: _controllers['city']!,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    // Row(
+                                    //   children: [
+                                    //     Expanded(
+                                    //       child: Column(
+                                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                                    //         children: [
+                                    //           const Text(
+                                    //             'Card Details',
+                                    //             style: TextStyle(
+                                    //               fontSize: 15.0,
+                                    //               fontWeight: FontWeight.w400,
+                                    //             ),
+                                    //           ),
+                                    //           SizedBox(height: verticalSpacingEdit),
+                                    //           Row(
+                                    //             children: [
+                                    //               GestureDetector(
+                                    //                 onTap: () {
+                                    //                   setState(() {
+                                    //                     _isNewCardSelected = !_isNewCardSelected;
+                                    //                   });
+                                    //                 },
+                                    //                 child: Container(
+                                    //                   width: 24,
+                                    //                   height: 24,
+                                    //                   decoration: BoxDecoration(
+                                    //                     shape: BoxShape.circle,
+                                    //                     border: Border.all(
+                                    //                       color: Colors.grey,
+                                    //                       width: 2,
+                                    //                     ),
+                                    //                     color: _isNewCardSelected ? Colors.blue : Colors.transparent,
+                                    //                   ),
+                                    //                   child: _isNewCardSelected
+                                    //                       ? const Icon(
+                                    //                           Icons.check,
+                                    //                           color: Colors.white,
+                                    //                           size: 16,
+                                    //                         )
+                                    //                       : null,
+                                    //                 ),
+                                    //               ),
+                                    //               SizedBox(width: screenWidth * 0.02),
+                                    //               const Text(
+                                    //                 'New Card',
+                                    //                 style: TextStyle(
+                                    //                   fontSize: 15.0,
+                                    //                   fontWeight: FontWeight.w400,
+                                    //                 ),
+                                    //               ),
+                                    //             ],
+                                    //           ),
+                                    //           if (_isNewCardSelected) ...[
+                                    //             CardDetailsInput(
+                                    //               cardHolderNameController: _controllers['cardHolderName']!,
+                                    //               cardNumberController: _controllers['cardNumber']!,
+                                    //               expiryDateController: _controllers['expiryDate']!,
+                                    //               cvvController: _controllers['cvv']!,
+                                    //               cardNicknameController: _controllers['cardNickname']!,
+                                    //             ),
+                                    //           ]
+                                    //         ],
+                                    //       ),
+                                    //     ),
+                                    //     SizedBox(width: screenWidth * 0.02),
+                                    //     Expanded(
+                                    //       child: Column(
+                                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                                    //         children: [
+                                    //           const Text(
+                                    //             'PayPal Email',
+                                    //             style: TextStyle(
+                                    //               fontSize: 15.0,
+                                    //               fontWeight: FontWeight.w400,
+                                    //             ),
+                                    //           ),
+                                    //           SizedBox(height: verticalSpacingEdit),
+                                    //           CustomTextField(
+                                    //             'PayPal Email',
+                                    //             _controllers['paypalEmail']!,
+                                    //             readOnly: !_isEditMode,
+                                    //           ),
+                                    //         ],
+                                    //       ),
+                                    //     ),
+                                    //   ],
+                                    // ),
+                                    if (widget.userRole == 'sp') ...[
+                                      if (_isEditMode)
+                                        buildSeparator("Bank Details"),
+                                      SizedBox(height: verticalSpacing),
+                                      RowOfFields(
+                                        label1: 'Bank Name',
+                                        controller1: _controllers['bankName']!,
+                                        label2: 'Account Number',
+                                        controller2:
+                                            _controllers['accountNumber']!,
+                                        readOnly: !_isEditMode,
+                                      ),
+                                      SizedBox(height: verticalSpacing),
+                                      RowOfFields(
+                                        label1: 'IBAN Number',
+                                        controller1:
+                                            _controllers['ibanNumber']!,
+                                        label2: 'Paypal',
+                                        controller2:
+                                            _controllers['paypalEmail']!,
+                                        readOnly: !_isEditMode,
+                                      ),
+                                    ] else ...[
+                                      if (_isEditMode)
+                                        buildSeparator("Card Details"),
+                                      SizedBox(height: verticalSpacing),
+                                      RowOfFields(
+                                        label1: 'Card Details',
+                                        controller1:
+                                            _controllers['cardDetails']!,
+                                        label2: 'Paypal',
+                                        controller2:
+                                            _controllers['paypalEmail']!,
+                                        readOnly: !_isEditMode,
+                                      ),
+                                    ],
+                                    SizedBox(height: verticalSpacing),
+                                    SizedBox(
+                                      width: buttonWidth,
+                                      child: ElevatedButton(
+                                        onPressed: () {
+                                          if (_isEditMode) {
+                                            // Perform update logic here
+                                            _onSave();
+                                            setState(() {
+                                              _isEditMode = false;
+                                            });
+                                          } else {
+                                            SignOutDialog.show(context);
+                                          }
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: const Color.fromARGB(
+                                              255, 0, 0, 0),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 16),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                _isEditMode
+                                                    ? 'Update'
+                                                    : 'Sign Out',
+                                                style: const TextStyle(
+                                                    fontSize: 16,
+                                                    color: Colors.white),
+                                              ),
+                                              if (!_isEditMode)
+                                                const SizedBox(width: 8),
+                                              if (!_isEditMode)
+                                                const Icon(
+                                                  Icons.logout_outlined,
+                                                  color: Colors.white,
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                            ),
+                            ],
                           ),
-                          SizedBox(height: screenHeight * 0.04),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: screenWidth * 0.05),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                RowOfFields(
-                                  label1: 'User Name',
-                                  controller1: _controllers['userName']!,
-                                  label2: 'Name',
-                                  controller2: _controllers['name']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Email',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Email',
-                                  _controllers['email']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Address',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Address',
-                                  _controllers['address']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Date of Birth',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Date of Birth',
-                                  _controllers['dob']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Bio',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Bio',
-                                  _controllers['bio']!,
-                                  readOnly: !_isEditMode,
-                                  maxLength: 200,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                RowOfFields(
-                                  label1: 'Phone',
-                                  controller1: _controllers['phone']!,
-                                  label2: 'WhatsApp',
-                                  controller2: _controllers['whatsApp']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                RowOfFields(
-                                  label1: 'Country',
-                                  controller1: _controllers['country']!,
-                                  label2: 'City',
-                                  controller2: _controllers['city']!,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                // Row(
-                                //   children: [
-                                //     Expanded(
-                                //       child: Column(
-                                //         crossAxisAlignment: CrossAxisAlignment.start,
-                                //         children: [
-                                //           const Text(
-                                //             'Card Details',
-                                //             style: TextStyle(
-                                //               fontSize: 15.0,
-                                //               fontWeight: FontWeight.w400,
-                                //             ),
-                                //           ),
-                                //           SizedBox(height: verticalSpacingEdit),
-                                //           Row(
-                                //             children: [
-                                //               GestureDetector(
-                                //                 onTap: () {
-                                //                   setState(() {
-                                //                     _isNewCardSelected = !_isNewCardSelected;
-                                //                   });
-                                //                 },
-                                //                 child: Container(
-                                //                   width: 24,
-                                //                   height: 24,
-                                //                   decoration: BoxDecoration(
-                                //                     shape: BoxShape.circle,
-                                //                     border: Border.all(
-                                //                       color: Colors.grey,
-                                //                       width: 2,
-                                //                     ),
-                                //                     color: _isNewCardSelected ? Colors.blue : Colors.transparent,
-                                //                   ),
-                                //                   child: _isNewCardSelected
-                                //                       ? const Icon(
-                                //                           Icons.check,
-                                //                           color: Colors.white,
-                                //                           size: 16,
-                                //                         )
-                                //                       : null,
-                                //                 ),
-                                //               ),
-                                //               SizedBox(width: screenWidth * 0.02),
-                                //               const Text(
-                                //                 'New Card',
-                                //                 style: TextStyle(
-                                //                   fontSize: 15.0,
-                                //                   fontWeight: FontWeight.w400,
-                                //                 ),
-                                //               ),
-                                //             ],
-                                //           ),
-                                //           if (_isNewCardSelected) ...[
-                                //             CardDetailsInput(
-                                //               cardHolderNameController: _controllers['cardHolderName']!,
-                                //               cardNumberController: _controllers['cardNumber']!,
-                                //               expiryDateController: _controllers['expiryDate']!,
-                                //               cvvController: _controllers['cvv']!,
-                                //               cardNicknameController: _controllers['cardNickname']!,
-                                //             ),
-                                //           ]
-                                //         ],
-                                //       ),
-                                //     ),
-                                //     SizedBox(width: screenWidth * 0.02),
-                                //     Expanded(
-                                //       child: Column(
-                                //         crossAxisAlignment: CrossAxisAlignment.start,
-                                //         children: [
-                                //           const Text(
-                                //             'PayPal Email',
-                                //             style: TextStyle(
-                                //               fontSize: 15.0,
-                                //               fontWeight: FontWeight.w400,
-                                //             ),
-                                //           ),
-                                //           SizedBox(height: verticalSpacingEdit),
-                                //           CustomTextField(
-                                //             'PayPal Email',
-                                //             _controllers['paypalEmail']!,
-                                //             readOnly: !_isEditMode,
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
-                                if (widget.userRole == 'sp') ...[
-                                  if (_isEditMode)
-                                    buildSeparator("Bank Details"),
-                                  SizedBox(height: verticalSpacing),
-                                  RowOfFields(
-                                    label1: 'Bank Name',
-                                    controller1: _controllers['bankName']!,
-                                    label2: 'Account Number',
-                                    controller2: _controllers['accountNumber']!,
-                                    readOnly: !_isEditMode,
-                                  ),
-                                  SizedBox(height: verticalSpacing),
-                                  RowOfFields(
-                                    label1: 'IBAN Number',
-                                    controller1: _controllers['ibanNumber']!,
-                                    label2: 'Paypal',
-                                    controller2: _controllers['paypalEmail']!,
-                                    readOnly: !_isEditMode,
-                                  ),
-                                ] else ...[
-                                  if (_isEditMode)
-                                    buildSeparator("Card Details"),
-                                  SizedBox(height: verticalSpacing),
-                                  RowOfFields(
-                                    label1: 'Card Details',
-                                    controller1: _controllers['cardDetails']!,
-                                    label2: 'Paypal',
-                                    controller2: _controllers['paypalEmail']!,
-                                    readOnly: !_isEditMode,
-                                  ),
-                                ],
-                                SizedBox(height: verticalSpacing),
-                                SizedBox(
-                                  width: buttonWidth,
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      if (_isEditMode) {
-                                        // Perform update logic here
-                                        _onSave();
-                                        setState(() {
-                                          _isEditMode = false;
-                                        });
-                                      } else {
-                                        // Perform sign out logic here
-                                      }
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor:
-                                          const Color.fromARGB(255, 0, 0, 0),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 16),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            _isEditMode ? 'Update' : 'Sign Out',
-                                            style: const TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.white),
-                                          ),
-                                          if (!_isEditMode)
-                                            const SizedBox(width: 8),
-                                          if (!_isEditMode)
-                                            const Icon(
-                                              Icons.logout_outlined,
-                                              color: Colors.white,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

@@ -72,7 +72,15 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                     GestureDetector(
                       onTap: () {
                         setState(() {
-                          amount += 10;
+                          double balance =
+                              (viewModel.balanceResponse?.balance ?? 0)
+                                  .toDouble();
+                          if (amount + 10 <= balance) {
+                            amount += 10;
+                          } else {
+                            // Set amount to the maximum possible value without exceeding the balance
+                            amount = (balance - (balance % 10)).toInt();
+                          }
                         });
                       },
                       child: const CircleAvatar(
@@ -92,26 +100,29 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                 ),
                 const SizedBox(height: 28),
                 ElevatedButton(
-                  onPressed: () async {
-                    await viewModel.createInvoice(totalAmount: amount);
-                    if (viewModel.invoiceResponse != null) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const SuccessTipSpPage()),
-                      );
-                      ToastNotification.showSuccessToast(
-                          context, viewModel.invoiceResponse!.message);
-                    } else {
-                      ToastNotification.showErrorToast(
-                          context, "Withdraw Unsuccessful");
-                    }
-                    if (kDebugMode) {
-                      print(amount);
-                    }
-                  },
+                  onPressed: amount > 0
+                      ? () async {
+                          await viewModel.createInvoice(totalAmount: amount);
+                          if (viewModel.invoiceResponse != null) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const SuccessTipSpPage()),
+                            );
+                            ToastNotification.showSuccessToast(
+                                context, viewModel.invoiceResponse!.message);
+                          } else {
+                            ToastNotification.showErrorToast(
+                                context, "Withdraw Unsuccessful");
+                          }
+                          if (kDebugMode) {
+                            print(amount);
+                          }
+                        }
+                      : null, // Disable button but keep it visible
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
+                    backgroundColor: amount > 0 ? Colors.white : Colors.grey,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

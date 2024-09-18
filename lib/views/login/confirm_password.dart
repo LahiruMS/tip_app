@@ -122,6 +122,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                         ),
                         borderRadius: BorderRadius.circular(10.0),
                       ),
+                      errorMaxLines: 3,
                       focusedErrorBorder: OutlineInputBorder(
                         borderSide: const BorderSide(
                           color:
@@ -146,6 +147,22 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                     validator: (value) {
                       if (value!.isEmpty) {
                         return 'Please enter your password';
+                      }
+                      // Check minimum length
+                      if (value.length < 6) {
+                        return 'Password must be at least 6 characters long';
+                      }
+                      // Check if it contains at least one uppercase letter
+                      if (!RegExp(r'^(?=.*[A-Z])').hasMatch(value)) {
+                        return 'Password must contain at least one uppercase letter';
+                      }
+                      // Check if it contains at least one lowercase letter
+                      if (!RegExp(r'^(?=.*[a-z])').hasMatch(value)) {
+                        return 'Password must contain at least one lowercase letter';
+                      }
+                      // Check if it contains at least one number
+                      if (!RegExp(r'^(?=.*\d)').hasMatch(value)) {
+                        return 'Password must contain at least one number';
                       }
                       return null;
                     },

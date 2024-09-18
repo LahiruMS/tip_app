@@ -323,7 +323,40 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      // try {
+                                      //   await loginViewModel
+                                      //       .signInWithFacebook();
+
+                                      //   // Check if the widget is still mounted before using context
+                                      //   if (!mounted) return;
+
+                                      //   if (loginViewModel.firebaseUser !=
+                                      //       null) {
+                                      //     // Navigate to the home screen on successful sign-in
+                                      //     Navigator.pushReplacement(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               const HomePage(
+                                      //                   userType: "tp",
+                                      //                   loginBoth: "tp")),
+                                      //     );
+                                      //     // Display an error message if sign-in fails
+                                      //     ToastNotification.showSuccessToast(
+                                      //         context, "Login Success");
+                                      //   } else {
+                                      //     // Display an error message if sign-in fails
+                                      //     ToastNotification.showErrorToast(
+                                      //         context,
+                                      //         "Facebook sign-in failed");
+                                      //   }
+                                      // } catch (e) {
+                                      //   if (kDebugMode) {
+                                      //     print(e);
+                                      //   }
+                                      // }
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 229, 237, 255),
@@ -411,7 +444,38 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      // try {
+                                      //   await loginViewModel.signInWithGoogle();
+
+                                      //   // Check if the widget is still mounted before using context
+                                      //   if (!mounted) return;
+
+                                      //   if (loginViewModel.firebaseUser !=
+                                      //       null) {
+                                      //     // Navigate to the home screen on successful sign-in
+                                      //     Navigator.pushReplacement(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               const HomePage(
+                                      //                   userType: "tp",
+                                      //                   loginBoth: "tp")),
+                                      //     );
+                                      //     // Display an error message if sign-in fails
+                                      //     ToastNotification.showSuccessToast(
+                                      //         context, "Login Success");
+                                      //   } else {
+                                      //     // Display an error message if sign-in fails
+                                      //     ToastNotification.showErrorToast(
+                                      //         context, "Google sign-in failed");
+                                      //   }
+                                      // } catch (e) {
+                                      //   // Handle any errors during sign-in
+                                      //   ToastNotification.showErrorToast(
+                                      //       context, "Sign-in failed");
+                                      // }
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 237, 240),

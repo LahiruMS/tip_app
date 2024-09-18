@@ -35,7 +35,7 @@ class LogoWithText extends StatelessWidget {
             fontWeight: fontWeight,
           ),
         ),
-        const SizedBox(height: 30.0), // Adjust as needed
+        const SizedBox(height: 10.0), // Adjust as needed
       ],
     );
   }

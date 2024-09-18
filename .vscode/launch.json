@@ -9,20 +9,18 @@
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-            "args":[
-                 "--dart-define=baseUrl=https://stagingapi.searle.parallaxtec.dev"
+            "args": [
+                "--dart-define=baseUrl=https://stagingbe.tipapp.parallaxtec.dev"
             ]
-
         },
         {
             "name": "Staging - Tip App",
             "request": "launch",
             "type": "dart",
             "program": "lib/main.dart",
-            "args":[
-                 "--dart-define=baseUrl=https://stg.some.domain.com"
+            "args": [
+                "--dart-define=baseUrl=https://stg.some.domain.com"
             ]
         }
-       
     ]
 }
