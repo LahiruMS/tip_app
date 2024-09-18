@@ -1,6 +1,6 @@
 {
-    "name": "tip_app",
-    "short_name": "tip_app",
+    "name": "tipapp",
+    "short_name": "tipapp",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

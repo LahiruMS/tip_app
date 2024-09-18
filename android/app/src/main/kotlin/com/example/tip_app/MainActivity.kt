@@ -1,4 +1,4 @@
-package com.example.tip_app
+package com.gcect.tipapp
 
 import io.flutter.embedding.android.FlutterActivity
 

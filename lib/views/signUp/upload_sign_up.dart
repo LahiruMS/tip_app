@@ -1,0 +1,528 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/register/register_view_model.dart';
+import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
+import 'package:tipapp/views/signUp/bank_information.dart';
+import 'package:tipapp/views/signUp/signup_review.dart';
+import 'package:tipapp/widgets/dateSelector/date_selector.dart';
+import 'package:tipapp/widgets/log_with_text.dart';
+
+class SignUpImagePage extends StatefulWidget {
+  final String userType;
+  const SignUpImagePage({super.key, required this.userType});
+
+  @override
+  _SignUpImageState createState() => _SignUpImageState();
+}
+
+class _SignUpImageState extends State<SignUpImagePage> {
+  final _formKey = GlobalKey<FormState>();
+  final _usernameController = TextEditingController();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _addressController = TextEditingController();
+  final _dobController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _whatsappController = TextEditingController();
+  final _countryController = TextEditingController();
+  final _cityController = TextEditingController();
+  final _bioController = TextEditingController();
+  File? _image;
+  bool _isChecked = false;
+  bool _isPhoneNumberEntered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController.addListener(() {
+      setState(() {
+        _isPhoneNumberEntered = _phoneController.text.isNotEmpty;
+        if (!_isPhoneNumberEntered) {
+          _isChecked = false; // Uncheck if phone number is empty
+          _whatsappController.clear(); // Clear WhatsApp field if unchecked
+        }
+      });
+    });
+  }
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _image = File(pickedFile.path);
+      });
+
+      final uploadViewModel =
+          Provider.of<UploadViewModel>(context, listen: false);
+      await uploadViewModel.uploadFile(_image!.path);
+
+      if (uploadViewModel.uploadResponse == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Image upload failed.')),
+        );
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No image selected.')),
+      );
+    }
+  }
+
+  InputDecoration _buildInputDecoration(String labelText, IconData? iconData) {
+    return InputDecoration(
+      labelText: labelText,
+      labelStyle: const TextStyle(color: Color.fromARGB(255, 150, 145, 145)),
+      floatingLabelBehavior: FloatingLabelBehavior.never,
+      prefixIcon: iconData != null
+          ? Icon(
+              iconData,
+              color: const Color.fromARGB(255, 150, 145, 145),
+            )
+          : null,
+      filled: true,
+      fillColor: const Color.fromARGB(255, 255, 255, 255),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10.0),
+      ),
+      enabledBorder: const OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Color.fromARGB(255, 224, 224, 224),
+        ),
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+      focusedBorder: const OutlineInputBorder(
+        borderSide: BorderSide(
+          color: Color.fromARGB(255, 0, 0, 0),
+        ),
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<RegisterViewModel>(
+      builder: (context, registerViewModel, child) {
+        return Scaffold(
+          appBar: AppBar(
+            forceMaterialTransparency: true,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+          ),
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final screenHeight = constraints.maxHeight;
+                final screenWidth = constraints.maxWidth;
+                final buttonWidth = screenWidth * 0.96;
+
+                return Column(
+                  children: [
+                    const Center(
+                      child: LogoWithText(),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: screenWidth * 0.05),
+                          child: Form(
+                            key: _formKey,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: <Widget>[
+                                const Text(
+                                  'Registration',
+                                  style: TextStyle(
+                                    fontSize: 20.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                Center(
+                                  child: GestureDetector(
+                                    onTap: _pickImage,
+                                    child: SizedBox(
+                                      width: screenWidth * 0.96,
+                                      height: screenWidth * 0.35,
+                                      child: Card(
+                                        color: const Color.fromARGB(
+                                            255, 255, 255, 255),
+                                        elevation: 2,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: <Widget>[
+                                              _image == null
+                                                  ? const Column(
+                                                      children: [
+                                                        Icon(
+                                                            Icons
+                                                                .camera_alt_outlined,
+                                                            size: 40,
+                                                            color:
+                                                                Color.fromARGB(
+                                                                    255,
+                                                                    219,
+                                                                    212,
+                                                                    212)),
+                                                        SizedBox(height: 10),
+                                                        Text(
+                                                          'Upload Picture',
+                                                          style: TextStyle(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    )
+                                                  : Image.file(
+                                                      _image!,
+                                                      height: 104,
+                                                      width:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .width *
+                                                              0.5,
+                                                      fit: BoxFit.contain,
+                                                    ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  controller: _usernameController,
+                                  decoration:
+                                      _buildInputDecoration('Username', null),
+                                  validator: validatedUsername,
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: _firstNameController,
+                                        decoration: _buildInputDecoration(
+                                            'First Name', null),
+                                        validator: validatedName,
+                                      ),
+                                    ),
+                                    SizedBox(width: screenWidth * 0.02),
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: _lastNameController,
+                                        decoration: _buildInputDecoration(
+                                            'Last Name', null),
+                                        validator: validatedName,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  controller: _addressController,
+                                  decoration: _buildInputDecoration(
+                                      'Address', Icons.location_on),
+                                  validator: validatedAddress,
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                DatePickerField(
+                                  controller: _dobController,
+                                  labelText: 'Date of Birth',
+                                  icon: Icons.calendar_month,
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  controller: _phoneController,
+                                  decoration: _buildInputDecoration(
+                                      'Phone', Icons.phone),
+                                  validator: validatedPhoneNumber,
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  controller: _whatsappController,
+                                  decoration: _buildInputDecoration(
+                                      'WhatsApp', Icons.message),
+                                  enabled: !_isChecked,
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Checkbox(
+                                        value: _isChecked,
+                                        onChanged: _isPhoneNumberEntered
+                                            ? (bool? value) {
+                                                setState(() {
+                                                  _isChecked = value ?? false;
+                                                  if (_isChecked) {
+                                                    _whatsappController.text =
+                                                        _phoneController.text;
+                                                  } else {
+                                                    _whatsappController.clear();
+                                                  }
+                                                });
+                                              }
+                                            : null,
+                                        activeColor:
+                                            const Color.fromARGB(255, 0, 0, 0),
+                                      ),
+                                      const Text(
+                                        'Use same number',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.black38,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: _countryController,
+                                        decoration: _buildInputDecoration(
+                                            'Country', Icons.flag),
+                                        validator: validatedCountryCity,
+                                      ),
+                                    ),
+                                    SizedBox(width: screenWidth * 0.02),
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: _cityController,
+                                        decoration: _buildInputDecoration(
+                                            'City', Icons.location_city),
+                                        validator: validatedCountryCity,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  controller: _bioController,
+                                  decoration:
+                                      _buildInputDecoration('Bio', Icons.info),
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                Center(
+                                  child: SizedBox(
+                                    width: buttonWidth,
+                                    child: ElevatedButton(
+                                      onPressed: () async {
+                                        if (_formKey.currentState!.validate()) {
+                                          final username =
+                                              _usernameController.text;
+                                          final firstName =
+                                              _firstNameController.text;
+                                          final lastName =
+                                              _lastNameController.text;
+                                          final address =
+                                              _addressController.text;
+                                          final dob = _dobController.text;
+                                          final phone = _phoneController.text;
+                                          final whatsapp =
+                                              _whatsappController.text;
+                                          final country =
+                                              _countryController.text;
+                                          final city = _cityController.text;
+                                          final bio = _bioController.text;
+                                          final userType = widget.userType;
+                                          final uploadViewModel =
+                                              Provider.of<UploadViewModel>(
+                                                  context,
+                                                  listen: false);
+                                          final String profilePictureURL =
+                                              uploadViewModel.uploadResponse
+                                                      ?.fileUrl ??
+                                                  '';
+
+                                          if (userType == "sp") {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      BankInformationPage(
+                                                        username: username,
+                                                        firstName: firstName,
+                                                        lastName: lastName,
+                                                        address: address,
+                                                        dob: dob,
+                                                        phone: phone,
+                                                        whatsapp: whatsapp,
+                                                        country: country,
+                                                        city: city,
+                                                        bio: bio,
+                                                        userType: userType,
+                                                        profilePictureURL:
+                                                            profilePictureURL,
+                                                      )),
+                                            );
+                                          } else {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      SignUpProfileViewPage(
+                                                        username: username,
+                                                        firstName: firstName,
+                                                        lastName: lastName,
+                                                        address: address,
+                                                        dob: dob,
+                                                        phone: phone,
+                                                        whatsapp: whatsapp,
+                                                        country: country,
+                                                        city: city,
+                                                        bio: bio,
+                                                        userType: userType,
+                                                        profilePictureURL:
+                                                            profilePictureURL,
+                                                      )),
+                                            );
+                                          }
+
+                                          // if (_formKey.currentState!.validate()) {
+                                          //   _formKey.currentState!.save();
+
+                                          //   final username =
+                                          //       _usernameController.text;
+                                          //   final firstName =
+                                          //       _firstNameController.text;
+                                          //   final lastName =
+                                          //       _lastNameController.text;
+                                          //   final address =
+                                          //       _addressController.text;
+                                          //   final dob = _dobController.text;
+                                          //   final phone = _phoneController.text;
+                                          //   final whatsapp =
+                                          //       _whatsappController.text;
+                                          //   final country =
+                                          //       _countryController.text;
+                                          //   final city = _cityController.text;
+                                          //   final bio = _bioController.text;
+                                          //   final userType = widget.userType;
+                                          //   final profilePictureURL =
+                                          //       widget.userType;
+
+                                          //   if (kDebugMode) {
+                                          //     print(
+                                          //         'Username: $username, First Name: $firstName');
+                                          //   }
+
+                                          //   try {
+                                          //     await registerViewModel
+                                          //         .detailSignUp(
+                                          //             username,
+                                          //             firstName,
+                                          //             lastName,
+                                          //             address,
+                                          //             dob,
+                                          //             phone,
+                                          //             whatsapp,
+                                          //             country,
+                                          //             city,
+                                          //             bio,
+                                          //             userType,
+                                          //             profilePictureURL);
+
+                                          //     if (!mounted) return;
+
+                                          //     if (registerViewModel
+                                          //             .authDetailResponse !=
+                                          //         null) {
+                                          //       if (kDebugMode) {
+                                          //         print(registerViewModel
+                                          //             .authDetailResponse);
+                                          //       }
+                                          //       Navigator.pushReplacement(
+                                          //         context,
+                                          //         MaterialPageRoute(
+                                          //             builder: (context) =>
+                                          //                 HomePage(
+                                          //                   userType:
+                                          //                       registerViewModel
+                                          //                           .authDetailResponse!
+                                          //                           .role,
+                                          //                   loginBoth:
+                                          //                       registerViewModel
+                                          //                           .authDetailResponse!
+                                          //                           .role,
+                                          //                 )),
+                                          //       );
+                                          //       ToastNotification.showSuccessToast(
+                                          //           context,
+                                          //           "Registered Successfully");
+                                          //     } else {
+                                          //       ToastNotification.showErrorToast(
+                                          //           context,
+                                          //           "Register user failed");
+                                          //     }
+                                          //   } catch (e) {
+                                          //     if (kDebugMode) {
+                                          //       print('Sign-Up Error: $e');
+                                          //     }
+                                          //   }
+                                          // }
+                                        }
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            const Color.fromARGB(255, 0, 0, 0),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                      ),
+                                      child: const Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 16),
+                                        child: Text(
+                                          'Next',
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.white),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

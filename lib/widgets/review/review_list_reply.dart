@@ -1,0 +1,228 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/review/review_view_model.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
+
+class ReviewReplyListItem extends StatefulWidget {
+  final int tipId;
+  final String name;
+  final int rating;
+  final String review;
+  final DateTime date;
+  final String photoUrl;
+  final String? comment;
+  final String? photoComment;
+
+  const ReviewReplyListItem({
+    super.key,
+    required this.tipId,
+    required this.name,
+    required this.rating,
+    required this.review,
+    required this.date,
+    required this.photoUrl,
+    this.comment,
+    this.photoComment,
+  });
+
+  @override
+  _ReviewListItemState createState() => _ReviewListItemState();
+}
+
+class _ReviewListItemState extends State<ReviewReplyListItem> {
+  bool _isReplyVisible = false;
+  bool _isReplySent = false; // Tracks if a reply was successfully sent
+  final TextEditingController _replyController = TextEditingController();
+
+  @override
+  void dispose() {
+    _replyController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tipReviewModel = Provider.of<TipReviewModel>(context, listen: false);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            backgroundImage: NetworkImage(widget.photoUrl),
+            radius: 20.0,
+          ),
+          const SizedBox(width: 10.0),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 180, // Set your desired fixed width
+                      child: Text(
+                        widget.name,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis, // Apply ellipsis
+                        maxLines: 1, // Ensure it only shows one line
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        for (int i = 0; i < widget.rating; i++)
+                          const Icon(
+                            Icons.star,
+                            color: Colors.amber,
+                            size: 20.0,
+                          ),
+                        for (int i = 0; i < 5 - widget.rating; i++)
+                          const Icon(
+                            Icons.star_outline,
+                            color: Colors.amber,
+                            size: 20.0,
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 5.0),
+                Text(
+                  widget.review,
+                  style: const TextStyle(fontWeight: FontWeight.w400),
+                ),
+                const SizedBox(height: 5.0),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Baseline(
+                      baseline: 8.0, // Adjust this to position the icon
+                      baselineType: TextBaseline.alphabetic,
+                      child: SvgPicture.asset(
+                        'lib/utils/svg/add-reply-vector.svg',
+                        color: Colors.grey,
+                        fit: BoxFit.contain,
+                        width: 8.0, // Adjust size as needed
+                        height: 14.0, // Adjust size as needed
+                      ),
+                    ),
+                    const SizedBox(width: 4.0),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _isReplyVisible = !_isReplyVisible;
+                        });
+                      },
+                      child: Text(
+                        // Show "View Reply" if reply is sent or a comment exists
+                        _isReplyVisible
+                            ? 'Hide'
+                            : (_isReplySent || widget.comment != null)
+                                ? 'View Reply'
+                                : 'Reply',
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    if (!_isReplyVisible)
+                      Text(
+                        'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          color: Colors.grey,
+                        ),
+                      ),
+                  ],
+                ),
+                // Show input field if reply is not sent and comment is not available
+                if (_isReplyVisible &&
+                    !_isReplySent &&
+                    widget.comment == null) ...[
+                  const SizedBox(height: 8.0),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          cursorColor: const Color.fromARGB(255, 0, 0, 0),
+                          controller: _replyController,
+                          decoration: InputDecoration(
+                            hintText: 'Enter your reply here',
+                            contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8.0, horizontal: 8.0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Color.fromARGB(255, 0, 0,
+                                    0), // Set the enabled border color
+                              ),
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(
+                                color: Colors
+                                    .black, // Set the focused border color to black
+                              ),
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4.0),
+                      IconButton(
+                        icon: const Icon(Icons.send),
+                        color: Colors.black,
+                        onPressed: () async {
+                          String reply = _replyController.text.trim();
+                          if (reply.isNotEmpty) {
+                            tipReviewModel.updateTipSend(widget.tipId, reply);
+                            if (!mounted) return;
+                            if (tipReviewModel.currentTip != null) {
+                              setState(() {
+                                _isReplySent = true; // Mark reply as sent
+                                _isReplyVisible = false; // Hide reply input
+                              });
+                              ToastNotification.showSuccessToast(
+                                  context, "Sent Reply");
+                            } else {
+                              ToastNotification.showErrorToast(
+                                  context, "Send Fail");
+                            }
+                            _replyController
+                                .clear(); // Clear input after sending
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                // Show comment only when reply is sent or comment exists and is visible
+                if (_isReplyVisible && (widget.comment != null || _isReplySent))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: Text(
+                      widget.comment ??
+                          tipReviewModel.currentTip?.comment ??
+                          '',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Color.fromARGB(255, 0, 0, 0),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

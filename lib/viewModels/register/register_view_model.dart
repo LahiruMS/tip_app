@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:tipapp/models/register/register.dart';
+import 'package:tipapp/models/register/user.dart';
+import 'package:tipapp/services/register/auth_service.dart';
+import 'package:validators/validators.dart';
+
+class RegisterViewModel extends ChangeNotifier {
+  final AuthService _authService = AuthService();
+
+  AuthResponse? _authResponse;
+  AuthResponse? get authResponse => _authResponse;
+
+  DetailUser? _authDetailResponse;
+  DetailUser? get authDetailResponse => _authDetailResponse;
+
+  String? _errorMessage;
+  String? get errorMessage => _errorMessage;
+
+  Future<void> signUp(String email, String password) async {
+    try {
+      _authResponse = await _authService.signUp(email, password);
+      _errorMessage = null; // Clear any previous error message
+    } catch (e) {
+      _errorMessage = 'Sign-up failed: $e';
+      _authResponse = null; // Clear authResponse in case of error
+    }
+    notifyListeners();
+  }
+
+  Future<void> detailSignUp(
+      String username,
+      String firstName,
+      String lastName,
+      String address,
+      String dob,
+      String phone,
+      String whatsapp,
+      String country,
+      String city,
+      String bio,
+      String userType,
+      String profilePictureURL) async {
+    if (_authResponse != null) {
+      try {
+        final keyCloakID = _authResponse!.user.userId;
+        final token = _authResponse!.accessToken;
+        final userEmail = _authResponse!.user.email;
+
+        _authDetailResponse = await _authService.detailSignUp(
+            keyCloakID,
+            userEmail,
+            token,
+            username,
+            firstName,
+            lastName,
+            address,
+            dob,
+            phone,
+            whatsapp,
+            country,
+            city,
+            bio,
+            userType,
+            profilePictureURL);
+        _errorMessage = null; // Clear any previous error message
+      } catch (e) {
+        _errorMessage = 'Detail sign-up failed: $e';
+        _authDetailResponse = null; // Clear authDetailResponse in case of error
+      }
+    } else {
+      _errorMessage = 'Sign-up is required before filling in details';
+    }
+    notifyListeners();
+  }
+
+  void saveBankInformation(
+      {required String bankName,
+      required String accountNumber,
+      required String ibanNumber,
+      required String paypalEmail,
+      required String username,
+      required String firstName,
+      required String lastName,
+      required String address,
+      required String dob,
+      required String phone,
+      required String whatsapp,
+      required String country,
+      required String city,
+      required String bio,
+      required String userType,
+      required String profilePictureURL}) {}
+}
+
+String? validatePassword(String? password) {
+  if (password == null || password.isEmpty) {
+    return 'Password is required';
+  }
+  if (password.length < 6) {
+    return 'Password must be at least 6 characters long';
+  }
+  if (!RegExp(r'[A-Z]').hasMatch(password)) {
+    return 'Password must contain at least one uppercase letter';
+  }
+  if (!RegExp(r'[0-9]').hasMatch(password)) {
+    return 'Password must contain at least one number';
+  }
+  if (!RegExp(r'[a-z]{1,}').hasMatch(password)) {
+    return 'Password must contain at least one lowercase letters';
+  }
+  return null;
+}
+
+String? validateUsername(String? username) {
+  if (username == null || username.isEmpty) {
+    return null; // No error if the email is not provided
+  }
+
+  if (!isEmail(username)) {
+    return 'Enter a valid email'; // Return error if email is invalid
+  }
+
+  return null; // Return null if the email is valid
+}
+
+// Validator functions
+String? validatedUsername(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Username is required';
+  }
+  if (value.contains(' ')) {
+    return 'Username should not contain spaces';
+  }
+  return null;
+}
+
+String? validatedName(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Name is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+
+String? validatedPhoneNumber(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Phone Number is required';
+  }
+  return null;
+}
+
+String? validatedAddress(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Address is required';
+  }
+  return null;
+}
+
+String? validatedCountryCity(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'This field is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}

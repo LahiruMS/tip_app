@@ -1,10 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:tip_app/views/login/reset_password.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
+import 'package:tipapp/views/home/home.dart';
+import 'package:tipapp/views/login/reset_password.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:tipapp/views/signUp/sign_up.dart';
+import 'package:tipapp/views/signUp/welcome_begin.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
+import 'package:tipapp/widgets/log_with_text.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  const LoginPage({super.key});
 
   @override
   _LoginPageState createState() => _LoginPageState();
@@ -18,330 +26,492 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Image.asset(
-                'lib/utils/login/login.png', // Ensure this path is correct
-                width: 120, // Adjust the size as needed
-                height: 120, // Adjust the size as needed
-              ),
-              const Text(
-                'the Tipping app',
-                style: TextStyle(
-                  fontSize: 20.0,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      const Text(
-                        'Welcome',
-                        style: TextStyle(
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const Text(
-                        'Tipp for the service you have received and',
-                        style: TextStyle(
-                          fontSize: 15.0,
-                          fontWeight: FontWeight.w200,
-                        ),
-                      ),
-                      const Text(
-                        'or leave Feedback',
-                        style: TextStyle(
-                          fontSize: 15.0,
-                          fontWeight: FontWeight.w200,
-                        ),
-                      ),
-                      const SizedBox(height: 5.0),
-                      TextFormField(
-                        controller: _usernameController,
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                        ),
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return 'Please enter your username';
-                          }
-                          return null;
-                        },
-                        onSaved: (value) {
-                          _usernameController.text = value!;
-                        },
-                      ),
-                      const SizedBox(height: 15.0),
-                      TextFormField(
-                        controller: _passwordController,
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureText ? Icons.visibility_off : Icons.visibility,
-                              color: const Color.fromARGB(255, 224, 217, 217), // Change to your desired color
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _obscureText = !_obscureText;
-                              });
-                            },
-                          ),
-                        ),
-                        obscureText: _obscureText,
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return 'Please enter your password';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 16.0),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            TextButton(
-                              onPressed: () {
-                                // Navigate to reset password page
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(builder: (context) => const ResetPasswordPage()),
-                                );
-
-                                // Handle forgot password logic here
-                                if (kDebugMode) {
-                                  print('Forgot password pressed');
-                                }
-                              },
-                              style: TextButton.styleFrom(
-                                foregroundColor: const Color.fromARGB(255, 174, 175, 177),
-                                overlayColor: Colors.transparent,
-                              ),
-                              child: const Text('Forgot Password?'),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      Center(
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                _formKey.currentState!.save();
-                                // Handle login logic here
-                                final username = _usernameController.text;
-                                final password = _passwordController.text;
-                                if (kDebugMode) {
-                                  print('Username: $username, Password: $password');
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              child: Text(
-                                'Sign In',
-                                style: TextStyle(fontSize: 16, color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      const Center(
-                        child: Text('Or'),
-                      ),
-                      const SizedBox(height: 16.0),
-                      Center(
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                _formKey.currentState!.save();
-                                // Handle login logic here
-                                final username = _usernameController.text;
-                                final password = _passwordController.text;
-                                if (kDebugMode) {
-                                  print('Username: $username, Password: $password');
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 229, 237, 255),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  FaIcon(
-                                    FontAwesomeIcons.facebookF,
-                                    color: Color.fromARGB(255, 29, 91, 225),
-                                  ),
-                                  SizedBox(width: 15), // Space between the icon and the text
-                                  Text(
-                                    'Sign in with Facebook',
-                                    style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 29, 91, 225)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      Center(
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                _formKey.currentState!.save();
-                                // Handle login logic here
-                                final username = _usernameController.text;
-                                final password = _passwordController.text;
-                                if (kDebugMode) {
-                                  print('Username: $username, Password: $password');
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  FaIcon(
-                                    FontAwesomeIcons.apple,
-                                    color: Color.fromARGB(255, 0, 0, 0),
-                                  ),
-                                  SizedBox(width: 45), // Space between the icon and the text
-                                  Text(
-                                    'Sign in with Apple',
-                                    style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 0, 0, 0)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      Center(
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                _formKey.currentState!.save();
-                                // Handle login logic here
-                                final username = _usernameController.text;
-                                final password = _passwordController.text;
-                                if (kDebugMode) {
-                                  print('Username: $username, Password: $password');
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(255, 255, 237, 240),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  FaIcon(
-                                    FontAwesomeIcons.google,
-                                    color: Color.fromARGB(255, 221, 77, 66),
-                                  ),
-                                  SizedBox(width: 35), // Space between the icon and the text
-                                  Text(
-                                    'Sign in with Google',
-                                    style: TextStyle(fontSize: 16, color: Color.fromARGB(255, 221, 77, 66)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      Center(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text(
-                              'Don’t have any account yet?',
-                              style: TextStyle(
-                                fontSize: 14.0,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                                // Handle resend email action here
-                                print('Don’t have any account yet?');
-                              },
-                              style: TextButton.styleFrom(
-                                foregroundColor: const Color.fromARGB(255, 54, 137, 219),
-                                overlayColor: Colors.transparent,
-                              ),
-                              child: const Text(
-                                'Sign Up Here',
-                                style: TextStyle(
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.w400,
-                                  color: Color.fromARGB(255, 0, 0, 0), // Text color
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: Color.fromARGB(255, 0, 0, 0), // Underline color matching text color
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+    return Consumer<LoginViewModel>(
+      builder: (context, loginViewModel, child) {
+        return Scaffold(
+          resizeToAvoidBottomInset: false,
+          appBar: AppBar(
+            toolbarHeight: 28, //
+            forceMaterialTransparency: true,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
           ),
-        ),
-      ),
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final screenHeight = constraints.maxHeight;
+                final screenWidth = constraints.maxWidth;
+                final buttonWidth = screenWidth * 0.96;
+
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(screenWidth * 0),
+                    child: Column(
+                      children: [
+                        const Center(
+                          child: LogoWithText(),
+                        ),
+                        SizedBox(height: screenHeight * 0.01),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: screenWidth * 0.05),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: <Widget>[
+                                const Text(
+                                  'Welcome',
+                                  style: TextStyle(
+                                    fontSize: 20.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.001),
+                                RichText(
+                                  textAlign: TextAlign.center,
+                                  text: const TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text:
+                                            'Tip for the service you have received and\n',
+                                        style: TextStyle(
+                                          fontSize: 15.0,
+                                          color: Color.fromARGB(
+                                              255, 111, 111, 111),
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: 'or leave Feedback',
+                                        style: TextStyle(
+                                          fontSize: 15.0,
+                                          color: Color.fromARGB(
+                                              255, 111, 111, 111),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.04),
+                                TextFormField(
+                                  cursorColor:
+                                      const Color.fromARGB(255, 0, 0, 0),
+                                  style: const TextStyle(
+                                    color: Color.fromARGB(255, 0, 0,
+                                        0), // Set the text color to black
+                                  ),
+                                  controller: _usernameController,
+                                  decoration: InputDecoration(
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Color.fromARGB(255, 207, 197,
+                                            197), // Set the enabled border color
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Color.fromARGB(255, 0, 0,
+                                            0), // Set the focused border color
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                        vertical: 10.0),
+                                    labelText: 'Type your username',
+                                    labelStyle: const TextStyle(
+                                      color: Color.fromARGB(255, 207, 197,
+                                          197), // Set the label text color
+                                    ),
+                                    floatingLabelBehavior:
+                                        FloatingLabelBehavior.never,
+                                    prefixIcon: const Icon(
+                                      Icons.email,
+                                      color: Color.fromARGB(
+                                          255, 0, 0, 0), // Set the icon color
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.02),
+                                TextFormField(
+                                  cursorColor:
+                                      const Color.fromARGB(255, 0, 0, 0),
+                                  controller: _passwordController,
+                                  obscureText: _obscureText,
+                                  style: const TextStyle(
+                                    color: Color.fromARGB(255, 0, 0,
+                                        0), // Set the text color to black
+                                  ),
+                                  decoration: InputDecoration(
+                                    contentPadding: const EdgeInsets.symmetric(
+                                        vertical: 10.0),
+                                    labelText: 'Type your password',
+                                    labelStyle: const TextStyle(
+                                      color: Color.fromARGB(255, 207, 197,
+                                          197), // Set the label text color
+                                    ),
+                                    floatingLabelBehavior:
+                                        FloatingLabelBehavior.never,
+                                    prefixIcon: Container(
+                                      padding: const EdgeInsets.all(
+                                          14), // Adjust padding as needed
+                                      child: SvgPicture.asset(
+                                        'lib/utils/svg/password.svg',
+                                        color: const Color.fromARGB(255, 0, 0,
+                                            0), // Change color as needed
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Color.fromARGB(255, 175, 174,
+                                            174), // Set the enabled border color
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Colors
+                                            .black, // Set the focused border color to black
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    errorBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Colors
+                                            .red, // Set the error border color
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    focusedErrorBorder: OutlineInputBorder(
+                                      borderSide: const BorderSide(
+                                        color: Colors
+                                            .red, // Set the focused error border color
+                                      ),
+                                      borderRadius: BorderRadius.circular(10.0),
+                                    ),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(
+                                        _obscureText
+                                            ? Icons.visibility_off
+                                            : Icons.visibility,
+                                        color:
+                                            const Color.fromARGB(255, 0, 0, 0),
+                                      ),
+                                      onPressed: () {
+                                        setState(() {
+                                          _obscureText = !_obscureText;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                  validator: (value) {
+                                    if (value!.isEmpty) {
+                                      return 'Please enter your password';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const ResetPasswordPage()),
+                                      );
+                                      if (kDebugMode) {
+                                        print('Forgot password pressed');
+                                      }
+                                    },
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: const Color.fromARGB(
+                                          255, 42, 100, 61),
+                                      overlayColor: Colors.transparent,
+                                    ),
+                                    child: const Text('Forgot Password?'),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: buttonWidth,
+                                  child: ElevatedButton(
+                                    onPressed: () async {
+                                      if (_formKey.currentState!.validate()) {
+                                        await loginViewModel.login(
+                                            _usernameController.text,
+                                            _passwordController.text);
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (loginViewModel.authUser != null) {
+                                          // Navigate to HomePage on successful login
+                                          if (loginViewModel.authUser!.role ==
+                                              "both") {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage()),
+                                            );
+                                            // Show success notification
+                                            ToastNotification.showSuccessToast(
+                                                context, "Login Success");
+                                          } else {
+                                            var userType =
+                                                loginViewModel.authUser!.role;
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      HomePage(
+                                                          userType:
+                                                              loginViewModel
+                                                                  .authUser!
+                                                                  .role,
+                                                          loginBoth: userType)),
+                                            );
+                                            ToastNotification.showSuccessToast(
+                                                context, "Login Success");
+                                          }
+                                        } else {
+                                          if (loginViewModel.errorMessage !=
+                                              null) {
+                                            final e =
+                                                loginViewModel.errorMessage;
+                                            ToastNotification.showErrorToast(
+                                                context, e!);
+                                          }
+                                        }
+                                      }
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor:
+                                          const Color.fromARGB(255, 0, 0, 0),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16),
+                                      child: Text(
+                                        'Sign In',
+                                        style: TextStyle(
+                                            fontSize: 16, color: Colors.white),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                const Center(
+                                  child: Text('Or'),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                SizedBox(
+                                  width: buttonWidth,
+                                  child: ElevatedButton(
+                                    onPressed: () async {},
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color.fromARGB(
+                                          255, 229, 237, 255),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      elevation: 0,
+                                    ).copyWith(
+                                      overlayColor: WidgetStateProperty.all(
+                                          Colors.transparent),
+                                    ),
+                                    child: const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          FaIcon(
+                                            FontAwesomeIcons.facebookF,
+                                            color: Color.fromARGB(
+                                                255, 29, 91, 225),
+                                          ),
+                                          SizedBox(width: 15),
+                                          Text(
+                                            'Sign in with Facebook',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Color.fromARGB(
+                                                    255, 29, 91, 225)),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                SizedBox(
+                                  width: buttonWidth,
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      // Handle sign in with Apple
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color.fromARGB(
+                                          255, 255, 255, 255),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      elevation: 0,
+                                    ).copyWith(
+                                      overlayColor: WidgetStateProperty.all(
+                                          Colors.transparent),
+                                    ),
+                                    child: const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          FaIcon(
+                                            FontAwesomeIcons.apple,
+                                            color: Color.fromARGB(255, 0, 0, 0),
+                                          ),
+                                          SizedBox(
+                                              width:
+                                                  25), // Add space between the icon and text
+                                          Text(
+                                            'Sign in with Apple',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Color.fromARGB(
+                                                    255, 0, 0, 0)),
+                                          ),
+                                          SizedBox(
+                                              width:
+                                                  25), // The space added to the right of the text
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                SizedBox(
+                                  width: buttonWidth,
+                                  child: ElevatedButton(
+                                    onPressed: () async {},
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color.fromARGB(
+                                          255, 255, 237, 240),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      elevation: 0,
+                                    ).copyWith(
+                                      overlayColor: WidgetStateProperty.all(
+                                          Colors.transparent),
+                                    ),
+                                    child: const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 16),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          FaIcon(
+                                            FontAwesomeIcons.google,
+                                            color: Color.fromARGB(
+                                                255, 221, 77, 66),
+                                          ),
+                                          SizedBox(width: 12),
+                                          Text(
+                                            'Sign in with Google',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Color.fromARGB(
+                                                    255, 221, 77, 66)),
+                                          ),
+                                          SizedBox(width: 25),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: screenHeight * 0.01),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Text(
+                                      'Don’t have any account yet?',
+                                      style: TextStyle(
+                                        fontSize: 14.0,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const SignUpPage()),
+                                        );
+                                      },
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: const Color.fromARGB(
+                                            255, 54, 137, 219),
+                                        overlayColor: Colors.transparent,
+                                      ),
+                                      child: const Text(
+                                        'Sign Up Here',
+                                        style: TextStyle(
+                                          fontSize: 14.0,
+                                          fontWeight: FontWeight.w400,
+                                          color: Color.fromARGB(
+                                              255, 0, 0, 0), // Text color
+                                          decoration: TextDecoration.underline,
+                                          decorationColor: Color.fromARGB(
+                                              255,
+                                              0,
+                                              0,
+                                              0), // Underline color matching text color
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
+  }
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 }
