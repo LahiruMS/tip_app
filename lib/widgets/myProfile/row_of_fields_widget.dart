@@ -20,69 +20,48 @@ class RowOfFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final verticalSpacing =
-        MediaQuery.of(context).size.height * 0.01; // Adjust spacing as needed
+    final verticalSpacing = MediaQuery.of(context).size.height * 0.01;
+
+    Widget buildField(String label, TextEditingController controller) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 15.0,
+              color: Color.fromARGB(255, 111, 111, 111),
+              fontWeight: FontWeight.w100,
+            ),
+          ),
+          SizedBox(height: verticalSpacing),
+          if (readOnly)
+            Text(
+              controller.text.isNotEmpty ? controller.text : "Not provided yet",
+              style: TextStyle(
+                fontSize: controller.text.isNotEmpty ? 15 : 12,
+                fontWeight: FontWeight.bold,
+                color: controller.text.isNotEmpty ? Colors.black : Colors.grey,
+              ),
+            )
+          else
+            CustomTextField(
+              label,
+              controller,
+              readOnly: readOnly,
+            ),
+        ],
+      );
+    }
 
     return Row(
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label1,
-                style: const TextStyle(
-                  fontSize: 15.0,
-                  color: Color.fromARGB(255, 111, 111, 111),
-                  fontWeight: FontWeight.w100,
-                ),
-              ),
-              SizedBox(height: verticalSpacing),
-              readOnly
-                  ? Text(
-                      controller1.text, // Display text when readOnly
-                      style: const TextStyle(
-                        fontSize: 15.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    )
-                  : CustomTextField(
-                      label1,
-                      controller1,
-                      readOnly: readOnly,
-                    ),
-            ],
-          ),
+          child: buildField(label1, controller1),
         ),
         SizedBox(width: screenWidth * 0.02),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label2,
-                style: const TextStyle(
-                  fontSize: 15.0,
-                  color: Color.fromARGB(255, 111, 111, 111),
-                  fontWeight: FontWeight.w100,
-                ),
-              ),
-              SizedBox(height: verticalSpacing),
-              readOnly
-                  ? Text(
-                      controller2.text, // Display text when readOnly
-                      style: const TextStyle(
-                        fontSize: 15.0,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    )
-                  : CustomTextField(
-                      label2,
-                      controller2,
-                      readOnly: readOnly,
-                    ),
-            ],
-          ),
+          child: buildField(label2, controller2),
         ),
       ],
     );
