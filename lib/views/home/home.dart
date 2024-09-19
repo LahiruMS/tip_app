@@ -59,12 +59,12 @@ class HomePage extends StatelessWidget {
               size: 30.0, color: Colors.black),
           onPressed: () => showRolePopup(context, userRole!, loginBoth),
         ),
-        IconButton(
-          icon: const Icon(Icons.logout, size: 30.0, color: Colors.black),
-          onPressed: () async {
-            SignOutDialog.show(context);
-          },
-        ),
+        // IconButton(
+        //   icon: const Icon(Icons.logout, size: 30.0, color: Colors.black),
+        //   onPressed: () async {
+        //     SignOutDialog.show(context);
+        //   },
+        // ),
       ],
     );
   }
@@ -134,7 +134,7 @@ class SMainGrid extends StatelessWidget {
           child: Container(
             color: Colors.black, // Ensure background is consistent
             padding: EdgeInsets.symmetric(
-              horizontal: screenWidth * 0.14,
+              horizontal: screenWidth * 0.17,
               vertical: screenHeight * 0.04,
             ),
             child: GridView.builder(
@@ -143,7 +143,7 @@ class SMainGrid extends StatelessWidget {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 crossAxisSpacing:
-                    screenWidth * 0.2, // Decrease horizontal spacing
+                    screenWidth * 0.1, // Decrease horizontal spacing
                 mainAxisSpacing: screenWidth * 0.1, // Decrease vertical spacing
               ),
               itemCount:
@@ -227,7 +227,7 @@ class TPMainGrid extends StatelessWidget {
           child: Container(
             color: Colors.black, // Ensure background is consistent
             padding: EdgeInsets.symmetric(
-              horizontal: screenWidth * 0.14,
+              horizontal: screenWidth * 0.17,
               vertical: screenHeight * 0.04,
             ),
             child: GridView.builder(
@@ -236,7 +236,7 @@ class TPMainGrid extends StatelessWidget {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 crossAxisSpacing:
-                    screenWidth * 0.2, // Decrease horizontal spacing
+                    screenWidth * 0.1, // Decrease horizontal spacing
                 mainAxisSpacing: screenWidth * 0.1, // Decrease vertical spacing
               ),
               itemCount:
