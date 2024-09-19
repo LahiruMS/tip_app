@@ -112,9 +112,14 @@ class AuthService {
       final responseData = await response.stream.bytesToString();
       final decodedData = jsonDecode(responseData)['data'];
       final String? userRole = decodedData?['Role'] as String?;
+      final String? keyCloak = decodedData?['KeyCloakID'] as String?;
       if (userRole != null) {
         // Store the user role securely
         await _tokenStorage.saveUserRole(userRole);
+      }
+      if (keyCloak != null) {
+        // Store the user role securely
+        await _tokenStorage.saveKeyCloakID(keyCloak);
       }
       return DetailUser.fromJson(decodedData);
     } else {
