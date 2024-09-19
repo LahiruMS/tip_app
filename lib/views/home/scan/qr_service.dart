@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
+import 'package:tipapp/views/home/review/review.dart';
 import 'package:tipapp/views/home/scan/tip_balance.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -157,6 +158,11 @@ class _QRServicePageState extends State<QRServicePage> {
                     ),
                     onPressed: () {
                       // Navigate to the Reviews page or handle this button's action
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const ReviewPage()),
+                      );
                     },
                     child: const Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),

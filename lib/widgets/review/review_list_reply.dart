@@ -148,29 +148,34 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                   Row(
                     children: [
                       Expanded(
-                        child: TextField(
-                          cursorColor: const Color.fromARGB(255, 0, 0, 0),
-                          controller: _replyController,
-                          decoration: InputDecoration(
-                            hintText: 'Enter your reply here',
-                            contentPadding: const EdgeInsets.symmetric(
-                                vertical: 8.0, horizontal: 8.0),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color.fromARGB(255, 0, 0,
-                                    0), // Set the enabled border color
+                        child: Container(
+                          height: 40, 
+                          child:  TextField(
+                            cursorColor: const Color.fromARGB(255, 0, 0, 0),
+                            controller: _replyController,
+                            decoration: InputDecoration(
+                              hintText: 'Enter your reply here',
+                              filled: true,
+                              fillColor: Colors.white,
+                              contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 8.0, horizontal: 8.0),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Colors
-                                    .black, // Set the focused border color to black
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color.fromARGB(255, 0, 0,
+                                      0), // Set the enabled border color
+                                ),
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
-                              borderRadius: BorderRadius.circular(10.0),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Colors
+                                      .black, // Set the focused border color to black
+                                ),
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
                             ),
                           ),
                         ),
@@ -200,6 +205,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                           }
                         },
                       ),
+                  
                     ],
                   ),
                 ],

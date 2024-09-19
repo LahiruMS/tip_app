@@ -134,25 +134,27 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                       const Center(
                         child: LogoWithText(),
                       ),
+                      SizedBox(height: validHeight * 0.06),
+                      const Center(
+                        child: Text(
+                          'Reviews',
+                          style: TextStyle(
+                            fontSize: 20.0,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
                       Expanded(
                         child: SingleChildScrollView(
                           padding: EdgeInsets.all(validWidth * 0.02),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              SizedBox(height: validHeight * 0.02),
                               Padding(
                                 padding: EdgeInsets.all(validWidth * 0.05),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: <Widget>[
-                                    const Text(
-                                      'Reviews',
-                                      style: TextStyle(
-                                        fontSize: 20.0,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
                                     SizedBox(height: validHeight * 0.02),
                                     Container(
                                       decoration: BoxDecoration(
@@ -180,7 +182,7 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                                         ],
                                       ),
                                     ),
-                                    SizedBox(height: validHeight * 0.02),
+                                    SizedBox(height: validHeight * 0.03),
                                     Text(
                                       '${ratingViewModel.ratingSummary!.totalRatings} customer ratings',
                                       style: const TextStyle(fontSize: 12.0),

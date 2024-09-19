@@ -136,6 +136,14 @@ class _SignUpImageState extends State<SignUpImagePage> {
                     const Center(
                       child: LogoWithText(),
                     ),
+                    SizedBox(height: screenHeight * 0.06),
+                    const Text(
+                      'Registration',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Padding(
@@ -148,13 +156,6 @@ class _SignUpImageState extends State<SignUpImagePage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: <Widget>[
-                                const Text(
-                                  'Registration',
-                                  style: TextStyle(
-                                    fontSize: 20.0,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Center(
                                   child: GestureDetector(
