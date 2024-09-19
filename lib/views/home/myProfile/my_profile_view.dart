@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/myProfile/view_profile_view_model.dart';
 import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
+import 'package:tipapp/widgets/dateSelector/my_profile_date.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/logout-confirmation.dart';
@@ -355,11 +356,18 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacingEdit),
-                                    CustomTextField(
-                                      'Date of Birth',
-                                      _controllers['dob']!,
-                                      readOnly: !_isEditMode,
+                                    DatePickerField(
+                                      controller: _controllers['dob']!,
+                                      labelText: 'Date of Birth',
+                                      readOnly:
+                                          !_isEditMode, // Pass the edit mode state here
                                     ),
+
+                                    // CustomTextField(
+                                    //   'Date of Birth',
+                                    //   _controllers['dob']!,
+                                    //   readOnly: !_isEditMode,
+                                    // ),
                                     SizedBox(height: verticalSpacing),
                                     const Text(
                                       'Bio',
