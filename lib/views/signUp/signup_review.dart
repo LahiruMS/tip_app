@@ -208,311 +208,366 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                   ),
                 ),
                 SizedBox(height: screenHeight * 0.04),
-                Expanded(
-                  child: Scrollbar(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.all(screenWidth * 0.02),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: screenWidth * 0.05),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'User Name',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'User Name',
-                                  _usernameController,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                RowOfFields(
-                                  label1: 'First Name',
-                                  controller1: _firstNameController,
-                                  label2: 'Last Name',
-                                  controller2: _lastNameController,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Address',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Address',
-                                  _addressController,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Date of Birth',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    color: Color.fromARGB(255, 111, 111, 111),
-                                    fontWeight: FontWeight.w100,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                GestureDetector(
-                                  onTap: _isEditMode
-                                      ? () async {
-                                          DateTime now = DateTime.now();
-                                          DateTime yesterday = now.subtract(
-                                              const Duration(days: 1));
-                                          DateTime? pickedDate =
-                                              await showDatePicker(
-                                            context: context,
-                                            initialDate:
-                                                yesterday, // Default to yesterday
-                                            firstDate: DateTime(
-                                                1000), // Allow dates from the year 1000
-                                            lastDate:
-                                                yesterday, // Prevents selecting today and future dates
-                                            builder: (BuildContext context,
-                                                Widget? child) {
-                                              return Theme(
-                                                data:
-                                                    ThemeData.light().copyWith(
-                                                  primaryColor: Colors
-                                                      .black, // Color of the header and selected date
-                                                  hintColor: Colors
-                                                      .black, // Color of the date selection
-
-                                                  dialogBackgroundColor: Colors
-                                                      .white, // Background color of the dialog
-                                                  buttonTheme:
-                                                      const ButtonThemeData(
-                                                    buttonColor: Colors
-                                                        .black, // Background color of buttons
-                                                    textTheme: ButtonTextTheme
-                                                        .primary, // Text color of buttons
-                                                  ),
-                                                  textButtonTheme:
-                                                      TextButtonThemeData(
-                                                    style: TextButton.styleFrom(
-                                                      foregroundColor: Colors
-                                                          .black, // Color of the 'OK' and 'Cancel' text
-                                                    ),
-                                                  ),
-                                                  colorScheme:
-                                                      const ColorScheme.light(
-                                                          primary:
-                                                              Colors.black),
-                                                ),
-                                                child: child!,
-                                              );
-                                            },
-                                          );
-                                          if (pickedDate != null) {
-                                            String formattedDate =
-                                                DateFormat('yyyy-MM-dd')
-                                                    .format(pickedDate);
-                                            _dobController.text = formattedDate;
-                                          }
-                                        }
-                                      : null,
-                                  child: AbsorbPointer(
-                                    child: CustomTextField(
-                                      'Date of Birth',
-                                      _dobController,
-                                      readOnly:
-                                          !_isEditMode, // This will prevent manual editing
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                RowOfFields(
-                                  label1: 'Phone',
-                                  controller1: _phoneController,
-                                  label2: 'WhatsApp',
-                                  controller2: _whatsappController,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                RowOfFields(
-                                  label1: 'Country',
-                                  controller1: _countryController,
-                                  label2: 'City',
-                                  controller2: _cityController,
-                                  readOnly: !_isEditMode,
-                                ),
-                                SizedBox(height: verticalSpacing),
-                                const Text(
-                                  'Bio',
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                CustomTextField(
-                                  'Bio',
-                                  _bioController,
-                                  readOnly: !_isEditMode,
-                                  maxLength: 200,
-                                ),
-                                SizedBox(height: verticalSpacingEdit),
-                                if (widget.userType == 'sp') ...[
-                                  if (_isEditMode)
-                                    buildSeparator("Bank Details"),
-                                  SizedBox(height: verticalSpacing),
-                                  RowOfFields(
-                                    label1: 'Bank Name',
-                                    controller1: _bankName,
-                                    label2: 'Account Number',
-                                    controller2: _accountNumber,
-                                    readOnly: !_isEditMode,
-                                  ),
-                                  SizedBox(height: verticalSpacing),
-                                  RowOfFields(
-                                    label1: 'IBAN Number',
-                                    controller1: _ibanNumber,
-                                    label2: 'Paypal',
-                                    controller2: _paypalEmail,
-                                    readOnly: !_isEditMode,
-                                  ),
-                                ] else
-                                  ...[],
-                                SizedBox(height: verticalSpacing),
-                                if (_isEditMode)
-                                  SizedBox(
-                                    width: screenWidth * 0.96,
-                                    child: ElevatedButton(
-                                      onPressed: () async {
-                                        setState(() {
-                                          _isEditMode = !_isEditMode;
-                                        });
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.black,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                      ),
-                                      child: const Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 16),
-                                        child: Text(
-                                          'Save',
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                if (!_isEditMode)
-                                  SizedBox(
-                                    width: screenWidth * 0.96,
-                                    child: ElevatedButton(
-                                      onPressed: () async {
-                                        final username =
-                                            _usernameController.text;
-                                        final firstName =
-                                            _firstNameController.text;
-                                        final lastName =
-                                            _lastNameController.text;
-                                        final address = _addressController.text;
-                                        final dob = _dobController.text;
-                                        final phone = _phoneController.text;
-                                        final whatsapp =
-                                            _whatsappController.text;
-                                        final country = _countryController.text;
-                                        final city = _cityController.text;
-                                        final bio = _bioController.text;
-                                        final userType = widget.userType;
-                                        final profilePictureURL =
-                                            widget.profilePictureURL;
-
-                                        try {
-                                          await registerViewModel.detailSignUp(
-                                            username,
-                                            firstName,
-                                            lastName,
-                                            address,
-                                            dob,
-                                            phone,
-                                            whatsapp,
-                                            country,
-                                            city,
-                                            bio,
-                                            userType,
-                                            profilePictureURL,
-                                          );
-
-                                          if (!mounted) return;
-
-                                          if (registerViewModel
-                                                  .authDetailResponse !=
-                                              null) {
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) => HomePage(
-                                                  userType: registerViewModel
-                                                      .authDetailResponse!.role,
-                                                  loginBoth: registerViewModel
-                                                      .authDetailResponse!.role,
-                                                ),
-                                              ),
-                                            );
-                                            ToastNotification.showSuccessToast(
-                                                context,
-                                                "Registered Successfully");
-                                          } else {
-                                            ToastNotification.showErrorToast(
-                                                context,
-                                                "Register user failed");
-                                          }
-                                        } catch (e) {
-                                          ToastNotification.showErrorToast(
-                                              context,
-                                              "An error occurred during registration.");
-                                        }
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.black,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                      ),
-                                      child: const Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 16),
-                                        child: Text(
-                                          'Done',
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
+                if (_isEditMode)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left:
+                            16.0, // Use a constant value or based on your design
+                        bottom:
+                            12.0, // You can adjust these based on your requirement
+                      ),
+                      child: Text(
+                        'Edit Profile',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
                       ),
                     ),
                   ),
-                ),
+                SizedBox(height: screenHeight * 0.02),
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: _isEditMode ? Colors.white : Colors.transparent,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(screenWidth * 0.05),
+                        topRight: Radius.circular(screenWidth * 0.05),
+                      ),
+                    ),
+                    child: Scrollbar(
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.all(screenWidth * 0.02),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: !_isEditMode
+                                  ? EdgeInsets.symmetric(
+                                      horizontal: screenWidth * 0.05)
+                                  : EdgeInsets.all(screenWidth * 0.02),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'User Name',
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      color: Color.fromARGB(255, 111, 111, 111),
+                                      fontWeight: FontWeight.w100,
+                                    ),
+                                  ),
+                                  SizedBox(height: verticalSpacingEdit),
+                                  CustomTextField(
+                                    'User Name',
+                                    _usernameController,
+                                    readOnly: !_isEditMode,
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  RowOfFields(
+                                    label1: 'First Name',
+                                    controller1: _firstNameController,
+                                    label2: 'Last Name',
+                                    controller2: _lastNameController,
+                                    readOnly: !_isEditMode,
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  const Text(
+                                    'Address',
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      color: Color.fromARGB(255, 111, 111, 111),
+                                      fontWeight: FontWeight.w100,
+                                    ),
+                                  ),
+                                  SizedBox(height: verticalSpacingEdit),
+                                  CustomTextField(
+                                    'Address',
+                                    _addressController,
+                                    readOnly: !_isEditMode,
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  const Text(
+                                    'Date of Birth',
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      color: Color.fromARGB(255, 111, 111, 111),
+                                      fontWeight: FontWeight.w100,
+                                    ),
+                                  ),
+                                  SizedBox(height: verticalSpacingEdit),
+                                  GestureDetector(
+                                    onTap: _isEditMode
+                                        ? () async {
+                                            DateTime now = DateTime.now();
+                                            DateTime yesterday = now.subtract(
+                                                const Duration(days: 1));
+                                            DateTime? pickedDate =
+                                                await showDatePicker(
+                                              context: context,
+                                              initialDate:
+                                                  yesterday, // Default to yesterday
+                                              firstDate: DateTime(
+                                                  1000), // Allow dates from the year 1000
+                                              lastDate:
+                                                  yesterday, // Prevents selecting today and future dates
+                                              builder: (BuildContext context,
+                                                  Widget? child) {
+                                                return Theme(
+                                                  data: ThemeData.light()
+                                                      .copyWith(
+                                                    primaryColor: Colors
+                                                        .black, // Color of the header and selected date
+                                                    hintColor: Colors
+                                                        .black, // Color of the date selection
+
+                                                    dialogBackgroundColor: Colors
+                                                        .white, // Background color of the dialog
+                                                    buttonTheme:
+                                                        const ButtonThemeData(
+                                                      buttonColor: Colors
+                                                          .black, // Background color of buttons
+                                                      textTheme: ButtonTextTheme
+                                                          .primary, // Text color of buttons
+                                                    ),
+                                                    textButtonTheme:
+                                                        TextButtonThemeData(
+                                                      style:
+                                                          TextButton.styleFrom(
+                                                        foregroundColor: Colors
+                                                            .black, // Color of the 'OK' and 'Cancel' text
+                                                      ),
+                                                    ),
+                                                    colorScheme:
+                                                        const ColorScheme.light(
+                                                            primary:
+                                                                Colors.black),
+                                                  ),
+                                                  child: child!,
+                                                );
+                                              },
+                                            );
+                                            if (pickedDate != null) {
+                                              String formattedDate =
+                                                  DateFormat('yyyy-MM-dd')
+                                                      .format(pickedDate);
+                                              _dobController.text =
+                                                  formattedDate;
+                                            }
+                                          }
+                                        : null,
+                                    child: AbsorbPointer(
+                                      child: CustomTextField(
+                                        'Date of Birth',
+                                        _dobController,
+                                        readOnly:
+                                            !_isEditMode, // This will prevent manual editing
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  RowOfFields(
+                                    label1: 'Phone',
+                                    controller1: _phoneController,
+                                    label2: 'WhatsApp',
+                                    controller2: _whatsappController,
+                                    readOnly: !_isEditMode,
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  RowOfFields(
+                                    label1: 'Country',
+                                    controller1: _countryController,
+                                    label2: 'City',
+                                    controller2: _cityController,
+                                    readOnly: !_isEditMode,
+                                  ),
+                                  SizedBox(height: verticalSpacing),
+                                  const Text(
+                                    'Bio',
+                                    style: TextStyle(
+                                      fontSize: 15.0,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  SizedBox(height: verticalSpacingEdit),
+                                  _isEditMode
+                                      ? CustomTextField(
+                                          'Bio',
+                                          _bioController,
+                                          readOnly: !_isEditMode,
+                                          maxLength: 200,
+                                        )
+                                      : Container(
+                                          width: double.infinity,
+                                          child: Text(
+                                            _bioController.text.isNotEmpty
+                                                ? _bioController.text
+                                                : "Not provided yet",
+                                            style: TextStyle(
+                                              color:
+                                                  _bioController.text.isNotEmpty
+                                                      ? Colors.black
+                                                      : const Color.fromARGB(
+                                                          255, 111, 110, 110),
+                                            ),
+                                          ),
+                                        ),
+                                  SizedBox(height: verticalSpacingEdit),
+                                  if (widget.userType == 'sp') ...[
+                                    if (_isEditMode)
+                                      buildSeparator("Bank Details"),
+                                    SizedBox(height: verticalSpacing),
+                                    RowOfFields(
+                                      label1: 'Bank Name',
+                                      controller1: _bankName,
+                                      label2: 'Account Number',
+                                      controller2: _accountNumber,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                    SizedBox(height: verticalSpacing),
+                                    RowOfFields(
+                                      label1: 'IBAN Number',
+                                      controller1: _ibanNumber,
+                                      label2: 'Paypal',
+                                      controller2: _paypalEmail,
+                                      readOnly: !_isEditMode,
+                                    ),
+                                  ] else
+                                    ...[],
+                                  SizedBox(height: verticalSpacing),
+                                  if (_isEditMode)
+                                    SizedBox(
+                                      width: screenWidth * 0.96,
+                                      child: ElevatedButton(
+                                        onPressed: () async {
+                                          setState(() {
+                                            _isEditMode = !_isEditMode;
+                                          });
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.black,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        child: const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 16),
+                                          child: Text(
+                                            'Save',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (!_isEditMode)
+                                    SizedBox(
+                                      width: screenWidth * 0.96,
+                                      child: ElevatedButton(
+                                        onPressed: () async {
+                                          final username =
+                                              _usernameController.text;
+                                          final firstName =
+                                              _firstNameController.text;
+                                          final lastName =
+                                              _lastNameController.text;
+                                          final address =
+                                              _addressController.text;
+                                          final dob = _dobController.text;
+                                          final phone = _phoneController.text;
+                                          final whatsapp =
+                                              _whatsappController.text;
+                                          final country =
+                                              _countryController.text;
+                                          final city = _cityController.text;
+                                          final bio = _bioController.text;
+                                          final userType = widget.userType;
+                                          final profilePictureURL =
+                                              widget.profilePictureURL;
+
+                                          try {
+                                            await registerViewModel
+                                                .detailSignUp(
+                                              username,
+                                              firstName,
+                                              lastName,
+                                              address,
+                                              dob,
+                                              phone,
+                                              whatsapp,
+                                              country,
+                                              city,
+                                              bio,
+                                              userType,
+                                              profilePictureURL,
+                                            );
+
+                                            if (!mounted) return;
+
+                                            if (registerViewModel
+                                                    .authDetailResponse !=
+                                                null) {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      HomePage(
+                                                    userType: registerViewModel
+                                                        .authDetailResponse!
+                                                        .role,
+                                                    loginBoth: registerViewModel
+                                                        .authDetailResponse!
+                                                        .role,
+                                                  ),
+                                                ),
+                                              );
+                                              ToastNotification.showSuccessToast(
+                                                  context,
+                                                  "Registered Successfully");
+                                            } else {
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Register user failed");
+                                            }
+                                          } catch (e) {
+                                            ToastNotification.showErrorToast(
+                                                context,
+                                                "An error occurred during registration.");
+                                          }
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.black,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        child: const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 16),
+                                          child: Text(
+                                            'Done',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                )
               ],
             );
           },
