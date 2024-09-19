@@ -169,45 +169,6 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                   child: LogoWithText(),
                 ),
                 SizedBox(height: screenHeight * 0.02),
-                Center(
-                  child: GestureDetector(
-                    onTap: _isEditMode ? _pickImage : null,
-                    child: SizedBox(
-                      height: screenHeight * imageSize,
-                      width: screenHeight * imageSize,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10.0),
-                        child: _image != null
-                            ? Image.file(
-                                _image!,
-                                fit: BoxFit.cover,
-                              )
-                            : (_uploadedProfilePictureUrl != null
-                                ? Image.network(
-                                    _uploadedProfilePictureUrl!,
-                                    fit: BoxFit.cover,
-                                  )
-                                : widget.profilePictureURL.isNotEmpty
-                                    ? Image.network(
-                                        widget.profilePictureURL,
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stackTrace) {
-                                          return Image.asset(
-                                            'lib/utils/home/myprofile.png',
-                                            fit: BoxFit.cover,
-                                          );
-                                        },
-                                      )
-                                    : Image.asset(
-                                        'lib/utils/home/myprofile.png',
-                                        fit: BoxFit.cover,
-                                      )),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: screenHeight * 0.04),
                 Expanded(
                   child: Scrollbar(
                     child: SingleChildScrollView(
@@ -215,6 +176,45 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Center(
+                            child: GestureDetector(
+                              onTap: _isEditMode ? _pickImage : null,
+                              child: SizedBox(
+                                height: screenHeight * imageSize,
+                                width: screenHeight * imageSize,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                  child: _image != null
+                                      ? Image.file(
+                                          _image!,
+                                          fit: BoxFit.cover,
+                                        )
+                                      : (_uploadedProfilePictureUrl != null
+                                          ? Image.network(
+                                              _uploadedProfilePictureUrl!,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : widget.profilePictureURL.isNotEmpty
+                                              ? Image.network(
+                                                  widget.profilePictureURL,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                      stackTrace) {
+                                                    return Image.asset(
+                                                      'lib/utils/home/myprofile.png',
+                                                      fit: BoxFit.cover,
+                                                    );
+                                                  },
+                                                )
+                                              : Image.asset(
+                                                  'lib/utils/home/myprofile.png',
+                                                  fit: BoxFit.cover,
+                                                )),
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: screenHeight * 0.04),
                           Padding(
                             padding: EdgeInsets.symmetric(
                                 horizontal: screenWidth * 0.05),
