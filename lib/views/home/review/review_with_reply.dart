@@ -79,17 +79,17 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
 
     // Add full stars
     for (int i = 0; i < fullStars; i++) {
-      stars.add(const Icon(Icons.star, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star, size: 35.0, color: Colors.amber));
     }
 
     // Add a half star if necessary
     if (hasHalfStar) {
-      stars.add(const Icon(Icons.star_half, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star_half, size: 35.0, color: Colors.amber));
     }
 
     // Fill the rest with empty stars
     while (stars.length < 5) {
-      stars.add(const Icon(Icons.star_border, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star_border, size: 35.0, color: Colors.amber));
     }
 
     return Row(
