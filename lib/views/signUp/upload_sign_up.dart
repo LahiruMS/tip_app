@@ -7,6 +7,7 @@ import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
 import 'package:tipapp/views/signUp/bank_information.dart';
 import 'package:tipapp/views/signUp/signup_review.dart';
 import 'package:tipapp/widgets/dateSelector/date_selector.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
 class SignUpImagePage extends StatefulWidget {
@@ -52,8 +53,18 @@ class _SignUpImageState extends State<SignUpImagePage> {
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
+      final file = File(pickedFile.path);
+      final fileSize = file.lengthSync(); // Get the file size in bytes
+
+      // Validate image size: between 64 KB and 2 MB
+      if (fileSize < 64 * 1024 || fileSize > 2 * 1024 * 1024) {
+        ToastNotification.showErrorToast(
+            context, "Image size must be between 64 KB and 2 MB");
+        return; // Exit the function if size is invalid
+      }
+
       setState(() {
-        _image = File(pickedFile.path);
+        _image = file;
       });
 
       final uploadViewModel =
@@ -61,14 +72,10 @@ class _SignUpImageState extends State<SignUpImagePage> {
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Image upload failed.')),
-        );
+        ToastNotification.showErrorToast(context, "Image upload failed");
       }
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No image selected.')),
-      );
+      ToastNotification.showErrorToast(context, "No image selected");
     }
   }
 

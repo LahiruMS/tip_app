@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart'; // Adjust this import if needed
-import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/views/home/payment/payment_add.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -19,6 +18,16 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
   int amount = 10; // Initial amount
   int rating = 0; // Rating state to track the number of stars selected
   String comment = ''; // Comment text state
+  bool isEditing = false; // Add this to the top of your stateful widget class
+  final TextEditingController _controller =
+      TextEditingController(); // Add this as well
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.text =
+        '$amount'; // Initialize the controller with the current amount
+  }
 
   // This method is called when a star is tapped
   void _onStarTap(int starIndex) {
@@ -190,7 +199,16 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                       GestureDetector(
                         onTap: () {
                           setState(() {
-                            if (amount > 0) amount -= 10;
+                            int? currentAmount = int.tryParse(_controller.text);
+                            if (currentAmount != null && currentAmount > 0) {
+                              amount = currentAmount - 10;
+                              _controller.text =
+                                  '$amount'; // Update the text field
+                              _controller.selection =
+                                  TextSelection.fromPosition(
+                                TextPosition(offset: _controller.text.length),
+                              );
+                            }
                           });
                         },
                         child: const CircleAvatar(
@@ -198,21 +216,78 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                           child: Icon(Icons.remove, color: Colors.black),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 40.0),
-                        child: Text(
-                          '$amount.00',
-                          style: const TextStyle(
-                            fontSize: 40.0,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            isEditing = true;
+                            _controller.text = amount
+                                .toString(); // Initialize text field without .00
+                            _controller.selection = TextSelection.fromPosition(
+                              TextPosition(offset: _controller.text.length),
+                            );
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 45.0),
+                          child: isEditing
+                              ? SizedBox(
+                                  width: 100,
+                                  child: TextField(
+                                    cursorColor: Colors.white,
+                                    controller: _controller,
+                                    textAlign: TextAlign.center,
+                                    keyboardType: TextInputType.number,
+                                    style: const TextStyle(
+                                      fontSize: 40.0,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ),
+                                    onChanged: (value) {
+                                      if (value.isNotEmpty) {
+                                        setState(() {
+                                          amount = int.parse(value);
+                                        });
+                                      }
+                                    },
+                                    onSubmitted: (value) {
+                                      setState(() {
+                                        amount = int.parse(value);
+                                        isEditing = false;
+                                      });
+                                    },
+                                    onEditingComplete: () {
+                                      setState(() {
+                                        isEditing = false;
+                                      });
+                                    },
+                                    decoration: const InputDecoration(
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                )
+                              : Text(
+                                  '$amount.00',
+                                  style: const TextStyle(
+                                    fontSize: 40.0,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                  ),
+                                ),
                         ),
                       ),
                       GestureDetector(
                         onTap: () {
                           setState(() {
-                            amount += 10;
+                            int? currentAmount = int.tryParse(_controller.text);
+                            if (currentAmount != null) {
+                              amount = currentAmount + 10;
+                              _controller.text =
+                                  '$amount'; // Update the text field
+                              _controller.selection =
+                                  TextSelection.fromPosition(
+                                TextPosition(offset: _controller.text.length),
+                              );
+                            }
                           });
                         },
                         child: const CircleAvatar(
