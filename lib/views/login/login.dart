@@ -33,12 +33,6 @@ class _LoginPageState extends State<LoginPage> {
           appBar: AppBar(
             toolbarHeight: 28, //
             forceMaterialTransparency: true,
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
           ),
           body: SafeArea(
             child: LayoutBuilder(
