@@ -101,7 +101,7 @@ class _LoginPageState extends State<SignUpPage> {
                                     ),
                                     contentPadding: const EdgeInsets.symmetric(
                                         vertical: 10.0),
-                                    labelText: 'Type your username',
+                                    labelText: 'Type your email',
                                     labelStyle: const TextStyle(
                                       color: Color.fromARGB(255, 207, 197,
                                           197), // Set the label text color
