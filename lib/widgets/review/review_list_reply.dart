@@ -63,8 +63,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SizedBox(
-                      width: 180, // Set your desired fixed width
+                    Expanded(
                       child: Text(
                         widget.name,
                         style: const TextStyle(fontWeight: FontWeight.bold),

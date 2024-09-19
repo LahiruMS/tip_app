@@ -15,7 +15,8 @@ class RatingSummary {
       totalRatings: json['totalRatings'] as int,
       ratingsDistribution: (json['ratingsDistribution'] as List)
           .map((item) => RatingDistribution.fromJson(item))
-          .toList(),
+          .toList()
+          ..sort((a, b) => b.rating.compareTo(a.rating)),
     );
   }
 

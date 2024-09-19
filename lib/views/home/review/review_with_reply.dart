@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/review/review_rating_summary_view_model.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
+import 'package:tipapp/views/home/scan/tip_balance.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_list_reply.dart';
 
@@ -78,17 +79,17 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
 
     // Add full stars
     for (int i = 0; i < fullStars; i++) {
-      stars.add(const Icon(Icons.star, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star, size: 35.0, color: Colors.amber));
     }
 
     // Add a half star if necessary
     if (hasHalfStar) {
-      stars.add(const Icon(Icons.star_half, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star_half, size: 35.0, color: Colors.amber));
     }
 
     // Fill the rest with empty stars
     while (stars.length < 5) {
-      stars.add(const Icon(Icons.star_border, size: 40.0, color: Colors.amber));
+      stars.add(const Icon(Icons.star_border, size: 35.0, color: Colors.amber));
     }
 
     return Row(
@@ -266,6 +267,48 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                             ],
                           ),
                         ),
+                      ),
+                       Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Other content/widgets go here
+                          const SizedBox(
+                              height:
+                                  16), // You can add spacing or content above the button if needed
+
+                          Padding(
+                            padding: const EdgeInsets.all(
+                                16.0), // Add some padding to the button
+                            child: SizedBox(
+                              width: double
+                                  .infinity, // Make the button take full width
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            const TipBalancePage()),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Text(
+                                    'Tip Balance',
+                                    style: TextStyle(
+                                        fontSize: 16, color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   );
