@@ -320,7 +320,12 @@ class _TipBalancePageState extends State<TipBalancePage> {
       double screenWidth, double buttonWidth) {
     return Card(
       color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(22),
+          topRight: Radius.circular(22),
+        ),
+      ),
       margin: EdgeInsets.zero,
       child: Padding(
         padding: EdgeInsets.all(screenWidth * 0.05),
@@ -391,34 +396,43 @@ class _TipBalancePageState extends State<TipBalancePage> {
       TipViewModel viewModel, double screenHeight) {
     final tipsWidgets = <Widget>[];
 
-    // Add a container with a scrollable list of tips
     if (viewModel.userRole == "sp" || viewModel.userRoleTagBoth == "sp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
+
+      // First check if viewModel.tips is null
       if (viewModel.tips != null) {
-        tipsWidgets.addAll(
-          viewModel.tips!.map(
-            (tip) => Padding(
-              padding: EdgeInsets.only(bottom: screenHeight * 0.01),
-              child: ReviewTipListItem(
-                name: '${tip.tipper.firstName} ${tip.tipper.lastName}',
-                amount: tip.amount,
-                date: tip.createdAt,
-                photoUrl: tip.tipper.profilePictureURL,
+        if (viewModel.tips!.isNotEmpty) {
+          // Add the list of tips
+          tipsWidgets.addAll(
+            viewModel.tips!.map(
+              (tip) => Padding(
+                padding: EdgeInsets.only(bottom: screenHeight * 0.01),
+                child: ReviewTipListItem(
+                  name: '${tip.tipper.firstName} ${tip.tipper.lastName}',
+                  amount: tip.amount,
+                  date: tip.createdAt,
+                  photoUrl: tip.tipper.profilePictureURL,
+                ),
               ),
             ),
-          ),
-        );
+          );
+        } else {
+          // Handle the case where the list is empty
+          tipsWidgets.add(
+            const Center(
+              child: Text(
+                'No data available',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+          );
+        }
       } else {
+        // Show a loading indicator when tips are null (data is being loaded)
         tipsWidgets.add(
           const Center(
-            child: Text(
-              'No data available',
-              style: TextStyle(fontSize: 12),
-              // const Center(
-              //   child: CircularProgressIndicator(
-              //     color: Colors.black,
-              //   ),
-              // ),
+            child: CircularProgressIndicator(
+              color: Colors.black,
             ),
           ),
         );

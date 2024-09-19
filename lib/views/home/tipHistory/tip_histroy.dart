@@ -174,23 +174,35 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
 
     if (viewModel.userRole == "tp" || viewModel.userRoleTagBoth == "tp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
-
-      if (viewModel.tipper != null && viewModel.tipper!.isNotEmpty) {
-        tipsWidgets.addAll(
-          viewModel.tipper!.map(
-            (tipper) => Padding(
-              padding: EdgeInsets.only(bottom: screenHeight * 0.02),
-              child: ReviewTipListItem(
-                name:
-                    '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
-                amount: tipper.amount,
-                date: tipper.createdAt,
-                photoUrl: tipper.serviceProvider.profilePictureUrl,
+      if (viewModel.tipper != null) {
+        if (viewModel.tipper!.isNotEmpty) {
+          tipsWidgets.addAll(
+            viewModel.tipper!.map(
+              (tipper) => Padding(
+                padding: EdgeInsets.only(bottom: screenHeight * 0.02),
+                child: ReviewTipListItem(
+                  name:
+                      '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
+                  amount: tipper.amount,
+                  date: tipper.createdAt,
+                  photoUrl: tipper.serviceProvider.profilePictureUrl,
+                ),
               ),
             ),
-          ),
-        );
+          );
+        } else {
+          // Handle the case where the list is empty
+          tipsWidgets.add(
+            const Center(
+              child: Text(
+                'No data available',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+          );
+        }
       } else {
+        // Show a loading indicator when tips are null (data is being loaded)
         tipsWidgets.add(
           const Center(
             child: CircularProgressIndicator(
