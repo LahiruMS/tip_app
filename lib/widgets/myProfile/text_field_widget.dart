@@ -31,6 +31,7 @@ class CustomTextField extends StatelessWidget {
             controller: controller,
             readOnly: readOnly,
             maxLength: maxLength,
+            textCapitalization: TextCapitalization.sentences,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
             ),

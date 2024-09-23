@@ -223,6 +223,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   decoration:
                                       _buildInputDecoration('Username', null),
                                   validator: validatedUsername,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Row(
@@ -233,6 +235,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         decoration: _buildInputDecoration(
                                             'First Name', null),
                                         validator: validatedName,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                       ),
                                     ),
                                     SizedBox(width: screenWidth * 0.02),
@@ -242,6 +246,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         decoration: _buildInputDecoration(
                                             'Last Name', null),
                                         validator: validatedName,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                       ),
                                     ),
                                   ],
@@ -252,6 +258,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   decoration: _buildInputDecoration(
                                       'Address', Icons.location_on),
                                   validator: validatedAddress,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 DatePickerField(
@@ -316,6 +324,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         decoration: _buildInputDecoration(
                                             'Country', Icons.flag),
                                         validator: validatedCountryCity,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                       ),
                                     ),
                                     SizedBox(width: screenWidth * 0.02),
@@ -325,6 +335,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         decoration: _buildInputDecoration(
                                             'City', Icons.location_city),
                                         validator: validatedCountryCity,
+                                        textCapitalization:
+                                            TextCapitalization.sentences,
                                       ),
                                     ),
                                   ],
@@ -334,6 +346,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   controller: _bioController,
                                   decoration:
                                       _buildInputDecoration('Bio', Icons.info),
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Center(
