@@ -31,3 +31,29 @@ class AuthResponse {
     );
   }
 }
+
+class ErrorResponse {
+  final int statusCode;
+  final String timestamp;
+  final String path;
+  final String message;
+  final String error;
+
+  ErrorResponse({
+    required this.statusCode,
+    required this.timestamp,
+    required this.path,
+    required this.message,
+    required this.error,
+  });
+
+  factory ErrorResponse.fromJson(Map<String, dynamic> json) {
+    return ErrorResponse(
+      statusCode: json['statusCode'],
+      timestamp: json['timestamp'],
+      path: json['path'],
+      message: json['message'],
+      error: json['error'],
+    );
+  }
+}
