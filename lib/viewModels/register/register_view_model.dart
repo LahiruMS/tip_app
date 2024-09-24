@@ -162,7 +162,24 @@ String? validatedPhoneNumber(String? value) {
   if (value == null || value.isEmpty) {
     return 'Phone Number is required';
   }
-  return null;
+
+  // Regular expression to allow digits, spaces, dashes, parentheses, and plus symbol
+  final phoneNumberRegExp = RegExp(r'^[0-9\s\-\+\(\)]+$');
+
+  // Check if the phone number contains valid characters
+  if (!phoneNumberRegExp.hasMatch(value)) {
+    return 'Phone Number contains invalid characters';
+  }
+
+  // Remove non-digit characters for length validation
+  final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
+
+  // Check minimum length (7 digits) and maximum length (15 digits) according to E.164 standard
+  if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+    return 'Phone Number must be between 7 and 15 digits';
+  }
+
+  return null; // No validation errors
 }
 
 String? validatedAddress(String? value) {
