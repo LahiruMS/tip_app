@@ -162,12 +162,9 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
           ),
         );
       } else {
+        // Handle the case where the list is empty
         tipsWidgets.add(
-          const Center(
-            child: CircularProgressIndicator(
-              color: Colors.black,
-            ),
-          ),
+          const Center(),
         );
       }
     }

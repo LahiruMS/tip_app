@@ -15,6 +15,7 @@ import 'package:tipapp/viewModels/review/review_rating_summary_view_model.dart';
 import 'package:tipapp/viewModels/review/review_view_model.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
+import 'package:tipapp/views/home/switchAccount/switch_up.dart';
 import 'package:tipapp/views/login/login.dart';
 
 void main() async {
@@ -36,6 +37,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => TipReviewModel()),
         ChangeNotifierProvider(create: (_) => UploadViewModel()),
         ChangeNotifierProvider(create: (_) => RatingSummaryViewModel()),
+        ChangeNotifierProvider(create: (_) => UserViewModel()),
       ],
       child: const MyApp(),
     ),

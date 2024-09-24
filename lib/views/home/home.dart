@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -163,16 +161,16 @@ class SMainGrid extends StatelessWidget {
   Widget _buildGridItem(BuildContext context, int index, String userRole) {
     switch (index) {
       case 0:
-        return IconMainNavigationWidget(
+        return const IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/about-us.svg',
           label: 'About Us',
-          page: const AboutUsPage(),
+          page: AboutUsPage(),
         );
       case 1:
-        return IconMainNavigationWidget(
+        return const IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/how-it-works.svg',
           label: 'How it Works',
-          page: const SignUpPage(),
+          page: SignUpPage(),
         );
       case 2:
         return IconMainNavigationWidget(
@@ -197,10 +195,10 @@ class SMainGrid extends StatelessWidget {
           page: MyProfileViewPage(userRole: userRole),
         );
       case 5:
-        return IconMainNavigationWidget(
+        return const IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: const ReviewWithReplyPage(),
+          page: ReviewWithReplyPage(),
         );
       default:
         return Container();
@@ -283,7 +281,7 @@ class TPMainGrid extends StatelessWidget {
         );
       case 4:
         return IconMainNavigationWidget(
-         svgPath: 'lib/utils/svg/my-profile.svg',
+          svgPath: 'lib/utils/svg/my-profile.svg',
           label: 'My Profile',
           page: MyProfileViewPage(
             userRole: userRole,
