@@ -97,15 +97,19 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                               text:
                                   'We just sent a 6 digit OTP to your email.\n',
                               style: TextStyle(
-                                fontSize: 15.0,
-                                color: Color.fromARGB(255, 111, 111, 111),
+                                fontSize: 14.0,
+                                color: Color(0xFF6F6F6F),
+                                fontWeight: FontWeight.w500,
+                                fontFamily: 'Poppins',
                               ),
                             ),
                             TextSpan(
                               text: 'Enter code here to proceed.',
                               style: TextStyle(
-                                fontSize: 15.0,
-                                color: Color.fromARGB(255, 111, 111, 111),
+                                fontSize: 14.0,
+                                color: Color(0xFF6F6F6F),
+                                fontWeight: FontWeight.w500,
+                                fontFamily: 'Poppins',
                               ),
                             ),
                           ],

@@ -564,8 +564,6 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                                     color: Colors.white),
                                               ),
                                               if (!_isEditMode)
-                                                const SizedBox(width: 8),
-                                              if (!_isEditMode)
                                                 const Icon(
                                                   Icons.logout_outlined,
                                                   color: Colors.white,
@@ -575,6 +573,8 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         ),
                                       ),
                                     ),
+                                    if (_isEditMode)
+                                      SizedBox(height: screenHeight * 0.02),
                                   ],
                                 ),
                               ),

@@ -343,27 +343,30 @@ class _TipBalancePageState extends State<TipBalancePage> {
               ),
             ),
             SizedBox(height: screenHeight * 0.01),
-            SizedBox(
-              width: buttonWidth,
-              child: ElevatedButton(
-                onPressed: () {
-                  _showCardPopup(context, viewModel);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: Text(
-                    'Withdraw',
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
+            viewModel.balanceResponse?.balance != null &&
+                    viewModel.balanceResponse!.balance > 0
+                ? SizedBox(
+                    width: buttonWidth,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        _showCardPopup(context, viewModel);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: Text(
+                          'Withdraw',
+                          style: TextStyle(fontSize: 16, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
             SizedBox(height: screenHeight * 0.01),
             SizedBox(
               width: buttonWidth,
@@ -380,7 +383,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
                 child: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Text(
-                    'My Withdraws',
+                    'My Withdrawals',
                     style: TextStyle(fontSize: 16, color: Colors.black),
                   ),
                 ),
