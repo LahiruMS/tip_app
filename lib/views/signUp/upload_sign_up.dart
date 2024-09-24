@@ -278,6 +278,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   decoration: _buildInputDecoration(
                                       'Phone', Icons.phone),
                                   validator: validatedPhoneNumber,
+                                  keyboardType: TextInputType.phone,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(RegExp(
+                                        r'[0-9\s\-\+\(\)]')), // Allows valid characters
+                                  ],
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
@@ -285,6 +290,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   decoration: _buildInputDecoration(
                                       'WhatsApp', Icons.message),
                                   enabled: !_isChecked,
+                                  keyboardType: TextInputType.phone,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(RegExp(
+                                        r'[0-9\s\-\+\(\)]')), // Allows valid characters
+                                  ],
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
                                 Align(
