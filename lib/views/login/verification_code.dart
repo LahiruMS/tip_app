@@ -242,6 +242,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                               foregroundColor:
                                   const Color.fromARGB(255, 54, 137, 219),
                               overlayColor: Colors.transparent,
+                              padding: EdgeInsets.symmetric(horizontal: 3),
                             ),
                             child: const Text(
                               'Resend OTP',
