@@ -90,7 +90,7 @@ class _ScanAfterPageState extends State<ScanAfterPage> {
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
                                 Text(
-                                  user.firstName,
+                                  user.firstName + ' ' + user.lastName,
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
@@ -99,7 +99,7 @@ class _ScanAfterPageState extends State<ScanAfterPage> {
                                 SizedBox(height: screenHeight * 0.04),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
-                                      horizontal: screenWidth * 0.05),
+                                      horizontal: screenWidth * 0.01),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -143,7 +143,7 @@ class _ScanAfterPageState extends State<ScanAfterPage> {
                                   alignment: Alignment.centerLeft,
                                   child: Padding(
                                     padding: EdgeInsets.symmetric(
-                                        horizontal: screenWidth * 0.05),
+                                        horizontal: screenWidth * 0.01),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
