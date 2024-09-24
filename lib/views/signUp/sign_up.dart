@@ -306,6 +306,14 @@ class _LoginPageState extends State<SignUpPage> {
                                                   builder: (context) =>
                                                       const WelcomeBeginPage()),
                                             );
+                                          } else if (registerViewModel
+                                                  .authErrorResponse!.message ==
+                                              "An account with this email already exists") {
+                                            final message = registerViewModel
+                                                .authErrorResponse!.message;
+                                            // Sign-up failed, show an error message
+                                            ToastNotification.showErrorToast(
+                                                context, message!);
                                           } else {
                                             // Sign-up failed, show an error message
                                             ToastNotification.showErrorToast(

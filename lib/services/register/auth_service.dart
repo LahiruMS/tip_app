@@ -10,7 +10,7 @@ class AuthService {
   final String _baseUrl = EndPoints.baseUrl;
   final TokenStorage _tokenStorage = TokenStorage();
 
-  Future<AuthResponse?> signUp(String email, String password) async {
+  Future<dynamic> signUp(String email, String password) async {
     var headers = {
       'Content-Type': 'application/json',
     };
@@ -23,7 +23,6 @@ class AuthService {
     request.headers.addAll(headers);
 
     http.StreamedResponse response = await request.send();
-
     if (response.statusCode == 201) {
       final responseData = await response.stream.bytesToString();
       final decodedData = jsonDecode(responseData);
@@ -35,10 +34,9 @@ class AuthService {
 
       return AuthResponse.fromJson(decodedData);
     } else {
-      if (kDebugMode) {
-        print(response.reasonPhrase);
-      }
-      return null;
+      var errorData = await response.stream.bytesToString();
+      var jsonError = json.decode(errorData);
+      return ErrorResponse.fromJson(jsonError);
     }
   }
 

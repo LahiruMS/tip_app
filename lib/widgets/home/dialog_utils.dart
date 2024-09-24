@@ -65,6 +65,8 @@ void _showCardPopup(BuildContext context, String currentRole) {
     cardHeight = 260;
   } else if (screenWidth > 500 && screenWidth <= 600) {
     cardHeight = 260;
+  } else if (screenWidth > 390 && screenWidth <= 400) {
+    cardHeight = 260;
   } else {
     cardHeight = null;
   }

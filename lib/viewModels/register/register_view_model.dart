@@ -11,6 +11,9 @@ class RegisterViewModel extends ChangeNotifier {
   AuthResponse? _authResponse;
   AuthResponse? get authResponse => _authResponse;
 
+  ErrorResponse? _authErrorResponse;
+  ErrorResponse? get authErrorResponse => _authErrorResponse;
+
   DetailUser? _authDetailResponse;
   DetailUser? get authDetailResponse => _authDetailResponse;
 
@@ -19,12 +22,22 @@ class RegisterViewModel extends ChangeNotifier {
 
   Future<void> signUp(String email, String password) async {
     try {
-      _authResponse = await _authService.signUp(email, password);
-      _errorMessage = null; // Clear any previous error message
+      // Call the signUp method from AuthService
+      var result = await _authService.signUp(email, password);
+
+      if (result is AuthResponse) {
+        _authResponse = result; // Successful response
+        _errorMessage = null; // Clear any previous error message
+      } else if (result is ErrorResponse) {
+        _authErrorResponse = result;
+        _errorMessage = null;
+      }
     } catch (e) {
-      _errorMessage = 'Sign-up failed: $e';
+      _errorMessage = 'Sign-up failed: $e'; // Catch unexpected errors
       _authResponse = null; // Clear authResponse in case of error
     }
+
+    // Notify listeners (UI) of changes
     notifyListeners();
   }
 

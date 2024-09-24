@@ -113,7 +113,10 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
       body: Consumer<RatingSummaryViewModel>(
         builder: (context, ratingViewModel, child) {
           if (ratingViewModel.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+                child: CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+            ));
           } else if (ratingViewModel.ratingSummary == null) {
             return const Center(child: Text('Failed to load rating data'));
           } else {
@@ -268,7 +271,7 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                           ),
                         ),
                       ),
-                       Column(
+                      Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           // Other content/widgets go here

@@ -59,12 +59,12 @@ class HomePage extends StatelessWidget {
               size: 30.0, color: Colors.black),
           onPressed: () => showRolePopup(context, userRole!, loginBoth),
         ),
-        IconButton(
-          icon: const Icon(Icons.logout, size: 30.0, color: Colors.black),
-          onPressed: () async {
-            SignOutDialog.show(context);
-          },
-        ),
+        // IconButton(
+        //   icon: const Icon(Icons.logout, size: 30.0, color: Colors.black),
+        //   onPressed: () async {
+        //     SignOutDialog.show(context);
+        //   },
+        // ),
       ],
     );
   }
@@ -96,7 +96,8 @@ class HomeBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const LogoWithText(),
-              SizedBox(height: screenHeight * 0.1),
+              // SizedBox(height: screenHeight * 0.1),
+              QRCodeCard(role: role),
               Expanded(
                 child: role == 'tp'
                     ? TPMainGrid(userRole: role)
@@ -104,10 +105,10 @@ class HomeBody extends StatelessWidget {
               ),
             ],
           ),
-          Positioned(
-            top: screenHeight * top,
-            child: QRCodeCard(role: role),
-          ),
+          // Positioned(
+          //   top: screenHeight * top,
+          //   child: QRCodeCard(role: role),
+          // ),
         ],
       ),
     );
@@ -128,19 +129,22 @@ class SMainGrid extends StatelessWidget {
     return Column(
       children: [
         // Add a SizedBox for spacing
-        SizedBox(height: screenHeight * 0.018),
+        SizedBox(height: screenHeight * 0),
         Expanded(
           child: Container(
             color: Colors.black, // Ensure background is consistent
             padding: EdgeInsets.symmetric(
-              horizontal: screenWidth * 0.08,
+              horizontal: screenWidth * 0.17,
+              vertical: screenHeight * 0.04,
             ),
             child: GridView.builder(
+              physics:
+                  const NeverScrollableScrollPhysics(), // Disable scrolling
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
-                crossAxisSpacing: screenWidth * 0.01,
-                mainAxisSpacing:
-                    screenWidth * 0.002, // Adjusted for consistency
+                crossAxisSpacing:
+                    screenWidth * 0.1, // Decrease horizontal spacing
+                mainAxisSpacing: screenWidth * 0.1, // Decrease vertical spacing
               ),
               itemCount:
                   6, // Adjusted the itemCount to reflect the actual number of items
@@ -212,24 +216,28 @@ class TPMainGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final crossAxisCount = screenWidth > 500 ? 3 : 2;
     final screenHeight = MediaQuery.of(context).size.height;
+    final crossAxisCount = screenWidth > 500 ? 3 : 2;
+
     return Column(
       children: [
         // Add a SizedBox for spacing
-        SizedBox(height: screenHeight * 0.018),
+        SizedBox(height: screenHeight * 0),
         Expanded(
           child: Container(
             color: Colors.black, // Ensure background is consistent
             padding: EdgeInsets.symmetric(
-              horizontal: screenWidth * 0.08,
+              horizontal: screenWidth * 0.17,
+              vertical: screenHeight * 0.04,
             ),
             child: GridView.builder(
+              physics:
+                  const NeverScrollableScrollPhysics(), // Disable scrolling
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
-                crossAxisSpacing: screenWidth * 0.01,
-                mainAxisSpacing:
-                    screenWidth * 0.002, // Adjusted for consistency
+                crossAxisSpacing:
+                    screenWidth * 0.1, // Decrease horizontal spacing
+                mainAxisSpacing: screenWidth * 0.1, // Decrease vertical spacing
               ),
               itemCount:
                   6, // Adjusted the itemCount to reflect the actual number of items

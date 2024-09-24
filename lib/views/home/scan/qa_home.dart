@@ -20,10 +20,10 @@ class QRCodeCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Padding(
-          padding: EdgeInsets.all(screenWidth * 0.05),
+          padding: EdgeInsets.all(screenWidth * 0.02),
           child: Center(
             child: SizedBox(
-              width: screenWidth * 0.9,
+              width: screenWidth * 0.8,
               child: Card(
                 color: Colors.white,
                 elevation: 2,
