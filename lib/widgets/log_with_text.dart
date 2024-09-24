@@ -13,7 +13,7 @@ class LogoWithText extends StatelessWidget {
     this.width = 120.0,
     this.height = 120.0,
     this.imagePath = 'lib/utils/login/login.png',
-    this.text = 'the tipping app',
+    this.text = 'The Tipping app',
     this.fontSize = 16.0,
     this.fontWeight = FontWeight.bold,
   });
