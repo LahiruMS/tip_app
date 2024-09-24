@@ -63,6 +63,12 @@ class _SignUpImageState extends State<SignUpImagePage> {
     super.dispose();
   }
 
+  void _clearImage() {
+    setState(() {
+      _image = null; // Clear the selected image
+    });
+  }
+
   Future<void> _pickImage() async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -76,6 +82,23 @@ class _SignUpImageState extends State<SignUpImagePage> {
         ToastNotification.showErrorToast(
             context, "Image size must be between 64 KB and 2 MB");
         return; // Exit the function if size is invalid
+      }
+
+      // Get the image dimensions
+      final decodedImage = await decodeImageFromList(file.readAsBytesSync());
+      final imageWidth = decodedImage.width;
+      final imageHeight = decodedImage.height;
+
+      // Calculate the aspect ratio
+      final aspectRatio = imageWidth / imageHeight;
+
+      if (!(aspectRatio == 1 ||
+          aspectRatio == (3 / 4) ||
+          aspectRatio == (4 / 3))) {
+        // Show an error message if the image is not square
+        ToastNotification.showErrorToast(context,
+            'Please select an image with a 1:1, 3:4, or 4:3 aspect ratio.');
+        return;
       }
 
       setState(() {
@@ -177,11 +200,13 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     onTap: _pickImage,
                                     child: SizedBox(
                                       width: screenWidth * 0.96,
-                                      height: screenWidth * 0.35,
+                                      height: _image == null
+                                          ? screenHeight * 0.2
+                                          : screenHeight * 0.375,
                                       child: Card(
                                         color: const Color.fromARGB(
                                             255, 255, 255, 255),
-                                        elevation: 2,
+                                        // elevation: 2,
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(10),
@@ -215,16 +240,47 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                         ),
                                                       ],
                                                     )
-                                                  : Image.file(
-                                                      _image!,
-                                                      height: 104,
-                                                      width:
-                                                          MediaQuery.of(context)
-                                                                  .size
-                                                                  .width *
-                                                              0.5,
-                                                      fit: BoxFit.contain,
+                                                  : LayoutBuilder(
+                                                      builder: (context,
+                                                          constraints) {
+                                                        return Image.file(
+                                                          _image!,
+                                                          height: constraints
+                                                                  .maxWidth *
+                                                              0.5, // You can adjust this factor for the height
+                                                          width: constraints
+                                                                  .maxWidth *
+                                                              0.5, // 50% of the available width
+                                                          fit: BoxFit.contain,
+                                                        );
+                                                      },
                                                     ),
+                                              const SizedBox(height: 10),
+                                              // Button to deselect or clear the image
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  if (_image != null)
+                                                    const Icon(
+                                                      Icons.change_circle,
+                                                      color: Colors.black,
+                                                      size: 30,
+                                                    ),
+                                                  if (_image != null)
+                                                    IconButton(
+                                                      icon: const Icon(
+                                                        Icons.delete,
+                                                        color: Colors.black,
+                                                        size: 30,
+                                                      ),
+                                                      onPressed: () {
+                                                        // Perform your action here
+                                                        _clearImage();
+                                                      },
+                                                    ),
+                                                ],
+                                              ),
                                             ],
                                           ),
                                         ),
