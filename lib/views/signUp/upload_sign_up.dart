@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
@@ -126,6 +127,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
           ? Icon(
               iconData,
               color: const Color.fromARGB(255, 150, 145, 145),
+              size: 20,
             )
           : null,
       filled: true,
@@ -358,7 +360,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 TextFormField(
                                   controller: _whatsappController,
                                   decoration: _buildInputDecoration(
-                                      'WhatsApp', Icons.message),
+                                      'WhatsApp', FontAwesomeIcons.whatsapp),
                                   enabled: !_isChecked,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
@@ -406,7 +408,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                       child: TextFormField(
                                         controller: _countryController,
                                         decoration: _buildInputDecoration(
-                                            'Country', Icons.flag),
+                                            'Country', FontAwesomeIcons.globeAmericas),
                                         validator: validatedCountryCity,
                                         textCapitalization:
                                             TextCapitalization.sentences,
@@ -417,7 +419,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                       child: TextFormField(
                                         controller: _cityController,
                                         decoration: _buildInputDecoration(
-                                            'City', Icons.location_city),
+                                            'City', FontAwesomeIcons.city),
                                         validator: validatedCountryCity,
                                         textCapitalization:
                                             TextCapitalization.sentences,
@@ -429,7 +431,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 TextFormField(
                                   controller: _bioController,
                                   decoration:
-                                      _buildInputDecoration('Bio', Icons.info),
+                                      _buildInputDecoration('Bio', FontAwesomeIcons.user),
                                   textCapitalization:
                                       TextCapitalization.sentences,
                                 ),
