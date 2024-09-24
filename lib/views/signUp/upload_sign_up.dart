@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
@@ -225,6 +226,10 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   validator: validatedUsername,
                                   textCapitalization:
                                       TextCapitalization.sentences,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.deny(
+                                        RegExp(r'\s')), // Blocks spaces
+                                  ],
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Row(
