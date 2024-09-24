@@ -232,7 +232,7 @@ class _LoginPageState extends State<LoginPage> {
                                     },
                                     style: TextButton.styleFrom(
                                       foregroundColor: const Color.fromARGB(
-                                          255, 42, 100, 61),
+                                              255, 111, 111, 111),
                                       overlayColor: Colors.transparent,
                                     ),
                                     child: const Text('Forgot Password?'),

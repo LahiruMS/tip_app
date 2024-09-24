@@ -57,15 +57,19 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                             text:
                                 'Please enter your email address to receive\n',
                             style: TextStyle(
-                              fontSize: 15.0,
-                              color: Color.fromARGB(255, 111, 111, 111),
+                              fontSize: 14.0,
+                              color: Color(0xFF6F6F6F),
+                              fontWeight: FontWeight.w500,
+                              fontFamily: 'Poppins',
                             ),
                           ),
                           TextSpan(
                             text: 'an OTP code',
                             style: TextStyle(
-                              fontSize: 15.0,
-                              color: Color.fromARGB(255, 111, 111, 111),
+                              fontSize: 14.0,
+                              color: Color(0xFF6F6F6F),
+                              fontWeight: FontWeight.w500,
+                              fontFamily: 'Poppins',
                             ),
                           ),
                         ],
