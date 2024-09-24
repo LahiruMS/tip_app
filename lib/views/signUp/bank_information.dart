@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/validators/form_validations.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/signUp/signup_review.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -80,6 +81,7 @@ class _BankInformationState extends State<BankInformationPage> {
         ),
         borderRadius: BorderRadius.all(Radius.circular(10.0)),
       ),
+      errorMaxLines: 3,
     );
   }
 
@@ -128,21 +130,25 @@ class _BankInformationState extends State<BankInformationPage> {
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
-                                  controller: _bankNameController,
-                                  decoration: _buildInputDecoration(
-                                      'Bank Name', Icons.account_balance),
-                                ),
+                                    controller: _bankNameController,
+                                    decoration: _buildInputDecoration(
+                                        'Bank Name', Icons.account_balance),
+                                    validator: FormValidators.validateBankName),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _accountNumberController,
+                                  keyboardType: TextInputType.phone,
                                   decoration: _buildInputDecoration(
                                       'Account Number', Icons.numbers),
+                                  validator:
+                                      FormValidators.validateAccountNumber,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _ibanNumberController,
                                   decoration: _buildInputDecoration(
                                       'IBAN Number', Icons.credit_card),
+                                  validator: FormValidators.validateIBAN,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
@@ -150,15 +156,14 @@ class _BankInformationState extends State<BankInformationPage> {
                                   decoration: _buildInputDecoration(
                                       'PayPal Email', Icons.paypal),
                                 ),
-                                SizedBox(height: screenHeight * 0.28),
+                                SizedBox(height: screenHeight * 0.10),
                                 Center(
                                   child: SizedBox(
                                     width: buttonWidth,
                                     child: ElevatedButton(
                                       onPressed: () async {
                                         // Validate the form
-                                        if (_formKey.currentState?.validate() ??
-                                            false) {
+                                        if (_formKey.currentState!.validate()) {
                                           // Extract values from the controllers
                                           final bankName =
                                               _bankNameController.text;
@@ -168,7 +173,6 @@ class _BankInformationState extends State<BankInformationPage> {
                                               _ibanNumberController.text;
                                           final paypalEmail =
                                               _paypalEmailController.text;
-
                                           // Navigate to the SignUpProfileViewPage with the updated details
                                           Navigator.pushReplacement(
                                             context,
@@ -188,10 +192,10 @@ class _BankInformationState extends State<BankInformationPage> {
                                                 userType: widget.userType,
                                                 profilePictureURL:
                                                     widget.profilePictureURL,
-                                                // bankName: bankName,
-                                                // accountNumber: accountNumber,
-                                                // ibanNumber: ibanNumber,
-                                                // paypalEmail: paypalEmail,
+                                                bankName: bankName,
+                                                accountNumber: accountNumber,
+                                                ibanNumber: ibanNumber,
+                                                paypalEmail: paypalEmail,
                                               ),
                                             ),
                                           );
