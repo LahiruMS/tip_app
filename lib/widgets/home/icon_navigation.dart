@@ -20,7 +20,7 @@ class IconNavigationWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const SizedBox(height: 12),
+          const SizedBox(height: 4),
           SvgPicture.asset(
             svgPath,
             width: 40,
