@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:tipapp/widgets/home/icon_navigation.dart';
 
 class IconMainNavigationWidget extends StatelessWidget {
-  final IconData icon;
+  final String svgPath;
   final String label;
   final Widget page;
 
   const IconMainNavigationWidget({
     super.key,
-    required this.icon,
+    required this.svgPath,
     required this.label,
     required this.page,
   });
@@ -25,7 +25,7 @@ class IconMainNavigationWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(screenWidth * 0.02),
       child: IconNavigationWidget(
-        icon: icon,
+        svgPath: svgPath,
         label: label,
         onTap: () => _navigateTo(context, page),
       ),
