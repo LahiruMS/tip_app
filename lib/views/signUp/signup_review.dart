@@ -26,6 +26,10 @@ class SignUpProfileViewPage extends StatefulWidget {
   final String bio;
   final String userType;
   final String profilePictureURL;
+  final String? bankName;
+  final String? accountNumber;
+  final String? ibanNumber;
+  final String? paypalEmail;
 
   const SignUpProfileViewPage({
     super.key,
@@ -41,6 +45,10 @@ class SignUpProfileViewPage extends StatefulWidget {
     required this.bio,
     required this.userType,
     required this.profilePictureURL,
+    this.bankName,
+    this.accountNumber,
+    this.ibanNumber,
+    this.paypalEmail,
   });
 
   @override
@@ -112,10 +120,10 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
     _cityController = TextEditingController(text: widget.city);
     _bioController = TextEditingController(text: widget.bio);
 
-    _bankName = TextEditingController(text: "");
-    _accountNumber = TextEditingController(text: "");
-    _ibanNumber = TextEditingController(text: "");
-    _paypalEmail = TextEditingController(text: "");
+    _bankName = TextEditingController(text: widget.bankName);
+    _accountNumber = TextEditingController(text: widget.accountNumber);
+    _ibanNumber = TextEditingController(text: widget.ibanNumber);
+    _paypalEmail = TextEditingController(text: widget.paypalEmail);
     _cardDetails = TextEditingController(text: "");
   }
 
@@ -494,23 +502,31 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                           final userType = widget.userType;
                                           final profilePictureURL =
                                               widget.profilePictureURL;
+                                          final accountNumber =
+                                              _accountNumber.text;
+                                          final ibanNumber = _ibanNumber.text;
+                                          final paypalEmail = _paypalEmail.text;
+                                          final bankName = _bankName.text;
 
                                           try {
                                             await registerViewModel
                                                 .detailSignUp(
-                                              username,
-                                              firstName,
-                                              lastName,
-                                              address,
-                                              dob,
-                                              phone,
-                                              whatsapp,
-                                              country,
-                                              city,
-                                              bio,
-                                              userType,
-                                              profilePictureURL,
-                                            );
+                                                    username,
+                                                    firstName,
+                                                    lastName,
+                                                    address,
+                                                    dob,
+                                                    phone,
+                                                    whatsapp,
+                                                    country,
+                                                    city,
+                                                    bio,
+                                                    userType,
+                                                    profilePictureURL,
+                                                    accountNumber,
+                                                    ibanNumber,
+                                                    paypalEmail,
+                                                    bankName);
 
                                             if (!mounted) return;
 

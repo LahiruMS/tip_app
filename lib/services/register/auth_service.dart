@@ -56,6 +56,10 @@ class AuthService {
     String bio,
     String userType,
     String profilePictureURL,
+    String? accountNumber,
+    String? bankName,
+    String? ibanNumber,
+    String? paypalEmail,
   ) async {
     var headers = {
       'Content-Type': 'application/json',
@@ -79,9 +83,10 @@ class AuthService {
         "ProfilePictureURL": profilePictureURL,
         "DateOfBirth": dob,
         "Role": userType,
-        "accountNumber": "000123456789",
-        "bankName": "test bank",
-        "ibanNumber": "AE1234567"
+        "accountNumber": accountNumber,
+        "bankName": bankName,
+        "ibanNumber": ibanNumber,
+        "paypalEmail": paypalEmail,
       });
     } else {
       request.body = json.encode({

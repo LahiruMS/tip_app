@@ -53,7 +53,11 @@ class RegisterViewModel extends ChangeNotifier {
       String city,
       String bio,
       String userType,
-      String profilePictureURL) async {
+      String profilePictureURL,
+      String? accountNumber,
+      String? ibanNumber,
+      String? paypalEmail,
+      String? bankName) async {
     if (_authResponse != null) {
       try {
         final keyCloakID = _authResponse!.user.userId;
@@ -61,21 +65,26 @@ class RegisterViewModel extends ChangeNotifier {
         final userEmail = _authResponse!.user.email;
 
         _authDetailResponse = await _authService.detailSignUp(
-            keyCloakID,
-            userEmail,
-            token,
-            username,
-            firstName,
-            lastName,
-            address,
-            dob,
-            phone,
-            whatsapp,
-            country,
-            city,
-            bio,
-            userType,
-            profilePictureURL);
+          keyCloakID,
+          userEmail,
+          token,
+          username,
+          firstName,
+          lastName,
+          address,
+          dob,
+          phone,
+          whatsapp,
+          country,
+          city,
+          bio,
+          userType,
+          profilePictureURL,
+          accountNumber,
+          bankName,
+          ibanNumber,
+          paypalEmail,
+        );
         _errorMessage = null; // Clear any previous error message
       } catch (e) {
         _errorMessage = 'Detail sign-up failed: $e';
