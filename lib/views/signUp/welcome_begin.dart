@@ -40,7 +40,7 @@ class WelcomeBeginPage extends StatelessWidget {
                         _buildWelcomeText(screenHeight),
                         SizedBox(height: screenHeight * 0.1),
                         _buildRoleSelectionButtons(
-                            context, loginBoth, buttonWidth),
+                            context, loginBoth, buttonWidth, screenHeight),
                       ],
                     ),
                   ),
@@ -66,26 +66,25 @@ class WelcomeBeginPage extends StatelessWidget {
             ),
           ),
           SizedBox(height: screenHeight * 0.015),
-          const Text(
-            'Please tip for the service you have received,',
-            style: TextStyle(
-              fontSize: 15.0,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-          const Text(
-            'rate my service and leave your feedback.',
-            style: TextStyle(
-              fontSize: 15.0,
-              fontWeight: FontWeight.w400,
+          const Center(
+            child: Text(
+              'Please tip for the service you have received, rate my service and leave your feedback.',
+              textAlign: TextAlign
+                  .center, // This ensures text is aligned to the center
+              style: TextStyle(
+                fontSize: 15.0,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
           SizedBox(height: screenHeight * 0.015),
-          const Text(
-            'It has been a pleasure to serve you.',
-            style: TextStyle(
-              fontSize: 15.0,
-              fontWeight: FontWeight.w400,
+          const Center(
+            child: const Text(
+              'It has been a pleasure to serve you.',
+              style: TextStyle(
+                fontSize: 15.0,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
           SizedBox(height: screenHeight * 0.1),
@@ -102,37 +101,35 @@ class WelcomeBeginPage extends StatelessWidget {
   }
 
   Widget _buildRoleSelectionButtons(
-      BuildContext context, String loginBoth, double buttonWidth) {
+      BuildContext context, String loginBoth, double buttonWidth, double screenHeight) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Align(
           alignment: Alignment.bottomLeft,
-          child: Padding(
-            padding: EdgeInsets.only(left: 16.0),
-            child: Text(
+          child: Text(
               'Please Select',
               style: TextStyle(
                 fontSize: 15.0,
                 fontWeight: FontWeight.w400,
               ),
-            ),
           ),
         ),
-        const SizedBox(height: 16.0),
+        SizedBox(height: screenHeight * 0.01),
         _buildElevatedButton(
           context,
           'Service Provider',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'sp'),
         ),
-        const SizedBox(height: 8.0),
+       SizedBox(height: screenHeight * 0.01),
         _buildOutlineButton(
           context,
           'Tipper',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'tp'),
         ),
+         SizedBox(height: screenHeight * 0.01),
       ],
     );
   }
