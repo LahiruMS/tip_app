@@ -34,19 +34,33 @@ class _SignUpImageState extends State<SignUpImagePage> {
   File? _image;
   bool _isChecked = false;
   bool _isPhoneNumberEntered = false;
+  String _previousPhoneNumber = '';
 
   @override
   void initState() {
     super.initState();
     _phoneController.addListener(() {
       setState(() {
-        _isPhoneNumberEntered = _phoneController.text.isNotEmpty;
-        if (!_isPhoneNumberEntered) {
-          _isChecked = false; // Uncheck if phone number is empty
-          _whatsappController.clear(); // Clear WhatsApp field if unchecked
+        // Check if phone number is entered
+        _isPhoneNumberEntered = _phoneController.text.isNotEmpty ||
+            (_phoneController.text.isNotEmpty &&
+                _previousPhoneNumber != _phoneController.text);
+
+        if (_isChecked && _isPhoneNumberEntered) {
+          _isChecked = false; // Uncheck the checkbox, but don't clear WhatsApp
         }
+
+        _previousPhoneNumber = _phoneController.text;
       });
     });
+  }
+
+  @override
+  void dispose() {
+    // Dispose the controllers when the widget is destroyed
+    _phoneController.dispose();
+    _whatsappController.dispose();
+    super.dispose();
   }
 
   Future<void> _pickImage() async {
@@ -308,15 +322,14 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                             ? (bool? value) {
                                                 setState(() {
                                                   _isChecked = value ?? false;
+                                                  // If checked and phone number exists, replace WhatsApp field with phone number
                                                   if (_isChecked) {
                                                     _whatsappController.text =
                                                         _phoneController.text;
-                                                  } else {
-                                                    _whatsappController.clear();
                                                   }
                                                 });
                                               }
-                                            : null,
+                                            : null, // Disable if phone number is not entered
                                         activeColor:
                                             const Color.fromARGB(255, 0, 0, 0),
                                       ),
