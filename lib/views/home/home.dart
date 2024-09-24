@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -161,20 +163,20 @@ class SMainGrid extends StatelessWidget {
   Widget _buildGridItem(BuildContext context, int index, String userRole) {
     switch (index) {
       case 0:
-        return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.userGroup,
+        return IconMainNavigationWidget(
+          svgPath: 'lib/utils/svg/about-us.svg',
           label: 'About Us',
-          page: AboutUsPage(),
+          page: const AboutUsPage(),
         );
       case 1:
-        return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.circleQuestion,
+        return IconMainNavigationWidget(
+          svgPath: 'lib/utils/svg/how-it-works.svg',
           label: 'How it Works',
-          page: SignUpPage(),
+          page: const SignUpPage(),
         );
       case 2:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.clockRotateLeft,
+          svgPath: 'lib/utils/svg/tip-balance.svg',
           label: 'Tip Balance',
           page: userRole == 'tp'
               ? const TipHistoryPage()
@@ -182,7 +184,7 @@ class SMainGrid extends StatelessWidget {
         );
       case 3:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.list,
+          svgPath: 'lib/utils/svg/reviews.svg',
           label: 'Reviews',
           page: userRole == 'tp'
               ? const ReviewPage()
@@ -190,17 +192,15 @@ class SMainGrid extends StatelessWidget {
         );
       case 4:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.addressCard,
+          svgPath: 'lib/utils/svg/my-profile.svg',
           label: 'My Profile',
-          page: MyProfileViewPage(
-            userRole: userRole,
-          ),
+          page: MyProfileViewPage(userRole: userRole),
         );
       case 5:
-        return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.gear,
+        return IconMainNavigationWidget(
+          svgPath: 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: ReviewWithReplyPage(),
+          page: const ReviewWithReplyPage(),
         );
       default:
         return Container();
@@ -255,19 +255,19 @@ class TPMainGrid extends StatelessWidget {
     switch (index) {
       case 0:
         return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.userGroup,
+          svgPath: 'lib/utils/svg/about-us.svg',
           label: 'About Us',
           page: AboutUsPage(),
         );
       case 1:
         return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.circleQuestion,
+          svgPath: 'lib/utils/svg/how-it-works.svg',
           label: 'How it Works',
           page: SignUpPage(),
         );
       case 2:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.clockRotateLeft,
+          svgPath: 'lib/utils/svg/tip-balance.svg',
           label: 'Tip History',
           page: userRole == 'tp'
               ? const TipHistoryPage()
@@ -275,7 +275,7 @@ class TPMainGrid extends StatelessWidget {
         );
       case 3:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.list,
+          svgPath: 'lib/utils/svg/reviews.svg',
           label: 'Reviews',
           page: userRole == 'tp'
               ? const ReviewPage()
@@ -283,7 +283,7 @@ class TPMainGrid extends StatelessWidget {
         );
       case 4:
         return IconMainNavigationWidget(
-          icon: FontAwesomeIcons.addressCard,
+         svgPath: 'lib/utils/svg/my-profile.svg',
           label: 'My Profile',
           page: MyProfileViewPage(
             userRole: userRole,
@@ -291,7 +291,7 @@ class TPMainGrid extends StatelessWidget {
         );
       case 5:
         return const IconMainNavigationWidget(
-          icon: FontAwesomeIcons.gear,
+          svgPath: 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
           page: ReviewWithReplyPage(),
         );
