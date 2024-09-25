@@ -144,12 +144,10 @@ void _showCardPopupSingle(BuildContext context, String currentRole) {
 
   if (screenWidth > 500) {
     cardHeight = 260;
-  } else if (screenWidth > 500 && screenWidth <= 600) {
-    cardHeight = 260;
-  } else if (screenWidth > 390 && screenWidth <= 400) {
+  } else if (screenWidth > 390 && screenWidth <= 500) {
     cardHeight = 260;
   } else {
-    cardHeight = null;
+    cardHeight = null; // Automatically fits based on content height if null
   }
 
   showModalBottomSheet(
@@ -163,12 +161,28 @@ void _showCardPopupSingle(BuildContext context, String currentRole) {
           context: context,
           isServiceProvider: currentRole == 'sp',
           onServiceProviderPressed: () {
-            Navigator.pop(context);
-            _showRoleSwitchSinglePopup(context, 'sp');
+            if (currentRole == 'sp') {
+              // Show a message saying "Already signed in"
+              Navigator.pop(context); // Close the bottom sheet
+              ToastNotification.showErrorToast(
+                  context, "You are already signed In");
+            } else {
+              // Switch role to tipper
+              Navigator.pop(context);
+              _showRoleSwitchSinglePopup(context, 'sp');
+            }
           },
           onTipperPressed: () {
-            Navigator.pop(context);
-            _showRoleSwitchSinglePopup(context, 'tp');
+            if (currentRole == 'tp') {
+              // Show a message saying "Already signed in"
+              Navigator.pop(context); // Close the bottom sheet
+              ToastNotification.showErrorToast(
+                  context, "You are already signed In");
+            } else {
+              // Switch role to tipper
+              Navigator.pop(context);
+              _showRoleSwitchSinglePopup(context, 'tp');
+            }
           },
         ),
       );
@@ -180,12 +194,12 @@ void _showRoleSwitchSinglePopup(BuildContext context, String switchToRole) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
-      return _buildRoleSwitchsinglePopup(context, switchToRole);
+      return _buildRoleSwitchSinglePopup(context, switchToRole);
     },
   );
 }
 
-AlertDialog _buildRoleSwitchsinglePopup(
+AlertDialog _buildRoleSwitchSinglePopup(
     BuildContext context, String switchToRole) {
   String switchTo = switchToRole == 'tp' ? 'Tipper' : 'Service Provider';
 
@@ -226,6 +240,7 @@ AlertDialog _buildRoleSwitchsinglePopup(
                 final userViewModel =
                     Provider.of<UserViewModel>(context, listen: false);
                 userViewModel.updateUserRole("both");
+
                 if (userViewModel.userDetails != null) {
                   Navigator.pushReplacement(
                     context,
@@ -237,9 +252,9 @@ AlertDialog _buildRoleSwitchsinglePopup(
                     ),
                   );
                   ToastNotification.showSuccessToast(
-                      context, "Successful SignIn");
+                      context, "Successful Sign-In");
                 } else {
-                  ToastNotification.showErrorToast(context, "SignIn Failed");
+                  ToastNotification.showErrorToast(context, "Sign-In Failed");
                 }
               },
             ),
