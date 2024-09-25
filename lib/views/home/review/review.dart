@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/review/review_view_model.dart';
+import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_list_item.dart';
 
@@ -95,7 +96,7 @@ class _ReviewPageState extends State<ReviewPage> {
                               } else if (reviewViewModel.tips != [] &&
                                   reviewViewModel.tips.isEmpty) {
                                 return const Center(
-                                  child: Text('No reviews available.'),
+                                  child: NoDataWidget(),
                                 );
                               } else if (reviewViewModel.tips != []) {
                                 return ListView.builder(

@@ -49,6 +49,7 @@ class User {
   final String provider;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String totalTipsGiven;
 
   User({
     required this.id,
@@ -73,6 +74,7 @@ class User {
     required this.provider,
     required this.createdAt,
     required this.updatedAt,
+    required this.totalTipsGiven,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -104,6 +106,7 @@ class User {
           DateTime.now(),
       updatedAt: DateTime.tryParse(json['UpdatedAt'] as String? ?? '') ??
           DateTime.now(),
+      totalTipsGiven: json['TotalTipsGiven'] as String? ?? '',
     );
   }
 
@@ -131,6 +134,7 @@ class User {
       'Provider': provider,
       'CreatedAt': createdAt.toIso8601String(),
       'UpdatedAt': updatedAt.toIso8601String(),
+      'TotalTipsGiven': totalTipsGiven,
     };
   }
 }

@@ -42,7 +42,7 @@ class TipService {
 
     try {
       final response = await http.get(
-        Uri.parse('$_baseUrl/api/tip-management/tipper'),
+        Uri.parse('$_baseUrl/api/tip-management/tipper?limit=1000'),
         headers: headers,
       );
 

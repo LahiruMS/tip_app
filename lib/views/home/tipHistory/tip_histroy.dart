@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/myProfile/view_profile_view_model.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
+import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_tip_list_item.dart';
 
@@ -45,8 +47,8 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
         ],
       ),
       body: SafeArea(
-        child: Consumer<TipViewModel>(
-          builder: (context, viewModel, child) {
+        child: Consumer2<TipViewModel, ProfileViewModel>(
+          builder: (context, tipViewModel, profileViewModel, child) {
             return LayoutBuilder(
               builder: (context, constraints) {
                 final screenHeight = constraints.maxHeight;
@@ -57,14 +59,15 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
                   children: [
                     const Center(child: LogoWithText()),
                     SizedBox(height: screenHeight * 0.03),
-                    _buildTotalTipsSection(screenHeight, viewModel),
+                    _buildTotalTipsSection(screenHeight, profileViewModel),
                     SizedBox(height: screenHeight * 0.03),
                     _buildTipHistoryTitle(screenWidth),
                     SizedBox(height: screenHeight * 0.02),
                     Expanded(
                       child: Stack(
                         children: [
-                          _buildTipsList(viewModel, screenHeight, screenWidth),
+                          _buildTipsList(
+                              tipViewModel, screenHeight, screenWidth),
                         ],
                       ),
                     ),
@@ -79,13 +82,14 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
   }
 
   /// This method builds the total tips section UI.
-  Widget _buildTotalTipsSection(double screenHeight, TipViewModel viewModel) {
+  Widget _buildTotalTipsSection(
+      double screenHeight, ProfileViewModel viewModel) {
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Text(
-            'AED ${viewModel.balanceResponse?.balance.toStringAsFixed(2) ?? '0.00'}',
+            'AED ${viewModel.user?.totalTipsGiven ?? '0.00'}',
             style: const TextStyle(fontSize: 28.0, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: screenHeight * 0.02),
@@ -144,6 +148,15 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
       TipViewModel viewModel, double screenHeight) {
     final tipsWidgets = <Widget>[];
 
+    if (viewModel.userRole == null || viewModel.userRoleTagBoth == null) {
+      return [
+        const Center(
+            child: CircularProgressIndicator(
+          valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+        ))
+      ]; // Handle loading or null role
+    }
+
     if (viewModel.userRole == "sp" || viewModel.userRoleTagBoth == "sp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
 
@@ -162,15 +175,13 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
           ),
         );
       } else {
-        // Handle the case where the list is empty
-        tipsWidgets.add(
-          const Center(),
-        );
+        tipsWidgets.add(const NoDataWidget());
       }
     }
 
     if (viewModel.userRole == "tp" || viewModel.userRoleTagBoth == "tp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
+
       if (viewModel.tipper != null) {
         if (viewModel.tipper!.isNotEmpty) {
           tipsWidgets.addAll(
@@ -188,25 +199,13 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
             ),
           );
         } else {
-          // Handle the case where the list is empty
-          tipsWidgets.add(
-            const Center(
-              child: Text(
-                'No data available',
-                style: TextStyle(fontSize: 12),
-              ),
-            ),
-          );
+          tipsWidgets.add(const NoDataWidget());
         }
       } else {
-        // Show a loading indicator when tips are null (data is being loaded)
-        tipsWidgets.add(
-          const Center(
+        tipsWidgets.add(const Center(
             child: CircularProgressIndicator(
-              color: Colors.black,
-            ),
-          ),
-        );
+          valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+        )));
       }
     }
 

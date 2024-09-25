@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/review/review_rating_summary_view_model.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/views/home/scan/tip_balance.dart';
+import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_list_reply.dart';
 
@@ -259,8 +260,9 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                                             },
                                           );
                                         } else {
-                                          return const Center(
-                                              child: Text('No Data Available'));
+                                          return const NoDataWidget();
+                                          // return const Center(
+                                          //     child: Text('No Data Available'));
                                         }
                                       },
                                     ),

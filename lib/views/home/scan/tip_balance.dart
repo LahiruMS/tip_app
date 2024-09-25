@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/views/home/scan/success_tip_sp.dart';
+import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_tip_list_item.dart';
@@ -284,8 +285,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
 
   Widget _buildTotalTipsSection(double screenHeight, TipViewModel viewModel) {
     final formattedBalance = viewModel.balanceResponse?.balance != null
-        ? NumberFormat.currency(
-                locale: 'en_AE', symbol: '',  decimalDigits: 2)
+        ? NumberFormat.currency(locale: 'en_AE', symbol: '', decimalDigits: 2)
             .format(viewModel.balanceResponse?.balance)
         : '0.00';
     return Center(
@@ -427,14 +427,10 @@ class _TipBalancePageState extends State<TipBalancePage> {
           );
         } else {
           // Handle the case where the list is empty
-          tipsWidgets.add(
-            const Center(
-              child: Text(
-                'No data available',
-                style: TextStyle(fontSize: 12),
-              ),
-            ),
-          );
+          tipsWidgets.add(const NoDataWidget(
+            width: 400.0, // Custom width for the image
+            height: 180.0, // Custom height for the image
+          ));
         }
       } else {
         // Show a loading indicator when tips are null (data is being loaded)
