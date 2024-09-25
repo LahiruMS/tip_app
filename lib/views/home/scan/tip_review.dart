@@ -131,7 +131,17 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                           minLines: 5,
                           onChanged: (value) {
                             setState(() {
-                              comment = value; // Update comment state
+                              comment = value;
+                              // Limit the length to 500 characters
+                              if (comment.length > 500) {
+                                // Show an error or stop accepting input
+                                _controller.text = comment.substring(0,
+                                    500); // Truncate the text to 500 characters
+                                _controller.selection =
+                                    TextSelection.fromPosition(
+                                  TextPosition(offset: _controller.text.length),
+                                );
+                              }
                             });
                           },
                           decoration: InputDecoration(
@@ -159,10 +169,14 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                                 width: 2.0,
                               ),
                             ),
+                            errorText: comment.length > 500
+                                ? 'Maximum 500 characters allowed'
+                                : null, // Show error if limit exceeded
                             contentPadding: const EdgeInsets.symmetric(
                               vertical: 16.0,
                               horizontal: 16.0,
                             ),
+                            counterText: '${comment.length}/500',
                           ),
                         ),
                       ),
