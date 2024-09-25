@@ -18,8 +18,8 @@ class QRServiceViewModel extends ChangeNotifier {
   final TokenStorage _tokenStorage = TokenStorage();
   final UserService _userService = UserService();
 
-  Ink? _authErrorResponse;
-  Ink? get authErrorResponse => _authErrorResponse;
+  ErrorResponse? _authErrorResponse;
+  ErrorResponse? get authErrorResponse => _authErrorResponse;
 
   QRServiceViewModel(TokenStorage tokenStorage);
 
@@ -33,13 +33,17 @@ class QRServiceViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // final String? keyCloakID = qrData;
-      const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
+      final String? keyCloakID = qrData;
+      // const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
       user = await _userService.fetchUserDetails(keyCloakID);
       _errorMessage = null;
+      if (user is ErrorResponse) {
+        _authErrorResponse = user as ErrorResponse;
+        _errorMessage = null;
+      }
     } catch (e) {
-      _authErrorResponse = e as Ink;
-      _errorMessage = null;
+      final c = e.toString();
+      _errorMessage = 'An error occurred: $c';
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -53,8 +57,8 @@ class QRServiceViewModel extends ChangeNotifier {
     _setLoading(true);
     try {
       final usersId = await _tokenStorage.getKeyCloakID();
-      // final keyCloakID = qrData;
-      final keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
+      final keyCloakID = qrData;
+      // final keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
       if (usersId != null) {
         final response = await _userService.createTip(
           tipperID: usersId,
