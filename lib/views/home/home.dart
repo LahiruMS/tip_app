@@ -5,6 +5,8 @@ import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/viewModels/home/home_view_model.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/views/home/aboutUs/about_us.dart';
+import 'package:tipapp/views/home/how-it-works/how_it_works-service-provider.dart';
+import 'package:tipapp/views/home/how-it-works/how_it_works-tipper.dart';
 import 'package:tipapp/views/home/myProfile/my_profile_view.dart';
 import 'package:tipapp/views/home/review/review.dart';
 import 'package:tipapp/views/home/review/review_with_reply.dart';
@@ -167,10 +169,12 @@ class SMainGrid extends StatelessWidget {
           page: AboutUsPage(),
         );
       case 1:
-        return const IconMainNavigationWidget(
+        return IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/how-it-works.svg',
           label: 'How it Works',
-          page: SignUpPage(),
+          page: userRole == 'sp'
+              ? const HowItWorksServiceProvider()
+              : const HowItWorksTipper(),
         );
       case 2:
         return IconMainNavigationWidget(
@@ -258,10 +262,12 @@ class TPMainGrid extends StatelessWidget {
           page: AboutUsPage(),
         );
       case 1:
-        return const IconMainNavigationWidget(
+        return IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/how-it-works.svg',
           label: 'How it Works',
-          page: SignUpPage(),
+          page: userRole == 'tp'
+              ? const HowItWorksTipper()
+              : const HowItWorksServiceProvider(),
         );
       case 2:
         return IconMainNavigationWidget(
