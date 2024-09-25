@@ -15,6 +15,8 @@ class NotificationApiService {
     final String url = '$_baseUrl/api/device-info';
     print(accessToken);
     print(userId);
+     print(deviceToken);
+      print(deviceType);
     try {
       final response = await http.post(
         Uri.parse(url),

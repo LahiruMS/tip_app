@@ -44,6 +44,9 @@ class NotificationWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                     Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
                     Padding(
                         padding: const EdgeInsets.only(left: 6),
                         child: Text(
@@ -53,6 +56,16 @@ class NotificationWidget extends StatelessWidget {
                             fontSize: 16,
                           ),
                         )),
+                    Text(
+                      notification?.notificationDate ?? "",
+                      style: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+                   
                     Html(
                       data: notification?.message ?? "",
                     ),

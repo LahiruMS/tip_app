@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:tipapp/models/home/tipHistory/tip_history_tp_model.dart';
 
 class NotificationsResponse {
@@ -44,7 +45,7 @@ class NotificationItem {
   final String? tipperID;
   final String title;
   final String message;
-  final DateTime? notificationDate;
+  final String? notificationDate;
   final bool isRead;
   final String tipperProfilePictureUrl;
   final String? richText;
@@ -70,6 +71,14 @@ class NotificationItem {
   });
 
   factory NotificationItem.fromJson(Map<String, dynamic> json) {
+    String formattedDate = "";
+    if (json['NotificationDate'] != null) {
+      DateTime parsedDateTime = DateTime.parse(json['NotificationDate']);
+      print(parsedDateTime);
+      // Format the DateTime object into a specific string format (dd/MM/yyyy)
+      formattedDate = DateFormat('dd/MM/yyyy').format(parsedDateTime);
+    }
+
     return NotificationItem(
       notificationID:
           json['NotificationID'] as int, // Assuming this is always non-null
@@ -87,9 +96,7 @@ class NotificationItem {
       sentAt: json['sentAt'] != null
           ? DateTime.parse(json['sentAt'] as String)
           : null, // Nullable
-      notificationDate: json['NotificationDate'] != null
-          ? DateTime.parse(json['NotificationDate'] as String)
-          : null, // Nullable
+      notificationDate: formattedDate,
       createdAt: json['createdAt'] != null
           ? DateTime.parse(json['createdAt'] as String)
           : DateTime.now(), // Provide default value if null
@@ -103,7 +110,7 @@ class NotificationItem {
       'TipperID': tipperID,
       'Title': title,
       'Message': message,
-      'NotificationDate': notificationDate?.toIso8601String(),
+      'NotificationDate': notificationDate,
       'IsRead': isRead,
       'TipperProfilePictureUrl': tipperProfilePictureUrl,
       'RichText': richText,
