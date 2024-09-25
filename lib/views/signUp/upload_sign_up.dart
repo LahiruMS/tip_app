@@ -306,6 +306,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 // ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
                                       child: TextFormField(
@@ -404,6 +405,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
                                       child: TextFormField(

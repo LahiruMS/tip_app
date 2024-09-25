@@ -64,6 +64,7 @@ class RowOfFields extends StatelessWidget {
     }
 
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: buildField(label1, controller1, validator1, keyboardType),
