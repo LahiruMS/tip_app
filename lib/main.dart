@@ -31,8 +31,6 @@ import 'package:tipapp/views/login/login.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Ensure binding is initialized
   await Firebase.initializeApp(); // Initialize Firebase
-  WidgetsFlutterBinding.ensureInitialized();
-
   FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   await FirebaseMessaging.instance.setAutoInitEnabled(true);

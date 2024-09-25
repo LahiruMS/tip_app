@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:tipapp/main.dart';
 import 'package:tipapp/utils/constants.dart';
@@ -23,7 +25,7 @@ class AppSnackBar {
         ),
         behavior: SnackBarBehavior.floating,
         margin: EdgeInsets.only(
-          bottom: MediaQuery.sizeOf(context).height * 0.9,
+          bottom: Platform.isAndroid?  MediaQuery.sizeOf(context).height * 0.9 :MediaQuery.sizeOf(context).height * 0.8,
           left: 10,
           right: 10,
         ),
