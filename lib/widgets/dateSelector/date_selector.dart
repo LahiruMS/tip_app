@@ -39,8 +39,8 @@ class DatePickerField extends StatelessWidget {
         ),
         borderRadius: BorderRadius.all(Radius.circular(10.0)),
       ),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      // contentPadding:
+      //     const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
     );
   }
 
@@ -50,6 +50,12 @@ class DatePickerField extends StatelessWidget {
       controller: controller,
       decoration: _buildInputDecoration(labelText, icon),
       readOnly: true, // To prevent manual text entry
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Birthday is required'; // Validation message
+        }
+        return null;
+      },
       onTap: () async {
         DateTime now = DateTime.now();
         DateTime yesterday = now.subtract(const Duration(days: 1));
