@@ -41,89 +41,99 @@ class _ReviewPageState extends State<ReviewPage> {
         ],
       ),
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final screenHeight = constraints.maxHeight;
-            final screenWidth = constraints.maxWidth;
+        child: LayoutBuilder(builder: (context, constraints) {
+          final screenHeight = constraints.maxHeight;
+          final screenWidth = constraints.maxWidth;
 
-            return SingleChildScrollView(
+          return Column(children: [
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.02),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Center(
                     child: LogoWithText(),
                   ),
                   SizedBox(height: screenHeight * 0.02),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: <Widget>[
-                        const Text(
-                          'Your Reviews',
-                          style: TextStyle(
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: screenHeight * 0.02),
-                        Consumer<TipReviewModel>(
-                          builder: (context, reviewViewModel, child) {
-                            if (reviewViewModel.isLoading) {
-                              return const Center(
-                                child: CircularProgressIndicator(
-                                  color: Colors.black,
-                                ),
-                              );
-                            } else if (reviewViewModel.errorMessage != null &&
-                                reviewViewModel.errorMessage!.isNotEmpty) {
-                              return Center(
-                                child: Text(
-                                    'Error: ${reviewViewModel.errorMessage}'),
-                              );
-                            } else if (reviewViewModel.tips != [] &&
-                                reviewViewModel.tips.isEmpty) {
-                              return const Center(
-                                child: Text('No reviews available.'),
-                              );
-                            } else if (reviewViewModel.tips != []) {
-                              return ListView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: reviewViewModel.tips.length,
-                                itemBuilder: (context, index) {
-                                  final review = reviewViewModel.tips[index];
-                                  return ReviewListItem(
-                                      name:
-                                          "${review.serviceProvider.firstName} "
-                                          " ${review.serviceProvider.lastName}",
-                                      rating: review.rating,
-                                      review: review.review,
-                                      date: review.createdAt,
-                                      photoUrl: review
-                                          .serviceProvider.profilePictureUrl,
-                                      comment: review.comment,
-                                      photoComment: review
-                                          .serviceProvider.profilePictureUrl);
-                                },
-                              );
-                            } else {
-                              return const Center(
-                                child: Text('Something went wrong.'),
-                              );
-                            }
-                          },
-                        ),
-                      ],
+                  const Text(
+                    'Your Reviews',
+                    style: TextStyle(
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
               ),
-            );
-          },
-        ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.02),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: screenHeight * 0.02),
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          SizedBox(height: screenHeight * 0.02),
+                          Consumer<TipReviewModel>(
+                            builder: (context, reviewViewModel, child) {
+                              if (reviewViewModel.isLoading) {
+                                return const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Colors.black,
+                                  ),
+                                );
+                              } else if (reviewViewModel.errorMessage != null &&
+                                  reviewViewModel.errorMessage!.isNotEmpty) {
+                                return Center(
+                                  child: Text(
+                                      'Error: ${reviewViewModel.errorMessage}'),
+                                );
+                              } else if (reviewViewModel.tips != [] &&
+                                  reviewViewModel.tips.isEmpty) {
+                                return const Center(
+                                  child: Text('No reviews available.'),
+                                );
+                              } else if (reviewViewModel.tips != []) {
+                                return ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: reviewViewModel.tips.length,
+                                  itemBuilder: (context, index) {
+                                    final review = reviewViewModel.tips[index];
+                                    return ReviewListItem(
+                                        name:
+                                            "${review.serviceProvider.firstName} "
+                                            " ${review.serviceProvider.lastName}",
+                                        rating: review.rating,
+                                        review: review.review,
+                                        date: review.createdAt,
+                                        photoUrl: review
+                                            .serviceProvider.profilePictureUrl,
+                                        comment: review.comment,
+                                        photoComment: review
+                                            .serviceProvider.profilePictureUrl);
+                                  },
+                                );
+                              } else {
+                                return const Center(
+                                  child: Text('Something went wrong.'),
+                                );
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ]);
+        }),
       ),
     );
   }
