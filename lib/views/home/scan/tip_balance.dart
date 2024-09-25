@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/views/home/scan/success_tip_sp.dart';
@@ -282,6 +283,11 @@ class _TipBalancePageState extends State<TipBalancePage> {
   }
 
   Widget _buildTotalTipsSection(double screenHeight, TipViewModel viewModel) {
+    final formattedBalance = viewModel.balanceResponse?.balance != null
+        ? NumberFormat.currency(
+                locale: 'en_AE', symbol: '',  decimalDigits: 2)
+            .format(viewModel.balanceResponse?.balance)
+        : '0.00';
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -292,7 +298,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
           ),
           SizedBox(height: screenHeight * 0.01),
           Text(
-            'AED ${viewModel.balanceResponse?.balance.toStringAsFixed(2) ?? '0.00'}',
+            formattedBalance,
             style: const TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
           ),
           SizedBox(height: screenHeight * 0.01),
