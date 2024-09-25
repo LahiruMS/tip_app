@@ -4,12 +4,16 @@ class CustomTextField extends StatelessWidget {
   final String labelText;
   final TextEditingController controller;
   final bool readOnly;
+  final dynamic validator;
+  final dynamic keyboardType;
   final int maxLength;
 
   const CustomTextField(
     this.labelText,
     this.controller, {
     this.readOnly = false,
+    this.validator,
+    this.keyboardType,
     this.maxLength = 100,
     super.key,
   });
@@ -27,6 +31,8 @@ class CustomTextField extends StatelessWidget {
             ),
           )
         : TextFormField(
+            keyboardType: keyboardType,
+            validator: validator,
             cursorColor: Colors.black,
             controller: controller,
             readOnly: readOnly,
@@ -56,6 +62,7 @@ class CustomTextField extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(10.0),
               ),
+              errorMaxLines: 3,
             ),
           );
   }

@@ -1,6 +1,6 @@
 class DetailUser {
   String keyCloakID;
-  String username;
+  // String username;
   String firstName;
   String lastName;
   String address;
@@ -24,7 +24,7 @@ class DetailUser {
 
   DetailUser({
     required this.keyCloakID,
-    required this.username,
+    // required this.username,
     required this.firstName,
     required this.lastName,
     required this.address,
@@ -51,7 +51,7 @@ class DetailUser {
   factory DetailUser.fromJson(Map<String, dynamic> json) {
     return DetailUser(
       keyCloakID: json['KeyCloakID'],
-      username: json['Username'],
+      // username: json['Username'],
       firstName: json['FirstName'],
       lastName: json['LastName'],
       address: json['Address'],
@@ -79,7 +79,7 @@ class DetailUser {
   Map<String, dynamic> toJson() {
     return {
       'KeyCloakID': keyCloakID,
-      'Username': username,
+      // 'Username': username,
       'FirstName': firstName,
       'LastName': lastName,
       'Address': address,

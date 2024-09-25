@@ -19,6 +19,9 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadTipsBasedOnRole();
+      final profileViewModel =
+          Provider.of<ProfileViewModel>(context, listen: false);
+      profileViewModel.fetchUserDetails();
     });
   }
 

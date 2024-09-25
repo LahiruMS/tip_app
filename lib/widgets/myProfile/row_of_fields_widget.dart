@@ -7,6 +7,9 @@ class RowOfFields extends StatelessWidget {
   final String label2;
   final TextEditingController controller2;
   final bool readOnly;
+  final String? Function(String?)? validator1;
+  final String? Function(String?)? validator2;
+  final dynamic keyboardType;
 
   const RowOfFields({
     required this.label1,
@@ -14,6 +17,9 @@ class RowOfFields extends StatelessWidget {
     required this.label2,
     required this.controller2,
     required this.readOnly,
+    this.validator1,
+    this.validator2,
+    this.keyboardType,
     super.key,
   });
 
@@ -22,7 +28,8 @@ class RowOfFields extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final verticalSpacing = MediaQuery.of(context).size.height * 0.01;
 
-    Widget buildField(String label, TextEditingController controller) {
+    Widget buildField(
+        String label, TextEditingController controller, validator, keyboardType) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -49,19 +56,22 @@ class RowOfFields extends StatelessWidget {
               label,
               controller,
               readOnly: readOnly,
+              validator: validator,
+              keyboardType: keyboardType,
             ),
         ],
       );
     }
 
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: buildField(label1, controller1),
+          child: buildField(label1, controller1, validator1, keyboardType),
         ),
         SizedBox(width: screenWidth * 0.02),
         Expanded(
-          child: buildField(label2, controller2),
+          child: buildField(label2, controller2, validator2, keyboardType),
         ),
       ],
     );
