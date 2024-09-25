@@ -497,7 +497,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                         label2: 'Account Number',
                                         controller2: _accountNumber,
                                         readOnly: !_isEditMode,
-                                        validator1: FormValidators.validateBankName(value),
+                                        validator1: FormValidators.validateBankName,
+                                        validator2: FormValidators.validateAccountNumber,
                                       ),
                                       SizedBox(height: verticalSpacing),
                                       RowOfFields(
@@ -506,6 +507,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                         label2: 'Paypal',
                                         controller2: _paypalEmail,
                                         readOnly: !_isEditMode,
+                                        validator1: FormValidators.validateIBAN,
                                       ),
                                     ] else
                                       ...[],
