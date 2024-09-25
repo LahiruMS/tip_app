@@ -263,15 +263,15 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: screenHeight * 0.04),
-                                  const Text(
-                                    'User Name',
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      color: Color.fromARGB(255, 111, 111, 111),
-                                      fontWeight: FontWeight.w100,
-                                    ),
-                                  ),
+                                  // SizedBox(height: screenHeight * 0.04),
+                                  // const Text(
+                                  //   'User Name',
+                                  //   style: TextStyle(
+                                  //     fontSize: 15.0,
+                                  //     color: Color.fromARGB(255, 111, 111, 111),
+                                  //     fontWeight: FontWeight.w100,
+                                  //   ),
+                                  // ),
                                   SizedBox(height: verticalSpacingEdit),
                                   CustomTextField(
                                     'User Name',
