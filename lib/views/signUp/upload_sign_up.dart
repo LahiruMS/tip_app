@@ -164,6 +164,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
               },
             ),
           ),
+            resizeToAvoidBottomInset: true, 
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -203,8 +204,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     child: SizedBox(
                                       width: screenWidth * 0.96,
                                       height: _image == null
-                                          ? screenHeight * 0.2
-                                          : screenHeight * 0.375,
+                                          ? screenWidth * 0.4
+                                          : screenWidth * 0.75,
                                       child: Card(
                                         color: const Color.fromARGB(
                                             255, 255, 255, 255),
