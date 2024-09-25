@@ -306,11 +306,20 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    RowOfFields(
-                                      label1: 'User Name',
-                                      controller1: _controllers['userName']!,
-                                      label2: 'Name',
-                                      controller2: _controllers['name']!,
+                                    
+                                    const Text(
+                                      'Name',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
+                                      ),
+                                    ),
+                                    SizedBox(height: verticalSpacingEdit),
+                                    CustomTextField(
+                                      'Name',
+                                      _controllers['name']!,
                                       readOnly: !_isEditMode,
                                     ),
                                     SizedBox(height: verticalSpacing),

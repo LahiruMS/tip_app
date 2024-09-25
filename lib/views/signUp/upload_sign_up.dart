@@ -290,19 +290,19 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(height: screenHeight * 0.02),
-                                TextFormField(
-                                  controller: _usernameController,
-                                  decoration:
-                                      _buildInputDecoration('Username', null),
-                                  validator: validatedUsername,
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.deny(
-                                        RegExp(r'\s')), // Blocks spaces
-                                  ],
-                                ),
+                                // SizedBox(height: screenHeight * 0.02),
+                                // TextFormField(
+                                //   controller: _usernameController,
+                                //   decoration:
+                                //       _buildInputDecoration('Username', null),
+                                //   validator: validatedUsername,
+                                //   textCapitalization:
+                                //       TextCapitalization.sentences,
+                                //   inputFormatters: [
+                                //     FilteringTextInputFormatter.deny(
+                                //         RegExp(r'\s')), // Blocks spaces
+                                //   ],
+                                // ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Row(
                                   children: [
