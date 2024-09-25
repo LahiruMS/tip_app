@@ -58,16 +58,16 @@ class _QRPageState extends State<QRPage> {
     //   context,
     //   MaterialPageRoute(builder: (context) => const PaymentAddPage()),
     // );
-    // Navigator.push(
-    //   context,
-    //   MaterialPageRoute(
-    //       builder: (context) => const ScanAfterPage(
-    //             qrData: '',
-    //           )),
-    // );
-    setState(() {
-      showScanner = !showScanner;
-    });
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (context) => const ScanAfterPage(
+                qrData: '',
+              )),
+    );
+    // setState(() {
+    //   showScanner = !showScanner;
+    // });
   }
 
   @override

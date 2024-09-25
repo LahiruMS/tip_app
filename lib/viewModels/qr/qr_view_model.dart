@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tipapp/models/home/qr/tip_review_model.dart';
+import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/services/qr/auth_service.dart';
 import '../../models/home/myProfile/my_profile.dart';
@@ -17,6 +18,9 @@ class QRServiceViewModel extends ChangeNotifier {
   final TokenStorage _tokenStorage = TokenStorage();
   final UserService _userService = UserService();
 
+  Ink? _authErrorResponse;
+  Ink? get authErrorResponse => _authErrorResponse;
+
   QRServiceViewModel(TokenStorage tokenStorage);
 
   Future<void> loadQRCodeData() async {
@@ -29,12 +33,13 @@ class QRServiceViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final String? keyCloakID = qrData;
-      // const String keyCloakID = "7351a2fd-5dd8-411b-a156-4a2ec5f9014d";
+      // final String? keyCloakID = qrData;
+      const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
       user = await _userService.fetchUserDetails(keyCloakID);
       _errorMessage = null;
     } catch (e) {
-      _errorMessage = 'Failed to load user details.';
+      _authErrorResponse = e as Ink;
+      _errorMessage = null;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -48,8 +53,8 @@ class QRServiceViewModel extends ChangeNotifier {
     _setLoading(true);
     try {
       final usersId = await _tokenStorage.getKeyCloakID();
-      final keyCloakID = qrData;
-      // final keyCloakID = "7351a2fd-5dd8-411b-a156-4a2ec5f9014d";
+      // final keyCloakID = qrData;
+      final keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
       if (usersId != null) {
         final response = await _userService.createTip(
           tipperID: usersId,

@@ -25,6 +25,10 @@ class UserService {
     if (response.statusCode == 200) {
       final Map<String, dynamic> data = jsonDecode(response.body)['data'];
       return User.fromJson(data);
+    } else if (response.statusCode != 200) {
+      final Map<String, dynamic> errorData = jsonDecode(response.body);
+      final String errorMessage = errorData['message'];
+      throw Exception(errorMessage);
     } else {
       // Handle errors or return null
       if (kDebugMode) {
