@@ -78,19 +78,28 @@ class _ScanAfterPageState extends State<ScanAfterPage> {
                                 Container(
                                   width: 150,
                                   height: 150,
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image:
-                                          NetworkImage(user!.profilePictureURL),
-                                      fit: BoxFit.cover,
-                                    ),
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(75)), // Circular image
-                                  ),
+                                  decoration: user!.profilePictureURL != null &&
+                                          user.profilePictureURL.isNotEmpty
+                                      ? BoxDecoration(
+                                          image: DecorationImage(
+                                            image: NetworkImage(
+                                                user.profilePictureURL),
+                                            fit: BoxFit.cover,
+                                          ),
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(
+                                                  75)), // Circular image
+                                        )
+                                      : null, // No decoration if profilePictureURL is null or empty
+                                  child: user!.profilePictureURL != null &&
+                                          user.profilePictureURL.isNotEmpty
+                                      ? null // If there's a profile picture, don't show the text
+                                      : Image.asset(
+                                          'lib/utils/home/myprofile.png'), // Default text if no profile picture
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
                                 Text(
-                                  user.firstName + ' ' + user.lastName,
+                                  user!.firstName + ' ' + user.lastName,
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
