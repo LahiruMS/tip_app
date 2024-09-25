@@ -6,6 +6,7 @@ import 'package:tipapp/viewModels/home/home_view_model.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/views/home/aboutUs/about_us.dart';
 import 'package:tipapp/views/home/myProfile/my_profile_view.dart';
+import 'package:tipapp/views/home/notifications.dart';
 import 'package:tipapp/views/home/review/review.dart';
 import 'package:tipapp/views/home/review/review_with_reply.dart';
 import 'package:tipapp/views/home/scan/qa_home.dart';
@@ -198,7 +199,7 @@ class SMainGrid extends StatelessWidget {
         return const IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: ReviewWithReplyPage(),
+          page: Notifications(),
         );
       default:
         return Container();
@@ -291,7 +292,7 @@ class TPMainGrid extends StatelessWidget {
         return const IconMainNavigationWidget(
           svgPath: 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: ReviewWithReplyPage(),
+          page: Notifications(),
         );
       default:
         return Container();
