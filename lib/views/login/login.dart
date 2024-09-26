@@ -314,6 +314,7 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(height: screenHeight * 0.01),
                                 const Center(child: Text('Or')),
                                 SizedBox(height: screenHeight * 0.01),
+                                /// Facebook
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
@@ -374,6 +375,7 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
+                                /// Apple
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
@@ -409,40 +411,37 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
+                                /// Google
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      // try {
-                                      //   await loginViewModel.signInWithGoogle();
+                                      try {
+                                        await loginViewModel.signInWithGoogle();
 
-                                      //   // Check if the widget is still mounted before using context
-                                      //   if (!mounted) return;
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
 
-                                      //   if (loginViewModel.firebaseUser !=
-                                      //       null) {
-                                      //     // Navigate to the home screen on successful sign-in
-                                      //     Navigator.pushReplacement(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               const HomePage(
-                                      //                   userType: "tp",
-                                      //                   loginBoth: "tp")),
-                                      //     );
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showSuccessToast(
-                                      //         context, "Login Success");
-                                      //   } else {
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showErrorToast(
-                                      //         context, "Google sign-in failed");
-                                      //   }
-                                      // } catch (e) {
-                                      //   // Handle any errors during sign-in
-                                      //   ToastNotification.showErrorToast(
-                                      //       context, "Sign-in failed");
-                                      // }
+                                        if (loginViewModel.firebaseUser != null) {
+                                          // Navigate to the home screen on successful sign-in
+                                          Navigator.pushReplacement(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return const HomePage(userType: "tp", loginBoth: "tp");
+                                              },
+                                            ),
+                                          );
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showSuccessToast(context, "Login Success");
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(context, "Google sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(context, "Sign-in failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(255, 255, 237, 240),

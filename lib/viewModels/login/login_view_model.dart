@@ -1,19 +1,13 @@
 import 'dart:io';
-
-import 'package:device_info/device_info.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tipapp/models/login/firebase_user.dart';
-
+import 'package:tipapp/utils/constants.dart';
+import 'package:device_info/device_info.dart';
 import 'package:tipapp/models/login/user.dart';
 import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/services/login/auth_service.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
-
 import 'package:tipapp/services/notifications/notificationApiService.dart';
-import 'package:tipapp/utils/constants.dart';
-
 
 class LoginViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
@@ -30,15 +24,13 @@ class LoginViewModel extends ChangeNotifier {
 
   // Email and password login
   Future<void> login(String email, String password) async {
-    _setAuthState(
-        await _executeAuthOperation(() => _authService.login(email, password)));
+    _setAuthState(await _executeAuthOperation(() => _authService.login(email, password)));
   }
 
-  // // Google Sign-In
-  // Future<void> signInWithGoogle() async {
-  //   _setFirebaseUser(
-  //       await _executeAuthOperation(_authService.signInWithGoogle));
-  // }
+  // Google Sign-In
+  Future<void> signInWithGoogle() async {
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithGoogle));
+  }
 
   // Facebook Sign-In
   Future<void> signInWithFacebook() async {
@@ -46,7 +38,6 @@ class LoginViewModel extends ChangeNotifier {
   }
 
   // Sign out from all providers
-
   Future<void> signOut() async {
     await _authService.signOut();
     _resetUserState();
