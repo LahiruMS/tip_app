@@ -63,6 +63,7 @@ class UserService {
         "TipDate": tipDate,
         "Review": comment,
         "Rating": rating,
+        "Currency": "USD"
       }),
     );
 
