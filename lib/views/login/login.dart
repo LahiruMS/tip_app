@@ -342,9 +342,8 @@ class _LoginPageState extends State<LoginPage> {
                                           ToastNotification.showErrorToast(context, "Facebook sign-in failed");
                                         }
                                       } catch (e) {
-                                        if (kDebugMode) {
-                                          print(e);
-                                        }
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(context, "Facebook sign-in failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -440,7 +439,7 @@ class _LoginPageState extends State<LoginPage> {
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
-                                        ToastNotification.showErrorToast(context, "Sign-in failed");
+                                        ToastNotification.showErrorToast(context, "Google sign-in failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
