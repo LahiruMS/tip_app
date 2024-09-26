@@ -35,8 +35,6 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
     final viewModel = Provider.of<QRServiceViewModel>(context, listen: false);
 
     return Scaffold(
@@ -57,14 +55,14 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.03),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Center(child: LogoWithText()),
-                      SizedBox(height: screenHeight * 0.02),
+                      const SizedBox(height: 20),
                       _buildProfileAndRating(),
-                      const SizedBox(height: 10.0),
+                      const SizedBox(height: 10),
                       _buildCommentSection(),
                     ],
                   ),
@@ -123,12 +121,12 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           "What else can I do to improve my service?",
           style: TextStyle(fontSize: 14),
         ),
-        const SizedBox(height: 10.0),
+        const SizedBox(height: 5.0),
         Padding(
           padding: const EdgeInsets.all(16.0),
           child: TextField(
             maxLines: null,
-            minLines: 5,
+            minLines: 3,
             onChanged: (value) => setState(() => comment = value),
             decoration: InputDecoration(
               hintText: 'Type here...',
@@ -150,10 +148,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15.0),
-                borderSide: const BorderSide(
-                  color: Colors.black,
-                  width: 2.0,
-                ),
+                borderSide: const BorderSide(color: Colors.black, width: 2.0),
               ),
               contentPadding: const EdgeInsets.symmetric(
                 vertical: 16.0,
@@ -281,12 +276,11 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
         if (amount > 1) {
           await viewModel.createTip(
               totalAmount: amount, totalRating: rating, totalComment: comment);
-          if (viewModel.errorMessage == null) {
+          if (viewModel.createdTip != null) {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const PaymentAddPage()),
             );
-            ToastNotification.showSuccessToast(context, "Tip Sent");
           } else {
             ToastNotification.showErrorToast(context, "Tip Send Failed");
           }
