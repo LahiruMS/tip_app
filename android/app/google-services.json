@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "724471686062",
-    "project_id": "tip-app-e2a07",
-    "storage_bucket": "tip-app-e2a07.appspot.com"
+    "project_number": "1009838864133",
+    "project_id": "tip-app-dev",
+    "storage_bucket": "tip-app-dev.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:724471686062:android:b0cb9ec74ef878e7231e3f",
+        "mobilesdk_app_id": "1:1009838864133:android:28d13c4844b7c1a4ab696c",
         "android_client_info": {
           "package_name": "com.gcect.tipapp"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "724471686062-c89dodee6m2t1fvdia4bdho0k210g3to.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "a8a0ff95f5c28953e78cde955b5daa6614a090b2"
-          }
-        },
-        {
-          "client_id": "724471686062-95har6sb59mn9v66dd131aku9sr4gmub.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAmpY2x7Aina9MbeMuEVsZiiyjc7KUYiX0"
+          "current_key": "AIzaSyAFXtpB-USNYM-P-2kKD9hiJw-l7kEmGNE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "724471686062-95har6sb59mn9v66dd131aku9sr4gmub.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }
