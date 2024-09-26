@@ -12,7 +12,20 @@
           "package_name": "com.gcect.tipapp"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1009838864133-p32jruubvdc9fivbfe55ekbs2rash8d3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gcect.tipapp",
+            "certificate_hash": "48dce43169bb1ed4b5fe1d7fe894a12eabbe7adc"
+          }
+        },
+        {
+          "client_id": "1009838864133-m9507mdev301s37t243n1b7mlt7oqkhs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAFXtpB-USNYM-P-2kKD9hiJw-l7kEmGNE"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1009838864133-m9507mdev301s37t243n1b7mlt7oqkhs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.gcect.tipapp"
+              }
+            }
+          ]
         }
       }
     }

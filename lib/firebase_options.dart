@@ -63,6 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1009838864133',
     projectId: 'tip-app-dev',
     storageBucket: 'tip-app-dev.appspot.com',
+    androidClientId: '1009838864133-p32jruubvdc9fivbfe55ekbs2rash8d3.apps.googleusercontent.com',
+    iosClientId: '1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6.apps.googleusercontent.com',
     iosBundleId: 'com.gcect.tipapp',
   );
 
