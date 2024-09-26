@@ -37,7 +37,9 @@ class _ReviewListItemState extends State<ReviewListItem> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CircleAvatar(
-            backgroundImage: NetworkImage(widget.photoUrl),
+            backgroundImage: widget.photoUrl.isNotEmpty
+                ? NetworkImage(widget.photoUrl)
+                : Image.asset('lib/utils/home/myprofile.png').image,
             radius: 20.0,
           ),
           const SizedBox(width: 10.0),
@@ -128,7 +130,10 @@ class _ReviewListItemState extends State<ReviewListItem> {
                     children: [
                       if (widget.photoComment != null)
                         CircleAvatar(
-                          backgroundImage: NetworkImage(widget.photoComment!),
+                          backgroundImage: widget.photoUrl.isNotEmpty
+                              ? NetworkImage(widget.photoUrl)
+                              : Image.asset('lib/utils/home/myprofile.png')
+                                  .image,
                           radius: 15.0,
                         ),
                       if (widget.photoComment != null)
