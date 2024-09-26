@@ -79,11 +79,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
       final fileSize = file.lengthSync(); // Get the file size in bytes
 
       // Validate image size: between 64 KB and 2 MB
-      if (fileSize < 64 * 1024 || fileSize > 2 * 1024 * 1024) {
-        ToastNotification.showErrorToast(
-            context, "Image size must be between 64 KB and 2 MB");
-        return; // Exit the function if size is invalid
-      }
+      // if (fileSize < 64 * 1024 || fileSize > 2 * 1024 * 1024) {
+      //   ToastNotification.showErrorToast(
+      //       context, "Image size must be between 64 KB and 2 MB");
+      //   return; // Exit the function if size is invalid
+      // }
 
       // Get the image dimensions
       final decodedImage = await decodeImageFromList(file.readAsBytesSync());
