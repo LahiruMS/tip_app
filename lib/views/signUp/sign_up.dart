@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
+import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/login/login.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/welcome_begin.dart';
@@ -353,7 +354,14 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 229, 237, 255),
@@ -395,6 +403,12 @@ class _LoginPageState extends State<SignUpPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
                                       // Handle sign in with Apple
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -441,7 +455,14 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 237, 240),

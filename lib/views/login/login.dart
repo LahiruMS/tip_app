@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
+import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/login/reset_password.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -234,7 +235,7 @@ class _LoginPageState extends State<LoginPage> {
                                     },
                                     style: TextButton.styleFrom(
                                       foregroundColor: const Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          255, 111, 111, 111),
                                       overlayColor: Colors.transparent,
                                     ),
                                     child: const Text('Forgot Password?'),
@@ -320,6 +321,13 @@ class _LoginPageState extends State<LoginPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
+
                                       // try {
                                       //   await loginViewModel
                                       //       .signInWithFacebook();
@@ -395,6 +403,12 @@ class _LoginPageState extends State<LoginPage> {
                                   child: ElevatedButton(
                                     onPressed: () {
                                       // Handle sign in with Apple
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -441,6 +455,12 @@ class _LoginPageState extends State<LoginPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
                                       // try {
                                       //   await loginViewModel.signInWithGoogle();
 
