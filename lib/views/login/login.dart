@@ -1,17 +1,17 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
+import 'package:flutter/foundation.dart';
 import 'package:tipapp/views/home/home.dart';
-import 'package:tipapp/views/login/reset_password.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/sign_up.dart';
-import 'package:tipapp/views/signUp/welcome_begin.dart';
-import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+import 'package:tipapp/views/login/reset_password.dart';
+import 'package:tipapp/views/signUp/welcome_begin.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -312,77 +312,61 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
-                                const Center(
-                                  child: Text('Or'),
-                                ),
+                                const Center(child: Text('Or')),
                                 SizedBox(height: screenHeight * 0.01),
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      // try {
-                                      //   await loginViewModel
-                                      //       .signInWithFacebook();
+                                      try {
+                                        await loginViewModel.signInWithFacebook();
 
-                                      //   // Check if the widget is still mounted before using context
-                                      //   if (!mounted) return;
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
 
-                                      //   if (loginViewModel.firebaseUser !=
-                                      //       null) {
-                                      //     // Navigate to the home screen on successful sign-in
-                                      //     Navigator.pushReplacement(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               const HomePage(
-                                      //                   userType: "tp",
-                                      //                   loginBoth: "tp")),
-                                      //     );
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showSuccessToast(
-                                      //         context, "Login Success");
-                                      //   } else {
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showErrorToast(
-                                      //         context,
-                                      //         "Facebook sign-in failed");
-                                      //   }
-                                      // } catch (e) {
-                                      //   if (kDebugMode) {
-                                      //     print(e);
-                                      //   }
-                                      // }
+                                        if (loginViewModel.firebaseUser != null) {
+                                          // Navigate to the home screen on successful sign-in
+                                          Navigator.pushReplacement(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return const HomePage(userType: "tp", loginBoth: "tp");
+                                              },
+                                            ),
+                                          );
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showSuccessToast(context, "Login Success");
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(context, "Facebook sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        if (kDebugMode) {
+                                          print(e);
+                                        }
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 229, 237, 255),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                      backgroundColor: const Color.fromARGB(255, 229, 237, 255),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       elevation: 0,
-                                    ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                    ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                     child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           FaIcon(
                                             FontAwesomeIcons.facebookF,
-                                            color: Color.fromARGB(
-                                                255, 29, 91, 225),
+                                            color: Color.fromARGB(255, 29, 91, 225),
                                           ),
                                           SizedBox(width: 15),
                                           Text(
                                             'Sign in with Facebook',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 29, 91, 225)),
+                                              fontSize: 16,
+                                              color: Color.fromARGB(255, 29, 91, 225),
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -397,40 +381,28 @@ class _LoginPageState extends State<LoginPage> {
                                       // Handle sign in with Apple
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 255, 255, 255),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       elevation: 0,
-                                    ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                    ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                     child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           FaIcon(
                                             FontAwesomeIcons.apple,
                                             color: Color.fromARGB(255, 0, 0, 0),
                                           ),
-                                          SizedBox(
-                                              width:
-                                                  25), // Add space between the icon and text
+                                          SizedBox(width: 25), // Add space between the icon and text
                                           Text(
                                             'Sign in with Apple',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 0, 0, 0)),
+                                              fontSize: 16,
+                                              color: Color.fromARGB(255, 0, 0, 0),
+                                            ),
                                           ),
-                                          SizedBox(
-                                              width:
-                                                  25), // The space added to the right of the text
+                                          SizedBox(width: 25), // The space added to the right of the text
                                         ],
                                       ),
                                     ),
@@ -473,35 +445,26 @@ class _LoginPageState extends State<LoginPage> {
                                       // }
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 255, 237, 240),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                      backgroundColor: const Color.fromARGB(255, 255, 237, 240),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       elevation: 0,
-                                    ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                    ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                     child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           FaIcon(
                                             FontAwesomeIcons.google,
-                                            color: Color.fromARGB(
-                                                255, 221, 77, 66),
+                                            color: Color.fromARGB(255, 221, 77, 66),
                                           ),
                                           SizedBox(width: 12),
                                           Text(
                                             'Sign in with Google',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 221, 77, 66)),
+                                              fontSize: 16,
+                                              color: Color.fromARGB(255, 221, 77, 66),
+                                            ),
                                           ),
                                           SizedBox(width: 25),
                                         ],

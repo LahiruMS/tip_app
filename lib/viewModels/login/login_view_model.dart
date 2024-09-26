@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/models/login/user.dart';
-import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/services/login/auth_service.dart';
+import 'package:tipapp/services/access_token/access_token.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
@@ -28,13 +28,13 @@ class LoginViewModel extends ChangeNotifier {
   //       await _executeAuthOperation(_authService.signInWithGoogle));
   // }
 
-  // // Facebook Sign-In
-  // Future<void> signInWithFacebook() async {
-  //   _setFirebaseUser(
-  //       await _executeAuthOperation(_authService.signInWithFacebook));
-  // }
+  // Facebook Sign-In
+  Future<void> signInWithFacebook() async {
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithFacebook));
+  }
 
   // Sign out from all providers
+
   Future<void> signOut() async {
     await _authService.signOut();
     _resetUserState();
