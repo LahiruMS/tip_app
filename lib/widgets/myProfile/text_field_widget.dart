@@ -48,7 +48,7 @@ class CustomTextField extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10.0),
               ),
-              counterText: '', // Remove default counter text
+              counterText: labelText == 'Bio' ? null : '',  // Remove default counter text
               focusedBorder: OutlineInputBorder(
                 borderSide: const BorderSide(
                   color: Color.fromARGB(
