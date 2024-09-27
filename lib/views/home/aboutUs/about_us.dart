@@ -65,7 +65,7 @@ class _AboutUsPageState extends State<AboutUsPage> {
                             const Text(
                               'Our origins',
                               style: TextStyle(
-                                fontSize: 20.0,
+                                fontSize: 15.0,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -88,7 +88,7 @@ class _AboutUsPageState extends State<AboutUsPage> {
                             const Text(
                               'Our mission and vision',
                               style: TextStyle(
-                                fontSize: 20.0,
+                                fontSize: 15.0,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
