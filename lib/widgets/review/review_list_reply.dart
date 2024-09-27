@@ -149,14 +149,12 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                     children: [
                       Expanded(
                         child: Container(
-                          height: 40, 
-                          child:  TextField(
-                            cursorColor: const Color.fromARGB(255, 0, 0, 0),
-                            controller: _replyController,
+                          height: 40,
+                          child: TextField(
                             decoration: InputDecoration(
                               hintText: 'Enter your reply here',
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: Colors.transparent,
                               contentPadding: const EdgeInsets.symmetric(
                                   vertical: 8.0, horizontal: 8.0),
                               border: OutlineInputBorder(
@@ -176,6 +174,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                                 ),
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
+                            ),
+                            style: const TextStyle(
+                              // Set the font family to Poppins
+                              fontSize: 15.0, // Set font size to 12 pixels
+                              fontStyle:
+                                  FontStyle.normal, // Set font style to normal
+                              fontWeight: FontWeight
+                                  .w100, // Set font weight to 500 (medium)
+                              color: Colors.grey // Set color to black with 20% opacity
                             ),
                           ),
                         ),
@@ -205,7 +212,6 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                           }
                         },
                       ),
-                  
                     ],
                   ),
                 ],
