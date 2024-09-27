@@ -183,9 +183,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final verticalSpacingMapOne = screenHeight * 0.04;
+    final verticalSpacingMapOne = screenHeight * 0.03;
     final verticalSpacingMapTwo = screenHeight * 0.02;
-    final verticalSpacingEdit = screenHeight * 0.01;
+    final verticalSpacingEdit = screenHeight * 0.005;
     final buttonWidth = screenWidth * 0.96;
     const double imageSize = 0.14; // You can adjust this percentage as needed
     final verticalSpacing =
@@ -516,7 +516,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       // ),
                                       if (widget.userRole == 'sp') ...[
                                               SizedBox(height: verticalSpacing),
-                                        if (_isEditMode)
+                                        // if (_isEditMode)
                                           buildSeparator("Bank Details"),
                                         SizedBox(height: verticalSpacing),
                                         RowOfFields(
