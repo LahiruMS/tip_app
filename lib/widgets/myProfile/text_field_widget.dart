@@ -43,6 +43,8 @@ class CustomTextField extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
             decoration: InputDecoration(
+              filled: true,
+              fillColor: const Color(0xFFFBFCFF),
               floatingLabelBehavior: FloatingLabelBehavior.never,
               labelText: labelText,
               border: OutlineInputBorder(
