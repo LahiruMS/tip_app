@@ -345,7 +345,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       CustomTextField(
                                         'Email',
                                         _controllers['email']!,
-                                        readOnly: true,
+                                        readOnly: !_isEditMode,
                                       ),
                                       SizedBox(height: verticalSpacing),
                                       const Text(
