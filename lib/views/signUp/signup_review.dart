@@ -191,8 +191,6 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                   const Center(
                     child: Padding(
                       padding: EdgeInsets.only(
-                        left:
-                            16.0, // Use a constant value or based on your design
                         bottom:
                             12.0, // You can adjust these based on your requirement
                       ),
