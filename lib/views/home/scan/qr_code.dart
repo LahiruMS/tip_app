@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:tipapp/views/home/scan/afterScan/after_scan.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
 class QRPage extends StatefulWidget {
@@ -16,6 +18,7 @@ class _QRPageState extends State<QRPage> {
   QRViewController? controller;
   String qrText = '';
   bool showScanner = false;
+  Timer? _scanTimer;
 
   @override
   void reassemble() {
@@ -36,7 +39,8 @@ class _QRPageState extends State<QRPage> {
 
       // Navigate to AfterScanPage with the scanned data
       if (qrText.isNotEmpty) {
-        controller.pauseCamera(); // Pause the camera after scanning
+        controller.pauseCamera(); 
+        _scanTimer?.cancel(); // Pause the camera after scanning
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -44,12 +48,29 @@ class _QRPageState extends State<QRPage> {
           ),
         );
       }
+
+      _scanTimer = Timer(const Duration(seconds: 5), () {
+        if (qrText.isEmpty) {
+          _showToastAndNavigateHome();
+        }
+      });
     });
+  }
+
+  void _showToastAndNavigateHome() {
+    ToastNotification.showErrorToast(
+      context,
+      'While scanning, an error occurred. Please try again.',
+    );
+    // Navigate to Home Screen
+    Navigator.pop(context);
+    // Adjust this route as needed
   }
 
   @override
   void dispose() {
     controller?.dispose();
+    _scanTimer?.cancel();
     super.dispose();
   }
 
@@ -67,6 +88,9 @@ class _QRPageState extends State<QRPage> {
     // );
     setState(() {
       showScanner = !showScanner;
+      if (showScanner) {
+        _scanTimer?.cancel();
+      }
     });
   }
 
@@ -135,23 +159,44 @@ class _QRPageState extends State<QRPage> {
               SizedBox(height: spacingBetweenWidgets), // Apply spacing
               SizedBox(
                 width: screenWidth * 0.9,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: _toggleScanner,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: spacingBetweenWidgetsMapButton),
-                    child: const Text(
-                      'Scan QR Code',
-                      style: TextStyle(fontSize: 20, color: Colors.white),
-                    ),
-                  ),
-                ),
+                child: showScanner
+                    ? ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () {
+                          // Call to toggle the scanner
+                          Navigator.pop(context);
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: spacingBetweenWidgetsMapButton),
+                          child: const Text(
+                            'Back to Home',
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                      )
+                    : ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: _toggleScanner,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: spacingBetweenWidgetsMapButton),
+                          child: const Text(
+                            'Scan QR Code',
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                      ),
               ),
               const SizedBox(height: 10.0),
               const Text(

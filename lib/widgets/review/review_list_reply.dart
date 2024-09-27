@@ -44,7 +44,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
 
   @override
   Widget build(BuildContext context) {
-    final tipReviewModel = Provider.of<TipReviewModel>(context, listen: false);
+    final tipReviewModel = Provider.of<TipReviewModel>(context, listen: true);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -90,10 +90,17 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                   ],
                 ),
                 const SizedBox(height: 5.0),
-                Text(
-                  widget.review,
-                  style: const TextStyle(fontWeight: FontWeight.w400),
-                ),
+                if (widget.review != null && widget.review.isNotEmpty)
+                  Column(
+                    children: [
+                      const SizedBox(height: 5.0),
+                      Text(
+                        widget.review,
+                        style: const TextStyle(fontWeight: FontWeight.w400),
+                      ),
+                      const SizedBox(height: 5.0),
+                    ],
+                  ),
                 const SizedBox(height: 5.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -129,15 +136,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                         ),
                       ),
                     ),
-                    const Spacer(),
-                    if (!_isReplyVisible)
-                      Text(
-                        'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
-                        style: const TextStyle(
-                          fontSize: 12.0,
-                          color: Colors.grey,
-                        ),
-                      ),
+                    // const Spacer(),
+                    // if (!_isReplyVisible)
+                    //   Text(
+                    //     'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
+                    //     style: const TextStyle(
+                    //       fontSize: 12.0,
+                    //       color: Colors.grey,
+                    //     ),
+                    //   ),
                   ],
                 ),
                 // Show input field if reply is not sent and comment is not available
@@ -149,14 +156,14 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                     children: [
                       Expanded(
                         child: Container(
-                          height: 40, 
-                          child:  TextField(
+                          height: 40,
+                          child: TextField(
                             cursorColor: const Color.fromARGB(255, 0, 0, 0),
                             controller: _replyController,
                             decoration: InputDecoration(
-                              hintText: 'Enter your reply here',
+                              hintText: 'Type your reply here',
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: Colors.transparent,
                               contentPadding: const EdgeInsets.symmetric(
                                   vertical: 8.0, horizontal: 8.0),
                               border: OutlineInputBorder(
@@ -177,6 +184,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                                 borderRadius: BorderRadius.circular(10.0),
                               ),
                             ),
+                            style: const TextStyle(
+                              // Set the font family to Poppins
+                              fontSize: 15.0, // Set font size to 12 pixels
+                              fontStyle:
+                                  FontStyle.normal, // Set font style to normal
+                              fontWeight: FontWeight
+                                  .w100, // Set font weight to 500 (medium)
+                              color: Colors.grey // Set color to black with 20% opacity
+                            ),
                           ),
                         ),
                       ),
@@ -187,31 +203,34 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                         onPressed: () async {
                           String reply = _replyController.text.trim();
                           if (reply.isNotEmpty) {
-                            tipReviewModel.updateTipSend(widget.tipId, reply);
+                            await tipReviewModel.updateTipSend(
+                                widget.tipId, reply);
                             if (!mounted) return;
+
                             if (tipReviewModel.currentTip != null) {
                               setState(() {
-                                _isReplySent = true; // Mark reply as sent
-                                _isReplyVisible = false; // Hide reply input
+                                _isReplySent = true;
+                                _isReplyVisible = false;
                               });
                               ToastNotification.showSuccessToast(
                                   context, "Sent Reply");
+                            } else if (tipReviewModel.errorMessage != null) {
+                              ToastNotification.showErrorToast(
+                                  context, tipReviewModel.errorMessage!);
                             } else {
                               ToastNotification.showErrorToast(
-                                  context, "Send Fail");
+                                  context, "Failed to send reply");
                             }
-                            _replyController
-                                .clear(); // Clear input after sending
+                            _replyController.clear();
                           }
                         },
                       ),
-                  
                     ],
                   ),
                 ],
                 // Show comment only when reply is sent or comment exists and is visible
                 if (_isReplyVisible && (widget.comment != null || _isReplySent))
-                  Padding(
+                   Padding(
                     padding: const EdgeInsets.only(top: 10.0),
                     child: Text(
                       widget.comment ??
@@ -223,6 +242,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                       ),
                     ),
                   ),
+
               ],
             ),
           ),

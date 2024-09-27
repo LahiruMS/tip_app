@@ -22,6 +22,193 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
       TextEditingController(); // Add this as well
   bool isEditing = false; // Add this to the top of your stateful widget class
 
+//   showModalBottomSheet(
+//     context: context,
+//     backgroundColor: Colors.transparent,
+//     isScrollControlled: true,
+//     builder: (BuildContext context) {
+//       return StatefulBuilder(
+//         builder: (BuildContext context, StateSetter setState) {
+//           return Container(
+//             decoration: const BoxDecoration(
+//               color: Colors.black,
+//               borderRadius: BorderRadius.only(
+//                 topLeft: Radius.circular(20.0),
+//                 topRight: Radius.circular(20.0),
+//               ),
+//             ),
+//             padding: const EdgeInsets.all(16.0),
+//             child: Column(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 const Text(
+//                   'Amount',
+//                   style: TextStyle(
+//                     fontSize: 18.0,
+//                     color: Colors.white,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 24),
+//                 Row(
+//                   mainAxisAlignment: MainAxisAlignment.center,
+//                   children: [
+//                     GestureDetector(
+//                       onTap: () {
+//                         setState(() {
+//                           int? currentAmount = int.tryParse(_controller.text);
+//                           if (currentAmount != null && currentAmount > 0) {
+//                             amount = currentAmount - 10;
+//                             _controller.text =
+//                                 '$amount'; // Update the text field
+//                             _controller.selection = TextSelection.fromPosition(
+//                               TextPosition(offset: _controller.text.length),
+//                             );
+//                           }
+//                         });
+//                       },
+//                       child: const CircleAvatar(
+//                         backgroundColor: Colors.white,
+//                         child: Icon(Icons.remove, color: Colors.black),
+//                       ),
+//                     ),
+//                     GestureDetector(
+//                       onTap: () {
+//                         setState(() {
+//                           isEditing = true;
+//                           _controller.text = amount
+//                               .toString(); // Initialize text field without .00
+//                           _controller.selection = TextSelection.fromPosition(
+//                             TextPosition(offset: _controller.text.length),
+//                           );
+//                         });
+//                       },
+//                       child: Padding(
+//                         padding: const EdgeInsets.symmetric(horizontal: 45.0),
+//                         child: isEditing
+//                             ? SizedBox(
+//                                 width: 100,
+//                                 child: TextField(
+//                                   cursorColor: Colors.white,
+//                                   controller: _controller,
+//                                   textAlign: TextAlign.center,
+//                                   keyboardType: TextInputType.number,
+//                                   style: const TextStyle(
+//                                     fontSize: 40.0,
+//                                     fontWeight: FontWeight.w800,
+//                                     color: Colors.white,
+//                                   ),
+//                                   onChanged: (value) {
+//                                     if (value.isNotEmpty) {
+//                                       setState(() {
+//                                         amount = int.parse(value);
+//                                       });
+//                                     }
+//                                   },
+//                                   onSubmitted: (value) {
+//                                     setState(() {
+//                                       amount = int.parse(value);
+//                                       isEditing = false;
+//                                     });
+//                                   },
+//                                   onEditingComplete: () {
+//                                     setState(() {
+//                                       isEditing = false;
+//                                     });
+//                                   },
+//                                   decoration: const InputDecoration(
+//                                     border: InputBorder.none,
+//                                   ),
+//                                 ),
+//                               )
+//                             : Text(
+//                                 '$amount.00',
+//                                 style: const TextStyle(
+//                                   fontSize: 40.0,
+//                                   fontWeight: FontWeight.w800,
+//                                   color: Colors.white,
+//                                 ),
+//                               ),
+//                       ),
+//                     ),
+//                     GestureDetector(
+//                       onTap: () {
+//                         setState(() {
+//                           int? currentAmount = int.tryParse(_controller.text);
+//                           if (currentAmount != null) {
+//                             amount = currentAmount + 10;
+//                             _controller.text =
+//                                 '$amount'; // Update the text field
+//                             _controller.selection = TextSelection.fromPosition(
+//                               TextPosition(offset: _controller.text.length),
+//                             );
+//                           }
+//                         });
+//                       },
+//                       child: const CircleAvatar(
+//                         backgroundColor: Colors.white,
+//                         child: Icon(Icons.add, color: Colors.black),
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//                 const SizedBox(height: 28),
+//                 const Text(
+//                   'AED',
+//                   style: TextStyle(
+//                     fontSize: 14.0,
+//                     color: Colors.white,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 28),
+//                 ElevatedButton(
+//                   onPressed: amount > 0
+//                       ? () async {
+//                           await viewModel.createInvoice(totalAmount: amount);
+//                           if (viewModel.invoiceResponse != null) {
+//                             Navigator.push(
+//                               context,
+//                               MaterialPageRoute(
+//                                   builder: (context) =>
+//                                       const SuccessTipSpPage()),
+//                             );
+//                             ToastNotification.showSuccessToast(
+//                                 context, viewModel.invoiceResponse!.message);
+//                           } else if (viewModel.withdrawBalance != null) {
+//                             ToastNotification.showErrorToast(
+//                                 context, viewModel.withdrawBalance!.message);
+//                           } else {
+//                             ToastNotification.showErrorToast(
+//                                 context, "Withdraw Unsuccessful");
+//                           }
+//                           if (kDebugMode) {
+//                             print(amount);
+//                           }
+//                         }
+//                       : null, // Disable button but keep it visible
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: amount > 0 ? Colors.white : Colors.grey,
+//                     shape: RoundedRectangleBorder(
+//                       borderRadius: BorderRadius.circular(12),
+//                     ),
+//                   ),
+//                   child: const Padding(
+//                     padding: EdgeInsets.symmetric(vertical: 16),
+//                     child: Text(
+//                       'Withdraw',
+//                       style: TextStyle(fontSize: 16, color: Colors.black),
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(height: 20),
+//               ],
+//             ),
+//           );
+//         },
+//       );
+//     },
+//   );
+// }
+
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.transparent,
@@ -29,175 +216,220 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
     builder: (BuildContext context) {
       return StatefulBuilder(
         builder: (BuildContext context, StateSetter setState) {
-          return Container(
-            decoration: const BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(20.0),
-                topRight: Radius.circular(20.0),
+          return SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context)
+                    .viewInsets
+                    .bottom, // Adjust for keyboard
               ),
-            ),
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Amount',
-                  style: TextStyle(
-                    fontSize: 18.0,
-                    color: Colors.white,
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20.0),
+                    topRight: Radius.circular(20.0),
                   ),
                 ),
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          int? currentAmount = int.tryParse(_controller.text);
-                          if (currentAmount != null && currentAmount > 0) {
-                            amount = currentAmount - 10;
-                            _controller.text =
-                                '$amount'; // Update the text field
-                            _controller.selection = TextSelection.fromPosition(
-                              TextPosition(offset: _controller.text.length),
-                            );
-                          }
-                        });
-                      },
-                      child: const CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Icon(Icons.remove, color: Colors.black),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0, vertical: 20.0),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Amount',
+                        style: TextStyle(
+                          fontSize: 18.0,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          isEditing = true;
-                          _controller.text = amount
-                              .toString(); // Initialize text field without .00
-                          _controller.selection = TextSelection.fromPosition(
-                            TextPosition(offset: _controller.text.length),
-                          );
-                        });
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 45.0),
-                        child: isEditing
-                            ? SizedBox(
-                                width: 100,
-                                child: TextField(
-                                  cursorColor: Colors.white,
-                                  controller: _controller,
-                                  textAlign: TextAlign.center,
-                                  keyboardType: TextInputType.number,
-                                  style: const TextStyle(
-                                    fontSize: 40.0,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                  ),
-                                  onChanged: (value) {
-                                    if (value.isNotEmpty) {
-                                      setState(() {
-                                        amount = int.parse(value);
-                                      });
-                                    }
-                                  },
-                                  onSubmitted: (value) {
-                                    setState(() {
-                                      amount = int.parse(value);
-                                      isEditing = false;
-                                    });
-                                  },
-                                  onEditingComplete: () {
-                                    setState(() {
-                                      isEditing = false;
-                                    });
-                                  },
-                                  decoration: const InputDecoration(
-                                    border: InputBorder.none,
-                                  ),
-                                ),
-                              )
-                            : Text(
-                                '$amount.00',
-                                style: const TextStyle(
-                                  fontSize: 40.0,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                int? currentAmount =
+                                    int.tryParse(_controller.text);
+                                if (currentAmount != null &&
+                                    currentAmount > 0) {
+                                  amount = currentAmount - 10;
+                                  if (amount < 0) amount = 0;
+                                  _controller.text = '$amount';
+                                  _controller.selection =
+                                      TextSelection.fromPosition(
+                                    TextPosition(
+                                        offset: _controller.text.length),
+                                  );
+                                }
+                              });
+                            },
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
                               ),
+                              child:
+                                  const Icon(Icons.remove, color: Colors.black),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                isEditing = true;
+                                _controller.text = amount.toString();
+                                _controller.selection =
+                                    TextSelection.fromPosition(
+                                  TextPosition(offset: _controller.text.length),
+                                );
+                              });
+                            },
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 45.0),
+                              child: isEditing
+                                  ? SizedBox(
+                                      width: 100,
+                                      child: TextField(
+                                        cursorColor: Colors.white,
+                                        controller: _controller,
+                                        textAlign: TextAlign.center,
+                                        keyboardType: TextInputType.number,
+                                        style: const TextStyle(
+                                          fontSize: 40.0,
+                                          fontWeight: FontWeight.w800,
+                                          color: Colors.white,
+                                        ),
+                                        onChanged: (value) {
+                                          if (value.isNotEmpty) {
+                                            setState(() {
+                                              amount = int.tryParse(value) ?? 0;
+                                              if (amount > 100) {
+                                                amount = 100;
+                                                _controller.text = '100';
+                                              }
+                                            });
+                                          }
+                                        },
+                                        onSubmitted: (value) {
+                                          setState(() {
+                                            amount = int.tryParse(value) ?? 0;
+                                            if (amount > 100) {
+                                              amount = 100;
+                                              _controller.text = '100';
+                                            }
+                                            isEditing = false;
+                                          });
+                                        },
+                                        onEditingComplete: () {
+                                          setState(() {
+                                            isEditing = false;
+                                          });
+                                        },
+                                        decoration: const InputDecoration(
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    )
+                                  : Text(
+                                      '$amount.00',
+                                      style: const TextStyle(
+                                        fontSize: 40.0,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                int? currentAmount =
+                                    int.tryParse(_controller.text);
+                                if (currentAmount != null &&
+                                    currentAmount < 100) {
+                                  amount = currentAmount + 10;
+                                  if (amount > 100) amount = 100;
+                                  _controller.text = '$amount';
+                                  _controller.selection =
+                                      TextSelection.fromPosition(
+                                    TextPosition(
+                                        offset: _controller.text.length),
+                                  );
+                                }
+                              });
+                            },
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color:
+                                    amount >= 100 ? Colors.grey : Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.add, color: Colors.black),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          int? currentAmount = int.tryParse(_controller.text);
-                          if (currentAmount != null) {
-                            amount = currentAmount + 10;
-                            _controller.text =
-                                '$amount'; // Update the text field
-                            _controller.selection = TextSelection.fromPosition(
-                              TextPosition(offset: _controller.text.length),
-                            );
-                          }
-                        });
-                      },
-                      child: const CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Icon(Icons.add, color: Colors.black),
+                      const SizedBox(height: 28),
+                      const Text(
+                        'AED',
+                        style: TextStyle(
+                          fontSize: 14.0,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-                const Text(
-                  'AED',
-                  style: TextStyle(
-                    fontSize: 14.0,
-                    color: Colors.white,
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: amount > 0
+                            ? () async {
+                                await viewModel.createInvoice(
+                                    totalAmount: amount);
+                                if (viewModel.invoiceResponse != null) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            const SuccessTipSpPage()),
+                                  );
+                                  ToastNotification.showSuccessToast(context,
+                                      viewModel.invoiceResponse!.message);
+                                } else if (viewModel.withdrawBalance != null) {
+                                  ToastNotification.showErrorToast(context,
+                                      viewModel.withdrawBalance!.message);
+                                } else {
+                                  ToastNotification.showErrorToast(
+                                      context, "Withdraw Unsuccessful");
+                                }
+                                if (kDebugMode) {
+                                  print(amount);
+                                }
+                              }
+                            : null, // D// Disable button but keep it visible
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                              amount > 0 ? Colors.white : Colors.grey,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 18),
+                          child: Text(
+                            'Withdraw',
+                            style: TextStyle(fontSize: 16, color: Colors.black),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 28),
-                ElevatedButton(
-                  onPressed: amount > 0
-                      ? () async {
-                          await viewModel.createInvoice(totalAmount: amount);
-                          if (viewModel.invoiceResponse != null) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      const SuccessTipSpPage()),
-                            );
-                            ToastNotification.showSuccessToast(
-                                context, viewModel.invoiceResponse!.message);
-                          } else {
-                            ToastNotification.showErrorToast(
-                                context, "Withdraw Unsuccessful");
-                          }
-                          if (kDebugMode) {
-                            print(amount);
-                          }
-                        }
-                      : null, // Disable button but keep it visible
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: amount > 0 ? Colors.white : Colors.grey,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
-                      'Withdraw',
-                      style: TextStyle(fontSize: 16, color: Colors.black),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-              ],
+              ),
             ),
           );
         },
