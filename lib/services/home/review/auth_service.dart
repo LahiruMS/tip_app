@@ -30,25 +30,35 @@ class TipService {
   }
 
   // Function to fetch tips send
-  Future<Tip> fetchTipsSend(int id, String comment) async {
+  Future<Tip?> fetchTipsSend(int id, String comment) async {
     final String? accessToken = await _tokenStorage.getToken();
+    if (accessToken == null) {
+      throw Exception('No access token available');
+    }
 
     var headers = {
       'Authorization': 'Bearer $accessToken',
       'Content-Type': 'application/json'
     };
 
-    final response = await http.patch(
-      Uri.parse('$_baseUrl/api/tip-management/${id}/add-comment'),
-      headers: headers,
-      body: jsonEncode({'comment': comment}),
-    );
-
-    if (response.statusCode == 200) {
-      var jsonResponse = json.decode(response.body);
-      return Tip.fromJson(jsonResponse['data']);
-    } else {
-      throw Exception('Failed to load tips');
+    try {
+      final response = await http.patch(
+        Uri.parse('$_baseUrl/api/tip-management/$id/add-comment'),
+        headers: headers,
+        body: jsonEncode({'comment': comment}),
+      );
+      if (response.statusCode == 200) {
+        var jsonResponse = json.decode(response.body);
+        if (jsonResponse['data'] != null) {
+          return Tip.fromJson(jsonResponse['data']);
+        } else {
+          return null;
+        }
+      } else {
+        throw Exception('Failed to update tip: ${response.statusCode}');
+      }
+    } catch (e , stackTrace) {
+      rethrow;
     }
   }
 }
