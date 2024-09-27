@@ -90,10 +90,17 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                   ],
                 ),
                 const SizedBox(height: 5.0),
-                Text(
-                  widget.review,
-                  style: const TextStyle(fontWeight: FontWeight.w400),
-                ),
+                if (widget.review != null && widget.review.isNotEmpty)
+                  Column(
+                    children: [
+                      const SizedBox(height: 5.0),
+                      Text(
+                        widget.review,
+                        style: const TextStyle(fontWeight: FontWeight.w400),
+                      ),
+                      const SizedBox(height: 5.0),
+                    ],
+                  ),
                 const SizedBox(height: 5.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -149,8 +156,8 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                     children: [
                       Expanded(
                         child: Container(
-                          height: 40, 
-                          child:  TextField(
+                          height: 40,
+                          child: TextField(
                             cursorColor: const Color.fromARGB(255, 0, 0, 0),
                             controller: _replyController,
                             decoration: InputDecoration(
@@ -209,7 +216,6 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                           }
                         },
                       ),
-                  
                     ],
                   ),
                 ],
