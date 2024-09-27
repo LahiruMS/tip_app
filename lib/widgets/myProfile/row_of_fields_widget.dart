@@ -26,7 +26,7 @@ class RowOfFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final verticalSpacing = MediaQuery.of(context).size.height * 0.01;
+    final verticalSpacing = MediaQuery.of(context).size.height * 0.005;
 
     Widget buildField(
         String label, TextEditingController controller, validator, keyboardType) {

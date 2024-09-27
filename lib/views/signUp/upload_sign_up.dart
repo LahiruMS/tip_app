@@ -177,12 +177,12 @@ class _SignUpImageState extends State<SignUpImagePage> {
                     const Center(
                       child: LogoWithText(),
                     ),
-                    SizedBox(height: screenHeight * 0.06),
+                    SizedBox(height: screenHeight * 0.04),
                     const Text(
                       'Registration',
                       style: TextStyle(
                         fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Expanded(
@@ -437,6 +437,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                       _buildInputDecoration('Bio', FontAwesomeIcons.user),
                                   textCapitalization:
                                       TextCapitalization.sentences,
+                                      maxLength: 200,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Center(

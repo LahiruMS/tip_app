@@ -38,7 +38,7 @@ class WelcomeBeginPage extends StatelessWidget {
                         const Center(child: LogoWithText()),
                         SizedBox(height: screenHeight * 0.08),
                         _buildWelcomeText(screenHeight),
-                        SizedBox(height: screenHeight * 0.1),
+                        SizedBox(height: screenHeight * 0.08),
                         _buildRoleSelectionButtons(
                             context, loginBoth, buttonWidth, screenHeight),
                       ],
@@ -87,7 +87,7 @@ class WelcomeBeginPage extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: screenHeight * 0.1),
+          SizedBox(height: screenHeight * 0.08),
           const Text(
             'I am the',
             style: TextStyle(
@@ -115,21 +115,21 @@ class WelcomeBeginPage extends StatelessWidget {
               ),
           ),
         ),
-        SizedBox(height: screenHeight * 0.01),
+        SizedBox(height: screenHeight * 0.02),
         _buildElevatedButton(
           context,
           'Service Provider',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'sp'),
         ),
-       SizedBox(height: screenHeight * 0.01),
+       SizedBox(height: screenHeight * 0.02),
         _buildOutlineButton(
           context,
           'Tipper',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'tp'),
         ),
-         SizedBox(height: screenHeight * 0.01),
+         SizedBox(height: screenHeight * 0.02),
       ],
     );
   }

@@ -26,6 +26,7 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _obscureText = true;
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -244,56 +245,73 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {
-                                      if (_formKey.currentState!.validate()) {
-                                        await loginViewModel.login(
-                                            _usernameController.text,
-                                            _passwordController.text);
+                                    onPressed: isLoading
+                                        ? null
+                                        : () async {
+                                            setState(() {
+                                              isLoading = true;
+                                            });
+                                            if (_formKey.currentState!
+                                                .validate()) {
+                                              await loginViewModel.login(
+                                                _usernameController.text,
+                                                _passwordController.text,
+                                              );
 
-                                        // Check if the widget is still mounted before using context
-                                        if (!mounted) return;
+                                              // Check if the widget is still mounted before using context
+                                              if (!mounted) return;
 
-                                        if (loginViewModel.authUser != null) {
-                                          // Navigate to HomePage on successful login
-                                          if (loginViewModel.authUser!.role ==
-                                              "both") {
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const WelcomeBeginPage()),
-                                            );
-                                            // Show success notification
-                                            ToastNotification.showSuccessToast(
-                                                context, "Login Success");
-                                          } else {
-                                            var userType =
-                                                loginViewModel.authUser!.role;
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      HomePage(
-                                                          userType:
-                                                              loginViewModel
-                                                                  .authUser!
-                                                                  .role,
-                                                          loginBoth: userType)),
-                                            );
-                                            ToastNotification.showSuccessToast(
-                                                context, "Login Success");
-                                          }
-                                        } else {
-                                          if (loginViewModel.errorMessage !=
-                                              null) {
-                                            final e =
-                                                loginViewModel.errorMessage;
-                                            ToastNotification.showErrorToast(
-                                                context, e!);
-                                          }
-                                        }
-                                      }
-                                    },
+                                              if (loginViewModel.authUser !=
+                                                  null) {
+                                                // Navigate to HomePage on successful login
+                                                if (loginViewModel
+                                                        .authUser!.role ==
+                                                    "both") {
+                                                  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          const WelcomeBeginPage(),
+                                                    ),
+                                                  );
+                                                  // Show success notification
+                                                  ToastNotification
+                                                      .showSuccessToast(context,
+                                                          "Login Success");
+                                                } else {
+                                                  var userType = loginViewModel
+                                                      .authUser!.role;
+                                                  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          HomePage(
+                                                        userType: loginViewModel
+                                                            .authUser!.role,
+                                                        loginBoth: userType,
+                                                      ),
+                                                    ),
+                                                  );
+                                                  ToastNotification
+                                                      .showSuccessToast(context,
+                                                          "Login Success");
+                                                }
+                                              } else {
+                                                if (loginViewModel
+                                                        .errorMessage !=
+                                                    null) {
+                                                  final e = loginViewModel
+                                                      .errorMessage;
+                                                  ToastNotification
+                                                      .showErrorToast(
+                                                          context, e!);
+                                                }
+                                              }
+                                            }
+                                            setState(() {
+                                              isLoading = false;
+                                            });
+                                          },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:
                                           const Color.fromARGB(255, 0, 0, 0),
@@ -301,14 +319,24 @@ class _LoginPageState extends State<LoginPage> {
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
-                                    child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
-                                      child: Text(
-                                        'Sign In',
-                                        style: TextStyle(
-                                            fontSize: 16, color: Colors.white),
-                                      ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      child: isLoading
+                                          ? const SizedBox(
+                                              height: 16,
+                                              width: 16,
+                                              child: CircularProgressIndicator(
+                                                color: Colors.white,
+                                                strokeWidth: 2.0,
+                                              ),
+                                            )
+                                          : const Text(
+                                              'Sign In',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Colors.white),
+                                            ),
                                     ),
                                   ),
                                 ),

@@ -26,7 +26,8 @@ class CustomTextField extends StatelessWidget {
               controller.text,
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 16.0, // Adjust font size as needed
+                // fontFamily: 'Poppins',
+                fontSize: 15.0, // Adjust font size as needed
               ),
             ),
           )
