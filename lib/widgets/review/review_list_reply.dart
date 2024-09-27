@@ -136,15 +136,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                         ),
                       ),
                     ),
-                    const Spacer(),
-                    if (!_isReplyVisible)
-                      Text(
-                        'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
-                        style: const TextStyle(
-                          fontSize: 12.0,
-                          color: Colors.grey,
-                        ),
-                      ),
+                    // const Spacer(),
+                    // if (!_isReplyVisible)
+                    //   Text(
+                    //     'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
+                    //     style: const TextStyle(
+                    //       fontSize: 12.0,
+                    //       color: Colors.grey,
+                    //     ),
+                    //   ),
                   ],
                 ),
                 // Show input field if reply is not sent and comment is not available
