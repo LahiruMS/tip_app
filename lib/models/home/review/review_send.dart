@@ -40,9 +40,7 @@ class Tip {
       tipDate: json['TipDate'],
       review: json['Review'],
       rating: json['Rating'],
-      comment: json['Comment'] != null
-          ? json['Comment']
-          : '', // Ternary check for null
+      comment: json['Comment'] ?? '', // Ternary check for null
       isHidden: json['IsHidden'],
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
@@ -112,7 +110,7 @@ class Tipper {
       country: json['Country'],
       city: json['City'],
       bio: json['Bio'],
-      paypal: json['Paypal'] != null ? json['Paypal'] : '',
+      paypal: json['Paypal'] ?? '',
     );
   }
 
@@ -176,7 +174,7 @@ class ServiceProvider {
       country: json['Country'],
       city: json['City'],
       bio: json['Bio'],
-      paypal: json['Paypal'] != null ? json['Paypal'] : '',
+      paypal: json['Paypal'] ?? '',
     );
   }
 
