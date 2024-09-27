@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:tipapp/endpoints.dart';
+import 'package:tipapp/models/home/tipBalance/error.dart';
 import 'package:tipapp/models/home/tipBalance/tip_balance_model.dart';
 import 'package:tipapp/models/home/tipHistory/tip_history_tp_model.dart';
 import 'package:tipapp/models/home/tipHistory/tip_history_sp_model.dart';
 import 'package:tipapp/models/home/tipHistory/view_balance_model.dart';
+import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
 
 class TipService {
@@ -100,7 +102,7 @@ class TipService {
     }
   }
 
-  Future<InvoiceResponse?> createInvoice({
+  Future<dynamic> createInvoice({
     required String userId,
     required String paymentMethod,
     required int totalAmount,
@@ -119,17 +121,17 @@ class TipService {
         'UserID': userId,
         'PaymentMethod': "paymentMethod456",
         'TotalAmount': totalAmount,
-        'Status': true
+        'Status': true,
+        "Currency": "AED"
       }),
     );
     if (response.statusCode == 201) {
       final responseData = json.decode(response.body);
       return InvoiceResponse.fromJson(responseData);
     } else {
-      if (kDebugMode) {
-        print('Error: ${response.reasonPhrase}');
-      }
-      return null;
+      var errorData = response;
+      final Map<String, dynamic> jsonError = jsonDecode(errorData.body);
+      return ErrorBalanceResponse.fromJson(jsonError);
     }
   }
 

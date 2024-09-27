@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:tipapp/models/home/tipBalance/error.dart';
 import 'package:tipapp/models/home/tipBalance/tip_balance_model.dart';
 import 'package:tipapp/models/home/tipHistory/tip_history_tp_model.dart';
 import 'package:tipapp/models/home/tipHistory/tip_history_sp_model.dart';
 import 'package:tipapp/models/home/tipHistory/view_balance_model.dart';
+import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/services/home/tipHistory/auth_service.dart';
 
@@ -29,6 +31,9 @@ class TipViewModel extends ChangeNotifier {
   String? get userRoleTagBoth => _userRoleTagBoth;
   BalanceResponse? get balanceResponse => _balanceResponse;
   InvoiceResponse? get invoiceResponse => _invoiceResponse;
+
+  ErrorBalanceResponse? _withdrawBalance;
+  ErrorBalanceResponse? get withdrawBalance => _withdrawBalance;
 
   /// Loads tips based on the user role. Fetches data from the API
   /// according to the user's role and updates the state.
@@ -149,10 +154,11 @@ class TipViewModel extends ChangeNotifier {
           status: true,
         );
 
-        if (response != null) {
+        if (response is InvoiceResponse) {
           _invoiceResponse = response;
-        } else {
-          _setError('Failed to create invoice');
+        } else if (response is ErrorBalanceResponse) {
+          _withdrawBalance = response;
+          // _setError('Failed to create invoice');
         }
       } else {
         _setError('User ID not found');
