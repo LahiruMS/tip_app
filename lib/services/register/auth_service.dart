@@ -1,7 +1,12 @@
 import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:tipapp/endpoints.dart';
+import 'package:tipapp/models/login/firebase_user.dart';
+import 'package:tipapp/models/login/social_user.dart';
 import 'package:tipapp/models/register/register.dart';
 import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
@@ -9,6 +14,101 @@ import 'package:tipapp/services/access_token/access_token.dart';
 class AuthService {
   final String _baseUrl = EndPoints.baseUrl;
   final TokenStorage _tokenStorage = TokenStorage();
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final FacebookAuth _facebookAuth = FacebookAuth.instance;
+
+  // Centralized error logging
+  void _logError(String message) {
+    if (kDebugMode) {
+      print(message);
+    }
+  }
+
+// Google Sign-In
+  Future<FirebaseUserModel?> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      if (googleUser == null) {
+        _logError('Google sign-in was canceled by the user.');
+        return null;
+      }
+
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+      final AuthCredential credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      final UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
+      final User? firebaseUser = userCredential.user;
+
+      if (firebaseUser != null) {
+        return FirebaseUserModel.fromFirebaseUser(firebaseUser);
+      }
+    } catch (e) {
+      _logError('An error occurred during Google Sign-In: $e');
+    }
+    return null;
+  }
+
+  // Facebook Sign-In
+  Future<FirebaseUserModel?> signInWithFacebook() async {
+    try {
+      final LoginResult loginResult = await _facebookAuth.login();
+      if (loginResult.status == LoginStatus.success) {
+        final OAuthCredential credential = FacebookAuthProvider.credential(
+          loginResult.accessToken!.tokenString,
+        );
+
+        final UserCredential userCredential =
+            await _auth.signInWithCredential(credential);
+        final User? firebaseUser = userCredential.user;
+
+        if (firebaseUser != null) {
+          return FirebaseUserModel.fromFirebaseUser(firebaseUser);
+        }
+      } else {
+        _logError("Facebook login failed: ${loginResult.message}");
+      }
+    } catch (e) {
+      _logError('Error signing in with Facebook: $e');
+    }
+    return null;
+  }
+
+  Future<LoginResponse?> signUpMobile(String email) async {
+    final String url = '$_baseUrl/api/auth/sign-up-mobile';
+    var headers = {
+      'Content-Type': 'application/json',
+    };
+
+    try {
+      var request = http.Request('POST', Uri.parse(url));
+      request.body = json.encode({"email": email});
+      request.headers.addAll(headers);
+
+      http.StreamedResponse response = await request.send();
+
+      if (response.statusCode == 200) {
+        final responseData = await response.stream.bytesToString();
+        final decodedData = jsonDecode(responseData);
+        return LoginResponse.fromJson(decodedData);
+      } else {
+        if (kDebugMode) {
+          print('Failed with status code: ${response.statusCode}');
+        }
+        return null;
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error occurred: $e');
+      }
+      return null;
+    }
+  }
 
   Future<dynamic> signUp(String email, String password) async {
     var headers = {

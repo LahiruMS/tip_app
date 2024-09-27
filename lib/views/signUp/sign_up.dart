@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/login/login.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -353,7 +354,56 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      try {
+                                        await registerViewModel
+                                            .signInWithFacebook();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context,
+                                              "Facebook sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Facebook sign-in failed");
+                                      }
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 229, 237, 255),
@@ -441,7 +491,55 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      try {
+                                        await registerViewModel
+                                            .signInWithGoogle();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Google sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Google sign-in failed");
+                                      }
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 237, 240),
