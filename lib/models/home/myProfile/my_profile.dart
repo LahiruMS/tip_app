@@ -13,7 +13,7 @@ class BankDetails {
     return BankDetails(
       accountNumber: json['accountNumber'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
-      routingNumber: json['routingNumber'] as String? ?? '',
+      routingNumber: json['ibanNumber'] as String? ?? '',
     );
   }
 
@@ -21,7 +21,7 @@ class BankDetails {
     return {
       'accountNumber': accountNumber,
       'bankName': bankName,
-      'routingNumber': routingNumber,
+      'ibanNumber': routingNumber,
     };
   }
 }
@@ -97,9 +97,9 @@ class User {
       dateOfBirth: json['DateOfBirth'] as String? ?? '',
       role: json['Role'] as String? ?? '',
       notificationSettings: json['NotificationSettings'] as String?,
-      bankDetails: json['BankDetails'] != null &&
-              json['BankDetails'] is Map<String, dynamic>
-          ? BankDetails.fromJson(json['BankDetails'] as Map<String, dynamic>)
+      bankDetails: json['bankDetails'][0] != null &&
+              json['bankDetails'][0] is Map<String, dynamic>
+          ? BankDetails.fromJson(json['bankDetails'][0] as Map<String, dynamic>)
           : null,
       provider: json['Provider'] as String? ?? '',
       createdAt: DateTime.tryParse(json['CreatedAt'] as String? ?? '') ??
@@ -130,11 +130,14 @@ class User {
       'DateOfBirth': dateOfBirth,
       'Role': role,
       'NotificationSettings': notificationSettings,
-      'BankDetails': bankDetails?.toJson(),
+      // 'BankDetails': bankDetails?.toJson(),
       'Provider': provider,
       'CreatedAt': createdAt.toIso8601String(),
       'UpdatedAt': updatedAt.toIso8601String(),
       'TotalTipsGiven': totalTipsGiven,
+        'accountNumber': bankDetails!.accountNumber,
+      'bankName': bankDetails!.bankName,
+      'ibanNumber': bankDetails!.routingNumber,
     };
   }
 }
