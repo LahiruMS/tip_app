@@ -74,9 +74,15 @@ class _AboutUsPageState extends State<AboutUsPage> {
                               'A British project, TIP TAP THE TIPPING APP has been developed for the service providers. We have faced many challenges during COVID-19, with the world moving towards a cashless society. Therefore, we have developed this website and Applications [App] for you to be digitally [Tipped] and rewarded.\n\n'
                               'TIP TAP THE TIPPING APP\'s technical team includes highly qualified customer service executives, engineers, and developers who have wide expertise in finance, customer services, computer science, programming, and diagnostics.',
                               style: TextStyle(
-                                  fontSize: 16,
-                                  height:
-                                      1.8), // Added line height for better spacing
+                                fontSize: 14,
+                                fontStyle: FontStyle.normal,
+                                fontWeight: FontWeight.w500,
+                                color: Color(
+                                    0x80000000), // #000 with 50% opacity (0.5)
+                                height:
+                                    1.71, // 24px line-height equivalent to 171.429%
+                              ),
+                              // Added line height for better spacing
                             ),
                             SizedBox(height: screenHeight * 0.02),
                             const Text(
@@ -90,9 +96,14 @@ class _AboutUsPageState extends State<AboutUsPage> {
                             const Text(
                               'Our mission and vision are to move with the times and increase the efficiency of the way you are rewarded [Tipped] for your hard work and look towards the future. To accomplish your requirements, we have developed this Website and App.\n\n',
                               style: TextStyle(
-                                  fontSize: 16,
-                                  height:
-                                      1.8), // Added line height for better spacing
+                                fontSize: 14,
+                                fontStyle: FontStyle.normal,
+                                fontWeight: FontWeight.w500,
+                                color: Color(
+                                    0x80000000), // #000 with 50% opacity (0.5)
+                                height:
+                                    1.71, // 24px line-height equivalent to 171.429%
+                              ), // Added line height for better spacing
                             ),
                           ],
                         ),
