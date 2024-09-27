@@ -152,7 +152,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                           height: 40,
                           child: TextField(
                             decoration: InputDecoration(
-                              hintText: 'Enter your reply here',
+                              hintText: 'Type your reply here',
                               filled: true,
                               fillColor: Colors.transparent,
                               contentPadding: const EdgeInsets.symmetric(
