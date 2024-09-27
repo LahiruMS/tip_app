@@ -424,7 +424,9 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           height: 80,
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: NetworkImage(widget.profileUrl),
+              image: widget.profileUrl.isEmpty
+                  ? Image.asset('lib/utils/home/myprofile.png').image
+                  : NetworkImage(widget.profileUrl),
               fit: BoxFit.cover,
             ),
             borderRadius: BorderRadius.circular(40),
@@ -458,7 +460,13 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
       children: [
         const Text(
           "What else can I do to improve my service?",
-          style: TextStyle(fontSize: 14),
+          style: TextStyle(
+            fontSize: 15.0, // Set font size
+            fontStyle: FontStyle.normal, // Set font style to normal
+            fontWeight: FontWeight.w800, // Set font weight to 400 (normal)
+            color: Color(0xFF414141), // Set color to #414141
+          ),
+          textAlign: TextAlign.center, // Center text alignment
         ),
         const SizedBox(height: 5.0),
         Padding(
