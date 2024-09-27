@@ -36,7 +36,7 @@ class CustomTextField extends StatelessWidget {
             validator: validator,
             cursorColor: Colors.black,
             controller: controller,
-            readOnly: readOnly,
+            readOnly: labelText == 'Email' ? true : readOnly,
             maxLength: maxLength,
             textCapitalization: TextCapitalization.sentences,
             style: const TextStyle(
