@@ -213,7 +213,7 @@ class _BankInformationState extends State<BankInformationPage> {
                                         padding:
                                             EdgeInsets.symmetric(vertical: 16),
                                         child: Text(
-                                          'Save',
+                                          'Next',
                                           style: TextStyle(
                                               fontSize: 16,
                                               color: Colors.white),
