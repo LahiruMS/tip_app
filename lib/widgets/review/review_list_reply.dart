@@ -105,39 +105,37 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    if (widget.review != null && widget.review.isNotEmpty)
-                      Baseline(
-                        baseline: 8.0, // Adjust this to position the icon
-                        baselineType: TextBaseline.alphabetic,
-                        child: SvgPicture.asset(
-                          'lib/utils/svg/add-reply-vector.svg',
-                          color: Colors.grey,
-                          fit: BoxFit.contain,
-                          width: 8.0, // Adjust size as needed
-                          height: 14.0, // Adjust size as needed
-                        ),
+                    Baseline(
+                      baseline: 8.0, // Adjust this to position the icon
+                      baselineType: TextBaseline.alphabetic,
+                      child: SvgPicture.asset(
+                        'lib/utils/svg/add-reply-vector.svg',
+                        color: Colors.grey,
+                        fit: BoxFit.contain,
+                        width: 8.0, // Adjust size as needed
+                        height: 14.0, // Adjust size as needed
                       ),
+                    ),
                     const SizedBox(width: 4.0),
-                    if (widget.review != null && widget.review.isNotEmpty)
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _isReplyVisible = !_isReplyVisible;
-                          });
-                        },
-                        child: Text(
-                          // Show "View Reply" if reply is sent or a comment exists
-                          _isReplyVisible
-                              ? 'Hide'
-                              : (_isReplySent || widget.comment != null)
-                                  ? 'View Reply'
-                                  : 'Reply',
-                          style: const TextStyle(
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.bold,
-                          ),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _isReplyVisible = !_isReplyVisible;
+                        });
+                      },
+                      child: Text(
+                        // Show "View Reply" if reply is sent or a comment exists
+                        _isReplyVisible
+                            ? 'Hide'
+                            : (_isReplySent || widget.comment != null)
+                                ? 'View Reply'
+                                : 'Reply',
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
+                    ),
                     const Spacer(),
                     if (!_isReplyVisible)
                       Text(
