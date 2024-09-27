@@ -90,45 +90,54 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                   ],
                 ),
                 const SizedBox(height: 5.0),
-                Text(
-                  widget.review,
-                  style: const TextStyle(fontWeight: FontWeight.w400),
-                ),
+                if (widget.review != null && widget.review.isNotEmpty)
+                  Column(
+                    children: [
+                      const SizedBox(height: 5.0),
+                      Text(
+                        widget.review,
+                        style: const TextStyle(fontWeight: FontWeight.w400),
+                      ),
+                      const SizedBox(height: 5.0),
+                    ],
+                  ),
                 const SizedBox(height: 5.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Baseline(
-                      baseline: 8.0, // Adjust this to position the icon
-                      baselineType: TextBaseline.alphabetic,
-                      child: SvgPicture.asset(
-                        'lib/utils/svg/add-reply-vector.svg',
-                        color: Colors.grey,
-                        fit: BoxFit.contain,
-                        width: 8.0, // Adjust size as needed
-                        height: 14.0, // Adjust size as needed
-                      ),
-                    ),
-                    const SizedBox(width: 4.0),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _isReplyVisible = !_isReplyVisible;
-                        });
-                      },
-                      child: Text(
-                        // Show "View Reply" if reply is sent or a comment exists
-                        _isReplyVisible
-                            ? 'Hide'
-                            : (_isReplySent || widget.comment != null)
-                                ? 'View Reply'
-                                : 'Reply',
-                        style: const TextStyle(
-                          fontSize: 12.0,
-                          fontWeight: FontWeight.bold,
+                    if (widget.review != null && widget.review.isNotEmpty)
+                      Baseline(
+                        baseline: 8.0, // Adjust this to position the icon
+                        baselineType: TextBaseline.alphabetic,
+                        child: SvgPicture.asset(
+                          'lib/utils/svg/add-reply-vector.svg',
+                          color: Colors.grey,
+                          fit: BoxFit.contain,
+                          width: 8.0, // Adjust size as needed
+                          height: 14.0, // Adjust size as needed
                         ),
                       ),
-                    ),
+                    const SizedBox(width: 4.0),
+                    if (widget.review != null && widget.review.isNotEmpty)
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _isReplyVisible = !_isReplyVisible;
+                          });
+                        },
+                        child: Text(
+                          // Show "View Reply" if reply is sent or a comment exists
+                          _isReplyVisible
+                              ? 'Hide'
+                              : (_isReplySent || widget.comment != null)
+                                  ? 'View Reply'
+                                  : 'Reply',
+                          style: const TextStyle(
+                            fontSize: 12.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                     const Spacer(),
                     if (!_isReplyVisible)
                       Text(
@@ -149,8 +158,8 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                     children: [
                       Expanded(
                         child: Container(
-                          height: 40, 
-                          child:  TextField(
+                          height: 40,
+                          child: TextField(
                             cursorColor: const Color.fromARGB(255, 0, 0, 0),
                             controller: _replyController,
                             decoration: InputDecoration(
@@ -205,7 +214,6 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                           }
                         },
                       ),
-                  
                     ],
                   ),
                 ],
