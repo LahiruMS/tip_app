@@ -22,6 +22,7 @@ class DialogButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
+        maximumSize: Size(double.infinity, 38),
         backgroundColor: backgroundColor,
         foregroundColor: textColor,
         shape: RoundedRectangleBorder(
@@ -30,11 +31,11 @@ class DialogButton extends StatelessWidget {
         side: isOutline
             ? const BorderSide(color: Colors.black, width: 1)
             : BorderSide.none,
-        minimumSize: const Size(double.infinity, 48),
+        minimumSize: const Size(double.infinity, 38),
       ),
       onPressed: onPressed,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.all(0),
         child: Text(
           label,
           style: TextStyle(fontSize: 16, color: textColor),
