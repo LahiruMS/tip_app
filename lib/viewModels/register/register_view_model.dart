@@ -157,9 +157,29 @@ String? validatedUsername(String? value) {
   return null;
 }
 
+String? validatedFirstName(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'First Name is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+
 String? validatedName(String? value) {
   if (value == null || value.isEmpty) {
     return 'Name is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+
+String? validatedLastName(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Last Name is required';
   }
   if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
     return 'Only Alphabets';
@@ -198,12 +218,23 @@ String? validatedAddress(String? value) {
   return null;
 }
 
-String? validatedCountryCity(String? value) {
+String? validatedCountry(String? value) {
   if (value == null || value.isEmpty) {
-    return 'This field is required';
+    return 'Country is required';
   }
   if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
     return 'Only Alphabets';
   }
   return null;
 }
+
+String? validatedCity(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'City is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+

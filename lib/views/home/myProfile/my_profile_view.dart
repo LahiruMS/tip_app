@@ -425,8 +425,8 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         label2: 'City',
                                         controller2: _controllers['city']!,
                                         readOnly: !_isEditMode,
-                                        validator1: validatedCountryCity,
-                                        validator2: validatedCountryCity,
+                                        validator1: validatedCountry,
+                                        validator2: validatedCity,
                                       ),
                                 
                                       // Row(
