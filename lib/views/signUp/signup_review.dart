@@ -186,7 +186,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                 const Center(
                   child: LogoWithText(),
                 ),
-                SizedBox(height: screenHeight * 0.02),
+                // SizedBox(height: screenHeight * 0.02),
                 if (_isEditMode)
                   const Center(
                     child: Padding(
