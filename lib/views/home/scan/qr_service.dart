@@ -80,7 +80,7 @@ class _QRServicePageState extends State<QRServicePage> {
                 child: Text(
                   'QR Code',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 18,
                     color: Color.fromARGB(255, 0, 0, 0),
                     fontWeight: FontWeight.bold,
                   ),
