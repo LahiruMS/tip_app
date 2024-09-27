@@ -496,6 +496,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                         _bioController,
                                         readOnly: !_isEditMode,
                                         validator: null,
+                                        keyboardType: TextInputType.text,
+                                        maxLength: 200,
                                       ),
                                     // : Container(
                                     //     width: double.infinity,
