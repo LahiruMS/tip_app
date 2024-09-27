@@ -313,7 +313,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _firstNameController,
                                         decoration: _buildInputDecoration(
                                             'First Name', null),
-                                        validator: validatedName,
+                                        validator: validatedFirstName,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -324,7 +324,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _lastNameController,
                                         decoration: _buildInputDecoration(
                                             'Last Name', null),
-                                        validator: validatedName,
+                                        validator: validatedLastName,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -412,7 +412,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _countryController,
                                         decoration: _buildInputDecoration(
                                             'Country', FontAwesomeIcons.globeAmericas),
-                                        validator: validatedCountryCity,
+                                        validator: validatedCountry,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -423,7 +423,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _cityController,
                                         decoration: _buildInputDecoration(
                                             'City', FontAwesomeIcons.city),
-                                        validator: validatedCountryCity,
+                                        validator: validatedCity,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),

@@ -15,6 +15,8 @@ class DatePickerField extends StatelessWidget {
 
   InputDecoration _buildInputDecoration(String labelText) {
     return InputDecoration(
+      filled: true,
+      fillColor: const Color(0xFFFBFCFF),
       floatingLabelBehavior: FloatingLabelBehavior.never,
       labelText: labelText,
       border: OutlineInputBorder(
@@ -37,6 +39,10 @@ class DatePickerField extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 16.0,
         vertical: 16.0, // Adjust this to control height
+      ),
+      suffixIcon: const Icon(
+        Icons.calendar_month_outlined, // Calendar icon
+        color: Colors.black,
       ),
     );
   }

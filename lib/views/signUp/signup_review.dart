@@ -77,6 +77,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
   bool _isEditMode = false;
   File? _image;
   String? _uploadedProfilePictureUrl;
+  bool isLoading = false;
 
   // Function to pick and upload image
   Future<void> _pickImage() async {
@@ -185,13 +186,11 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                 const Center(
                   child: LogoWithText(),
                 ),
-                SizedBox(height: screenHeight * 0.02),
+                // SizedBox(height: screenHeight * 0.02),
                 if (_isEditMode)
                   const Center(
                     child: Padding(
                       padding: EdgeInsets.only(
-                        left:
-                            16.0, // Use a constant value or based on your design
                         bottom:
                             12.0, // You can adjust these based on your requirement
                       ),
@@ -283,30 +282,29 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                           MainAxisAlignment.center,
                                       children: [
                                         if (_isEditMode)
-
-                                        IconButton(
-                                          icon: const Icon(
-                                            Icons.change_circle,
-                                            color: Colors.black,
-                                            size: 30,
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.change_circle,
+                                              color: Colors.black,
+                                              size: 30,
+                                            ),
+                                            onPressed: () {
+                                              // Perform your action here
+                                              _pickImage();
+                                            },
                                           ),
-                                          onPressed: () {
-                                            // Perform your action here
-                                            _pickImage();
-                                          },
-                                        ),
                                         if (_isEditMode)
-                                        IconButton(
-                                          icon: const Icon(
-                                            Icons.delete,
-                                            color: Colors.black,
-                                            size: 30,
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.delete,
+                                              color: Colors.black,
+                                              size: 30,
+                                            ),
+                                            onPressed: () {
+                                              // Perform your action here
+                                              _clearImage();
+                                            },
                                           ),
-                                          onPressed: () {
-                                            // Perform your action here
-                                            _clearImage();
-                                          },
-                                        ),
                                       ],
                                     ),
                                     // SizedBox(height: screenHeight * 0.04),
@@ -332,8 +330,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       label2: 'Last Name',
                                       controller2: _lastNameController,
                                       readOnly: !_isEditMode,
-                                      validator1: validatedName,
-                                      validator2: validatedName,
+                                      validator1: validatedFirstName,
+                                      validator2: validatedLastName,
                                     ),
                                     SizedBox(height: verticalSpacing),
                                     const Text(
@@ -424,13 +422,29 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                               }
                                             }
                                           : null,
-                                      child: AbsorbPointer(
-                                        child: CustomTextField(
-                                          'Date of Birth',
-                                          _dobController,
-                                          readOnly:
-                                              !_isEditMode, // This will prevent manual editing
-                                        ),
+                                      child: Stack(
+                                        alignment: Alignment
+                                            .centerRight, // Align the icon to the right
+                                        children: [
+                                          AbsorbPointer(
+                                            child: CustomTextField(
+                                              'Date of Birth',
+                                              _dobController,
+                                              readOnly:
+                                                  !_isEditMode, // This will prevent manual editing
+                                            ),
+                                          ),
+                                          if (_isEditMode)
+                                          const Positioned(
+                                            right:
+                                                16.0, // Adjust the position of the icon if necessary
+                                            child: Icon(
+                                              Icons
+                                                  .calendar_month_outlined, // Calendar icon
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacing),
@@ -451,8 +465,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       label2: 'City',
                                       controller2: _cityController,
                                       readOnly: !_isEditMode,
-                                      validator1: validatedCountryCity,
-                                      validator2: validatedCountryCity,
+                                      validator1: validatedCountry,
+                                      validator2: validatedCity,
                                     ),
                                     SizedBox(height: verticalSpacing),
                                     const Text(
@@ -463,30 +477,43 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacingEdit),
-                                    // _isEditMode
-                                    //     ? 
-                                        CustomTextField(
-                                            'Bio',
-                                            _bioController,
-                                            readOnly: !_isEditMode,
-                                            validator: null,
-                                            maxLength: 200,
-                                          ),
-                                        // : Container(
-                                        //     width: double.infinity,
-                                        //     child: Text(
-                                        //       _bioController.text.isNotEmpty
-                                        //           ? _bioController.text
-                                        //           : "Not provided yet",
-                                        //       style: TextStyle(
-                                        //         color: _bioController
-                                        //                 .text.isNotEmpty
-                                        //             ? Colors.black
-                                        //             : const Color.fromARGB(
-                                        //                 255, 111, 110, 110),
-                                        //       ),
-                                        //     ),
-                                        //   ),
+                                    if (!_isEditMode)
+                                      Text(
+                                        _bioController.text.isNotEmpty
+                                            ? _bioController.text
+                                            : "Not provided yet",
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.bold,
+                                          color: _bioController.text.isNotEmpty
+                                              ? Colors.black
+                                              : Colors.grey,
+                                        ),
+                                      )
+                                    else
+                                      CustomTextField(
+                                        "Bio",
+                                        _bioController,
+                                        readOnly: !_isEditMode,
+                                        validator: null,
+                                        keyboardType: TextInputType.text,
+                                        maxLength: 200,
+                                      ),
+                                    // : Container(
+                                    //     width: double.infinity,
+                                    //     child: Text(
+                                    //       _bioController.text.isNotEmpty
+                                    //           ? _bioController.text
+                                    //           : "Not provided yet",
+                                    //       style: TextStyle(
+                                    //         color: _bioController
+                                    //                 .text.isNotEmpty
+                                    //             ? Colors.black
+                                    //             : const Color.fromARGB(
+                                    //                 255, 111, 110, 110),
+                                    //       ),
+                                    //     ),
+                                    //   ),
                                     SizedBox(height: verticalSpacingEdit),
                                     if (widget.userType == 'sp') ...[
                                       if (_isEditMode)
@@ -498,8 +525,10 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                         label2: 'Account Number',
                                         controller2: _accountNumber,
                                         readOnly: !_isEditMode,
-                                        validator1: FormValidators.validateBankName,
-                                        validator2: FormValidators.validateAccountNumber,
+                                        validator1:
+                                            FormValidators.validateBankName,
+                                        validator2: FormValidators
+                                            .validateAccountNumber,
                                       ),
                                       SizedBox(height: verticalSpacing),
                                       RowOfFields(
@@ -541,7 +570,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                             padding: EdgeInsets.symmetric(
                                                 vertical: 16),
                                             child: Text(
-                                              'Save',
+                                              'Confirm',
                                               style: TextStyle(
                                                   fontSize: 16,
                                                   color: Colors.white),
@@ -553,37 +582,51 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       SizedBox(
                                         width: screenWidth * 0.96,
                                         child: ElevatedButton(
-                                          onPressed: () async {
-                                            final username =
-                                                _usernameController.text;
-                                            final firstName =
-                                                _firstNameController.text;
-                                            final lastName =
-                                                _lastNameController.text;
-                                            final address =
-                                                _addressController.text;
-                                            final dob = _dobController.text;
-                                            final phone = _phoneController.text;
-                                            final whatsapp =
-                                                _whatsappController.text;
-                                            final country =
-                                                _countryController.text;
-                                            final city = _cityController.text;
-                                            final bio = _bioController.text;
-                                            final userType = widget.userType;
-                                            final profilePictureURL =
-                                                widget.profilePictureURL;
-                                            final accountNumber =
-                                                _accountNumber.text;
-                                            final ibanNumber = _ibanNumber.text;
-                                            final paypalEmail =
-                                                _paypalEmail.text;
-                                            final bankName = _bankName.text;
+                                          onPressed: isLoading
+                                              ? null
+                                              : () async {
+                                                  setState(() {
+                                                    isLoading =
+                                                        true; // Start loading
+                                                  });
 
-                                            try {
-                                              await registerViewModel
-                                                  .detailSignUp(
-                                                      username,
+                                                  final username =
+                                                      _usernameController.text;
+                                                  final firstName =
+                                                      _firstNameController.text;
+                                                  final lastName =
+                                                      _lastNameController.text;
+                                                  final address =
+                                                      _addressController.text;
+                                                  final dob =
+                                                      _dobController.text;
+                                                  final phone =
+                                                      _phoneController.text;
+                                                  final whatsapp =
+                                                      _whatsappController.text;
+                                                  final country =
+                                                      _countryController.text;
+                                                  final city =
+                                                      _cityController.text;
+                                                  final bio =
+                                                      _bioController.text;
+                                                  final userType =
+                                                      widget.userType;
+                                                  final profilePictureURL =
+                                                      widget.profilePictureURL;
+                                                  final accountNumber =
+                                                      _accountNumber.text;
+                                                  final ibanNumber =
+                                                      _ibanNumber.text;
+                                                  final paypalEmail =
+                                                      _paypalEmail.text;
+                                                  final bankName =
+                                                      _bankName.text;
+
+                                                  try {
+                                                    await registerViewModel
+                                                        .detailSignUp(
+                                                      // username,
                                                       firstName,
                                                       lastName,
                                                       address,
@@ -598,42 +641,55 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                       accountNumber,
                                                       ibanNumber,
                                                       paypalEmail,
-                                                      bankName);
+                                                      bankName,
+                                                    );
 
-                                              if (!mounted) return;
-                                              print(registerViewModel
-                                                  .authDetailResponse);
-                                              if (registerViewModel
-                                                      .authDetailResponse !=
-                                                  null) {
-                                                Navigator.pushReplacement(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        HomePage(
-                                                      userType: registerViewModel
-                                                          .authDetailResponse!
-                                                          .role,
-                                                      loginBoth: registerViewModel
-                                                          .authDetailResponse!
-                                                          .role,
-                                                    ),
-                                                  ),
-                                                );
-                                                ToastNotification.showSuccessToast(
-                                                    context,
-                                                    "Registered Successfully");
-                                              } else {
-                                                ToastNotification
-                                                    .showErrorToast(context,
-                                                        "Register user failed");
-                                              }
-                                            } catch (e) {
-                                              ToastNotification.showErrorToast(
-                                                  context,
-                                                  "An error occurred during registration.");
-                                            }
-                                          },
+                                                    if (!mounted) return;
+
+                                                    if (registerViewModel
+                                                            .authDetailResponse !=
+                                                        null) {
+                                                      Navigator.pushReplacement(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              HomePage(
+                                                            userType:
+                                                                registerViewModel
+                                                                    .authDetailResponse!
+                                                                    .role,
+                                                            loginBoth:
+                                                                registerViewModel
+                                                                    .authDetailResponse!
+                                                                    .role,
+                                                          ),
+                                                        ),
+                                                      );
+                                                      ToastNotification
+                                                          .showSuccessToast(
+                                                        context,
+                                                        "Registered Successfully",
+                                                      );
+                                                    } else {
+                                                      ToastNotification
+                                                          .showErrorToast(
+                                                        context,
+                                                        "Register user failed",
+                                                      );
+                                                    }
+                                                  } catch (e) {
+                                                    ToastNotification
+                                                        .showErrorToast(
+                                                      context,
+                                                      "An error occurred during registration.",
+                                                    );
+                                                  } finally {
+                                                    setState(() {
+                                                      isLoading =
+                                                          false; // Stop loading
+                                                    });
+                                                  }
+                                                },
                                           style: ElevatedButton.styleFrom(
                                             backgroundColor: Colors.black,
                                             shape: RoundedRectangleBorder(
@@ -641,18 +697,30 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                   BorderRadius.circular(12),
                                             ),
                                           ),
-                                          child: const Padding(
-                                            padding: EdgeInsets.symmetric(
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
                                                 vertical: 16),
-                                            child: Text(
-                                              'Done',
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.white),
-                                            ),
+                                            child: isLoading
+                                                ? const SizedBox(
+                                                    height: 16,
+                                                    width: 16,
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                      color: Colors.white,
+                                                      strokeWidth: 2.0,
+                                                    ),
+                                                  )
+                                                : const Text(
+                                                    'Save',
+                                                    style: TextStyle(
+                                                        fontSize: 16,
+                                                        color: Colors.white),
+                                                  ),
                                           ),
                                         ),
                                       ),
+                                    if (!_isEditMode)
+                                      SizedBox(height: (verticalSpacing / 2)),
                                   ],
                                 ),
                               ),

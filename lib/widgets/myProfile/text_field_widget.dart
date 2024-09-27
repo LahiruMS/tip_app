@@ -36,19 +36,21 @@ class CustomTextField extends StatelessWidget {
             validator: validator,
             cursorColor: Colors.black,
             controller: controller,
-            readOnly: readOnly,
+            readOnly: labelText == 'Email' ? true : readOnly,
             maxLength: maxLength,
             textCapitalization: TextCapitalization.sentences,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
             ),
             decoration: InputDecoration(
+              filled: true,
+              fillColor: const Color(0xFFFBFCFF),
               floatingLabelBehavior: FloatingLabelBehavior.never,
               labelText: labelText,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10.0),
               ),
-              counterText: '', // Remove default counter text
+              counterText: labelText == 'Bio' ? null : '',  // Remove default counter text
               focusedBorder: OutlineInputBorder(
                 borderSide: const BorderSide(
                   color: Color.fromARGB(

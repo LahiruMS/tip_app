@@ -113,13 +113,13 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
       "Whatsapp": _controllers['whatsApp']!.text,
       "ProfilePictureURL": _uploadedProfilePictureUrl ??
           profileViewModel.user?.profilePictureURL,
-      "BankDetails": {
-        "accountNumber": _controllers['accountNumber']!.text,
-        "bankName": _controllers['bankName']!.text, // Example value
-        "routingNumber": _controllers['ibanNumber']!.text, // Example value
-      },
+      // "BankDetails": {
+      "accountNumber": _controllers['accountNumber']!.text,
+      "bankName": _controllers['bankName']!.text, // Example value
+      "ibanNumber": _controllers['ibanNumber']!.text, // Example value
+      // },
       "Paypal": _controllers['paypalEmail']!.text,
-        // "CardDetails": _controllers['paypalEmail']!.text,
+      // "CardDetails": _controllers['paypalEmail']!.text,
     };
 
     profileViewModel.updateUserDetails(updatedDetails).then((_) {
@@ -183,9 +183,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final verticalSpacingMapOne = screenHeight * 0.04;
+    final verticalSpacingMapOne = screenHeight * 0.03;
     final verticalSpacingMapTwo = screenHeight * 0.02;
-    final verticalSpacingEdit = screenHeight * 0.01;
+    final verticalSpacingEdit = screenHeight * 0.005;
     final buttonWidth = screenWidth * 0.96;
     const double imageSize = 0.14; // You can adjust this percentage as needed
     final verticalSpacing =
@@ -237,8 +237,6 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                     const Center(
                       child: Padding(
                         padding: EdgeInsets.only(
-                          left:
-                              16.0, // Use a constant value or based on your design
                           bottom:
                               12.0, // You can adjust these based on your requirement
                         ),
@@ -347,7 +345,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       CustomTextField(
                                         'Email',
                                         _controllers['email']!,
-                                        readOnly: true,
+                                        readOnly: !_isEditMode,
                                       ),
                                       SizedBox(height: verticalSpacing),
                                       const Text(
@@ -400,13 +398,30 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         ),
                                       ),
                                       SizedBox(height: verticalSpacingEdit),
-                                      CustomTextField(
-                                        'Bio',
-                                        _controllers['bio']!,
-                                        readOnly: !_isEditMode,
-                                        validator: null,
-                                        maxLength: 200,
-                                      ),
+                                      if (!_isEditMode)
+                                        Text(
+                                          _controllers['bio']!.text.isNotEmpty
+                                              ? _controllers['bio']!.text
+                                              : "Not provided yet",
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color: _controllers['bio']!
+                                                    .text
+                                                    .isNotEmpty
+                                                ? Colors.black
+                                                : Colors.grey,
+                                          ),
+                                        )
+                                      else
+                                        CustomTextField(
+                                          "Bio",
+                                          _controllers['bio']!,
+                                          readOnly: !_isEditMode,
+                                          validator: null,
+                                          keyboardType: TextInputType.text,
+                                          maxLength: 200,
+                                        ),
                                       SizedBox(height: verticalSpacing),
                                       RowOfFields(
                                         label1: 'Phone',
@@ -425,10 +440,10 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         label2: 'City',
                                         controller2: _controllers['city']!,
                                         readOnly: !_isEditMode,
-                                        validator1: validatedCountryCity,
-                                        validator2: validatedCountryCity,
+                                        validator1: validatedCountry,
+                                        validator2: validatedCity,
                                       ),
-                                
+
                                       // Row(
                                       //   children: [
                                       //     Expanded(
@@ -517,9 +532,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       //   ],
                                       // ),
                                       if (widget.userRole == 'sp') ...[
-                                              SizedBox(height: verticalSpacing),
-                                        if (_isEditMode)
-                                          buildSeparator("Bank Details"),
+                                        SizedBox(height: verticalSpacing),
+                                        // if (_isEditMode)
+                                        buildSeparator("Bank Details"),
                                         SizedBox(height: verticalSpacing),
                                         RowOfFields(
                                           label1: 'Bank Name',
@@ -559,21 +574,21 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         //       _controllers['paypalEmail']!,
                                         //   readOnly: !_isEditMode,
                                         // ),
-                                         const Text(
-                                        'Paypal',
-                                        style: TextStyle(
-                                          fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
-                                          fontWeight: FontWeight.w100,
+                                        const Text(
+                                          'Paypal',
+                                          style: TextStyle(
+                                            fontSize: 15.0,
+                                            color: Color.fromARGB(
+                                                255, 111, 111, 111),
+                                            fontWeight: FontWeight.w100,
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: verticalSpacingEdit),
-                                          CustomTextField(
-                                        'Paypal',
-                                        _controllers['paypalEmail']!,
-                                        readOnly: !_isEditMode,
-                                      ),
+                                        SizedBox(height: verticalSpacingEdit),
+                                        CustomTextField(
+                                          'Paypal',
+                                          _controllers['paypalEmail']!,
+                                          readOnly: !_isEditMode,
+                                        ),
                                       ],
                                       SizedBox(height: verticalSpacing),
                                       SizedBox(

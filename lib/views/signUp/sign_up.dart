@@ -23,6 +23,7 @@ class _LoginPageState extends State<SignUpPage> {
   final TextEditingController _confirmPasswordController =
       TextEditingController();
   bool _obscureText = true;
+  bool _obscureText2 = true;
   String? _passwordError;
   String? _usernameError;
   bool isLoading = false;
@@ -196,7 +197,7 @@ class _LoginPageState extends State<SignUpPage> {
                                   cursorColor:
                                       const Color.fromARGB(255, 0, 0, 0),
                                   controller: _confirmPasswordController,
-                                  obscureText: _obscureText,
+                                  obscureText: _obscureText2,
                                   style: const TextStyle(
                                     color: Color.fromARGB(255, 0, 0,
                                         0), // Set the text color to black
@@ -249,7 +250,7 @@ class _LoginPageState extends State<SignUpPage> {
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
-                                        _obscureText
+                                        _obscureText2
                                             ? Icons.visibility_off
                                             : Icons.visibility,
                                         color:
@@ -257,7 +258,7 @@ class _LoginPageState extends State<SignUpPage> {
                                       ),
                                       onPressed: () {
                                         setState(() {
-                                          _obscureText = !_obscureText;
+                                          _obscureText2 = !_obscureText2;
                                         });
                                       },
                                     ),
