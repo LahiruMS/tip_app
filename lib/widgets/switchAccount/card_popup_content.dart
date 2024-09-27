@@ -71,11 +71,11 @@ class CardPopupContent extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: const BorderSide(
-            color: Colors.transparent,
+            color: Colors.black,
           ),
         ),
         elevation: 0,
-        minimumSize: const Size(double.infinity, 80),
+        minimumSize: const Size(double.infinity, 60),
       ),
       onPressed: onPressed,
       child: Row(
