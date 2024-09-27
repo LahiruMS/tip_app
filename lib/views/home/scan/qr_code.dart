@@ -135,23 +135,44 @@ class _QRPageState extends State<QRPage> {
               SizedBox(height: spacingBetweenWidgets), // Apply spacing
               SizedBox(
                 width: screenWidth * 0.9,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: _toggleScanner,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: spacingBetweenWidgetsMapButton),
-                    child: const Text(
-                      'Scan QR Code',
-                      style: TextStyle(fontSize: 20, color: Colors.white),
-                    ),
-                  ),
-                ),
+                child: showScanner
+                    ? ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () {
+                          // Call to toggle the scanner
+                          Navigator.pop(context);
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: spacingBetweenWidgetsMapButton),
+                          child: const Text(
+                            'Back to Home',
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                      )
+                    : ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: _toggleScanner,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: spacingBetweenWidgetsMapButton),
+                          child: const Text(
+                            'Scan QR Code',
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                      ),
               ),
               const SizedBox(height: 10.0),
               const Text(
