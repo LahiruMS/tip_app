@@ -24,8 +24,10 @@ class ReviewTipListItem extends StatelessWidget {
         children: [
           // CircleAvatar for the profile photo
           CircleAvatar(
-            backgroundImage:
-                NetworkImage(photoUrl), // Use NetworkImage for network URLs
+            backgroundImage: photoUrl.isNotEmpty
+                ? NetworkImage(photoUrl)
+                : Image.asset('lib/utils/home/myprofile.png')
+                    .image, // Use NetworkImage for network URLs
             radius: 20.0, // Adjust the radius as needed
             onBackgroundImageError: (_, __) {
               // Fallback in case of an error
