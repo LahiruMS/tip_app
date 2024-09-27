@@ -626,7 +626,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                   try {
                                                     await registerViewModel
                                                         .detailSignUp(
-                                                      username,
+                                                      // username,
                                                       firstName,
                                                       lastName,
                                                       address,

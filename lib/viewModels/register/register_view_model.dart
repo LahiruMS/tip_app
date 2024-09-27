@@ -42,7 +42,7 @@ class RegisterViewModel extends ChangeNotifier {
   }
 
   Future<void> detailSignUp(
-      String username,
+      // String username,
       String firstName,
       String lastName,
       String address,
@@ -68,7 +68,7 @@ class RegisterViewModel extends ChangeNotifier {
           keyCloakID,
           userEmail,
           token,
-          username,
+          // username,
           firstName,
           lastName,
           address,
