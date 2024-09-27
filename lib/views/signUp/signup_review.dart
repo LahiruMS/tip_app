@@ -146,8 +146,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
-    final verticalSpacing = screenHeight * 0.04;
-    final verticalSpacingEdit = screenHeight * 0.015;
+    final verticalSpacing = screenHeight * 0.03;
+    final verticalSpacingEdit = screenHeight * 0.005;
     const double imageSize = 0.14;
 
     return Scaffold(
@@ -463,29 +463,30 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacingEdit),
-                                    _isEditMode
-                                        ? CustomTextField(
+                                    // _isEditMode
+                                    //     ? 
+                                        CustomTextField(
                                             'Bio',
                                             _bioController,
                                             readOnly: !_isEditMode,
                                             validator: null,
                                             maxLength: 200,
-                                          )
-                                        : Container(
-                                            width: double.infinity,
-                                            child: Text(
-                                              _bioController.text.isNotEmpty
-                                                  ? _bioController.text
-                                                  : "Not provided yet",
-                                              style: TextStyle(
-                                                color: _bioController
-                                                        .text.isNotEmpty
-                                                    ? Colors.black
-                                                    : const Color.fromARGB(
-                                                        255, 111, 110, 110),
-                                              ),
-                                            ),
                                           ),
+                                        // : Container(
+                                        //     width: double.infinity,
+                                        //     child: Text(
+                                        //       _bioController.text.isNotEmpty
+                                        //           ? _bioController.text
+                                        //           : "Not provided yet",
+                                        //       style: TextStyle(
+                                        //         color: _bioController
+                                        //                 .text.isNotEmpty
+                                        //             ? Colors.black
+                                        //             : const Color.fromARGB(
+                                        //                 255, 111, 110, 110),
+                                        //       ),
+                                        //     ),
+                                        //   ),
                                     SizedBox(height: verticalSpacingEdit),
                                     if (widget.userType == 'sp') ...[
                                       if (_isEditMode)
