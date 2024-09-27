@@ -15,6 +15,8 @@ class DatePickerField extends StatelessWidget {
 
   InputDecoration _buildInputDecoration(String labelText) {
     return InputDecoration(
+      filled: true,
+      fillColor: const Color(0xFFFBFCFF),
       floatingLabelBehavior: FloatingLabelBehavior.never,
       labelText: labelText,
       border: OutlineInputBorder(
