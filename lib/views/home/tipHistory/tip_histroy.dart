@@ -96,10 +96,17 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
             style: const TextStyle(fontSize: 28.0, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: screenHeight * 0.02),
-          const Text(
+         const Text(
             'Total Tips Sent',
-            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w400),
+            style: TextStyle(
+              fontSize: 16.0, // Font size
+              fontStyle: FontStyle.normal, // Font style
+              fontWeight: FontWeight.w800, // Font weight
+              color: Color(0x80000000), // Black color with 50% opacity
+            ),
+            textAlign: TextAlign.center, // Center text alignment
           ),
+
           SizedBox(height: screenHeight * 0.03),
         ],
       ),
@@ -112,7 +119,12 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
       padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
       child: const Text(
         'Tip History',
-        style: TextStyle(fontSize: 22.0, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          fontSize: 16.0, // Font size
+          fontStyle: FontStyle.normal, // Font style
+          fontWeight: FontWeight.w800, // Font weight
+          color: Colors.black, // Black color with 50% opacity
+        ),
       ),
     );
   }
@@ -172,7 +184,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
                 name: '${tip.tipper.firstName} ${tip.tipper.lastName}',
                 amount: tip.amount,
                 date: tip.createdAt,
-                photoUrl: tip.tipper.profilePictureURL,
+                photoUrl: tip.tipper.profilePictureURL ,
               ),
             ),
           ),

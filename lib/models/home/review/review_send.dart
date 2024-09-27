@@ -8,7 +8,7 @@ class Tip {
   final String tipDate;
   final String? review;
   final int rating;
-  final String? comment;
+  final String? comment; // Make sure this is nullable
   final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -23,7 +23,7 @@ class Tip {
     required this.tipDate,
     this.review,
     required this.rating,
-    this.comment,
+    this.comment, // Make sure this is nullable
     required this.isHidden,
     required this.createdAt,
     required this.updatedAt,
@@ -40,7 +40,7 @@ class Tip {
       tipDate: json['TipDate'],
       review: json['Review'],
       rating: json['Rating'],
-      comment: json['Comment'],
+      comment: json['Comment'] ?? '', // Ternary check for null
       isHidden: json['IsHidden'],
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
@@ -71,7 +71,6 @@ class Tip {
 class Tipper {
   final int id;
   final String keyCloakID;
-  final String username;
   final String firstName;
   final String lastName;
   final String address;
@@ -81,12 +80,11 @@ class Tipper {
   final String country;
   final String city;
   final String bio;
-  final String paypal;
+  final String? paypal;
 
   Tipper({
     required this.id,
     required this.keyCloakID,
-    required this.username,
     required this.firstName,
     required this.lastName,
     required this.address,
@@ -103,7 +101,6 @@ class Tipper {
     return Tipper(
       id: json['id'],
       keyCloakID: json['KeyCloakID'],
-      username: json['Username'],
       firstName: json['FirstName'],
       lastName: json['LastName'],
       address: json['Address'],
@@ -113,7 +110,7 @@ class Tipper {
       country: json['Country'],
       city: json['City'],
       bio: json['Bio'],
-      paypal: json['Paypal'],
+      paypal: json['Paypal'] ?? '',
     );
   }
 
@@ -121,7 +118,6 @@ class Tipper {
     return {
       'id': id,
       'KeyCloakID': keyCloakID,
-      'Username': username,
       'FirstName': firstName,
       'LastName': lastName,
       'Address': address,
@@ -139,7 +135,6 @@ class Tipper {
 class ServiceProvider {
   final int id;
   final String keyCloakID;
-  final String username;
   final String firstName;
   final String lastName;
   final String address;
@@ -149,12 +144,11 @@ class ServiceProvider {
   final String country;
   final String city;
   final String bio;
-  final String paypal;
+  final String? paypal;
 
   ServiceProvider({
     required this.id,
     required this.keyCloakID,
-    required this.username,
     required this.firstName,
     required this.lastName,
     required this.address,
@@ -171,7 +165,6 @@ class ServiceProvider {
     return ServiceProvider(
       id: json['id'],
       keyCloakID: json['KeyCloakID'],
-      username: json['Username'],
       firstName: json['FirstName'],
       lastName: json['LastName'],
       address: json['Address'],
@@ -181,7 +174,7 @@ class ServiceProvider {
       country: json['Country'],
       city: json['City'],
       bio: json['Bio'],
-      paypal: json['Paypal'],
+      paypal: json['Paypal'] ?? '',
     );
   }
 
@@ -189,7 +182,6 @@ class ServiceProvider {
     return {
       'id': id,
       'KeyCloakID': keyCloakID,
-      'Username': username,
       'FirstName': firstName,
       'LastName': lastName,
       'Address': address,

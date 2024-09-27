@@ -8,12 +8,12 @@ class TipReviewModel extends ChangeNotifier {
   List<TipItem> _tips = [];
   bool _isLoading = false;
   String? _errorMessage;
-  late Tip _currentTip;
+  Tip? _currentTip;
 
   List<TipItem> get tips => _tips;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
-  Tip get currentTip => _currentTip;
+  Tip? get currentTip => _currentTip;
 
   Future<void> fetchTips() async {
     _clearData();
@@ -32,6 +32,7 @@ class TipReviewModel extends ChangeNotifier {
   void _clearData() {
     _tips = [];
     _errorMessage = null;
+    _currentTip = null;
     notifyListeners();
   }
 
@@ -47,17 +48,18 @@ class TipReviewModel extends ChangeNotifier {
 
   Future<void> updateTipSend(int id, String comment) async {
     try {
-      // Ensure that the API call is awaited and that the result is properly handled
-      Tip updatedTips = await _tipService.fetchTipsSend(id, comment);
-      _currentTip = updatedTips;
-      _setLoading(false);
+      _setLoading(true);
+      Tip? updatedTip = await _tipService.fetchTipsSend(id, comment);
+      if (updatedTip != null) {
+        _currentTip = updatedTip;
+      } else {
+        _errorMessage = "Failed to update tip: Received null response";
+      }
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = "Error updating tip: ${e.toString()}";
+    } finally {
       _setLoading(false);
-      print('Error updating tip: $e');
+      notifyListeners();
     }
-
-    // Notify listeners of any changes if needed
-    notifyListeners();
   }
 }
