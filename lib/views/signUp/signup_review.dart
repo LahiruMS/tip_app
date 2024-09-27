@@ -424,13 +424,29 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                               }
                                             }
                                           : null,
-                                      child: AbsorbPointer(
-                                        child: CustomTextField(
-                                          'Date of Birth',
-                                          _dobController,
-                                          readOnly:
-                                              !_isEditMode, // This will prevent manual editing
-                                        ),
+                                      child: Stack(
+                                        alignment: Alignment
+                                            .centerRight, // Align the icon to the right
+                                        children: [
+                                          AbsorbPointer(
+                                            child: CustomTextField(
+                                              'Date of Birth',
+                                              _dobController,
+                                              readOnly:
+                                                  !_isEditMode, // This will prevent manual editing
+                                            ),
+                                          ),
+                                          if (_isEditMode)
+                                          const Positioned(
+                                            right:
+                                                16.0, // Adjust the position of the icon if necessary
+                                            child: Icon(
+                                              Icons
+                                                  .calendar_month_outlined, // Calendar icon
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacing),
