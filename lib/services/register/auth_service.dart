@@ -70,7 +70,6 @@ class AuthService {
     if (userType == "sp") {
       request.body = json.encode({
         "KeyCloakID": keyCloakID,
-        "Username": username,
         // "Username": username,
         "FirstName": firstName,
         "LastName": lastName,
