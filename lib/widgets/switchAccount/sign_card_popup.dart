@@ -86,11 +86,11 @@ class CardPopupSignInContent extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: const BorderSide(
-            color: Colors.transparent,
+            color: Colors.black,
           ),
         ),
         elevation: 0,
-        minimumSize: const Size(double.infinity, 80),
+        minimumSize: const Size(double.infinity, 60),
       ),
       onPressed: onPressed,
       child: Row(
@@ -106,7 +106,7 @@ class CardPopupSignInContent extends StatelessWidget {
           if (isActive)
             const Icon(
               Icons.check_circle,
-              color: Colors.white, // White icon for active button
+              color: Colors.white,
             ),
         ],
       ),
