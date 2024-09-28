@@ -113,32 +113,37 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
       "Whatsapp": _controllers['whatsApp']!.text,
       "ProfilePictureURL": _uploadedProfilePictureUrl ??
           profileViewModel.user?.profilePictureURL,
-      // "BankDetails": {
       "accountNumber": _controllers['accountNumber']!.text,
-      "bankName": _controllers['bankName']!.text, // Example value
-      "ibanNumber": _controllers['ibanNumber']!.text, // Example value
-      // },
+      "bankName": _controllers['bankName']!.text,
+      "ibanNumber": _controllers['ibanNumber']!.text,
       "Paypal": _controllers['paypalEmail']!.text,
-      // "CardDetails": _controllers['paypalEmail']!.text,
     };
 
-    profileViewModel.updateUserDetails(updatedDetails).then((_) {
-      if (profileViewModel.errorMessage == null) {
-        setState(() {
-          _isEditMode = false;
-          _updateControllers(profileViewModel);
-        });
+    try {
+      profileViewModel.updateUserDetails(updatedDetails).then((_) {
+        if (profileViewModel.errorMessage == null) {
+          setState(() {
+            _isEditMode = false;
+            _updateControllers(profileViewModel);
+          });
 
-        ToastNotification.showSuccessToast(
-            context, "Profile updated successfully");
-      } else {
-        var error = profileViewModel.errorMessage;
+          ToastNotification.showSuccessToast(
+              context, "Profile updated successfully");
+        } else {
+          var error = profileViewModel.errorMessage ?? 'Unknown error occurred';
+          ToastNotification.showErrorToast(
+              context, "Failed to update profile: $error");
+        }
+      }).catchError((error) {
+        print('Update failed: $error');
         ToastNotification.showErrorToast(
-            context, "Failed to update profile : $error");
-      }
-    }).catchError((error) {
-      ToastNotification.showErrorToast(context, "An unexpected error occurred");
-    });
+            context, "An unexpected error occurred: $error");
+      });
+    } catch (error) {
+      print('Exception caught: $error');
+      ToastNotification.showErrorToast(
+          context, "An error occurred during the save process: $error");
+    }
   }
 
   // Function to pick and upload image
@@ -520,7 +525,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       //   ],
                                       // ),
                                       if (widget.userRole == 'sp') ...[
-                                        SizedBox(height: verticalSpacing),
+                                        SizedBox(height: verticalSpacingEdit),
                                         // if (_isEditMode)
                                         buildSeparator("Bank Details"),
                                         SizedBox(height: verticalSpacing),
@@ -550,33 +555,33 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                               FormValidators.validateIBAN,
                                         ),
                                       ] else ...[
-                                        if (_isEditMode)
+                                        // if (_isEditMode)
+                                          SizedBox(height: verticalSpacing),
                                           buildSeparator("Payment Details"),
-                                        SizedBox(height: verticalSpacing),
-                                        // RowOfFields(
-                                        //   // label1: 'Card Details',
-                                        //   // controller1:
-                                        //   //     _controllers['cardDetails']!,
-                                        //   label2: 'Paypal',
-                                        //   controller2:
-                                        //       _controllers['paypalEmail']!,
-                                        //   readOnly: !_isEditMode,
-                                        // ),
-                                        const Text(
-                                          'Paypal',
-                                          style: TextStyle(
-                                            fontSize: 15.0,
-                                            color: Color.fromARGB(
-                                                255, 111, 111, 111),
-                                            fontWeight: FontWeight.w100,
+                                          // RowOfFields(
+                                          //   // label1: 'Card Details',
+                                          //   // controller1:
+                                          //   //     _controllers['cardDetails']!,
+                                          //   label2: 'Paypal',
+                                          //   controller2:
+                                          //       _controllers['paypalEmail']!,
+                                          //   readOnly: !_isEditMode,
+                                          // ),
+                                          const Text(
+                                            'Paypal',
+                                            style: TextStyle(
+                                              fontSize: 15.0,
+                                              color: Color.fromARGB(
+                                                  255, 111, 111, 111),
+                                              fontWeight: FontWeight.w100,
+                                            ),
                                           ),
-                                        ),
-                                        SizedBox(height: verticalSpacingEdit),
-                                        CustomTextField(
-                                          'Paypal',
-                                          _controllers['paypalEmail']!,
-                                          readOnly: !_isEditMode,
-                                        ),
+                                          SizedBox(height: verticalSpacingEdit),
+                                          CustomTextField(
+                                            'Paypal',
+                                            _controllers['paypalEmail']!,
+                                            readOnly: !_isEditMode,
+                                          ),
                                       ],
                                       SizedBox(height: verticalSpacing),
                                       SizedBox(
