@@ -15,9 +15,15 @@ class UserViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    _userDetails = await _userService.updateRole(role);
-
-    _isLoading = false;
-    notifyListeners();
+    try {
+      _userDetails = await _userService.updateRole(role);
+    } catch (e, stackTrace) {
+      // You can log the error and stack trace or handle it appropriately here
+      print('Error updating user role: $e');
+      print('Stack trace: $stackTrace');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }

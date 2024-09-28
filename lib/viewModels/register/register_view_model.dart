@@ -187,11 +187,8 @@ String? validatedLastName(String? value) {
   return null;
 }
 
-String? validatedPhoneNumber(String? value) {
-  if (value == null || value.isEmpty) {
-    return 'Phone Number is required';
-  }
-
+// Common helper function to validate the phone number format and length
+String? _validatePhoneNumberFormat(String value) {
   // Regular expression to allow digits, spaces, dashes, parentheses, and plus symbol
   final phoneNumberRegExp = RegExp(r'^[0-9\s\-\+\(\)]+$');
 
@@ -209,6 +206,27 @@ String? validatedPhoneNumber(String? value) {
   }
 
   return null; // No validation errors
+}
+
+// Validation for required phone numbers
+String? validatedRequiredPhoneNumber(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Phone Number is required';
+  }
+
+  // Call the common format validation function
+  return _validatePhoneNumberFormat(value);
+}
+
+// Validation for optional phone numbers
+String? validatedOptionalPhoneNumber(String? value) {
+  // If the phone number is optional and not provided, skip further validation
+  if (value == null || value.isEmpty) {
+    return null;
+  }
+
+  // Call the common format validation function
+  return _validatePhoneNumberFormat(value);
 }
 
 String? validatedAddress(String? value) {
