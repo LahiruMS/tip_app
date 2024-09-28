@@ -248,27 +248,36 @@ AlertDialog _buildRoleSwitchSinglePopup(
               label: 'Yes',
               backgroundColor: Colors.black,
               textColor: Colors.white,
-              onPressed: () {
-                Navigator.of(context).pop();
+              onPressed: () async {
+                // Navigator.of(context).pop();
                 final userViewModel =
                     Provider.of<UserViewModel>(context, listen: false);
-                userViewModel.updateUserRole("both");
-
-                if (userViewModel.userDetails != null) {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => HomePage(
-                        userType: switchToRole,
-                        loginBoth: 'both',
+                await userViewModel.updateUserRole("both").then((_) {
+                  if (userViewModel.userDetails != null) {
+                    // if (mounted) { // Check if still mounted
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => HomePage(
+                          userType: switchToRole,
+                          loginBoth: 'both',
+                        ),
                       ),
-                    ),
-                  );
-                  ToastNotification.showSuccessToast(
-                      context, "Successful Sign-In");
-                } else {
-                  ToastNotification.showErrorToast(context, "Sign-In Failed");
-                }
+                    );
+                    ToastNotification.showSuccessToast(
+                      context,
+                      "Successfully Registered as a $switchTo",
+                    );
+                    // }
+                  } else {
+                    // if (mounted) { // Check if still mounted
+                    ToastNotification.showErrorToast(
+                      context,
+                      "Sign-In Failed",
+                    );
+                    // }
+                  }
+                });
               },
             ),
             const SizedBox(height: 8),
