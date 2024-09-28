@@ -36,8 +36,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
   void initState() {
     super.initState();
     _controllers = {
-      'userName': TextEditingController(),
-      'name': TextEditingController(),
+      // 'userName': TextEditingController(),
+      'firstName': TextEditingController(),
+      'lastName': TextEditingController(),
       'email': TextEditingController(),
       'address': TextEditingController(),
       'dob': TextEditingController(),
@@ -77,8 +78,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
     final user = profileViewModel.user;
     if (user != null) {
       setState(() {
-        _controllers['userName']!.text = user.username;
-        _controllers['name']!.text = '${user.firstName} ${user.lastName}';
+        // _controllers['userName']!.text = user.username;
+        _controllers['firstName']!.text = user.firstName;
+        _controllers['lastName']!.text = user.lastName;
         _controllers['email']!.text = user.email;
         _controllers['address']!.text = user.address;
         _controllers['dob']!.text = user.dateOfBirth;
@@ -101,9 +103,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
     final profileViewModel =
         Provider.of<ProfileViewModel>(context, listen: false);
     final updatedDetails = {
-      "Username": _controllers['userName']!.text,
-      "FirstName": _controllers['name']!.text.split(' ')[0],
-      "LastName": _controllers['name']!.text.split(' ')[1],
+      // "Username": _controllers['userName']!.text,
+      "FirstName": _controllers['firstName']!.text,
+      "LastName": _controllers['lastName']!.text,
       "Address": _controllers['address']!.text,
       "Country": _controllers['country']!.text,
       "City": _controllers['city']!.text,
@@ -321,21 +323,14 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        'Name',
-                                        style: TextStyle(
-                                          fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
-                                          fontWeight: FontWeight.w100,
-                                        ),
-                                      ),
-                                      SizedBox(height: verticalSpacingEdit),
-                                      CustomTextField(
-                                        'Name',
-                                        _controllers['name']!,
+                                      RowOfFields(
+                                        label1: 'First Name',
+                                        controller1: _controllers['firstName']!,
+                                        label2: 'Last Name',
+                                        controller2: _controllers['lastName']!,
                                         readOnly: !_isEditMode,
-                                        validator: validatedName,
+                                        validator1: validatedFirstName,
+                                        validator2: validatedLastName,
                                       ),
                                       SizedBox(height: verticalSpacing),
                                       const Text(
@@ -556,32 +551,32 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         ),
                                       ] else ...[
                                         // if (_isEditMode)
-                                          SizedBox(height: verticalSpacing),
-                                          buildSeparator("Payment Details"),
-                                          // RowOfFields(
-                                          //   // label1: 'Card Details',
-                                          //   // controller1:
-                                          //   //     _controllers['cardDetails']!,
-                                          //   label2: 'Paypal',
-                                          //   controller2:
-                                          //       _controllers['paypalEmail']!,
-                                          //   readOnly: !_isEditMode,
-                                          // ),
-                                          const Text(
-                                            'Paypal',
-                                            style: TextStyle(
-                                              fontSize: 15.0,
-                                              color: Color.fromARGB(
-                                                  255, 111, 111, 111),
-                                              fontWeight: FontWeight.w100,
-                                            ),
+                                        SizedBox(height: verticalSpacing),
+                                        buildSeparator("Payment Details"),
+                                        // RowOfFields(
+                                        //   // label1: 'Card Details',
+                                        //   // controller1:
+                                        //   //     _controllers['cardDetails']!,
+                                        //   label2: 'Paypal',
+                                        //   controller2:
+                                        //       _controllers['paypalEmail']!,
+                                        //   readOnly: !_isEditMode,
+                                        // ),
+                                        const Text(
+                                          'Paypal',
+                                          style: TextStyle(
+                                            fontSize: 15.0,
+                                            color: Color.fromARGB(
+                                                255, 111, 111, 111),
+                                            fontWeight: FontWeight.w100,
                                           ),
-                                          SizedBox(height: verticalSpacingEdit),
-                                          CustomTextField(
-                                            'Paypal',
-                                            _controllers['paypalEmail']!,
-                                            readOnly: !_isEditMode,
-                                          ),
+                                        ),
+                                        SizedBox(height: verticalSpacingEdit),
+                                        CustomTextField(
+                                          'Paypal',
+                                          _controllers['paypalEmail']!,
+                                          readOnly: !_isEditMode,
+                                        ),
                                       ],
                                       SizedBox(height: verticalSpacing),
                                       SizedBox(
