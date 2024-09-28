@@ -202,6 +202,11 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                                                   0.0,
                                             ))
                                         .toList(),
+                                    Container(
+                                      color: Color.fromRGBO(0, 0, 0, 0.06),
+                                      height: 1,
+                                      margin: EdgeInsets.symmetric(vertical: 8),
+                                    ),
                                     SizedBox(height: validHeight * 0.02),
                                     const Align(
                                       alignment: Alignment.centerLeft,

@@ -37,7 +37,9 @@ class _ReviewListItemState extends State<ReviewListItem> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CircleAvatar(
-            backgroundImage: NetworkImage(widget.photoUrl),
+            backgroundImage: widget.photoUrl.isNotEmpty
+                ? NetworkImage(widget.photoUrl)
+                : Image.asset('lib/utils/home/myprofile.png').image,
             radius: 20.0,
           ),
           const SizedBox(width: 10.0),
@@ -78,8 +80,16 @@ class _ReviewListItemState extends State<ReviewListItem> {
                 const SizedBox(height: 5.0),
                 Text(
                   widget.review,
-                  style: const TextStyle(fontWeight: FontWeight.w400),
+                  style: const TextStyle(
+                    fontSize: 13.0, // Set font size to 12 pixels
+                    fontStyle: FontStyle.normal, // Set font style to normal
+                    fontWeight:
+                        FontWeight.w900, // Set font weight to 500 (medium)
+                    color: Color.fromRGBO(
+                        0, 0, 0, 0.40), // Set color to rgba(0, 0, 0, 0.40)
+                  ),
                 ),
+
                 const SizedBox(height: 5.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -128,7 +138,10 @@ class _ReviewListItemState extends State<ReviewListItem> {
                     children: [
                       if (widget.photoComment != null)
                         CircleAvatar(
-                          backgroundImage: NetworkImage(widget.photoComment!),
+                          backgroundImage: widget.photoUrl.isNotEmpty
+                              ? NetworkImage(widget.photoUrl)
+                              : Image.asset('lib/utils/home/myprofile.png')
+                                  .image,
                           radius: 15.0,
                         ),
                       if (widget.photoComment != null)

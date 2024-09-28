@@ -73,7 +73,7 @@ AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
   String switchTo = switchToRole == 'tp' ? 'Tipper' : 'Service Provider';
 
   return AlertDialog(
-    backgroundColor: const Color(0xFFF8F7FF),
+    backgroundColor: Colors.white,
     content: Container(
       width: double.infinity,
       constraints: const BoxConstraints(maxWidth: 300),
@@ -90,13 +90,11 @@ AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
             'Do you really want to switch to $switchTo?',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 20, // font-size: 20px;
+              fontSize: 16, // font-size: 20px;
               color: Colors.black
                   .withOpacity(0.5), // color: #000 with 0.5 opacity;
-              fontFamily: 'Poppins', // font-family: Poppins;
-              fontWeight: FontWeight.w600, // font-weight: 600;
+              fontWeight: FontWeight.w800, // font-weight: 600;
               fontStyle: FontStyle.normal, // font-style: normal;
-              height: 1.0, // line-height: normal (default in Flutter);
             ),
           ),
         ],
@@ -125,7 +123,6 @@ AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
                 );
               },
             ),
-            const SizedBox(height: 8),
             DialogButton(
               context: context,
               label: 'No',
@@ -232,7 +229,7 @@ AlertDialog _buildRoleSwitchSinglePopup(
               fontSize: 20, // font-size: 20px;
               color: Colors.black
                   .withOpacity(0.5), // color: #000 with 0.5 opacity;
-              fontFamily: 'Poppins', // font-family: Poppins;
+              // fontFamily: 'Poppins', // font-family: Poppins;
               fontWeight: FontWeight.w600, // font-weight: 600;
               fontStyle: FontStyle.normal, // font-style: normal;
               // line-height: normal (default in Flutter);
@@ -251,27 +248,36 @@ AlertDialog _buildRoleSwitchSinglePopup(
               label: 'Yes',
               backgroundColor: Colors.black,
               textColor: Colors.white,
-              onPressed: () {
-                Navigator.of(context).pop();
+              onPressed: () async {
+                // Navigator.of(context).pop();
                 final userViewModel =
                     Provider.of<UserViewModel>(context, listen: false);
-                userViewModel.updateUserRole("both");
-
-                if (userViewModel.userDetails != null) {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => HomePage(
-                        userType: switchToRole,
-                        loginBoth: 'both',
+                await userViewModel.updateUserRole("both").then((_) {
+                  if (userViewModel.userDetails != null) {
+                    // if (mounted) { // Check if still mounted
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => HomePage(
+                          userType: switchToRole,
+                          loginBoth: 'both',
+                        ),
                       ),
-                    ),
-                  );
-                  ToastNotification.showSuccessToast(
-                      context, "Successful Sign-In");
-                } else {
-                  ToastNotification.showErrorToast(context, "Sign-In Failed");
-                }
+                    );
+                    ToastNotification.showSuccessToast(
+                      context,
+                      "Successfully Registered as a $switchTo",
+                    );
+                    // }
+                  } else {
+                    // if (mounted) { // Check if still mounted
+                    ToastNotification.showErrorToast(
+                      context,
+                      "Sign-In Failed",
+                    );
+                    // }
+                  }
+                });
               },
             ),
             const SizedBox(height: 8),

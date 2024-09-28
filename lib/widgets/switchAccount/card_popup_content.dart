@@ -33,23 +33,43 @@ class CardPopupContent extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            _buildAccountSwitchButton(
-              context,
-              'Service Provider',
-              isServiceProvider,
-              isServiceProvider ? Colors.black : Colors.white,
-              isServiceProvider ? Colors.white : Colors.black,
-              onServiceProviderPressed,
-            ),
+            if (isServiceProvider)
+              _buildAccountSwitchButton(
+                context,
+                'Service Provider',
+                isServiceProvider,
+                Colors.black,
+                Colors.white,
+                onServiceProviderPressed,
+              ),
+            if (!isServiceProvider)
+              _buildAccountSwitchButton(
+                context,
+                'Tipper',
+                !isServiceProvider,
+                Colors.black,
+                Colors.white,
+                onTipperPressed,
+              ),
             const SizedBox(height: 20),
-            _buildAccountSwitchButton(
-              context,
-              'Tipper',
-              !isServiceProvider,
-              !isServiceProvider ? Colors.black : Colors.white,
-              !isServiceProvider ? Colors.white : Colors.black,
-              onTipperPressed,
-            ),
+            if (!isServiceProvider)
+              _buildAccountSwitchButton(
+                context,
+                'Service Provider',
+                isServiceProvider,
+                Colors.white,
+                Colors.black,
+                onServiceProviderPressed,
+              ),
+            if (isServiceProvider)
+              _buildAccountSwitchButton(
+                context,
+                'Tipper',
+                !isServiceProvider,
+                Colors.white,
+                Colors.black,
+                onTipperPressed,
+              ),
           ],
         ),
       ),
@@ -71,11 +91,11 @@ class CardPopupContent extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: const BorderSide(
-            color: Colors.transparent,
+            color: Colors.black,
           ),
         ),
         elevation: 0,
-        minimumSize: const Size(double.infinity, 80),
+        minimumSize: const Size(double.infinity, 60),
       ),
       onPressed: onPressed,
       child: Row(

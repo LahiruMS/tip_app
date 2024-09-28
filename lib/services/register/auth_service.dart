@@ -44,7 +44,7 @@ class AuthService {
     String keyCloakID,
     String userEmail,
     String token,
-    String username,
+    // String username,
     String firstName,
     String lastName,
     String address,
@@ -70,7 +70,7 @@ class AuthService {
     if (userType == "sp") {
       request.body = json.encode({
         "KeyCloakID": keyCloakID,
-        "Username": username,
+        // "Username": username,
         "FirstName": firstName,
         "LastName": lastName,
         "Address": address,
@@ -91,7 +91,7 @@ class AuthService {
     } else {
       request.body = json.encode({
         "KeyCloakID": keyCloakID,
-        "Username": username,
+        // "Username": username,
         "FirstName": firstName,
         "LastName": lastName,
         "Address": address,

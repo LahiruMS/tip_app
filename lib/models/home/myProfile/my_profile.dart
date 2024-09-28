@@ -13,7 +13,7 @@ class BankDetails {
     return BankDetails(
       accountNumber: json['accountNumber'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
-      routingNumber: json['routingNumber'] as String? ?? '',
+      routingNumber: json['ibanNumber'] as String? ?? '',
     );
   }
 
@@ -21,7 +21,7 @@ class BankDetails {
     return {
       'accountNumber': accountNumber,
       'bankName': bankName,
-      'routingNumber': routingNumber,
+      'ibanNumber': routingNumber,
     };
   }
 }
@@ -50,6 +50,9 @@ class User {
   final DateTime createdAt;
   final DateTime updatedAt;
   final String totalTipsGiven;
+  final String? accountNumber;
+  final String? ibanNumber;
+  final String? bankName;
 
   User({
     required this.id,
@@ -75,6 +78,9 @@ class User {
     required this.createdAt,
     required this.updatedAt,
     required this.totalTipsGiven,
+    this.accountNumber,
+    this.ibanNumber,
+    this.bankName,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -97,9 +103,11 @@ class User {
       dateOfBirth: json['DateOfBirth'] as String? ?? '',
       role: json['Role'] as String? ?? '',
       notificationSettings: json['NotificationSettings'] as String?,
-      bankDetails: json['BankDetails'] != null &&
-              json['BankDetails'] is Map<String, dynamic>
-          ? BankDetails.fromJson(json['BankDetails'] as Map<String, dynamic>)
+     bankDetails: json['bankDetails'] != null &&
+              json['bankDetails'] is List &&
+              json['bankDetails'].isNotEmpty &&
+              json['bankDetails'][0] is Map<String, dynamic>
+          ? BankDetails.fromJson(json['bankDetails'][0] as Map<String, dynamic>)
           : null,
       provider: json['Provider'] as String? ?? '',
       createdAt: DateTime.tryParse(json['CreatedAt'] as String? ?? '') ??
@@ -130,11 +138,14 @@ class User {
       'DateOfBirth': dateOfBirth,
       'Role': role,
       'NotificationSettings': notificationSettings,
-      'BankDetails': bankDetails?.toJson(),
+      // 'BankDetails': bankDetails?.toJson(),
       'Provider': provider,
       'CreatedAt': createdAt.toIso8601String(),
       'UpdatedAt': updatedAt.toIso8601String(),
       'TotalTipsGiven': totalTipsGiven,
+      'accountNumber': bankDetails!.accountNumber,
+      'bankName': bankDetails!.bankName,
+      'ibanNumber': bankDetails!.routingNumber,
     };
   }
 }

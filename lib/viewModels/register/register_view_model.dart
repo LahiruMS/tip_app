@@ -42,7 +42,7 @@ class RegisterViewModel extends ChangeNotifier {
   }
 
   Future<void> detailSignUp(
-      String username,
+      // String username,
       String firstName,
       String lastName,
       String address,
@@ -68,7 +68,7 @@ class RegisterViewModel extends ChangeNotifier {
           keyCloakID,
           userEmail,
           token,
-          username,
+          // username,
           firstName,
           lastName,
           address,
@@ -157,6 +157,16 @@ String? validatedUsername(String? value) {
   return null;
 }
 
+String? validatedFirstName(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'First Name is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+
 String? validatedName(String? value) {
   if (value == null || value.isEmpty) {
     return 'Name is required';
@@ -167,11 +177,18 @@ String? validatedName(String? value) {
   return null;
 }
 
-String? validatedPhoneNumber(String? value) {
+String? validatedLastName(String? value) {
   if (value == null || value.isEmpty) {
-    return 'Phone Number is required';
+    return 'Last Name is required';
   }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
 
+// Common helper function to validate the phone number format and length
+String? _validatePhoneNumberFormat(String value) {
   // Regular expression to allow digits, spaces, dashes, parentheses, and plus symbol
   final phoneNumberRegExp = RegExp(r'^[0-9\s\-\+\(\)]+$');
 
@@ -191,6 +208,27 @@ String? validatedPhoneNumber(String? value) {
   return null; // No validation errors
 }
 
+// Validation for required phone numbers
+String? validatedRequiredPhoneNumber(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Phone Number is required';
+  }
+
+  // Call the common format validation function
+  return _validatePhoneNumberFormat(value);
+}
+
+// Validation for optional phone numbers
+String? validatedOptionalPhoneNumber(String? value) {
+  // If the phone number is optional and not provided, skip further validation
+  if (value == null || value.isEmpty) {
+    return null;
+  }
+
+  // Call the common format validation function
+  return _validatePhoneNumberFormat(value);
+}
+
 String? validatedAddress(String? value) {
   if (value == null || value.isEmpty) {
     return 'Address is required';
@@ -198,12 +236,23 @@ String? validatedAddress(String? value) {
   return null;
 }
 
-String? validatedCountryCity(String? value) {
+String? validatedCountry(String? value) {
   if (value == null || value.isEmpty) {
-    return 'This field is required';
+    return 'Country is required';
   }
   if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
     return 'Only Alphabets';
   }
   return null;
 }
+
+String? validatedCity(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'City is required';
+  }
+  if (!RegExp(r'^[a-zA-Z\s]+$').hasMatch(value)) {
+    return 'Only Alphabets';
+  }
+  return null;
+}
+

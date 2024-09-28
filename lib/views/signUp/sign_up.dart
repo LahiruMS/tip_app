@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
+import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/login/login.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/welcome_begin.dart';
@@ -22,8 +23,10 @@ class _LoginPageState extends State<SignUpPage> {
   final TextEditingController _confirmPasswordController =
       TextEditingController();
   bool _obscureText = true;
+  bool _obscureText2 = true;
   String? _passwordError;
   String? _usernameError;
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +197,7 @@ class _LoginPageState extends State<SignUpPage> {
                                   cursorColor:
                                       const Color.fromARGB(255, 0, 0, 0),
                                   controller: _confirmPasswordController,
-                                  obscureText: _obscureText,
+                                  obscureText: _obscureText2,
                                   style: const TextStyle(
                                     color: Color.fromARGB(255, 0, 0,
                                         0), // Set the text color to black
@@ -247,7 +250,7 @@ class _LoginPageState extends State<SignUpPage> {
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
-                                        _obscureText
+                                        _obscureText2
                                             ? Icons.visibility_off
                                             : Icons.visibility,
                                         color:
@@ -255,7 +258,7 @@ class _LoginPageState extends State<SignUpPage> {
                                       ),
                                       onPressed: () {
                                         setState(() {
-                                          _obscureText = !_obscureText;
+                                          _obscureText2 = !_obscureText2;
                                         });
                                       },
                                     ),
@@ -274,59 +277,78 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {
-                                      if (_formKey.currentState!.validate()) {
-                                        _formKey.currentState!.save();
+                                    onPressed: isLoading
+                                        ? null
+                                        : () async {
+                                            setState(() {
+                                              isLoading = true;
+                                            });
 
-                                        final email = _emailController.text;
-                                        final password =
-                                            _passwordController.text;
+                                            if (_formKey.currentState!
+                                                .validate()) {
+                                              _formKey.currentState!.save();
 
-                                        // Debug print
-                                        if (kDebugMode) {
-                                          print(
-                                              'Email: $email, Password: $password');
-                                        }
+                                              final email =
+                                                  _emailController.text;
+                                              final password =
+                                                  _passwordController.text;
 
-                                        try {
-                                          // Attempt to sign up using the provided credentials
-                                          await registerViewModel.signUp(
-                                              email, password);
+                                              // Debug print
+                                              if (kDebugMode) {
+                                                print(
+                                                    'Email: $email, Password: $password');
+                                              }
 
-                                          // Check if the widget is still mounted before using context
-                                          if (!mounted) return;
+                                              try {
+                                                // Attempt to sign up using the provided credentials
+                                                await registerViewModel.signUp(
+                                                    email, password);
 
-                                          // Check the response from the sign-up attempt
-                                          if (registerViewModel.authResponse !=
-                                              null) {
-                                            // Navigate to HomePage on successful sign-up
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const WelcomeBeginPage()),
-                                            );
-                                          } else if (registerViewModel
-                                                  .authErrorResponse!.message ==
-                                              "An account with this email already exists") {
-                                            final message = registerViewModel
-                                                .authErrorResponse!.message;
-                                            // Sign-up failed, show an error message
-                                            ToastNotification.showErrorToast(
-                                                context, message!);
-                                          } else {
-                                            // Sign-up failed, show an error message
-                                            ToastNotification.showErrorToast(
-                                                context, "Sign-Up failed");
-                                          }
-                                        } catch (e) {
-                                          // Handle any errors that occur during the sign-up process
-                                          if (kDebugMode) {
-                                            print('Sign-Up Error: $e');
-                                          }
-                                        }
-                                      }
-                                    },
+                                                // Check if the widget is still mounted before using context
+                                                if (!mounted) return;
+
+                                                // Check the response from the sign-up attempt
+                                                if (registerViewModel
+                                                        .authResponse !=
+                                                    null) {
+                                                  // Navigate to HomePage on successful sign-up
+                                                  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          const WelcomeBeginPage(),
+                                                    ),
+                                                  );
+                                                } else if (registerViewModel
+                                                        .authErrorResponse!
+                                                        .message ==
+                                                    "An account with this email already exists") {
+                                                  final message =
+                                                      registerViewModel
+                                                          .authErrorResponse!
+                                                          .message;
+                                                  // Sign-up failed, show an error message
+                                                  ToastNotification
+                                                      .showErrorToast(
+                                                          context, message!);
+                                                } else {
+                                                  // Sign-up failed, show an error message
+                                                  ToastNotification
+                                                      .showErrorToast(context,
+                                                          "Sign-Up failed");
+                                                }
+                                              } catch (e) {
+                                                // Handle any errors that occur during the sign-up process
+                                                if (kDebugMode) {
+                                                  print('Sign-Up Error: $e');
+                                                }
+                                              }
+                                            }
+
+                                            setState(() {
+                                              isLoading = false;
+                                            });
+                                          },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:
                                           const Color.fromARGB(255, 0, 0, 0),
@@ -334,14 +356,24 @@ class _LoginPageState extends State<SignUpPage> {
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
-                                    child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
-                                      child: Text(
-                                        'Sign Up',
-                                        style: TextStyle(
-                                            fontSize: 16, color: Colors.white),
-                                      ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      child: isLoading
+                                          ? const SizedBox(
+                                              height: 16,
+                                              width: 16,
+                                              child: CircularProgressIndicator(
+                                                color: Colors.white,
+                                                strokeWidth: 2.0,
+                                              ),
+                                            )
+                                          : const Text(
+                                              'Sign Up',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Colors.white),
+                                            ),
                                     ),
                                   ),
                                 ),
@@ -353,7 +385,14 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 229, 237, 255),
@@ -395,6 +434,12 @@ class _LoginPageState extends State<SignUpPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
                                       // Handle sign in with Apple
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -441,7 +486,14 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () async {},
+                                    onPressed: () async {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const UnderDevelopmentPage()),
+                                      );
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 237, 240),

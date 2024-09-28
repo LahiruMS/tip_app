@@ -25,13 +25,24 @@ class UserService {
       body: body,
     );
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> data = jsonDecode(response.body);
-      final userData = data['data'] as Map<String, dynamic>;
-      return UserDetails.fromJson(userData);
-    } else {
+    try {
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        final userData = data['data'] as Map<String, dynamic>;
+        return UserDetails.fromJson(userData);
+      } else {
+        // Log the response reason if the request fails but still returns a valid response
+        if (kDebugMode) {
+          print(
+              'Failed to fetch user details. Reason: ${response.reasonPhrase}');
+        }
+        return null;
+      }
+    } catch (e, stackTrace) {
+      // Catch any exception that occurs (network issues, JSON decoding issues, etc.)
       if (kDebugMode) {
-        print(response.reasonPhrase);
+        print('Error fetching user details: $e');
+        print('Stack trace: $stackTrace');
       }
       return null;
     }

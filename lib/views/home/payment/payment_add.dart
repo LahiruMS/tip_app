@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/home/scan/success_tip_tp.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/myProfile/devider.dart';
 
@@ -249,6 +250,8 @@ class _PaymentAddPageState extends State<PaymentAddPage> {
                                       const SuccessTipTpPage(),
                                 ),
                               );
+                              ToastNotification.showSuccessToast(
+                                  context, "Tip Sent");
                               // Process payment logic
                               print('Processing payment...');
                             }

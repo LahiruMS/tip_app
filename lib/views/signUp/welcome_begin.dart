@@ -38,7 +38,7 @@ class WelcomeBeginPage extends StatelessWidget {
                         const Center(child: LogoWithText()),
                         SizedBox(height: screenHeight * 0.08),
                         _buildWelcomeText(screenHeight),
-                        SizedBox(height: screenHeight * 0.1),
+                        SizedBox(height: screenHeight * 0.08),
                         _buildRoleSelectionButtons(
                             context, loginBoth, buttonWidth, screenHeight),
                       ],
@@ -87,7 +87,7 @@ class WelcomeBeginPage extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: screenHeight * 0.1),
+          SizedBox(height: screenHeight * 0.08),
           const Text(
             'I am the',
             style: TextStyle(
@@ -100,36 +100,36 @@ class WelcomeBeginPage extends StatelessWidget {
     );
   }
 
-  Widget _buildRoleSelectionButtons(
-      BuildContext context, String loginBoth, double buttonWidth, double screenHeight) {
+  Widget _buildRoleSelectionButtons(BuildContext context, String loginBoth,
+      double buttonWidth, double screenHeight) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Align(
           alignment: Alignment.bottomLeft,
           child: Text(
-              'Please Select',
-              style: TextStyle(
-                fontSize: 15.0,
-                fontWeight: FontWeight.w400,
-              ),
+            'Please Select',
+            style: TextStyle(
+              fontSize: 15.0,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
-        SizedBox(height: screenHeight * 0.01),
+        SizedBox(height: screenHeight * 0.02),
         _buildElevatedButton(
           context,
           'Service Provider',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'sp'),
         ),
-       SizedBox(height: screenHeight * 0.01),
+        SizedBox(height: screenHeight * 0.02),
         _buildOutlineButton(
           context,
           'Tipper',
           buttonWidth,
           () => _navigateToRolePage(context, loginBoth, 'tp'),
         ),
-         SizedBox(height: screenHeight * 0.01),
+        SizedBox(height: screenHeight * 0.02),
       ],
     );
   }
@@ -164,13 +164,26 @@ class WelcomeBeginPage extends StatelessWidget {
     return Center(
       child: SizedBox(
         width: width,
-        child: DialogButton(
-          context: context,
-          label: label,
-          backgroundColor: Colors.white,
-          textColor: Colors.black,
+        child: ElevatedButton(
           onPressed: onPressed,
-          isOutline: true,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.white,
+            elevation: 0, // Disable the elevation
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(
+                color: Colors.black, // Add black outline
+                width: 1, // Width of the outline
+              ),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: Text(
+              label,
+              style: const TextStyle(fontSize: 16.0, color: Colors.black),
+            ),
+          ),
         ),
       ),
     );

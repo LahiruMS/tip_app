@@ -9,6 +9,7 @@ import 'package:tipapp/views/home/how-it-works/how_it_works-service-provider.dar
 import 'package:tipapp/views/home/how-it-works/how_it_works-tipper.dart';
 import 'package:tipapp/views/home/myProfile/my_profile_view.dart';
 import 'package:tipapp/views/home/notifications.dart';
+import 'package:tipapp/views/home/notifications-temp-page.dart';
 import 'package:tipapp/views/home/review/review.dart';
 import 'package:tipapp/views/home/review/review_with_reply.dart';
 import 'package:tipapp/views/home/scan/qa_home.dart';

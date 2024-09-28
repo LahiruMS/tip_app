@@ -79,11 +79,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
       final fileSize = file.lengthSync(); // Get the file size in bytes
 
       // Validate image size: between 64 KB and 2 MB
-      if (fileSize < 64 * 1024 || fileSize > 2 * 1024 * 1024) {
-        ToastNotification.showErrorToast(
-            context, "Image size must be between 64 KB and 2 MB");
-        return; // Exit the function if size is invalid
-      }
+      // if (fileSize < 64 * 1024 || fileSize > 2 * 1024 * 1024) {
+      //   ToastNotification.showErrorToast(
+      //       context, "Image size must be between 64 KB and 2 MB");
+      //   return; // Exit the function if size is invalid
+      // }
 
       // Get the image dimensions
       final decodedImage = await decodeImageFromList(file.readAsBytesSync());
@@ -164,7 +164,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
               },
             ),
           ),
-            resizeToAvoidBottomInset: true, 
+          resizeToAvoidBottomInset: true,
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -177,12 +177,12 @@ class _SignUpImageState extends State<SignUpImagePage> {
                     const Center(
                       child: LogoWithText(),
                     ),
-                    SizedBox(height: screenHeight * 0.06),
+                    SizedBox(height: screenHeight * 0.04),
                     const Text(
                       'Registration',
                       style: TextStyle(
                         fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Expanded(
@@ -313,7 +313,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _firstNameController,
                                         decoration: _buildInputDecoration(
                                             'First Name', null),
-                                        validator: validatedName,
+                                        validator: validatedFirstName,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -324,7 +324,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _lastNameController,
                                         decoration: _buildInputDecoration(
                                             'Last Name', null),
-                                        validator: validatedName,
+                                        validator: validatedLastName,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -351,7 +351,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   controller: _phoneController,
                                   decoration: _buildInputDecoration(
                                       'Phone', Icons.phone),
-                                  validator: validatedPhoneNumber,
+                                  validator: validatedRequiredPhoneNumber,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(RegExp(
@@ -363,6 +363,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   controller: _whatsappController,
                                   decoration: _buildInputDecoration(
                                       'WhatsApp', FontAwesomeIcons.whatsapp),
+                                  validator: validatedOptionalPhoneNumber,
                                   enabled: !_isChecked,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
@@ -411,8 +412,9 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                       child: TextFormField(
                                         controller: _countryController,
                                         decoration: _buildInputDecoration(
-                                            'Country', FontAwesomeIcons.globeAmericas),
-                                        validator: validatedCountryCity,
+                                            'Country',
+                                            FontAwesomeIcons.globeAmericas),
+                                        validator: validatedCountry,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -423,7 +425,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         controller: _cityController,
                                         decoration: _buildInputDecoration(
                                             'City', FontAwesomeIcons.city),
-                                        validator: validatedCountryCity,
+                                        validator: validatedCity,
                                         textCapitalization:
                                             TextCapitalization.sentences,
                                       ),
@@ -433,10 +435,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _bioController,
-                                  decoration:
-                                      _buildInputDecoration('Bio', FontAwesomeIcons.user),
+                                  decoration: _buildInputDecoration(
+                                      'Bio', FontAwesomeIcons.user),
                                   textCapitalization:
                                       TextCapitalization.sentences,
+                                  maxLength: 200,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Center(
