@@ -261,9 +261,10 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                       ),
                       child: SingleChildScrollView(
                         child: Padding(
-                          padding: _isEditMode
-                              ? EdgeInsets.zero
-                              : EdgeInsets.all(screenWidth * 0.04),
+                          padding: EdgeInsets.only(
+                            bottom:
+                                verticalSpacingMapOne, // You can adjust these based on your requirement
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -637,9 +638,11 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                                       fontSize: 16,
                                                       color: Colors.white),
                                                 ),
+                                                SizedBox(
+                                                    width: screenWidth * 0.01),
                                                 if (!_isEditMode)
                                                   const Icon(
-                                                    Icons.logout_outlined,
+                                                    Icons.logout_rounded,
                                                     color: Colors.white,
                                                   ),
                                               ],
@@ -647,8 +650,6 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                           ),
                                         ),
                                       ),
-                                      if (_isEditMode)
-                                        SizedBox(height: screenHeight * 0.02),
                                     ],
                                   ),
                                 ),

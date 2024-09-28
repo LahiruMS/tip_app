@@ -44,7 +44,7 @@ class ProfileViewModel extends ChangeNotifier {
       _user = User.fromJson(response[
           'data']); // Assuming User.fromJson is a method in your User model
     } catch (e) {
-      _errorMessage = 'Failed to update user details: $e';
+      rethrow;
     } finally {
       _isLoading = false;
       notifyListeners();
