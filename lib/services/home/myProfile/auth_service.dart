@@ -42,9 +42,10 @@ class UserService {
         }
         return null;
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (kDebugMode) {
         print('Exception occurred while fetching user details: $e');
+        print('Exception occurred while fetching user details: $stackTrace');
       }
       return null;
     }
@@ -54,44 +55,70 @@ class UserService {
   Future<Map<String, dynamic>> updateUserDetails(
       Map<String, dynamic> userDetails) async {
     try {
-      // Await the token retrieval
-      final String? accessToken = await _tokenStorage.getToken();
+      final String? accessToken = await _getAccessToken();
 
-      // Ensure we have a valid token
       if (accessToken == null) {
-        if (kDebugMode) {
-          print('No access token found');
-        }
         throw Exception('No access token found');
       }
 
-      var headers = {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $accessToken',
-      };
-
-      var request =
-          http.Request('PATCH', Uri.parse('$_baseUrl/api/user-details/'));
-
-      request.body = json.encode(userDetails);
-      request.headers.addAll(headers);
-
-      http.StreamedResponse response = await request.send();
+      final response = await _sendPatchRequest(userDetails, accessToken);
 
       if (response.statusCode == 200) {
         final responseBody = await response.stream.bytesToString();
         return json.decode(responseBody);
       } else {
-        if (kDebugMode) {
-          print('Failed to update user details: ${response.reasonPhrase}');
-        }
-        throw Exception('Failed to update user details');
+        final errorResponse = await response.stream.bytesToString();
+        throw _parseErrorResponse(errorResponse);
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (kDebugMode) {
-        print('Exception occurred while updating user details: $e');
+        print('Exception occurred: $e');
+        print('StackTrace: $stackTrace');
       }
       throw Exception('Exception occurred while updating user details: $e');
+    }
+  }
+
+// Helper function to get access token
+  Future<String?> _getAccessToken() async {
+    final String? accessToken = await _tokenStorage.getToken();
+    if (accessToken == null) {
+      if (kDebugMode) {
+        print('No access token found');
+      }
+    }
+    return accessToken;
+  }
+
+// Helper function to send the PATCH request
+  Future<http.StreamedResponse> _sendPatchRequest(
+      Map<String, dynamic> userDetails, String accessToken) async {
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $accessToken',
+    };
+
+    var request =
+        http.Request('PATCH', Uri.parse('$_baseUrl/api/user-details/'));
+    request.body = json.encode(userDetails);
+    request.headers.addAll(headers);
+
+    return await request.send();
+  }
+
+// Helper function to parse error response
+  Exception _parseErrorResponse(String errorResponse) {
+    try {
+      final errorBody = json.decode(errorResponse);
+      if (kDebugMode) {
+        print('Error: ${errorBody['message'] ?? 'Unknown error occurred'}');
+      }
+      return Exception(errorBody['message'] ?? 'Failed to update user details');
+    } catch (e) {
+      if (kDebugMode) {
+        print('Failed to parse error response: $errorResponse');
+      }
+      return Exception('Failed to update user details');
     }
   }
 }
