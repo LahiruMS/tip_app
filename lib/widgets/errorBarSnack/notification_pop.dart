@@ -67,10 +67,18 @@ class ToastNotification {
       ),
     );
 
-    fToast.showToast(
-      child: toast,
-      gravity: ToastGravity.BOTTOM,
-      toastDuration: const Duration(seconds: 1),
-    );
+      // Conditionally provide toastDuration if isSuccess is true
+    if (isSuccess) {
+      fToast.showToast(
+        child: toast,
+        gravity: ToastGravity.CENTER,
+        toastDuration: const Duration(seconds: 2), // Success case with expiration
+      );
+    } else {
+      fToast.showToast(
+        child: toast,
+        gravity: ToastGravity.CENTER, // Error toast doesn't expire automatically
+      );
+    }
   }
 }
