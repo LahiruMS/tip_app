@@ -11,7 +11,8 @@ import 'package:tipapp/services/notifications/notificationApiService.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
-   final NotificationApiService _notificationApiService = NotificationApiService();
+  final NotificationApiService _notificationApiService =
+      NotificationApiService();
   final TokenStorage _tokenStorage = TokenStorage();
 
   AuthUser? _authUser;
@@ -24,18 +25,21 @@ class LoginViewModel extends ChangeNotifier {
 
   // Email and password login
   Future<void> login(String email, String password) async {
-    _setAuthState(await _executeAuthOperation(() => _authService.login(email, password)));
+    _setAuthState(
+        await _executeAuthOperation(() => _authService.login(email, password)));
   }
 
-  // Google Sign-In
-  Future<void> signInWithGoogle() async {
-    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithGoogle));
-  }
+  // // Google Sign-In
+  // Future<void> signInWithGoogle() async {
+  //   _setFirebaseUser(
+  //       await _executeAuthOperation(_authService.signInWithGoogle));
+  // }
 
-  // Facebook Sign-In
-  Future<void> signInWithFacebook() async {
-    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithFacebook));
-  }
+  // // Facebook Sign-In
+  // Future<void> signInWithFacebook() async {
+  //   _setFirebaseUser(
+  //       await _executeAuthOperation(_authService.signInWithFacebook));
+  // }
 
   // Sign out from all providers
   Future<void> signOut() async {
@@ -68,7 +72,8 @@ class LoginViewModel extends ChangeNotifier {
     var token = prefs.getString(FIREBASE_TOKEN) ?? "";
     if (token != "") {
       final deviceDetails = await getDeviceInfo();
-      await _notificationApiService.registerToken(token, deviceDetails["deviceId"], deviceDetails["deviceType"], userId);
+      await _notificationApiService.registerToken(token,
+          deviceDetails["deviceId"], deviceDetails["deviceType"], userId);
     }
   }
 

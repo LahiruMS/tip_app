@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
 import 'package:tipapp/views/development/development.dart';
+import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/signUp/sign_up.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -31,8 +32,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<LoginViewModel>(
-      builder: (context, loginViewModel, child) {
+    return Consumer2<LoginViewModel, RegisterViewModel>(
+      builder: (context, loginViewModel, registerViewModel, child) {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           appBar: AppBar(
@@ -351,28 +352,57 @@ class _LoginPageState extends State<LoginPage> {
                                   child: ElevatedButton(
                                     onPressed: () async {
                                       try {
-                                        await loginViewModel
+                                        await registerViewModel
                                             .signInWithFacebook();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
 
-                                        if (loginViewModel.firebaseUser !=
+                                        if (registerViewModel.firebaseUser !=
                                             null) {
-                                          // Navigate to the home screen on successful sign-in
-                                          Navigator.pushReplacement(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) {
-                                                return const HomePage(
-                                                    userType: "tp",
-                                                    loginBoth: "tp");
-                                              },
-                                            ),
-                                          );
-                                          // Display an error message if sign-in fails
-                                          ToastNotification.showSuccessToast(
-                                              context, "Login Success");
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            // Navigate to the home screen on successful sign-in
+
+                                            // Navigate to HomePage on successful login
+                                            if (userSocialRole == "both") {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage()),
+                                              );
+                                              // Show success notification
+                                              ToastNotification
+                                                  .showSuccessToast(
+                                                      context, "Login Success");
+                                            } else {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                            userType:
+                                                                userSocialRole,
+                                                            loginBoth:
+                                                                userSocialRole)),
+                                              );
+                                              ToastNotification.showSuccessToast(
+                                                  context,
+                                                  "Facebook sign-in success");
+                                            }
+                                          }
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
@@ -484,27 +514,57 @@ class _LoginPageState extends State<LoginPage> {
                                   child: ElevatedButton(
                                     onPressed: () async {
                                       try {
-                                        await loginViewModel.signInWithGoogle();
+                                        await registerViewModel
+                                            .signInWithGoogle();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
 
-                                        if (loginViewModel.firebaseUser !=
+                                        if (registerViewModel.firebaseUser !=
                                             null) {
-                                          // Navigate to the home screen on successful sign-in
-                                          Navigator.pushReplacement(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) {
-                                                return const HomePage(
-                                                    userType: "tp",
-                                                    loginBoth: "tp");
-                                              },
-                                            ),
-                                          );
-                                          // Display an error message if sign-in fails
-                                          ToastNotification.showSuccessToast(
-                                              context, "Login Success");
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            // Navigate to the home screen on successful sign-in
+
+                                            // Navigate to HomePage on successful login
+                                            if (userSocialRole == "both") {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage()),
+                                              );
+                                              // Show success notification
+                                              ToastNotification
+                                                  .showSuccessToast(
+                                                      context, "Login Success");
+                                            } else {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                            userType:
+                                                                userSocialRole,
+                                                            loginBoth:
+                                                                userSocialRole)),
+                                              );
+                                              ToastNotification
+                                                  .showSuccessToast(context,
+                                                      "Google sign-in success");
+                                            }
+                                          }
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
