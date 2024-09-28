@@ -435,15 +435,15 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                             ),
                                           ),
                                           if (_isEditMode)
-                                          const Positioned(
-                                            right:
-                                                16.0, // Adjust the position of the icon if necessary
-                                            child: Icon(
-                                              Icons
-                                                  .calendar_month_outlined, // Calendar icon
-                                              color: Colors.black,
+                                            const Positioned(
+                                              right:
+                                                  16.0, // Adjust the position of the icon if necessary
+                                              child: Icon(
+                                                Icons
+                                                    .calendar_month_outlined, // Calendar icon
+                                                color: Colors.black,
+                                              ),
                                             ),
-                                          ),
                                         ],
                                       ),
                                     ),
@@ -477,28 +477,14 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacingEdit),
-                                    if (!_isEditMode)
-                                      Text(
-                                        _bioController.text.isNotEmpty
-                                            ? _bioController.text
-                                            : "Not provided yet",
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold,
-                                          color: _bioController.text.isNotEmpty
-                                              ? Colors.black
-                                              : Colors.grey,
-                                        ),
-                                      )
-                                    else
-                                      CustomTextField(
-                                        "Bio",
-                                        _bioController,
-                                        readOnly: !_isEditMode,
-                                        validator: null,
-                                        keyboardType: TextInputType.text,
-                                        maxLength: 200,
-                                      ),
+                                    CustomTextField(
+                                      "Bio",
+                                      _bioController,
+                                      readOnly: !_isEditMode,
+                                      validator: null,
+                                      keyboardType: TextInputType.text,
+                                      maxLength: 200,
+                                    ),
                                     // : Container(
                                     //     width: double.infinity,
                                     //     child: Text(

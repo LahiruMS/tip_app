@@ -399,30 +399,15 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         ),
                                       ),
                                       SizedBox(height: verticalSpacingEdit),
-                                      if (!_isEditMode)
-                                        Text(
-                                          _controllers['bio']!.text.isNotEmpty
-                                              ? _controllers['bio']!.text
-                                              : "Not provided yet",
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.bold,
-                                            color: _controllers['bio']!
-                                                    .text
-                                                    .isNotEmpty
-                                                ? Colors.black
-                                                : Colors.grey,
-                                          ),
-                                        )
-                                      else
-                                        CustomTextField(
-                                          "Bio",
-                                          _controllers['bio']!,
-                                          readOnly: !_isEditMode,
-                                          validator: null,
-                                          keyboardType: TextInputType.text,
-                                          maxLength: 200,
-                                        ),
+                                      CustomTextField(
+                                        "Bio",
+                                        _controllers['bio']!,
+                                        readOnly:
+                                            !_isEditMode, // Set to true for read-only mode
+                                        validator: null,
+                                        keyboardType: TextInputType.text,
+                                        maxLength: 200,
+                                      ),
                                       SizedBox(height: verticalSpacing),
                                       RowOfFields(
                                         label1: 'Phone',
@@ -545,10 +530,10 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                           controller2:
                                               _controllers['accountNumber']!,
                                           readOnly: !_isEditMode,
-                                          // validator1:
-                                          //     FormValidators.validateBankName,
-                                          // validator2: FormValidators
-                                          //     .validateAccountNumber,
+                                          validator1:
+                                              FormValidators.validateBankName,
+                                          validator2: FormValidators
+                                              .validateAccountNumber,
                                         ),
                                         SizedBox(height: verticalSpacing),
                                         RowOfFields(
@@ -559,8 +544,8 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                           controller2:
                                               _controllers['paypalEmail']!,
                                           readOnly: !_isEditMode,
-                                          // validator1:
-                                          //     FormValidators.validateIBAN,
+                                          validator1:
+                                              FormValidators.validateIBAN,
                                         ),
                                       ] else ...[
                                         if (_isEditMode)

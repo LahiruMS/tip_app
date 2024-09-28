@@ -7,6 +7,7 @@ class CustomTextField extends StatefulWidget {
   final dynamic validator;
   final dynamic keyboardType;
   final int maxLength;
+  final String noDataMessage;
 
   const CustomTextField(
     this.labelText,
@@ -15,6 +16,7 @@ class CustomTextField extends StatefulWidget {
     this.validator,
     this.keyboardType,
     this.maxLength = 100,
+    this.noDataMessage = "Not provided yet",
     super.key,
   });
 
@@ -29,17 +31,22 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     return widget.readOnly
         ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // Read-only mode with Read More and Read Less functionality
               Text(
-                _isExpanded
-                    ? widget.controller.text // Show full text
-                    : _getTruncatedText(
-                        widget.controller.text), // Truncated text
-                style: const TextStyle(
+                widget.controller.text.isNotEmpty
+                    ? (_isExpanded
+                        ? widget.controller.text // Show full text
+                        : _getTruncatedText(
+                            widget.controller.text)) // Truncated text
+                    : widget.noDataMessage, // Show "Not provided yet"
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 15.0, // Adjust font size as needed
+                  fontSize: 15.0,
+                  color: widget.controller.text.isNotEmpty
+                      ? Colors.black
+                      : Colors.grey, // Grey for empty data
                 ),
               ),
 
@@ -51,9 +58,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       _isExpanded = !_isExpanded; // Toggle expanded state
                     });
                   },
+                  style: ButtonStyle(
+                    padding:
+                        WidgetStateProperty.all<EdgeInsets>(EdgeInsets.zero),
+                    minimumSize: WidgetStateProperty.all<Size>(Size.zero),
+                    alignment: Alignment.centerLeft,
+                  ),
                   child: Text(
                     _isExpanded ? 'Read Less' : 'Read More',
-                    style: const TextStyle(color: Colors.blue),
+                    style: const TextStyle(
+                        color: Color.fromARGB(255, 111, 111, 111)),
                   ),
                 ),
             ],
