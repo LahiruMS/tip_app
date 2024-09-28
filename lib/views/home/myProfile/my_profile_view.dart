@@ -415,8 +415,10 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         label2: 'WhatsApp',
                                         controller2: _controllers['whatsApp']!,
                                         readOnly: !_isEditMode,
-                                        validator1: validatedPhoneNumber,
-                                        validator2: validatedPhoneNumber,
+                                        validator1:
+                                            validatedRequiredPhoneNumber,
+                                        validator2:
+                                            validatedOptionalPhoneNumber,
                                         keyboardType: TextInputType.phone,
                                       ),
                                       SizedBox(height: verticalSpacing),

@@ -164,7 +164,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
               },
             ),
           ),
-            resizeToAvoidBottomInset: true, 
+          resizeToAvoidBottomInset: true,
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -351,7 +351,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   controller: _phoneController,
                                   decoration: _buildInputDecoration(
                                       'Phone', Icons.phone),
-                                  validator: validatedPhoneNumber,
+                                  validator: validatedRequiredPhoneNumber,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(RegExp(
@@ -363,6 +363,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                   controller: _whatsappController,
                                   decoration: _buildInputDecoration(
                                       'WhatsApp', FontAwesomeIcons.whatsapp),
+                                  validator: validatedOptionalPhoneNumber,
                                   enabled: !_isChecked,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
@@ -411,7 +412,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                       child: TextFormField(
                                         controller: _countryController,
                                         decoration: _buildInputDecoration(
-                                            'Country', FontAwesomeIcons.globeAmericas),
+                                            'Country',
+                                            FontAwesomeIcons.globeAmericas),
                                         validator: validatedCountry,
                                         textCapitalization:
                                             TextCapitalization.sentences,
@@ -433,11 +435,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _bioController,
-                                  decoration:
-                                      _buildInputDecoration('Bio', FontAwesomeIcons.user),
+                                  decoration: _buildInputDecoration(
+                                      'Bio', FontAwesomeIcons.user),
                                   textCapitalization:
                                       TextCapitalization.sentences,
-                                      maxLength: 200,
+                                  maxLength: 200,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 Center(
