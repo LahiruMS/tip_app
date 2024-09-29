@@ -56,7 +56,7 @@ void main() async {
         print("FCM TOKEN:$token");
       }
       prefs.setString(FIREBASE_TOKEN, token);
-     }
+    }
   } else {
     if (kDebugMode) {
       print('User declined or has not accepted permission');
@@ -67,10 +67,11 @@ void main() async {
     AppSnackBar appSnackBar = AppSnackBar();
     appSnackBar.show(
       title: message.notification?.title ?? "",
-      description: message.notification?.body ?? "You received a new notification",
+      description:
+          message.notification?.body ?? "You received a new notification",
       durationInSecond: 2, // Customize the duration as needed
     );
-   });
+  });
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
   messaging.onTokenRefresh.listen((newToken) {
     var token = prefs.getString(FIREBASE_TOKEN);
@@ -117,8 +118,17 @@ class MyApp extends StatelessWidget {
       navigatorKey: AppGlobal.navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        scaffoldBackgroundColor: const Color(0xFFF8F7FF),
+        colorScheme:
+            ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 0, 0, 0)),
         useMaterial3: true,
+        textTheme: GoogleFonts.poppinsTextTheme(
+          Theme.of(context).textTheme,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFF8F7FF),
+          foregroundColor: Colors.black,
+        ),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -152,4 +162,3 @@ Future<void> backgroundHandler(RemoteMessage message) async {
     print("Handling a background message: ${message.messageId}");
   }
 }
-
