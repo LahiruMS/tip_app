@@ -246,10 +246,10 @@ class AuthService {
     request.headers.addAll(headers);
 
     http.StreamedResponse response = await request.send();
-    final responseData = await response.stream.bytesToString();
+    // final responseData = await response.stream.bytesToString();
 
-    print("response==${response.statusCode}");
-    print(responseData);
+    // print("response==${response.statusCode}");
+    // print(responseData);
 
     if (response.statusCode == 201) {
       final responseData = await response.stream.bytesToString();
