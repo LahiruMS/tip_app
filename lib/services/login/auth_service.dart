@@ -1,19 +1,19 @@
 import 'dart:convert';
-// import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
-// import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
-// import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
 import 'package:tipapp/endpoints.dart';
-import 'package:tipapp/models/login/firebase_user.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter/foundation.dart';
 import 'package:tipapp/models/login/user.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 class AuthService {
   final String _baseUrl = EndPoints.baseUrl;
-  // final FirebaseAuth _auth = FirebaseAuth.instance;
-  // final GoogleSignIn _googleSignIn = GoogleSignIn();
-  // final FacebookAuth _facebookAuth = FacebookAuth.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final FacebookAuth _facebookAuth = FacebookAuth.instance;
   final TokenStorage _tokenStorage = TokenStorage();
 
   // Email/Password Login
@@ -81,6 +81,8 @@ class AuthService {
   //     final User? firebaseUser = userCredential.user;
 
   //     if (firebaseUser != null) {
+  //       // const email = firebaseUser.email;
+  //       // signUpMobile();
   //       return FirebaseUserModel.fromFirebaseUser(firebaseUser);
   //     }
   //   } catch (e) {

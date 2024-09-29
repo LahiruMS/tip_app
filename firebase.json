@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"tip-app-dev","appId":"1:1009838864133:android:28d13c4844b7c1a4ab696c","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"tip-app-dev","configurations":{"android":"1:1009838864133:android:28d13c4844b7c1a4ab696c","ios":"1:1009838864133:ios:9f67d79c619db361ab696c"}}}}}}

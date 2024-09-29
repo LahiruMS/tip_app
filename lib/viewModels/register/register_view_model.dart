@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:tipapp/models/login/firebase_user.dart';
+import 'package:tipapp/models/login/social_user.dart';
 import 'package:tipapp/models/register/register.dart';
 import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/register/auth_service.dart';
@@ -19,6 +22,80 @@ class RegisterViewModel extends ChangeNotifier {
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
+
+  FirebaseUserModel? _firebaseUser;
+  FirebaseUserModel? get firebaseUser => _firebaseUser;
+
+  LoginResponse? _socialResponse;
+  LoginResponse? get socialResponse => _socialResponse;
+
+  Future<T?> _executeAuthOperation<T>(Future<T?> Function() operation) async {
+    try {
+      _errorMessage = null; // Clear previous error messages
+      final result = await operation();
+      return result;
+    } catch (e) {
+      String errorMessage = e.toString();
+
+      // Check if the error message contains "Exception: " and remove it
+      if (errorMessage.contains('Exception: ')) {
+        errorMessage = errorMessage.split('Exception: ').last;
+      }
+
+      _logError('Authentication error: $errorMessage');
+      _errorMessage = errorMessage; // Set the cleaned error message
+      notifyListeners(); // Notify listeners about the error state
+      return null; // Return null in case of error
+    }
+  }
+
+  // Centralized error logging
+  void _logError(String message) {
+    if (kDebugMode) {
+      print(message);
+    }
+  }
+
+  // Set Firebase user for social logins
+  void _setFirebaseUser(FirebaseUserModel? user) {
+    _firebaseUser = user;
+    notifyListeners();
+  }
+
+  // Google Sign-In
+  Future<void> signInWithGoogle() async {
+    _setFirebaseUser(
+        await _executeAuthOperation(_authService.signInWithGoogle));
+  }
+
+  // Facebook Sign-In
+  Future<void> signInWithFacebook() async {
+    _setFirebaseUser(
+        await _executeAuthOperation(_authService.signInWithFacebook));
+  }
+
+  Future<void> signInWithApple() async {
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithApple));
+  }
+
+  Future<void> signSocialMapUp(String email) async {
+    _socialResponse = null;
+    try {
+      // Call the signUp method from AuthService
+      var result = await _authService.signUpMobile(email);
+
+      if (result is LoginResponse) {
+        _socialResponse = result; // Successful response
+        _errorMessage = null; // Clear any previous error message
+      }
+    } catch (e) {
+      _errorMessage = 'Sign-up failed: $e'; // Catch unexpected errors
+      _socialResponse = null; // Clear authResponse in case of error
+    }
+
+    // Notify listeners (UI) of changes
+    notifyListeners();
+  }
 
   Future<void> signUp(String email, String password) async {
     try {
@@ -58,40 +135,75 @@ class RegisterViewModel extends ChangeNotifier {
       String? ibanNumber,
       String? paypalEmail,
       String? bankName) async {
-    if (_authResponse != null) {
-      try {
-        final keyCloakID = _authResponse!.user.userId;
-        final token = _authResponse!.accessToken;
-        final userEmail = _authResponse!.user.email;
+      if (_authResponse != null) {
+        try {
+          final keyCloakID = _authResponse!.user.userId;
+          final token = _authResponse!.accessToken;
+          final userEmail = _authResponse!.user.email;
 
-        _authDetailResponse = await _authService.detailSignUp(
-          keyCloakID,
-          userEmail,
-          token,
-          // username,
-          firstName,
-          lastName,
-          address,
-          dob,
-          phone,
-          whatsapp,
-          country,
-          city,
-          bio,
-          userType,
-          profilePictureURL,
-          accountNumber,
-          bankName,
-          ibanNumber,
-          paypalEmail,
-        );
-        _errorMessage = null; // Clear any previous error message
-      } catch (e) {
-        _errorMessage = 'Detail sign-up failed: $e';
-        _authDetailResponse = null; // Clear authDetailResponse in case of error
+          _authDetailResponse = await _authService.detailSignUp(
+            keyCloakID,
+            userEmail,
+            token,
+            firstName,
+            lastName,
+            address,
+            dob,
+            phone,
+            whatsapp,
+            country,
+            city,
+            bio,
+            userType,
+            profilePictureURL,
+            accountNumber,
+            bankName,
+            ibanNumber,
+            paypalEmail,
+          );
+          _errorMessage = null; // Clear any previous error message
+        } catch (e) {
+          _errorMessage = 'Detail sign-up failed: $e';
+          _authDetailResponse =
+              null; // Clear authDetailResponse in case of error
+        }
+      } 
+     else {
+      if (_socialResponse != null) {
+        try {
+          final keyCloakID = _socialResponse!.data.userId;
+          final token = _socialResponse!.data.idToken;
+          final userEmail = _socialResponse!.data.email;
+
+          _authDetailResponse = await _authService.detailSignUp(
+            keyCloakID,
+            userEmail,
+            token,
+            firstName,
+            lastName,
+            address,
+            dob,
+            phone,
+            whatsapp,
+            country,
+            city,
+            bio,
+            userType,
+            profilePictureURL,
+            accountNumber,
+            bankName,
+            ibanNumber,
+            paypalEmail,
+          );
+          _errorMessage = null; // Clear any previous error message
+        } catch (e) {
+          _errorMessage = 'Detail sign-up failed: $e';
+          _authDetailResponse =
+              null; // Clear authDetailResponse in case of error
+        }
+      } else {
+        _errorMessage = 'Sign-up is required before filling in details';
       }
-    } else {
-      _errorMessage = 'Sign-up is required before filling in details';
     }
     notifyListeners();
   }
@@ -255,4 +367,3 @@ String? validatedCity(String? value) {
   }
   return null;
 }
-
