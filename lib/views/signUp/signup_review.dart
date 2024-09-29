@@ -472,8 +472,10 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                     const Text(
                                       'Bio',
                                       style: TextStyle(
-                                        fontSize: 15.0,
-                                        fontWeight: FontWeight.w400,
+                                     fontSize: 15.0,
+                                        color:
+                                            Color.fromARGB(255, 111, 111, 111),
+                                        fontWeight: FontWeight.w100,
                                       ),
                                     ),
                                     SizedBox(height: verticalSpacingEdit),
