@@ -55,5 +55,21 @@
 	<array>
 		<string>$(AppIdentifierPrefix)com.gcect.tipapp</string>
 	</array>
+	<key>GIDClientID</key>
+	<string>1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6.apps.googleusercontent.com</string>
+
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+			    <string>fb2691391821043447</string>
+				<string>com.googleusercontent.apps.1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6</string>
+			</array>
+		</dict>
+	</array>
+
 </dict>
 </plist>
