@@ -100,6 +100,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => UploadViewModel()),
         ChangeNotifierProvider(create: (_) => RatingSummaryViewModel()),
         ChangeNotifierProvider(create: (_) => UserViewModel()),
+        ChangeNotifierProvider(create: (context) => NotificationViewModel()),
       ],
       child: const MyApp(),
     ),
