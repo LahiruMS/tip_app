@@ -71,5 +71,21 @@
 		</dict>
 	</array>
 
+	<key>FacebookAppID</key>
+	<string>2691391821043447</string> <!-- Replace with your Facebook App ID -->
+
+	<key>FacebookClientToken</key>
+	<string>77b5f06f8d844722e13c1d52f426e4f5</string> <!-- Replace with your Facebook Client Token -->
+
+	<key>FacebookDisplayName</key>
+	<string>Tip App</string> <!-- Replace with your Facebook App name -->
+
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+	<string>fbapi</string>
+	<string>fb-messenger-share-api</string>
+	</array>
+
+
 </dict>
 </plist>
