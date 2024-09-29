@@ -403,6 +403,16 @@ class _LoginPageState extends State<LoginPage> {
                                                   "Facebook sign-in success");
                                             }
                                           }
+                                          else{
+                                                Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          }
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
@@ -457,14 +467,83 @@ class _LoginPageState extends State<LoginPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () {
+                                    onPressed: () async {
                                       // Handle sign in with Apple
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
+                                      try {
+                                        await registerViewModel
+                                            .signInWithApple();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          print(email);
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          print(
+                                              registerViewModel.socialResponse);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            // Navigate to the home screen on successful sign-in
+
+                                            // Navigate to HomePage on successful login
+                                            if (userSocialRole == "both") {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage()),
+                                              );
+                                              // Show success notification
+                                              ToastNotification
+                                                  .showSuccessToast(
+                                                      context, "Login Success");
+                                            } else {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                            userType:
+                                                                userSocialRole,
+                                                            loginBoth:
+                                                                userSocialRole)),
+                                              );
+                                              ToastNotification.showSuccessToast(
+                                                  context,
+                                                  "Apple sign-in success");
+                                            }
+                                          }else{
+                                                Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context,
+                                              "Apple sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Apple sign-in failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -564,6 +643,16 @@ class _LoginPageState extends State<LoginPage> {
                                                   .showSuccessToast(context,
                                                       "Google sign-in success");
                                             }
+                                          }
+                                          else{
+                                                Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
                                           }
                                         } else {
                                           // Display an error message if sign-in fails

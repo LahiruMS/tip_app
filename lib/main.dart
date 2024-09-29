@@ -47,6 +47,8 @@ void main() async {
     sound: true,
   );
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+    String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+    print('APNS Token: $apnsToken');
     final token = await FirebaseMessaging.instance.getToken();
 
     if (token != null) {
@@ -54,7 +56,7 @@ void main() async {
         print("FCM TOKEN:$token");
       }
       prefs.setString(FIREBASE_TOKEN, token);
-    }
+     }
   } else {
     if (kDebugMode) {
       print('User declined or has not accepted permission');

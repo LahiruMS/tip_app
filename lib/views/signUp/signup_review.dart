@@ -657,6 +657,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                         "Registered Successfully",
                                                       );
                                                     } else {
+                                                      print("failed");
                                                       ToastNotification
                                                           .showErrorToast(
                                                         context,

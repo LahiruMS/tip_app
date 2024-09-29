@@ -74,6 +74,10 @@ class RegisterViewModel extends ChangeNotifier {
         await _executeAuthOperation(_authService.signInWithFacebook));
   }
 
+  Future<void> signInWithApple() async {
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithApple));
+  }
+
   Future<void> signSocialMapUp(String email) async {
     _socialResponse = null;
     try {
@@ -131,7 +135,6 @@ class RegisterViewModel extends ChangeNotifier {
       String? ibanNumber,
       String? paypalEmail,
       String? bankName) async {
-    if (_socialResponse == null) {
       if (_authResponse != null) {
         try {
           final keyCloakID = _authResponse!.user.userId;
@@ -164,11 +167,9 @@ class RegisterViewModel extends ChangeNotifier {
           _authDetailResponse =
               null; // Clear authDetailResponse in case of error
         }
-      } else {
-        _errorMessage = 'Sign-up is required before filling in details';
-      }
-    } else {
-      if (_authResponse != null) {
+      } 
+     else {
+      if (_socialResponse != null) {
         try {
           final keyCloakID = _socialResponse!.data.userId;
           final token = _socialResponse!.data.idToken;

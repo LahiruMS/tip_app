@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:tipapp/endpoints.dart';
 import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/models/login/social_user.dart';
@@ -79,6 +80,40 @@ class AuthService {
     return null;
   }
 
+  Future<FirebaseUserModel?> signInWithApple() async {
+    try {
+      // Get the Apple ID credential
+      final AuthorizationCredentialAppleID appleIDCredential =
+          await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      // Create an OAuthCredential for Firebase
+      final OAuthCredential credential = OAuthProvider("apple.com").credential(
+        idToken: appleIDCredential.identityToken,
+        accessToken: appleIDCredential.authorizationCode,
+      );
+
+      // Sign in with Firebase using the OAuth credential
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+      final User? firebaseUser = userCredential.user;
+
+      if (firebaseUser != null) {
+        // Return a FirebaseUserModel (you should define fromFirebaseUser in your model)
+        return FirebaseUserModel.fromFirebaseUser(firebaseUser);
+      }
+    } catch (e) {
+      // Handle any errors here
+      print('Error signing in with Apple: $e');
+    }
+
+    return null; // Return null if the sign-in fails
+  }
+
   Future<LoginResponse?> signUpMobile(String email) async {
     final String url = '$_baseUrl/api/auth/sign-up-mobile';
     var headers = {
@@ -95,6 +130,7 @@ class AuthService {
       if (response.statusCode == 200) {
         final responseData = await response.stream.bytesToString();
         final decodedData = jsonDecode(responseData);
+
         return LoginResponse.fromJson(decodedData);
       } else {
         if (kDebugMode) {
@@ -210,10 +246,15 @@ class AuthService {
     request.headers.addAll(headers);
 
     http.StreamedResponse response = await request.send();
+    final responseData = await response.stream.bytesToString();
+
+    print("response==${response.statusCode}");
+    print(responseData);
 
     if (response.statusCode == 201) {
       final responseData = await response.stream.bytesToString();
       final decodedData = jsonDecode(responseData)['data'];
+
       final String? userRole = decodedData?['Role'] as String?;
       final String? keyCloak = decodedData?['KeyCloakID'] as String?;
       if (userRole != null) {
@@ -224,6 +265,8 @@ class AuthService {
         // Store the user role securely
         await _tokenStorage.saveKeyCloakID(keyCloak);
       }
+        print("decoded data==${decodedData}");
+    print(responseData);
       return DetailUser.fromJson(decodedData);
     } else {
       if (kDebugMode) {
