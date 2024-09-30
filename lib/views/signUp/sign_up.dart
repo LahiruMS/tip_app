@@ -461,7 +461,7 @@ class _LoginPageState extends State<SignUpPage> {
                                           ),
                                           SizedBox(width: 15),
                                           Text(
-                                            'Sign up with Facebook',
+                                            'Sign in with Facebook',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(
@@ -551,7 +551,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               width:
                                                   25), // Add space between the icon and text
                                           Text(
-                                            'Sign up with Apple',
+                                            'Sign in with Apple',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(
@@ -643,7 +643,7 @@ class _LoginPageState extends State<SignUpPage> {
                                           ),
                                           SizedBox(width: 12),
                                           Text(
-                                            'Sign up with Google',
+                                            'Sign in with Google',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(
