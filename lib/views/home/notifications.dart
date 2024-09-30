@@ -49,13 +49,13 @@ class _NotificationsState extends State<Notifications> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notification_add_outlined,
-                size: 30.0, color: Colors.black),
-            onPressed: () => {},
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     icon: const Icon(Icons.notification_add_outlined,
+        //         size: 30.0, color: Colors.black),
+        //     onPressed: () => {},
+        //   ),
+        // ],
       ),
       body: SafeArea(
         child: Consumer<NotificationViewModel>(
