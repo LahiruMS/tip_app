@@ -43,7 +43,8 @@ class ProfileViewModel extends ChangeNotifier {
       final response = await _userService.updateUserDetails(updatedDetails);
       _user = User.fromJson(response[
           'data']); // Assuming User.fromJson is a method in your User model
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print(stackTrace);
       rethrow;
     } finally {
       _isLoading = false;

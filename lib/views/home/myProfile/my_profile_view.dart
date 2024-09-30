@@ -92,9 +92,11 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
         // _controllers['cardDetails']!.text = user.cardDetails!;
         _controllers['paypalEmail']!.text =
             user.paypal; // Placeholder or fetched data
-        _controllers['bankName']!.text = user.bankDetails!.bankName;
-        _controllers['accountNumber']!.text = user.bankDetails!.accountNumber;
-        _controllers['ibanNumber']!.text = user.bankDetails!.routingNumber;
+        if (user.bankDetails != null) {
+          _controllers['bankName']?.text = user.bankDetails!.bankName;
+          _controllers['accountNumber']?.text = user.bankDetails!.accountNumber;
+          _controllers['ibanNumber']?.text = user.bankDetails!.routingNumber;
+        }
       });
     }
   }
@@ -136,8 +138,9 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
           ToastNotification.showErrorToast(
               context, "Failed to update profile: $error");
         }
-      }).catchError((error) {
+      }).catchError((error, StackTrace) {
         print('Update failed: $error');
+        print('Update failed: $StackTrace');
         ToastNotification.showErrorToast(
             context, "An unexpected error occurred: $error");
       });
