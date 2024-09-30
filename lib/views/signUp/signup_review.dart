@@ -15,7 +15,7 @@ import 'package:tipapp/widgets/myProfile/row_of_fields_widget.dart';
 import 'package:tipapp/widgets/myProfile/text_field_widget.dart';
 
 class SignUpProfileViewPage extends StatefulWidget {
-  final String username;
+  // final String username;
   final String firstName;
   final String lastName;
   final String address;
@@ -34,7 +34,7 @@ class SignUpProfileViewPage extends StatefulWidget {
 
   const SignUpProfileViewPage({
     super.key,
-    required this.username,
+    // required this.username,
     required this.firstName,
     required this.lastName,
     required this.address,
@@ -58,7 +58,7 @@ class SignUpProfileViewPage extends StatefulWidget {
 
 class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  late final TextEditingController _usernameController;
+  // late final TextEditingController _usernameController;
   late final TextEditingController _firstNameController;
   late final TextEditingController _lastNameController;
   late final TextEditingController _addressController;
@@ -112,7 +112,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
   @override
   void initState() {
     super.initState();
-    _usernameController = TextEditingController(text: widget.username);
+    // _usernameController = TextEditingController(text: widget.username);
     _firstNameController = TextEditingController(text: widget.firstName);
     _lastNameController = TextEditingController(text: widget.lastName);
     _addressController = TextEditingController(text: widget.address);
@@ -578,8 +578,8 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                         true; // Start loading
                                                   });
 
-                                                  final username =
-                                                      _usernameController.text;
+                                                  // final username =
+                                                  //     _usernameController.text;
                                                   final firstName =
                                                       _firstNameController.text;
                                                   final lastName =
@@ -659,6 +659,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                         "Registered Successfully",
                                                       );
                                                     } else {
+                                                      print("failed");
                                                       ToastNotification
                                                           .showErrorToast(
                                                         context,

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/login/login.dart';
@@ -386,12 +387,54 @@ class _LoginPageState extends State<SignUpPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
+                                      try {
+                                        await registerViewModel
+                                            .signInWithFacebook();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context,
+                                              "Facebook sign-up failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Facebook sign-up failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -418,7 +461,7 @@ class _LoginPageState extends State<SignUpPage> {
                                           ),
                                           SizedBox(width: 15),
                                           Text(
-                                            'Sign in with Facebook',
+                                            'Sign up with Facebook',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(
@@ -433,14 +476,54 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
-                                      // Handle sign in with Apple
+                                    onPressed: () async {
+                                      try {
+                                        await registerViewModel
+                                            .signInWithApple();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Apple sign-up failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Apple sign-up failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -468,7 +551,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               width:
                                                   25), // Add space between the icon and text
                                           Text(
-                                            'Sign in with Apple',
+                                            'Sign up with Apple',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(
@@ -487,12 +570,53 @@ class _LoginPageState extends State<SignUpPage> {
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
+                                      try {
+                                        await registerViewModel
+                                            .signInWithGoogle();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Google sign-up failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Google sign-up failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -519,7 +643,7 @@ class _LoginPageState extends State<SignUpPage> {
                                           ),
                                           SizedBox(width: 12),
                                           Text(
-                                            'Sign in with Google',
+                                            'Sign up with Google',
                                             style: TextStyle(
                                                 fontSize: 16,
                                                 color: Color.fromARGB(

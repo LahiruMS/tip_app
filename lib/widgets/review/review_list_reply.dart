@@ -96,7 +96,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                       const SizedBox(height: 5.0),
                       Text(
                         widget.review,
-                        style: const TextStyle(fontWeight: FontWeight.w400),
+                       style: const TextStyle(
+                          fontSize: 13.0, // Set font size to 12 pixels
+                          fontStyle:
+                              FontStyle.normal, // Set font style to normal
+                          fontWeight: FontWeight
+                              .w900, // Set font weight to 500 (medium)
+                          color: Color.fromRGBO(0, 0, 0,
+                              0.40), // Set color to rgba(0, 0, 0, 0.40)
+                        ),
                       ),
                       const SizedBox(height: 5.0),
                     ],
@@ -162,6 +170,11 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                             controller: _replyController,
                             decoration: InputDecoration(
                               hintText: 'Type your reply here',
+                              hintStyle: TextStyle(
+                                color: Colors.grey[400],
+                                // Set the font family to Poppins
+                                fontSize: 15.0, // Set font size to 12 pixels
+                              ),
                               filled: true,
                               fillColor: Colors.transparent,
                               contentPadding: const EdgeInsets.symmetric(
@@ -191,7 +204,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                                   FontStyle.normal, // Set font style to normal
                               fontWeight: FontWeight
                                   .w100, // Set font weight to 500 (medium)
-                              color: Colors.grey // Set color to black with 20% opacity
+                              color: Colors.black // Set color to black with 20% opacity
                             ),
                           ),
                         ),
@@ -236,9 +249,13 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                       widget.comment ??
                           tipReviewModel.currentTip?.comment ??
                           '',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Color.fromARGB(255, 0, 0, 0),
+                     style: const TextStyle(
+                        fontSize: 13.0, // Set font size to 12 pixels
+                        fontStyle: FontStyle.normal, // Set font style to normal
+                        fontWeight:
+                            FontWeight.w900, // Set font weight to 500 (medium)
+                        color: Color.fromRGBO(
+                            0, 0, 0, 0.40), // Set color to rgba(0, 0, 0, 0.40)
                       ),
                     ),
                   ),

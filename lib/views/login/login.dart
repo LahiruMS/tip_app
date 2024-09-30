@@ -1,18 +1,20 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
 import 'package:tipapp/views/development/development.dart';
+import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/home/home.dart';
-import 'package:tipapp/views/login/reset_password.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/sign_up.dart';
-import 'package:tipapp/views/signUp/welcome_begin.dart';
-import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+import 'package:tipapp/views/login/reset_password.dart';
+import 'package:tipapp/views/signUp/welcome_begin.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart'; // Import your ViewModel
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,8 +32,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<LoginViewModel>(
-      builder: (context, loginViewModel, child) {
+    return Consumer2<LoginViewModel, RegisterViewModel>(
+      builder: (context, loginViewModel, registerViewModel, child) {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           appBar: AppBar(
@@ -341,65 +343,111 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
-                                const Center(
-                                  child: Text('Or'),
-                                ),
+                                const Center(child: Text('Or')),
                                 SizedBox(height: screenHeight * 0.01),
+
+                                /// Facebook
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
+                                      try {
+                                        await registerViewModel
+                                            .signInWithFacebook();
 
-                                      // try {
-                                      //   await loginViewModel
-                                      //       .signInWithFacebook();
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
 
-                                      //   // Check if the widget is still mounted before using context
-                                      //   if (!mounted) return;
-
-                                      //   if (loginViewModel.firebaseUser !=
-                                      //       null) {
-                                      //     // Navigate to the home screen on successful sign-in
-                                      //     Navigator.pushReplacement(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               const HomePage(
-                                      //                   userType: "tp",
-                                      //                   loginBoth: "tp")),
-                                      //     );
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showSuccessToast(
-                                      //         context, "Login Success");
-                                      //   } else {
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showErrorToast(
-                                      //         context,
-                                      //         "Facebook sign-in failed");
-                                      //   }
-                                      // } catch (e) {
-                                      //   if (kDebugMode) {
-                                      //     print(e);
-                                      //   }
-                                      // }
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                  .socialResponse !=
+                                              null) {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            print(userSocialRole);
+                                            // Check if the user is not registered
+                                            if (userSocialRole ==
+                                                "not_registered") {
+                                              // Navigate to WelcomeBeginPage
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage(),
+                                                ),
+                                              );
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Please complete registration");
+                                            }
+                                            // Check for registered roles
+                                            else {
+                                              // Navigate to the appropriate page based on the user's role
+                                              if (userSocialRole == "both") {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage(),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Login Success");
+                                              } else {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                      userType: userSocialRole,
+                                                      loginBoth: userSocialRole,
+                                                    ),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Google sign-in success");
+                                              }
+                                            }
+                                          } else {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context,
+                                              "Facebook sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Facebook sign-in failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 229, 237, 255),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
                                       elevation: 0,
                                     ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                        overlayColor: WidgetStateProperty.all(
+                                            Colors.transparent)),
                                     child: const Padding(
                                       padding:
                                           EdgeInsets.symmetric(vertical: 16),
@@ -416,9 +464,10 @@ class _LoginPageState extends State<LoginPage> {
                                           Text(
                                             'Sign in with Facebook',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 29, 91, 225)),
+                                              fontSize: 16,
+                                              color: Color.fromARGB(
+                                                  255, 29, 91, 225),
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -426,29 +475,112 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
+
+                                /// Apple
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () {
+                                    onPressed: () async {
                                       // Handle sign in with Apple
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
+                                      try {
+                                        await registerViewModel
+                                            .signInWithApple();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          print(email);
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          print(
+                                              registerViewModel.socialResponse);
+                                          if (registerViewModel
+                                                  .socialResponse !=
+                                              null) {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            print(userSocialRole);
+                                            // Check if the user is not registered
+                                            if (userSocialRole ==
+                                                "not_registered") {
+                                              // Navigate to WelcomeBeginPage
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage(),
+                                                ),
+                                              );
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Please complete registration");
+                                            }
+                                            // Check for registered roles
+                                            else {
+                                              // Navigate to the appropriate page based on the user's role
+                                              if (userSocialRole == "both") {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage(),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Login Success");
+                                              } else {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                      userType: userSocialRole,
+                                                      loginBoth: userSocialRole,
+                                                    ),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Google sign-in success");
+                                              }
+                                            }
+                                          } else {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Apple sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Apple sign-in failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 255, 255),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
                                       elevation: 0,
                                     ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                        overlayColor: WidgetStateProperty.all(
+                                            Colors.transparent)),
                                     child: const Padding(
                                       padding:
                                           EdgeInsets.symmetric(vertical: 16),
@@ -466,9 +598,10 @@ class _LoginPageState extends State<LoginPage> {
                                           Text(
                                             'Sign in with Apple',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 0, 0, 0)),
+                                              fontSize: 16,
+                                              color:
+                                                  Color.fromARGB(255, 0, 0, 0),
+                                            ),
                                           ),
                                           SizedBox(
                                               width:
@@ -479,58 +612,108 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
+
+                                /// Google
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
                                     onPressed: () async {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
-                                      // try {
-                                      //   await loginViewModel.signInWithGoogle();
+                                      try {
+                                        await registerViewModel
+                                            .signInWithGoogle();
 
-                                      //   // Check if the widget is still mounted before using context
-                                      //   if (!mounted) return;
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
 
-                                      //   if (loginViewModel.firebaseUser !=
-                                      //       null) {
-                                      //     // Navigate to the home screen on successful sign-in
-                                      //     Navigator.pushReplacement(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               const HomePage(
-                                      //                   userType: "tp",
-                                      //                   loginBoth: "tp")),
-                                      //     );
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showSuccessToast(
-                                      //         context, "Login Success");
-                                      //   } else {
-                                      //     // Display an error message if sign-in fails
-                                      //     ToastNotification.showErrorToast(
-                                      //         context, "Google sign-in failed");
-                                      //   }
-                                      // } catch (e) {
-                                      //   // Handle any errors during sign-in
-                                      //   ToastNotification.showErrorToast(
-                                      //       context, "Sign-in failed");
-                                      // }
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                  .socialResponse !=
+                                              null) {
+                                            final userSocialRole =
+                                                registerViewModel
+                                                    .socialResponse!.data.role;
+                                            print(userSocialRole);
+                                            // Check if the user is not registered
+                                            if (userSocialRole ==
+                                                "not_registered") {
+                                              // Navigate to WelcomeBeginPage
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage(),
+                                                ),
+                                              );
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Please complete registration");
+                                            }
+                                            // Check for registered roles
+                                            else {
+                                              // Navigate to the appropriate page based on the user's role
+                                              if (userSocialRole == "both") {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage(),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Login Success");
+                                              } else {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        HomePage(
+                                                      userType: userSocialRole,
+                                                      loginBoth: userSocialRole,
+                                                    ),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Google sign-in success");
+                                              }
+                                            }
+                                          } else {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Google sign-in failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Google sign-in failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
                                           255, 255, 237, 240),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
                                       elevation: 0,
                                     ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
+                                        overlayColor: WidgetStateProperty.all(
+                                            Colors.transparent)),
                                     child: const Padding(
                                       padding:
                                           EdgeInsets.symmetric(vertical: 16),
@@ -547,9 +730,10 @@ class _LoginPageState extends State<LoginPage> {
                                           Text(
                                             'Sign in with Google',
                                             style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 221, 77, 66)),
+                                              fontSize: 16,
+                                              color: Color.fromARGB(
+                                                  255, 221, 77, 66),
+                                            ),
                                           ),
                                           SizedBox(width: 25),
                                         ],
