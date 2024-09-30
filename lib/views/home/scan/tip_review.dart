@@ -338,6 +338,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/payment/payment_add.dart';
+import 'package:tipapp/views/home/scan/success_tip_tp.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
@@ -354,6 +355,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
   int rating = 0;
   String comment = '';
   bool isEditing = false;
+  bool isLoading = false;
   final TextEditingController _controller = TextEditingController();
 
   @override
@@ -619,45 +621,65 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
 
   Widget _buildSubmitButton(QRServiceViewModel viewModel) {
     return ElevatedButton(
-      onPressed: () async {
-        if (rating != 0) {
-          if (amount > 1) {
-            await viewModel.createTip(
-                totalAmount: amount,
-                totalRating: rating,
-                totalComment: comment);
-            if (viewModel.createdTip != null) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const PaymentAddPage()),
-              );
-            } else {
-              ToastNotification.showErrorToast(context, "Tip Send Failed");
-            }
-            if (kDebugMode) {
-              print(amount);
-            }
-          } else {
-            ToastNotification.showErrorToast(
-                context, "Minimum amount should be 1.00 AED");
-          }
-        } else {
-          ToastNotification.showErrorToast(
-              context, "Review star selection is required ");
-        }
-      },
+      onPressed: isLoading
+          ? null
+          : () async {
+              setState(() {
+                isLoading = true; // Set loading to true when button is pressed
+              });
+              if (rating != 0) {
+                if (amount > 1) {
+                  await viewModel.createTip(
+                      totalAmount: amount,
+                      totalRating: rating,
+                      totalComment: comment);
+                  if (viewModel.createdTip != null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const SuccessTipTpPage()),
+                    );
+                  } else {
+                    ToastNotification.showErrorToast(
+                        context, "Tip Send Failed");
+                  }
+                  if (kDebugMode) {
+                    print(amount);
+                  }
+                } else {
+                  ToastNotification.showErrorToast(
+                      context, "Minimum amount should be 1.00 AED");
+                }
+              } else {
+                ToastNotification.showErrorToast(
+                    context, "Review star selection is required ");
+              }
+              setState(() {
+                isLoading =
+                    false; // Set loading back to false when operation is complete
+              });
+            },
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
+        backgroundColor: isLoading ? Colors.black : Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
       ),
-      child: const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: Text(
-          'Submit',
-          style: TextStyle(fontSize: 16, color: Colors.black),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: isLoading
+            ? const SizedBox(
+                height: 16,
+                width: 16,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2.0,
+                ),
+              )
+            : const Text(
+                'Submit',
+                style: TextStyle(fontSize: 16, color: Colors.black),
+              ),
       ),
     );
   }

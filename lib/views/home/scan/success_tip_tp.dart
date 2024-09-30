@@ -19,15 +19,7 @@ class _SuccessTipPageState extends State<SuccessTipTpPage> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 28,
-        forceMaterialTransparency: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-      ),
+          toolbarHeight: 28, forceMaterialTransparency: true, automaticallyImplyLeading: false),
       body: SafeArea(
         child: Consumer<TipViewModel>(
           builder: (context, tipViewModel, child) {
