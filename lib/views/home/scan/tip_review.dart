@@ -338,6 +338,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/payment/payment_add.dart';
+import 'package:tipapp/views/home/scan/success_tip_tp.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
@@ -629,7 +630,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
             if (viewModel.createdTip != null) {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const PaymentAddPage()),
+                MaterialPageRoute(builder: (context) => const SuccessTipTpPage()),
               );
             } else {
               ToastNotification.showErrorToast(context, "Tip Send Failed");
@@ -661,6 +662,8 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
       ),
     );
   }
+
+
 
   void _updateAmount(int change) {
     setState(() {
