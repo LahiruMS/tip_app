@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/scan/afterScan/after_scan.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -39,7 +41,7 @@ class _QRPageState extends State<QRPage> {
 
       // Navigate to AfterScanPage with the scanned data
       if (qrText.isNotEmpty) {
-        controller.pauseCamera(); 
+        controller.pauseCamera();
         _scanTimer?.cancel(); // Pause the camera after scanning
         Navigator.push(
           context,
@@ -79,19 +81,26 @@ class _QRPageState extends State<QRPage> {
     //   context,
     //   MaterialPageRoute(builder: (context) => const PaymentAddPage()),
     // );
-    // Navigator.push(
-    //   context,
-    //   MaterialPageRoute(
-    //       builder: (context) => const ScanAfterPage(
-    //             qrData: '',
-    //           )),
-    // );
-    setState(() {
-      showScanner = !showScanner;
-      if (showScanner) {
-        _scanTimer?.cancel();
-      }
-    });
+    final change = Provider.of<QRServiceViewModel>(context, listen: false);
+
+    if (change.errorMessage != null) {
+      final message = change.errorMessage;
+      ToastNotification.showErrorToast(context, message!);
+    } else {
+      // Navigator.push(
+      //   context,
+      //   MaterialPageRoute(
+      //       builder: (context) => const ScanAfterPage(
+      //             qrData: '',
+      //           )),
+      // );
+      setState(() {
+        showScanner = !showScanner;
+        if (showScanner) {
+          _scanTimer?.cancel();
+        }
+      });
+    }
   }
 
   @override
