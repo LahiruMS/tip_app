@@ -150,9 +150,13 @@ class _ReviewListItemState extends State<ReviewListItem> {
                         child: Text(
                           widget.comment!,
                           style: const TextStyle(
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
+                            fontSize: 13.0, // Set font size to 12 pixels
+                            fontStyle:
+                                FontStyle.normal, // Set font style to normal
+                            fontWeight: FontWeight
+                                .w900, // Set font weight to 500 (medium)
+                            color: Color.fromRGBO(0, 0, 0,
+                                0.40), // Set color to rgba(0, 0, 0, 0.40)
                           ),
                         ),
                       ),
