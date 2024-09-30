@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/scan/tip_review.dart';
-import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/qr/age_view.dart';
 import 'package:tipapp/widgets/qr/see_more.dart';
@@ -60,7 +59,7 @@ class _ScanAfterPageState extends State<ScanAfterPage> {
                         color: Colors.black,
                       ));
                     } else if (viewModel.errorMessage != null) {
-                      return const Center(child: Text(""));
+                      return Center(child: Text(viewModel.errorMessage!));
                     } else if (viewModel.user == null) {
                       return const Center(
                           child: Text("No user data available"));
