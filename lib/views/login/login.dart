@@ -365,42 +365,56 @@ class _LoginPageState extends State<LoginPage> {
                                           await registerViewModel
                                               .signSocialMapUp(email);
                                           if (registerViewModel
-                                                      .socialResponse !=
-                                                  null &&
-                                              registerViewModel.socialResponse!
-                                                      .data.role !=
-                                                  "not_registered") {
+                                                  .socialResponse !=
+                                              null) {
                                             final userSocialRole =
                                                 registerViewModel
                                                     .socialResponse!.data.role;
-                                            // Navigate to the home screen on successful sign-in
-
-                                            // Navigate to HomePage on successful login
-                                            if (userSocialRole == "both") {
+                                            print(userSocialRole);
+                                            // Check if the user is not registered
+                                            if (userSocialRole ==
+                                                "not_registered") {
+                                              // Navigate to WelcomeBeginPage
                                               Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const WelcomeBeginPage()),
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage(),
+                                                ),
                                               );
-                                              // Show success notification
-                                              ToastNotification
-                                                  .showSuccessToast(
-                                                      context, "Login Success");
-                                            } else {
-                                              Navigator.pushReplacement(
-                                                context,
-                                                MaterialPageRoute(
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Please complete registration");
+                                            }
+                                            // Check for registered roles
+                                            else {
+                                              // Navigate to the appropriate page based on the user's role
+                                              if (userSocialRole == "both") {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage(),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Login Success");
+                                              } else {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
                                                     builder: (context) =>
                                                         HomePage(
-                                                            userType:
-                                                                userSocialRole,
-                                                            loginBoth:
-                                                                userSocialRole)),
-                                              );
-                                              ToastNotification.showSuccessToast(
-                                                  context,
-                                                  "Facebook sign-in success");
+                                                      userType: userSocialRole,
+                                                      loginBoth: userSocialRole,
+                                                    ),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Google sign-in success");
+                                              }
                                             }
                                           } else {
                                             Navigator.pushReplacement(
@@ -485,42 +499,56 @@ class _LoginPageState extends State<LoginPage> {
                                           print(
                                               registerViewModel.socialResponse);
                                           if (registerViewModel
-                                                      .socialResponse !=
-                                                  null &&
-                                              registerViewModel.socialResponse!
-                                                      .data.role !=
-                                                  "not_registered") {
+                                                  .socialResponse !=
+                                              null) {
                                             final userSocialRole =
                                                 registerViewModel
                                                     .socialResponse!.data.role;
-                                            // Navigate to the home screen on successful sign-in
-
-                                            // Navigate to HomePage on successful login
-                                            if (userSocialRole == "both") {
+                                            print(userSocialRole);
+                                            // Check if the user is not registered
+                                            if (userSocialRole ==
+                                                "not_registered") {
+                                              // Navigate to WelcomeBeginPage
                                               Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const WelcomeBeginPage()),
+                                                  builder: (context) =>
+                                                      const WelcomeBeginPage(),
+                                                ),
                                               );
-                                              // Show success notification
-                                              ToastNotification
-                                                  .showSuccessToast(
-                                                      context, "Login Success");
-                                            } else {
-                                              Navigator.pushReplacement(
-                                                context,
-                                                MaterialPageRoute(
+                                              ToastNotification.showErrorToast(
+                                                  context,
+                                                  "Please complete registration");
+                                            }
+                                            // Check for registered roles
+                                            else {
+                                              // Navigate to the appropriate page based on the user's role
+                                              if (userSocialRole == "both") {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const WelcomeBeginPage(),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Login Success");
+                                              } else {
+                                                Navigator.pushReplacement(
+                                                  context,
+                                                  MaterialPageRoute(
                                                     builder: (context) =>
                                                         HomePage(
-                                                            userType:
-                                                                userSocialRole,
-                                                            loginBoth:
-                                                                userSocialRole)),
-                                              );
-                                              ToastNotification
-                                                  .showSuccessToast(context,
-                                                      "Apple sign-in success");
+                                                      userType: userSocialRole,
+                                                      loginBoth: userSocialRole,
+                                                    ),
+                                                  ),
+                                                );
+                                                ToastNotification
+                                                    .showSuccessToast(context,
+                                                        "Google sign-in success");
+                                              }
                                             }
                                           } else {
                                             Navigator.pushReplacement(
