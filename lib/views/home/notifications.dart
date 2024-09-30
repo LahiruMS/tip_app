@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/notifications/notificationViewModel.dart';
+import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/notificationItemWidget.dart';
 
@@ -119,7 +120,7 @@ class _NotificationsState extends State<Notifications> {
                                             controller:
                                                 viewModel.scrollController,
                                           )
-                                        : Container()))
+                                        : const NoDataWidget()))
                       ],
                     ));
               },
