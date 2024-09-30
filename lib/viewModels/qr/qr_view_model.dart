@@ -33,8 +33,17 @@ class QRServiceViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final String? keyCloakID = qrData;
-      // const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
+      final RegExp rcoidRegExp = RegExp(
+          r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
+      String? keyCloakID;
+      if (rcoidRegExp.hasMatch(qrData!)) {
+        // If qrData is a valid UUID, use it directly
+        // const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
+        keyCloakID = qrData;
+      } else {
+        // If qrData is a URL, extract the last part (UUID) from the URL
+        keyCloakID = qrData!.split('/').last;
+      }
       user = await _userService.fetchUserDetails(keyCloakID);
       _errorMessage = null;
       if (user is ErrorResponse) {
@@ -42,10 +51,11 @@ class QRServiceViewModel extends ChangeNotifier {
         _errorMessage = null;
       }
     } catch (e) {
-      final c = e.toString();
-      _errorMessage = 'An error occurred: $c';
+      _errorMessage =
+          e is Exception ? e.toString().replaceFirst('Exception: ', '') : '';
     } finally {
       _isLoading = false;
+      _errorMessage == null;
       notifyListeners();
     }
   }
