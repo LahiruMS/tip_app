@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
+import 'package:tipapp/views/home/my-withdrawals/my-withdrawals.dart';
 import 'package:tipapp/views/home/scan/success_tip_sp.dart';
+import 'package:tipapp/views/home/scan/success_withdraw.dart';
 import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
@@ -386,31 +388,43 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                       ),
                       const SizedBox(height: 20),
                       ElevatedButton(
-                        onPressed: amount > 0
-                            ? () async {
-                                await viewModel.createInvoice(
-                                    totalAmount: amount);
-                                if (viewModel.invoiceResponse != null) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            const SuccessTipSpPage()),
-                                  );
-                                  ToastNotification.showSuccessToast(context,
-                                      viewModel.invoiceResponse!.message);
-                                } else if (viewModel.withdrawBalance != null) {
-                                  ToastNotification.showErrorToast(context,
-                                      viewModel.withdrawBalance!.message);
-                                } else {
-                                  ToastNotification.showErrorToast(
-                                      context, "Withdraw Unsuccessful");
-                                }
-                                if (kDebugMode) {
-                                  print(amount);
-                                }
-                              }
-                            : null, // D// Disable button but keep it visible
+                        // onPressed: amount > 0
+                        //     ? () async {
+                        //         await viewModel.createInvoice(
+                        //             totalAmount: amount);
+                        //         if (viewModel.invoiceResponse != null) {
+                        //           Navigator.push(
+                        //             context,
+                        //             MaterialPageRoute(
+                        //                 builder: (context) =>
+                        //                     const SuccessTipSpPage()),
+                        //           );
+                        //           ToastNotification.showSuccessToast(context,
+                        //               viewModel.invoiceResponse!.message);
+                        //         } else if (viewModel.withdrawBalance != null) {
+                        //           ToastNotification.showErrorToast(context,
+                        //               viewModel.withdrawBalance!.message);
+                        //         } else {
+                        //           ToastNotification.showErrorToast(
+                        //               context, "Withdraw Unsuccessful");
+                        //         }
+                        //         if (kDebugMode) {
+                        //           print(amount);
+                        //         }
+                        //       }
+                        //     : null, // D// Disable button but keep it visible
+                        onPressed: () {
+                          ToastNotification.showErrorToast(context, "The withdrawal feature is currently unavailable." , );
+                          Future.delayed(const Duration(seconds: 2), () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const SuccessWithdrawSpPage(),
+                              ),
+                            );
+                          });
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
                               amount > 0 ? Colors.white : Colors.grey,
@@ -610,7 +624,12 @@ class _TipBalancePageState extends State<TipBalancePage> {
               width: buttonWidth,
               child: ElevatedButton(
                 onPressed: () {
-                  _showCardPopup(context, viewModel);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const MyWithdrawals(),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
