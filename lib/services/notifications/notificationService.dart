@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:tipapp/main.dart';
 import 'package:tipapp/utils/constants.dart';
@@ -15,7 +14,13 @@ class AppSnackBar {
   }) async {
     BuildContext context = AppGlobal.navigatorKey.currentState!
         .context; // use context from navigator key in app global class
-   
+
+    // Get the total screen height
+    final double screenHeight = MediaQuery.of(context).size.height;
+
+    // Calculate 80% of the screen height
+    final double snackBarTopPosition = screenHeight * 0.8;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         backgroundColor: Colors.black,
@@ -25,7 +30,7 @@ class AppSnackBar {
         ),
         behavior: SnackBarBehavior.floating,
         margin: EdgeInsets.only(
-          bottom: Platform.isAndroid?  MediaQuery.sizeOf(context).height * 0.9 :MediaQuery.sizeOf(context).height * 0.8,
+          bottom: snackBarTopPosition,
           left: 10,
           right: 10,
         ),
@@ -44,17 +49,16 @@ class AppSnackBar {
                         color: Colors.white,
                       ),
                 ),
-               
-               GestureDetector(
-                onTap: () {
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                },
-                child: Icon(
-                  icon,
-                  size: 20,
-                  color: Colors.white,
-                  
-                )),
+                GestureDetector(
+                  onTap: () {
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  },
+                  child: Icon(
+                    icon,
+                    size: 20,
+                    color: Colors.white,
+                  ),
+                ),
               ],
             ),
             const SizedBox(
