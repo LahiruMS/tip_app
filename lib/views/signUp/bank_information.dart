@@ -6,7 +6,7 @@ import 'package:tipapp/views/signUp/signup_review.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
 class BankInformationPage extends StatefulWidget {
-  final String username;
+  // final String username;
   final String firstName;
   final String lastName;
   final String address;
@@ -21,7 +21,7 @@ class BankInformationPage extends StatefulWidget {
 
   const BankInformationPage({
     super.key,
-    required this.username,
+    // required this.username,
     required this.firstName,
     required this.lastName,
     required this.address,
@@ -179,7 +179,7 @@ class _BankInformationState extends State<BankInformationPage> {
                                             MaterialPageRoute(
                                               builder: (context) =>
                                                   SignUpProfileViewPage(
-                                                username: widget.username,
+                                                // username: widget.username,
                                                 firstName: widget.firstName,
                                                 lastName: widget.lastName,
                                                 address: widget.address,

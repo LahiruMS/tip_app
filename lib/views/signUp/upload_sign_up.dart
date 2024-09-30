@@ -22,7 +22,7 @@ class SignUpImagePage extends StatefulWidget {
 
 class _SignUpImageState extends State<SignUpImagePage> {
   final _formKey = GlobalKey<FormState>();
-  final _usernameController = TextEditingController();
+  // final _usernameController = TextEditingController();
   final _firstNameController = TextEditingController();
   final _lastNameController = TextEditingController();
   final _addressController = TextEditingController();
@@ -448,8 +448,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     child: ElevatedButton(
                                       onPressed: () async {
                                         if (_formKey.currentState!.validate()) {
-                                          final username =
-                                              _usernameController.text;
+                                          // final username =
+                                          //     _usernameController.text;
                                           final firstName =
                                               _firstNameController.text;
                                           final lastName =
@@ -480,7 +480,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                               MaterialPageRoute(
                                                   builder: (context) =>
                                                       BankInformationPage(
-                                                        username: username,
+                                                        // username: username,
                                                         firstName: firstName,
                                                         lastName: lastName,
                                                         address: address,
@@ -501,7 +501,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                               MaterialPageRoute(
                                                   builder: (context) =>
                                                       SignUpProfileViewPage(
-                                                        username: username,
+                                                        // username: username,
                                                         firstName: firstName,
                                                         lastName: lastName,
                                                         address: address,
