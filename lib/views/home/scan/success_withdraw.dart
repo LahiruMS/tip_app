@@ -22,12 +22,7 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
       appBar: AppBar(
         toolbarHeight: 28,
         forceMaterialTransparency: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
+        automaticallyImplyLeading: false
       ),
       body: SafeArea(
         child: Consumer<TipViewModel>(

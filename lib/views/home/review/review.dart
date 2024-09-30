@@ -33,13 +33,13 @@ class _ReviewPageState extends State<ReviewPage> {
             Navigator.pop(context);
           },
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notification_add_outlined,
-                size: 30.0, color: Colors.black),
-            onPressed: () => (),
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     icon: const Icon(Icons.notification_add_outlined,
+        //         size: 30.0, color: Colors.black),
+        //     onPressed: () => (),
+        //   ),
+        // ],
       ),
       body: SafeArea(
         child: LayoutBuilder(builder: (context, constraints) {
