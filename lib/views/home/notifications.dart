@@ -84,37 +84,42 @@ class _NotificationsState extends State<Notifications> {
                         Expanded(
                             child: RefreshIndicator(
                                 onRefresh: viewModel.fetchNotificationRefresh,
-                                child: (viewModel.notifications?.isNotEmpty ??
-                                        false)
-                                    ? ListView.builder(
-                                        physics:
-                                            const AlwaysScrollableScrollPhysics(),
-                                        itemCount:
-                                            (viewModel.notifications?.length ??
+                                child: viewModel.isAsync
+                                    ? const SizedBox() // Hide "No data found" while loading
+                                    : (viewModel.notifications?.isNotEmpty ??
+                                            false)
+                                        ? ListView.builder(
+                                            physics:
+                                                const AlwaysScrollableScrollPhysics(),
+                                            itemCount: (viewModel.notifications
+                                                        ?.length ??
                                                     0) +
                                                 1, // +1 for loading indicator
-                                        itemBuilder:
-                                            (BuildContext context, int index) {
-                                          if (index ==
-                                              viewModel.notifications?.length) {
-                                            return viewModel.isLoading &&
-                                                    !viewModel.isRefreshing
-                                                ? const Center(
-                                                    child:
-                                                        CircularProgressIndicator())
-                                                : const SizedBox();
-                                          } else {
-                                            return InkWell(
-                                                onTap: () {},
-                                                child: NotificationWidget(
-                                                    notification: viewModel
-                                                            .notifications?[
-                                                        index]));
-                                          }
-                                        },
-                                        controller: viewModel.scrollController,
-                                      )
-                                    : Container()))
+                                            itemBuilder: (BuildContext context,
+                                                int index) {
+                                              if (index ==
+                                                  viewModel
+                                                      .notifications?.length) {
+                                                return viewModel.isLoading &&
+                                                        !viewModel.isRefreshing
+                                                    ? const Center(
+                                                        child:
+                                                            CircularProgressIndicator())
+                                                    : const SizedBox();
+                                              } else {
+                                                return InkWell(
+                                                  onTap: () {},
+                                                  child: NotificationWidget(
+                                                      notification: viewModel
+                                                              .notifications?[
+                                                          index]),
+                                                );
+                                              }
+                                            },
+                                            controller:
+                                                viewModel.scrollController,
+                                          )
+                                        : Container()))
                       ],
                     ));
               },

@@ -35,17 +35,21 @@ class NotificationViewModel extends ChangeNotifier {
       if (!_isLoading) {
         _setLoading(true);
         final response = await _notificationApiService.getNotifications(page);
-        _notifications = [
-          ...?_notifications, // Add existing items, if any
-          ...?response.data?.items // Add new items, if available
-        ];
-        print(_notifications?.first?.message);
-        _page++;
+        if (response.data?.items.isNotEmpty ?? false) {
+          _notifications = [
+            ...?_notifications, // Add existing items, if any
+            ...?response.data?.items // Add new items, if available
+          ];
+          _page++;
+        }
         _isAsync = false;
         _setLoading(false);
         _setIsRefreshing(false);
       }
     } catch (e) {
+          _isAsync = false;
+      _setLoading(false);
+      _setIsRefreshing(false);
       _setError('Error occurred: $e');
     }
   }
