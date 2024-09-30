@@ -634,6 +634,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                       totalRating: rating,
                       totalComment: comment);
                   if (viewModel.createdTip != null) {
+                    ToastNotification.showSuccessToast(context, "Tip Sent");
                     Navigator.push(
                       context,
                       MaterialPageRoute(
