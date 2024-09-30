@@ -20,6 +20,7 @@ class _NotificationsState extends State<Notifications> {
     viewModel.scrollController.addListener(viewModel.onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.setIsAsync(true);
+      viewModel.clearData();
       _loadNotifications();
     });
   }
@@ -63,8 +64,9 @@ class _NotificationsState extends State<Notifications> {
               builder: (context, constraints) {
                 return ModalProgressHUD(
                     progressIndicator: const CircularProgressIndicator(
-    valueColor: AlwaysStoppedAnimation<Color>(Colors.black), // Set your desired color for the circular progress
-  ),
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors
+                          .black), // Set your desired color for the circular progress
+                    ),
                     inAsyncCall: viewModel.isAsync,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -428,12 +428,12 @@ class _LoginPageState extends State<SignUpPage> {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
                                               context,
-                                              "Facebook sign-in failed");
+                                              "Facebook sign-up failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Facebook sign-in failed");
+                                            context, "Facebook sign-up failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -476,14 +476,54 @@ class _LoginPageState extends State<SignUpPage> {
                                 SizedBox(
                                   width: buttonWidth,
                                   child: ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const UnderDevelopmentPage()),
-                                      );
-                                      // Handle sign in with Apple
+                                    onPressed: () async {
+                                      try {
+                                        await registerViewModel
+                                            .signInWithApple();
+
+                                        // Check if the widget is still mounted before using context
+                                        if (!mounted) return;
+
+                                        if (registerViewModel.firebaseUser !=
+                                            null) {
+                                          final email = registerViewModel
+                                              .firebaseUser!.email;
+                                          await registerViewModel
+                                              .signSocialMapUp(email);
+                                          if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role ==
+                                                  "not_registered") {
+                                            // Navigate to the home screen on successful sign-in
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) {
+                                                  return const WelcomeBeginPage();
+                                                },
+                                              ),
+                                            );
+                                          } else if (registerViewModel
+                                                      .socialResponse !=
+                                                  null &&
+                                              registerViewModel.socialResponse!
+                                                      .data.role !=
+                                                  "not_registered") {
+                                            ToastNotification.showErrorToast(
+                                                context, "Already Sign Up");
+                                          }
+                                        } else {
+                                          // Display an error message if sign-in fails
+                                          ToastNotification.showErrorToast(
+                                              context, "Apple sign-up failed");
+                                        }
+                                      } catch (e) {
+                                        // Handle any errors during sign-in
+                                        ToastNotification.showErrorToast(
+                                            context, "Apple sign-up failed");
+                                      }
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: const Color.fromARGB(
@@ -570,12 +610,12 @@ class _LoginPageState extends State<SignUpPage> {
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
-                                              context, "Google sign-in failed");
+                                              context, "Google sign-up failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Google sign-in failed");
+                                            context, "Google sign-up failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(

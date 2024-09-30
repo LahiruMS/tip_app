@@ -69,7 +69,7 @@ void main() async {
       title: message.notification?.title ?? "",
       description:
           message.notification?.body ?? "You received a new notification",
-      durationInSecond: 2, // Customize the duration as needed
+      durationInSecond: 5, // Customize the duration as needed
     );
   });
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
@@ -100,6 +100,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => UploadViewModel()),
         ChangeNotifierProvider(create: (_) => RatingSummaryViewModel()),
         ChangeNotifierProvider(create: (_) => UserViewModel()),
+        ChangeNotifierProvider(create: (context) => NotificationViewModel()),
       ],
       child: const MyApp(),
     ),

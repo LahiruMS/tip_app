@@ -22,7 +22,7 @@ class NotificationViewModel extends ChangeNotifier {
   ScrollController get scrollController => _scrollController;
 
   /// Clears any previous data to prevent showing stale data.
-  void _clearData() {
+  void clearData() {
     _page = 1;
     _notifications = null;
     _errorMessage = null;
@@ -72,7 +72,7 @@ class NotificationViewModel extends ChangeNotifier {
 
   Future<void> fetchNotificationRefresh() async {
     if (!_isRefreshing) {
-      _clearData();
+      clearData();
       _setIsRefreshing(true);
       await fetchNotifications();
     }
