@@ -131,6 +131,11 @@ class AuthService {
         final responseData = await response.stream.bytesToString();
         final decodedData = jsonDecode(responseData);
 
+        final String? accessToken = decodedData['data']['id_token'];
+        if (accessToken != null) {
+          await _tokenStorage.saveToken(accessToken);
+        }
+
         return LoginResponse.fromJson(decodedData);
       } else {
         if (kDebugMode) {
@@ -246,13 +251,9 @@ class AuthService {
     request.headers.addAll(headers);
 
     http.StreamedResponse response = await request.send();
-    // final responseData = await response.stream.bytesToString();
-
-    // print("response==${response.statusCode}");
-    // print(responseData);
+    final responseData = await response.stream.bytesToString();
 
     if (response.statusCode == 201) {
-      final responseData = await response.stream.bytesToString();
       final decodedData = jsonDecode(responseData)['data'];
 
       final String? userRole = decodedData?['Role'] as String?;
@@ -265,8 +266,6 @@ class AuthService {
         // Store the user role securely
         await _tokenStorage.saveKeyCloakID(keyCloak);
       }
-        print("decoded data==${decodedData}");
-    print(responseData);
       return DetailUser.fromJson(decodedData);
     } else {
       if (kDebugMode) {
