@@ -19,7 +19,7 @@ class AppSnackBar {
     final double screenHeight = MediaQuery.of(context).size.height;
 
     // Calculate 80% of the screen height
-    final double snackBarTopPosition = screenHeight * 0.8;
+    final double snackBarTopPosition = screenHeight * 0.78;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
