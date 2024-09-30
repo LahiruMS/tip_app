@@ -41,13 +41,13 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notification_add_outlined,
-                size: 30.0, color: Colors.black),
-            onPressed: () => {},
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     icon: const Icon(Icons.notification_add_outlined,
+        //         size: 30.0, color: Colors.black),
+        //     onPressed: () => {},
+        //   ),
+        // ],
       ),
       body: SafeArea(
         child: Consumer2<TipViewModel, ProfileViewModel>(
