@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:io';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -475,55 +477,41 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
-
-                                /// Apple
-                                SizedBox(
-                                  width: buttonWidth,
-                                  child: ElevatedButton(
-                                    onPressed: () async {
-                                      // Handle sign in with Apple
-                                      try {
-                                        await registerViewModel
-                                            .signInWithApple();
-
-                                        // Check if the widget is still mounted before using context
-                                        if (!mounted) return;
-
-                                        if (registerViewModel.firebaseUser !=
-                                            null) {
-                                          final email = registerViewModel
-                                              .firebaseUser!.email;
-                                          print(email);
+                                if (Platform.isIOS)
+                                  SizedBox(
+                                    width: buttonWidth,
+                                    child: ElevatedButton(
+                                      onPressed: () async {
+                                        // Handle sign in with Apple
+                                        try {
                                           await registerViewModel
-                                              .signSocialMapUp(email);
-                                          print(
-                                              registerViewModel.socialResponse);
-                                          if (registerViewModel
-                                                  .socialResponse !=
+                                              .signInWithApple();
+
+                                          // Check if the widget is still mounted before using context
+                                          if (!mounted) return;
+
+                                          if (registerViewModel.firebaseUser !=
                                               null) {
-                                            final userSocialRole =
-                                                registerViewModel
-                                                    .socialResponse!.data.role;
-                                            print(userSocialRole);
-                                            // Check if the user is not registered
-                                            if (userSocialRole ==
-                                                "not_registered") {
-                                              // Navigate to WelcomeBeginPage
-                                              Navigator.pushReplacement(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const WelcomeBeginPage(),
-                                                ),
-                                              );
-                                              ToastNotification.showErrorToast(
-                                                  context,
-                                                  "Please complete registration");
-                                            }
-                                            // Check for registered roles
-                                            else {
-                                              // Navigate to the appropriate page based on the user's role
-                                              if (userSocialRole == "both") {
+                                            final email = registerViewModel
+                                                .firebaseUser!.email;
+                                            print(email);
+                                            await registerViewModel
+                                                .signSocialMapUp(email);
+                                            print(registerViewModel
+                                                .socialResponse);
+                                            if (registerViewModel
+                                                    .socialResponse !=
+                                                null) {
+                                              final userSocialRole =
+                                                  registerViewModel
+                                                      .socialResponse!
+                                                      .data
+                                                      .role;
+                                              print(userSocialRole);
+                                              // Check if the user is not registered
+                                              if (userSocialRole ==
+                                                  "not_registered") {
+                                                // Navigate to WelcomeBeginPage
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
@@ -531,86 +519,105 @@ class _LoginPageState extends State<LoginPage> {
                                                         const WelcomeBeginPage(),
                                                   ),
                                                 );
-                                                ToastNotification
-                                                    .showSuccessToast(context,
-                                                        "Login Success");
-                                              } else {
-                                                Navigator.pushReplacement(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        HomePage(
-                                                      userType: userSocialRole,
-                                                      loginBoth: userSocialRole,
-                                                    ),
-                                                  ),
-                                                );
-                                                ToastNotification
-                                                    .showSuccessToast(context,
-                                                        "Google sign-in success");
+                                                ToastNotification.showErrorToast(
+                                                    context,
+                                                    "Please complete registration");
                                               }
+                                              // Check for registered roles
+                                              else {
+                                                // Navigate to the appropriate page based on the user's role
+                                                if (userSocialRole == "both") {
+                                                  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          const WelcomeBeginPage(),
+                                                    ),
+                                                  );
+                                                  ToastNotification
+                                                      .showSuccessToast(context,
+                                                          "Login Success");
+                                                } else {
+                                                  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          HomePage(
+                                                        userType:
+                                                            userSocialRole,
+                                                        loginBoth:
+                                                            userSocialRole,
+                                                      ),
+                                                    ),
+                                                  );
+                                                  ToastNotification
+                                                      .showSuccessToast(context,
+                                                          "Google sign-in success");
+                                                }
+                                              }
+                                            } else {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) {
+                                                    return const WelcomeBeginPage();
+                                                  },
+                                                ),
+                                              );
                                             }
                                           } else {
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) {
-                                                  return const WelcomeBeginPage();
-                                                },
-                                              ),
-                                            );
+                                            // Display an error message if sign-in fails
+                                            ToastNotification.showErrorToast(
+                                                context,
+                                                "Apple sign-in failed");
                                           }
-                                        } else {
-                                          // Display an error message if sign-in fails
+                                        } catch (e) {
+                                          // Handle any errors during sign-in
                                           ToastNotification.showErrorToast(
                                               context, "Apple sign-in failed");
                                         }
-                                      } catch (e) {
-                                        // Handle any errors during sign-in
-                                        ToastNotification.showErrorToast(
-                                            context, "Apple sign-in failed");
-                                      }
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 255, 255, 255),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
-                                      elevation: 0,
-                                    ).copyWith(
-                                        overlayColor: WidgetStateProperty.all(
-                                            Colors.transparent)),
-                                    child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          FaIcon(
-                                            FontAwesomeIcons.apple,
-                                            color: Color.fromARGB(255, 0, 0, 0),
-                                          ),
-                                          SizedBox(
-                                              width:
-                                                  25), // Add space between the icon and text
-                                          Text(
-                                            'Sign in with Apple',
-                                            style: TextStyle(
-                                              fontSize: 16,
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color.fromARGB(
+                                            255, 255, 255, 255),
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        elevation: 0,
+                                      ).copyWith(
+                                          overlayColor: WidgetStateProperty.all(
+                                              Colors.transparent)),
+                                      child: const Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 16),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            FaIcon(
+                                              FontAwesomeIcons.apple,
                                               color:
                                                   Color.fromARGB(255, 0, 0, 0),
                                             ),
-                                          ),
-                                          SizedBox(
-                                              width:
-                                                  25), // The space added to the right of the text
-                                        ],
+                                            SizedBox(
+                                                width:
+                                                    25), // Add space between the icon and text
+                                            Text(
+                                              'Sign in with Apple',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                color: Color.fromARGB(
+                                                    255, 0, 0, 0),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                                width:
+                                                    25), // The space added to the right of the text
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
                                 SizedBox(height: screenHeight * 0.01),
 
                                 /// Google
