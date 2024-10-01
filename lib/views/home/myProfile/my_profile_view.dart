@@ -541,32 +541,8 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                               .validateAccountNumber,
                                         ),
                                         SizedBox(height: verticalSpacing),
-                                        RowOfFields(
-                                          label1: 'IBAN Number',
-                                          controller1:
-                                              _controllers['ibanNumber']!,
-                                          label2: 'Paypal',
-                                          controller2:
-                                              _controllers['paypalEmail']!,
-                                          readOnly: !_isEditMode,
-                                          validator1:
-                                              FormValidators.validateIBAN,
-                                        ),
-                                      ] else ...[
-                                        // if (_isEditMode)
-                                        SizedBox(height: verticalSpacing),
-                                        buildSeparator("Payment Details"),
-                                        // RowOfFields(
-                                        //   // label1: 'Card Details',
-                                        //   // controller1:
-                                        //   //     _controllers['cardDetails']!,
-                                        //   label2: 'Paypal',
-                                        //   controller2:
-                                        //       _controllers['paypalEmail']!,
-                                        //   readOnly: !_isEditMode,
-                                        // ),
                                         const Text(
-                                          'Paypal',
+                                          'IBAN Number',
                                           style: TextStyle(
                                             fontSize: 15.0,
                                             color: Color.fromARGB(
@@ -576,10 +552,50 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         ),
                                         SizedBox(height: verticalSpacingEdit),
                                         CustomTextField(
-                                          'Paypal',
-                                          _controllers['paypalEmail']!,
+                                          "IBAN Number",
+                                          _controllers['ibanNumber']!,
                                           readOnly: !_isEditMode,
+                                          validator: null,
                                         ),
+                                        // RowOfFields(
+                                        //   label1: 'IBAN Number',
+                                        //   controller1:
+                                        //       _controllers['ibanNumber']!,
+                                        //   label2: 'Paypal',
+                                        //   controller2:
+                                        //       _controllers['paypalEmail']!,
+                                        //   readOnly: !_isEditMode,
+                                        //   validator1:
+                                        //       FormValidators.validateIBAN,
+                                        // ),
+                                      ] else ...[
+                                        // if (_isEditMode)
+                                        // SizedBox(height: verticalSpacing),
+                                        // buildSeparator("Payment Details"),
+                                        // RowOfFields(
+                                        //   // label1: 'Card Details',
+                                        //   // controller1:
+                                        //   //     _controllers['cardDetails']!,
+                                        //   label2: 'Paypal',
+                                        //   controller2:
+                                        //       _controllers['paypalEmail']!,
+                                        //   readOnly: !_isEditMode,
+                                        // ),
+                                        // const Text(
+                                        //   'Paypal',
+                                        //   style: TextStyle(
+                                        //     fontSize: 15.0,
+                                        //     color: Color.fromARGB(
+                                        //         255, 111, 111, 111),
+                                        //     fontWeight: FontWeight.w100,
+                                        //   ),
+                                        // ),
+                                        // SizedBox(height: verticalSpacingEdit),
+                                        // CustomTextField(
+                                        //   'Paypal',
+                                        //   _controllers['paypalEmail']!,
+                                        //   readOnly: !_isEditMode,
+                                        // ),
                                       ],
                                       SizedBox(height: verticalSpacing),
                                       SizedBox(

@@ -414,7 +414,10 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                         //       }
                         //     : null, // D// Disable button but keep it visible
                         onPressed: () {
-                          ToastNotification.showErrorToast(context, "The withdrawal feature is currently unavailable." , );
+                          ToastNotification.showErrorToast(
+                            context,
+                            "The withdrawal feature is currently unavailable.",
+                          );
                           Future.delayed(const Duration(seconds: 2), () {
                             Navigator.push(
                               context,
@@ -496,7 +499,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
                       child: Text(
                         'Tip Balance',
                         style: TextStyle(
-                            fontSize: 16.0, fontWeight: FontWeight.bold),
+                            fontSize: 20.0, fontWeight: FontWeight.w800),
                       ),
                     ),
                     SizedBox(height: screenHeight * 0.03),
@@ -620,32 +623,35 @@ class _TipBalancePageState extends State<TipBalancePage> {
                   )
                 : const SizedBox.shrink(),
             SizedBox(height: screenHeight * 0.01),
-            SizedBox(
-              width: buttonWidth,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const MyWithdrawals(),
+            viewModel.balanceResponse?.balance != null &&
+                    viewModel.balanceResponse!.balance > 0
+                ? SizedBox(
+                    width: buttonWidth,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const MyWithdrawals(),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: Text(
+                          'My Withdrawals',
+                          style: TextStyle(fontSize: 16, color: Colors.black),
+                        ),
+                      ),
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: Text(
-                    'My Withdrawals',
-                    style: TextStyle(fontSize: 16, color: Colors.black),
-                  ),
-                ),
-              ),
-            ),
+                  )
+                : const SizedBox.shrink(),
           ],
         ),
       ),
