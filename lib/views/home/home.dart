@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/viewModels/home/home_view_model.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart';
+import 'package:tipapp/viewModels/notifications/notificationViewModel.dart';
 import 'package:tipapp/views/home/aboutUs/about_us.dart';
 import 'package:tipapp/views/home/how-it-works/how_it_works-service-provider.dart';
 import 'package:tipapp/views/home/how-it-works/how_it_works-tipper.dart';
@@ -34,19 +35,29 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<HomeViewModel>(
-      builder: (context, homeViewModel, child) {
-        final TokenStorage tokenStorage = TokenStorage();
-        tokenStorage.saveRoleTag(userType);
-        final effectiveUserRole =
-            userType == "both" ? homeViewModel.userRole : userType;
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => NotificationViewModel()),
+      ],
+      child: Consumer<HomeViewModel >(
+        builder: (context, homeViewModel, child) {
+          final TokenStorage tokenStorage = TokenStorage();
+          tokenStorage.saveRoleTag(userType);
+          final effectiveUserRole =
+              userType == "both" ? homeViewModel.userRole : userType;
 
-        return Scaffold(
-          resizeToAvoidBottomInset: false,
-          appBar: _buildAppBar(context, effectiveUserRole),
-          body: HomeBody(userRole: effectiveUserRole),
-        );
-      },
+          // Fetch notifications when the page loads
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Provider.of<NotificationViewModel>(context, listen: false)
+                .fetchNotifications();
+          });
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            appBar: _buildAppBar(context, effectiveUserRole),
+            body: HomeBody(userRole: effectiveUserRole),
+          );
+        },
+      ),
     );
   }
 
@@ -163,6 +174,7 @@ class SMainGrid extends StatelessWidget {
   }
 
   Widget _buildGridItem(BuildContext context, int index, String userRole) {
+    final notificationViewModel = Provider.of<NotificationViewModel>(context);
     switch (index) {
       case 0:
         return const IconMainNavigationWidget(
@@ -201,10 +213,22 @@ class SMainGrid extends StatelessWidget {
           page: MyProfileViewPage(userRole: userRole),
         );
       case 5:
-        return const IconMainNavigationWidget(
-          svgPath: 'lib/utils/svg/notifications.svg',
+        return IconMainNavigationWidget(
+          svgPath: notificationViewModel.hasUnreadNotifications
+              ? 'lib/utils/svg/notifications-unread.svg' // You'll need to create this asset
+              : 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: Notifications(),
+          page: const Notifications(),
+          onTap: () async {
+            // Call markAllAsRead when the button is clicked
+            await notificationViewModel.onNotificationClick(index);
+            // Navigate to notifications page after marking as read
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(builder: (context) => const Notifications()),
+            // );
+          },
+
         );
       default:
         return Container();
@@ -256,6 +280,7 @@ class TPMainGrid extends StatelessWidget {
   }
 
   Widget _buildGridItem(BuildContext context, int index, String userRole) {
+    final notificationViewModel = Provider.of<NotificationViewModel>(context);
     switch (index) {
       case 0:
         return const IconMainNavigationWidget(
@@ -296,10 +321,21 @@ class TPMainGrid extends StatelessWidget {
           ),
         );
       case 5:
-        return const IconMainNavigationWidget(
-          svgPath: 'lib/utils/svg/notifications.svg',
+        return IconMainNavigationWidget(
+          svgPath: notificationViewModel.hasUnreadNotifications
+              ? 'lib/utils/svg/notifications-unread.svg' // You'll need to create this asset
+              : 'lib/utils/svg/notifications.svg',
           label: 'Notifications',
-          page: Notifications(),
+          page: const Notifications(),
+          onTap: () async {
+            // Call markAllAsRead when the button is clicked
+            await notificationViewModel.onNotificationClick(index);
+            // Navigate to notifications page after marking as read
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(builder: (context) => const Notifications()),
+            // );
+          },
         );
       default:
         return Container();

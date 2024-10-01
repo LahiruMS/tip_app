@@ -22,6 +22,7 @@ class _NotificationsState extends State<Notifications> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.setIsAsync(true);
       viewModel.clearData();
+      viewModel.markAllAsRead();
       _loadNotifications();
     });
   }

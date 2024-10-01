@@ -46,7 +46,7 @@ class NotificationItem {
   final String title;
   final String message;
   final String? notificationDate;
-  final bool isRead;
+  bool isRead;
   final String tipperProfilePictureUrl;
   final String? richText;
   final String? userType;
