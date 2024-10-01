@@ -5,11 +5,13 @@ import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/models/login/social_user.dart';
 import 'package:tipapp/models/register/register.dart';
 import 'package:tipapp/models/register/user.dart';
+import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/services/register/auth_service.dart';
 import 'package:validators/validators.dart';
 
 class RegisterViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
+  final TokenStorage _tokenStorage = TokenStorage();
 
   AuthResponse? _authResponse;
   AuthResponse? get authResponse => _authResponse;
@@ -118,6 +120,26 @@ class RegisterViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> _resetUserState() async {
+    _firebaseUser = null;
+    try {
+      // Clear secure storage asynchronously
+      await _tokenStorage.deleteToken();
+      await _tokenStorage.deleteUserRole();
+      await _tokenStorage.deleteKeyCloakID();
+      await _tokenStorage.deleteRoleTag();
+    } catch (e) {
+      print('Error clearing secure storage: $e');
+    }
+    notifyListeners();
+  }
+
+  // Sign out from all providers
+  Future<void> signOut() async {
+    await _authService.signOut();
+    _resetUserState();
+  }
+
   Future<void> detailSignUp(
       // String username,
       String firstName,
@@ -135,40 +157,38 @@ class RegisterViewModel extends ChangeNotifier {
       String? ibanNumber,
       String? paypalEmail,
       String? bankName) async {
-      if (_authResponse != null) {
-        try {
-          final keyCloakID = _authResponse!.user.userId;
-          final token = _authResponse!.accessToken;
-          final userEmail = _authResponse!.user.email;
+    if (_authResponse != null) {
+      try {
+        final keyCloakID = _authResponse!.user.userId;
+        final token = _authResponse!.accessToken;
+        final userEmail = _authResponse!.user.email;
 
-          _authDetailResponse = await _authService.detailSignUp(
-            keyCloakID,
-            userEmail,
-            token,
-            firstName,
-            lastName,
-            address,
-            dob,
-            phone,
-            whatsapp,
-            country,
-            city,
-            bio,
-            userType,
-            profilePictureURL,
-            accountNumber,
-            bankName,
-            ibanNumber,
-            paypalEmail,
-          );
-          _errorMessage = null; // Clear any previous error message
-        } catch (e) {
-          _errorMessage = 'Detail sign-up failed: $e';
-          _authDetailResponse =
-              null; // Clear authDetailResponse in case of error
-        }
-      } 
-     else {
+        _authDetailResponse = await _authService.detailSignUp(
+          keyCloakID,
+          userEmail,
+          token,
+          firstName,
+          lastName,
+          address,
+          dob,
+          phone,
+          whatsapp,
+          country,
+          city,
+          bio,
+          userType,
+          profilePictureURL,
+          accountNumber,
+          bankName,
+          ibanNumber,
+          paypalEmail,
+        );
+        _errorMessage = null; // Clear any previous error message
+      } catch (e) {
+        _errorMessage = 'Detail sign-up failed: $e';
+        _authDetailResponse = null; // Clear authDetailResponse in case of error
+      }
+    } else {
       if (_socialResponse != null) {
         try {
           final keyCloakID = _socialResponse!.data.userId;

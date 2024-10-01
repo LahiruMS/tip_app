@@ -29,6 +29,7 @@ class AuthService {
 // Google Sign-In
   Future<FirebaseUserModel?> signInWithGoogle() async {
     try {
+      await _googleSignIn.signOut();
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) {
         _logError('Google sign-in was canceled by the user.');
@@ -178,6 +179,18 @@ class AuthService {
       var errorData = await response.stream.bytesToString();
       var jsonError = json.decode(errorData);
       return ErrorResponse.fromJson(jsonError);
+    }
+  }
+
+  // Sign out from all providers
+  Future<void> signOut() async {
+    try {
+      await _auth.signOut();
+      await _googleSignIn.signOut();
+      // await _facebookAuth.logOut();
+      await _tokenStorage.deleteToken();
+    } catch (e) {
+      _logError('An error occurred during sign out: $e');
     }
   }
 
