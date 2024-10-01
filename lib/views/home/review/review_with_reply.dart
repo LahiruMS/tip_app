@@ -20,12 +20,19 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadTipsBasedOnRole();
+      _loadRatingsBasedOnRole();
     });
   }
 
   void _loadTipsBasedOnRole() {
     final viewModel = Provider.of<TipViewModel>(context, listen: false);
     viewModel.loadTipsBasedOnRole();
+  }
+
+  void _loadRatingsBasedOnRole() {
+    final viewModel =
+        Provider.of<RatingSummaryViewModel>(context, listen: false);
+    viewModel.fetchRatingSummary();
   }
 
   final _formKey = GlobalKey<FormState>();
