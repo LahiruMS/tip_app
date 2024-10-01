@@ -37,42 +37,57 @@ class TipViewModel extends ChangeNotifier {
 
   /// Loads tips based on the user role. Fetches data from the API
   /// according to the user's role and updates the state.
-  Future<void> loadTipsBasedOnRole() async {
-    _setLoadingTips(true); // Set loading state for tips
-    try {
-      await loadMain();
-      if (_userRole == null) {
-        _setError('User role not found.');
-      } else {
-        // Clear previous data before loading new data
-        _clearData();
-        if (_tips == null && _tipper == null) {
-          switch (_userRole) {
-            case 'sp':
-            case 'both':
-              if (_userRoleTagBoth == 'sp') {
-                await _fetchTips();
-              } else if (_userRoleTagBoth == 'tp') {
-                await _fetchTipperTips();
-              } else {
-                _setError('Invalid role tag.');
-              }
-              break;
-            case 'tp':
-              await _fetchTipperTips();
-              break;
-            default:
-              _setError('Invalid user role.');
-              break;
-          }
-        }
-      }
-    } catch (e) {
-      _setError('Error occurred: $e');
-    } finally {
-      _setLoadingTips(false); // Reset loading state for tips
+Future<void> loadTipsBasedOnRole() async {
+  _setLoadingTips(true); // Set loading state for tips
+  try {
+    await loadMain();
+    
+    // Check if user role exists
+    if (_userRole == null) {
+      _setError('User role not found.');
+      return;
     }
+    
+    // Clear previous data before loading new data
+    _clearData();
+    
+    // Ensure tips are null before fetching them
+    if (_tips == null && _tipper == null) {
+      switch (_userRole) {
+        case 'both':
+          // Handle the case when the user has both roles
+          if (_userRoleTagBoth == 'sp') {
+            await _fetchTips(); // Fetch service provider tips
+          } else if (_userRoleTagBoth == 'tp') {
+            await _fetchTipperTips(); // Fetch tipper tips
+          } else {
+            _setError('Invalid role tag for user with both roles.');
+          }
+          break;
+          
+        case 'sp':
+          // Handle service provider role
+          await _fetchTips(); // Fetch service provider tips
+          break;
+          
+        case 'tp':
+          // Handle tipper role
+          await _fetchTipperTips(); // Fetch tipper tips
+          break;
+          
+        default:
+          // Handle invalid roles
+          _setError('Invalid user role.');
+          break;
+      }
+    }
+  } catch (e) {
+    _setError('Error occurred: $e'); // Set error message
+  } finally {
+    _setLoadingTips(false); // Reset loading state for tips
   }
+}
+
 
   /// Loads the main user information such as user role and role tag.
   Future<void> loadMain() async {

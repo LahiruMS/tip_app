@@ -472,7 +472,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                     const Text(
                                       'Bio',
                                       style: TextStyle(
-                                     fontSize: 15.0,
+                                        fontSize: 15.0,
                                         color:
                                             Color.fromARGB(255, 111, 111, 111),
                                         fontWeight: FontWeight.w100,
@@ -519,14 +519,30 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                             .validateAccountNumber,
                                       ),
                                       SizedBox(height: verticalSpacing),
-                                      RowOfFields(
-                                        label1: 'IBAN Number',
-                                        controller1: _ibanNumber,
-                                        label2: 'Paypal',
-                                        controller2: _paypalEmail,
-                                        readOnly: !_isEditMode,
-                                        validator1: FormValidators.validateIBAN,
+                                      const Text(
+                                        'IBAN Number',
+                                        style: TextStyle(
+                                          fontSize: 15.0,
+                                          color: Color.fromARGB(
+                                              255, 111, 111, 111),
+                                          fontWeight: FontWeight.w100,
+                                        ),
                                       ),
+                                      SizedBox(height: verticalSpacingEdit),
+                                      CustomTextField(
+                                        "IBAN Number",
+                                        _ibanNumber,
+                                        readOnly: !_isEditMode,
+                                        validator: null,
+                                      ),
+                                      // RowOfFields(
+                                      //   label1: 'IBAN Number',
+                                      //   controller1: _ibanNumber,
+                                      //   label2: 'Paypal',
+                                      //   controller2: _paypalEmail,
+                                      //   readOnly: !_isEditMode,
+                                      //   validator1: FormValidators.validateIBAN,
+                                      // ),
                                     ] else
                                       ...[],
                                     SizedBox(height: verticalSpacing),

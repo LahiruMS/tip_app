@@ -499,7 +499,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
                       child: Text(
                         'Tip Balance',
                         style: TextStyle(
-                            fontSize: 16.0, fontWeight: FontWeight.bold),
+                            fontSize: 20.0, fontWeight: FontWeight.w800),
                       ),
                     ),
                     SizedBox(height: screenHeight * 0.03),

@@ -172,7 +172,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
       ]; // Handle loading or null role
     }
 
-    if (viewModel.userRole == "sp" || viewModel.userRoleTagBoth == "sp") {
+    if ((viewModel.userRole == "sp" || viewModel.userRole == "both") && viewModel.userRoleTagBoth == "sp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
 
       if (viewModel.tips != null && viewModel.tips!.isNotEmpty) {
@@ -194,7 +194,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
       }
     }
 
-    if (viewModel.userRole == "tp" || viewModel.userRoleTagBoth == "tp") {
+    if ((viewModel.userRole == "tp" || viewModel.userRole == "both") && viewModel.userRoleTagBoth == "tp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
 
       if (viewModel.tipper != null) {
