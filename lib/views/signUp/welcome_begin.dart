@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tipapp/viewModels/login/login_view_model.dart';
+import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/signUp/upload_sign_up.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
-import 'package:tipapp/widgets/switchAccount/dialog_button.dart';
 
 class WelcomeBeginPage extends StatelessWidget {
   const WelcomeBeginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<LoginViewModel>(
+    return Consumer<RegisterViewModel>(
       builder: (context, loginRole, child) {
         final authUser = loginRole.authUser;
         final loginBoth =
