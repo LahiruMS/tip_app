@@ -167,7 +167,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
               )
             : null, // Show no leading widget if not in edit mode
         actions: [
-          if (!_isEditMode) // Show "Edit" text button only if not in edit mode
+          if (!_isEditMode && !isLoading) // Show "Edit" text button only if not in edit mode
             TextButton(
               onPressed: _toggleEditMode,
               child: const Text(
