@@ -145,7 +145,7 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                       const Center(
                         child: LogoWithText(),
                       ),
-                      SizedBox(height: validHeight * 0.06),
+                      // SizedBox(height: validHeight * 0.06),
                       const Center(
                         child: Text(
                           'Reviews',
@@ -166,7 +166,7 @@ class _ReviewWithReplyPageState extends State<ReviewWithReplyPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: <Widget>[
-                                    SizedBox(height: validHeight * 0.02),
+                                    // SizedBox(height: validHeight * 0.02),
                                     Container(
                                       decoration: BoxDecoration(
                                         color: Colors
