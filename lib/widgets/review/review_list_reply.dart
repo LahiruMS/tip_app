@@ -52,7 +52,9 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CircleAvatar(
-            backgroundImage: NetworkImage(widget.photoUrl),
+            backgroundImage: widget.photoUrl.isNotEmpty
+                ? NetworkImage(widget.photoUrl)
+                : Image.asset('lib/utils/home/myprofile.png').image,
             radius: 20.0,
           ),
           const SizedBox(width: 10.0),
@@ -96,7 +98,7 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                       const SizedBox(height: 5.0),
                       Text(
                         widget.review,
-                       style: const TextStyle(
+                        style: const TextStyle(
                           fontSize: 13.0, // Set font size to 12 pixels
                           fontStyle:
                               FontStyle.normal, // Set font style to normal
@@ -198,14 +200,15 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                               ),
                             ),
                             style: const TextStyle(
-                              // Set the font family to Poppins
-                              fontSize: 15.0, // Set font size to 12 pixels
-                              fontStyle:
-                                  FontStyle.normal, // Set font style to normal
-                              fontWeight: FontWeight
-                                  .w100, // Set font weight to 500 (medium)
-                              color: Colors.black // Set color to black with 20% opacity
-                            ),
+                                // Set the font family to Poppins
+                                fontSize: 15.0, // Set font size to 12 pixels
+                                fontStyle: FontStyle
+                                    .normal, // Set font style to normal
+                                fontWeight: FontWeight
+                                    .w100, // Set font weight to 500 (medium)
+                                color: Colors
+                                    .black // Set color to black with 20% opacity
+                                ),
                           ),
                         ),
                       ),
@@ -243,13 +246,13 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                 ],
                 // Show comment only when reply is sent or comment exists and is visible
                 if (_isReplyVisible && (widget.comment != null || _isReplySent))
-                   Padding(
+                  Padding(
                     padding: const EdgeInsets.only(top: 10.0),
                     child: Text(
                       widget.comment ??
                           tipReviewModel.currentTip?.comment ??
                           '',
-                     style: const TextStyle(
+                      style: const TextStyle(
                         fontSize: 13.0, // Set font size to 12 pixels
                         fontStyle: FontStyle.normal, // Set font style to normal
                         fontWeight:
@@ -259,7 +262,6 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                       ),
                     ),
                   ),
-
               ],
             ),
           ),

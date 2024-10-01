@@ -625,27 +625,31 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           ? null
           : () async {
               setState(() {
-                isLoading = true; // Set loading to true when button is pressed
+                isLoading = true;
               });
               if (rating != 0) {
                 if (amount > 1) {
                   await viewModel.createTip(
-                      totalAmount: amount,
-                      totalRating: rating,
-                      totalComment: comment);
-                  if (viewModel.createdTip != null) {
+                    totalAmount: amount,
+                    totalRating: rating,
+                    totalComment: comment,
+                  );
+                  if (viewModel.createdTip != null &&
+                      viewModel.errorMessage == null) {
                     ToastNotification.showSuccessToast(context, "Tip Sent");
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                           builder: (context) => const SuccessTipTpPage()),
                     );
+                  } else if (viewModel.errorMessage != null) {
+                    // Display the error message from the backend
+                    ToastNotification.showErrorToast(
+                        context, viewModel.errorMessage!);
                   } else {
+                    // Fallback error message if no specific error is provided
                     ToastNotification.showErrorToast(
                         context, "Tip Send Failed");
-                  }
-                  if (kDebugMode) {
-                    print(amount);
                   }
                 } else {
                   ToastNotification.showErrorToast(
@@ -653,11 +657,10 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                 }
               } else {
                 ToastNotification.showErrorToast(
-                    context, "Review star selection is required ");
+                    context, "Review star selection is required");
               }
               setState(() {
-                isLoading =
-                    false; // Set loading back to false when operation is complete
+                isLoading = false;
               });
             },
       style: ElevatedButton.styleFrom(
