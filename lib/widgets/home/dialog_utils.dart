@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/home/switchAccount/switch_up.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
@@ -71,6 +72,7 @@ void _showRoleSwitchPopup(BuildContext context, String switchToRole) {
 
 AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
   String switchTo = switchToRole == 'tp' ? 'Tipper' : 'Service Provider';
+  final TokenStorage _cacheService = TokenStorage();
 
   return AlertDialog(
     backgroundColor: Colors.white,
@@ -110,7 +112,8 @@ AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
               label: 'Yes',
               backgroundColor: Colors.black,
               textColor: Colors.white,
-              onPressed: () {
+              onPressed: () async {
+                await _cacheService.saveRoleTag(switchToRole);
                 Navigator.of(context).pop();
                 Navigator.pushReplacement(
                   context,
