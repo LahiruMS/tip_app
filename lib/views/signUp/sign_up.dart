@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -473,98 +475,106 @@ class _LoginPageState extends State<SignUpPage> {
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
-                                SizedBox(
-                                  width: buttonWidth,
-                                  child: ElevatedButton(
-                                    onPressed: () async {
-                                      try {
-                                        await registerViewModel
-                                            .signInWithApple();
-
-                                        // Check if the widget is still mounted before using context
-                                        if (!mounted) return;
-
-                                        if (registerViewModel.firebaseUser !=
-                                            null) {
-                                          final email = registerViewModel
-                                              .firebaseUser!.email;
+                                if (Platform.isIOS)
+                                  SizedBox(
+                                    width: buttonWidth,
+                                    child: ElevatedButton(
+                                      onPressed: () async {
+                                        try {
                                           await registerViewModel
-                                              .signSocialMapUp(email);
-                                          if (registerViewModel
-                                                      .socialResponse !=
-                                                  null &&
-                                              registerViewModel.socialResponse!
-                                                      .data.role ==
-                                                  "not_registered") {
-                                            // Navigate to the home screen on successful sign-in
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) {
-                                                  return const WelcomeBeginPage();
-                                                },
-                                              ),
-                                            );
-                                          } else if (registerViewModel
-                                                      .socialResponse !=
-                                                  null &&
-                                              registerViewModel.socialResponse!
-                                                      .data.role !=
-                                                  "not_registered") {
+                                              .signInWithApple();
+
+                                          // Check if the widget is still mounted before using context
+                                          if (!mounted) return;
+
+                                          if (registerViewModel.firebaseUser !=
+                                              null) {
+                                            final email = registerViewModel
+                                                .firebaseUser!.email;
+                                            await registerViewModel
+                                                .signSocialMapUp(email);
+                                            if (registerViewModel
+                                                        .socialResponse !=
+                                                    null &&
+                                                registerViewModel
+                                                        .socialResponse!
+                                                        .data
+                                                        .role ==
+                                                    "not_registered") {
+                                              // Navigate to the home screen on successful sign-in
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) {
+                                                    return const WelcomeBeginPage();
+                                                  },
+                                                ),
+                                              );
+                                            } else if (registerViewModel
+                                                        .socialResponse !=
+                                                    null &&
+                                                registerViewModel
+                                                        .socialResponse!
+                                                        .data
+                                                        .role !=
+                                                    "not_registered") {
+                                              ToastNotification.showErrorToast(
+                                                  context, "Already Sign Up");
+                                            }
+                                          } else {
+                                            // Display an error message if sign-in fails
                                             ToastNotification.showErrorToast(
-                                                context, "Already Sign Up");
+                                                context,
+                                                "Apple sign-up failed");
                                           }
-                                        } else {
-                                          // Display an error message if sign-in fails
+                                        } catch (e) {
+                                          // Handle any errors during sign-in
                                           ToastNotification.showErrorToast(
                                               context, "Apple sign-up failed");
                                         }
-                                      } catch (e) {
-                                        // Handle any errors during sign-in
-                                        ToastNotification.showErrorToast(
-                                            context, "Apple sign-up failed");
-                                      }
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 255, 255, 255),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color.fromARGB(
+                                            255, 255, 255, 255),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        elevation: 0,
+                                      ).copyWith(
+                                        overlayColor: WidgetStateProperty.all(
+                                            Colors.transparent),
                                       ),
-                                      elevation: 0,
-                                    ).copyWith(
-                                      overlayColor: WidgetStateProperty.all(
-                                          Colors.transparent),
-                                    ),
-                                    child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          FaIcon(
-                                            FontAwesomeIcons.apple,
-                                            color: Color.fromARGB(255, 0, 0, 0),
-                                          ),
-                                          SizedBox(
-                                              width:
-                                                  25), // Add space between the icon and text
-                                          Text(
-                                            'Sign up with Apple',
-                                            style: TextStyle(
-                                                fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 0, 0, 0)),
-                                          ),
-                                          SizedBox(
-                                              width:
-                                                  25), // The space added to the right of the text
-                                        ],
+                                      child: const Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 16),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            FaIcon(
+                                              FontAwesomeIcons.apple,
+                                              color:
+                                                  Color.fromARGB(255, 0, 0, 0),
+                                            ),
+                                            SizedBox(
+                                                width:
+                                                    25), // Add space between the icon and text
+                                            Text(
+                                              'Sign up with Apple',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Color.fromARGB(
+                                                      255, 0, 0, 0)),
+                                            ),
+                                            SizedBox(
+                                                width:
+                                                    25), // The space added to the right of the text
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
                                 SizedBox(height: screenHeight * 0.01),
                                 SizedBox(
                                   width: buttonWidth,
