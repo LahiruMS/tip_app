@@ -15,8 +15,8 @@ class NotificationApiService {
     final String url = '$_baseUrl/api/device-info';
     print(accessToken);
     print(userId);
-     print(deviceToken);
-      print(deviceType);
+    print(deviceToken);
+    print(deviceType);
     try {
       final response = await http.post(
         Uri.parse(url),
@@ -75,6 +75,34 @@ class NotificationApiService {
     } catch (e) {
       CommonService()
           .logMessage('An error occurred during getting notifications: $e');
+      throw Exception(e.toString());
+    }
+  }
+
+  Future<void> markAllNotificationsAsRead() async {
+    final String? accessToken = await _tokenStorage.getToken();
+    final String url = '$_baseUrl/api/notifications/mark-all-read';
+
+    try {
+      final response = await http.patch(
+        Uri.parse(url),
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json'
+        },
+      );
+
+      if (response.statusCode == 200) {
+        CommonService()
+            .logMessage("Successfully marked all notifications as read");
+      } else {
+        CommonService().logMessage(
+            'Mark all notifications as read failed with status code: ${response.statusCode}');
+        throw Exception('Failed to mark notifications as read');
+      }
+    } catch (e) {
+      CommonService().logMessage(
+          'An error occurred while marking notifications as read: $e');
       throw Exception(e.toString());
     }
   }

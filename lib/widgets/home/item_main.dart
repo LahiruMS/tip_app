@@ -5,12 +5,14 @@ class IconMainNavigationWidget extends StatelessWidget {
   final String svgPath;
   final String label;
   final Widget page;
+  final VoidCallback? onTap;
 
   const IconMainNavigationWidget({
     super.key,
     required this.svgPath,
     required this.label,
     required this.page,
+    this.onTap,
   });
 
   void _navigateTo(BuildContext context, Widget page) {
@@ -27,7 +29,12 @@ class IconMainNavigationWidget extends StatelessWidget {
       child: IconNavigationWidget(
         svgPath: svgPath,
         label: label,
-        onTap: () => _navigateTo(context, page),
+        onTap: () {
+          _navigateTo(context, page);
+          if (onTap != null) {
+            onTap!();
+          }
+        },
       ),
     );
   }

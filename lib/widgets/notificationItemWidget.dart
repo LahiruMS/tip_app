@@ -30,11 +30,11 @@ class NotificationWidget extends StatelessWidget {
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             // Display the placeholder/error image
-                            return Image.asset('lib/utils/login/login.png',
+                            return Image.asset('lib/utils/home/myprofile.png',
                                 fit: BoxFit.cover);
                           },
                         )
-                      : Image.asset('lib/utils/login/login.png',
+                      : Image.asset('lib/utils/home/myprofile.png',
                           fit: BoxFit
                               .cover), // Placeholder image when URL is null
                 ),
