@@ -29,7 +29,12 @@ class IconMainNavigationWidget extends StatelessWidget {
       child: IconNavigationWidget(
         svgPath: svgPath,
         label: label,
-        onTap: () => _navigateTo(context, page),
+        onTap: () {
+          _navigateTo(context, page);
+          if (onTap != null) {
+            onTap!();
+          }
+        },
       ),
     );
   }

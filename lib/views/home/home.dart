@@ -39,7 +39,7 @@ class HomePage extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => NotificationViewModel()),
       ],
-      child: Consumer<HomeViewModel>(
+      child: Consumer<HomeViewModel >(
         builder: (context, homeViewModel, child) {
           final TokenStorage tokenStorage = TokenStorage();
           tokenStorage.saveRoleTag(userType);
@@ -221,12 +221,12 @@ class SMainGrid extends StatelessWidget {
           page: const Notifications(),
           onTap: () async {
             // Call markAllAsRead when the button is clicked
-            await notificationViewModel.markAllAsRead();
+            await notificationViewModel.onNotificationClick(index);
             // Navigate to notifications page after marking as read
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const Notifications()),
-            );
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(builder: (context) => const Notifications()),
+            // );
           },
 
         );
@@ -331,10 +331,10 @@ class TPMainGrid extends StatelessWidget {
             // Call markAllAsRead when the button is clicked
             await notificationViewModel.onNotificationClick(index);
             // Navigate to notifications page after marking as read
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const Notifications()),
-            );
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(builder: (context) => const Notifications()),
+            // );
           },
         );
       default:
