@@ -44,14 +44,14 @@ class _BankInformationState extends State<BankInformationPage> {
   final _bankNameController = TextEditingController();
   final _accountNumberController = TextEditingController();
   final _ibanNumberController = TextEditingController();
-  final _paypalEmailController = TextEditingController();
+  // final _paypalEmailController = TextEditingController();
 
   @override
   void dispose() {
     _bankNameController.dispose();
     _accountNumberController.dispose();
     _ibanNumberController.dispose();
-    _paypalEmailController.dispose();
+    // _paypalEmailController.dispose();
     super.dispose();
   }
 
@@ -150,12 +150,12 @@ class _BankInformationState extends State<BankInformationPage> {
                                       'IBAN Number', Icons.credit_card),
                                   validator: FormValidators.validateIBAN,
                                 ),
-                                SizedBox(height: screenHeight * 0.02),
-                                TextFormField(
-                                  controller: _paypalEmailController,
-                                  decoration: _buildInputDecoration(
-                                      'PayPal Email', Icons.paypal),
-                                ),
+                                // SizedBox(height: screenHeight * 0.02),
+                                // TextFormField(
+                                //   controller: _paypalEmailController,
+                                //   decoration: _buildInputDecoration(
+                                //       'PayPal Email', Icons.paypal),
+                                // ),
                                 SizedBox(height: screenHeight * 0.10),
                                 Center(
                                   child: SizedBox(
@@ -171,8 +171,8 @@ class _BankInformationState extends State<BankInformationPage> {
                                               _accountNumberController.text;
                                           final ibanNumber =
                                               _ibanNumberController.text;
-                                          final paypalEmail =
-                                              _paypalEmailController.text;
+                                          // final paypalEmail =
+                                          //     _paypalEmailController.text;
                                           // Navigate to the SignUpProfileViewPage with the updated details
                                           Navigator.pushReplacement(
                                             context,
@@ -195,7 +195,7 @@ class _BankInformationState extends State<BankInformationPage> {
                                                 bankName: bankName,
                                                 accountNumber: accountNumber,
                                                 ibanNumber: ibanNumber,
-                                                paypalEmail: paypalEmail,
+                                                // paypalEmail: paypalEmail,
                                               ),
                                             ),
                                           );
