@@ -90,7 +90,7 @@ class _ReviewListItemState extends State<ReviewListItem> {
                 ),
                 const SizedBox(height: 5.0),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     if (widget.comment != null) ...[
                       Baseline(
@@ -104,7 +104,6 @@ class _ReviewListItemState extends State<ReviewListItem> {
                           height: 14.0,
                         ),
                       ),
-                      const SizedBox(width: 4.0),
                       GestureDetector(
                         onTap: () {
                           setState(() {
@@ -123,7 +122,7 @@ class _ReviewListItemState extends State<ReviewListItem> {
                     const Spacer(), // Push "Posted on" text to the right
                     Flexible(
                       child: Text(
-                        'Posted on ${DateFormat('dd.MM.yy').format(widget.date)}',
+                        DateFormat('dd.MM.yy').format(widget.date),
                         style: const TextStyle(
                           fontSize: 12.0,
                           color: Colors.grey,
