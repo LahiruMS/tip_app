@@ -43,9 +43,8 @@ class SignOutDialog extends StatelessWidget {
                 backgroundColor: Colors.black,
                 textColor: Colors.white,
                 onPressed: () async {
-                  final regViewModel =
-                      Provider.of<RegisterViewModel>(context, listen: false);
-                  await regViewModel.signOut();
+                  await Provider.of<RegisterViewModel>(context, listen: false).signOut();
+                  await Provider.of<LoginViewModel>(context, listen: false).signOut();
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute(builder: (context) => const LoginPage()),
                   );

@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:tipapp/utils/constants.dart';
 
 class ToastNotification {
   static final FToast fToast = FToast();
 
+  static bool initialized = false;
+
   // Show success message
-  static void showSuccessToast(BuildContext context, String message) {
-    _showToast(context, message, isSuccess: true);
+  static void showSuccessToast(String message) {
+    _showToast(message, isSuccess: true);
   }
 
   // Show error message
-  static void showErrorToast(BuildContext context, String message) {
-    _showToast(context, message, isSuccess: false);
+  static void showErrorToast(String message, {int? duration}) {
+    _showToast(message, isSuccess: false, duration:duration);
   }
 
   // Private method to display toast
-  static void _showToast(BuildContext context, String message,
-      {required bool isSuccess}) {
-    fToast.init(context);
-
+  static void _showToast(String message,
+      {required bool isSuccess, int? duration}) {
     Widget toast = Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: 20.0), // Increased vertical padding
+          horizontal: 20.0, vertical: 15), // Increased vertical padding
       constraints: const BoxConstraints(
         minHeight: 60.0, // Set minimum height
       ),
@@ -66,18 +67,21 @@ class ToastNotification {
         ],
       ),
     );
-
-      // Conditionally provide toastDuration if isSuccess is true
+    if (!initialized) {
+      fToast.init(AppGlobal.navigatorKey.currentContext!);
+      initialized = true;
+    }
     if (isSuccess) {
       fToast.showToast(
         child: toast,
         gravity: ToastGravity.CENTER,
-        toastDuration: const Duration(seconds: 2), // Success case with expiration
+        toastDuration: Duration(seconds: duration ?? 3), // Success case with expiration
       );
     } else {
       fToast.showToast(
         child: toast,
-        gravity: ToastGravity.CENTER, // Error toast doesn't expire automatically
+        gravity: ToastGravity.CENTER, // Error toast doesn't expire automatically,
+        toastDuration: Duration(seconds: duration ?? 315)
       );
     }
   }

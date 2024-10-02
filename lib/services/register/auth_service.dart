@@ -11,6 +11,7 @@ import 'package:tipapp/models/login/social_user.dart';
 import 'package:tipapp/models/register/register.dart';
 import 'package:tipapp/models/register/user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 
 class AuthService {
   final String _baseUrl = EndPoints.baseUrl;
@@ -79,15 +80,13 @@ class AuthService {
         return null;
       }
 
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      final UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
+      final UserCredential userCredential = await _auth.signInWithCredential(credential);
       final User? firebaseUser = userCredential.user;
 
       if (firebaseUser != null) {
@@ -108,8 +107,7 @@ class AuthService {
           loginResult.accessToken!.tokenString,
         );
 
-        final UserCredential userCredential =
-            await _auth.signInWithCredential(credential);
+        final UserCredential userCredential = await _auth.signInWithCredential(credential);
         final User? firebaseUser = userCredential.user;
 
         if (firebaseUser != null) {
@@ -127,8 +125,7 @@ class AuthService {
   Future<FirebaseUserModel?> signInWithApple() async {
     try {
       // Get the Apple ID credential
-      final AuthorizationCredentialAppleID appleIDCredential =
-          await SignInWithApple.getAppleIDCredential(
+      final AuthorizationCredentialAppleID appleIDCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
           AppleIDAuthorizationScopes.email,
           AppleIDAuthorizationScopes.fullName,
@@ -142,8 +139,7 @@ class AuthService {
       );
 
       // Sign in with Firebase using the OAuth credential
-      final UserCredential userCredential =
-          await FirebaseAuth.instance.signInWithCredential(credential);
+      final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
       final User? firebaseUser = userCredential.user;
 
       if (firebaseUser != null) {
@@ -219,8 +215,9 @@ class AuthService {
       return AuthResponse.fromJson(decodedData);
     } else {
       var errorData = await response.stream.bytesToString();
-      var jsonError = json.decode(errorData);
-      return ErrorResponse.fromJson(jsonError);
+      ErrorResponse errResponse = ErrorResponse.fromJson(json.decode(errorData));
+      ToastNotification.showErrorToast(errResponse.message ?? "Sign-Up failed");
+      return errResponse;
     }
   }
 
@@ -321,11 +318,12 @@ class AuthService {
 
         return DetailUser.fromJson(decodedData);
       } else {
-        // Log error status and response
-
         print("Request failed with status: ${response.statusCode}");
         print("Response reason: ${response.reasonPhrase}");
         print("Response data: $responseData");
+
+        ErrorResponse errResponse = ErrorResponse.fromJson(json.decode(responseData));
+        ToastNotification.showErrorToast(errResponse.message ?? "Detail sign-up failed");
 
         return null;
       }

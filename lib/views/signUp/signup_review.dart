@@ -95,7 +95,7 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
-        ToastNotification.showErrorToast(context, "Image upload failed.");
+        ToastNotification.showErrorToast("Image upload failed.");
       } else {
         setState(() {
           _uploadedProfilePictureUrl =
@@ -671,21 +671,14 @@ class _SignUpProfileViewPageState extends State<SignUpProfileViewPage> {
                                                       );
                                                       ToastNotification
                                                           .showSuccessToast(
-                                                        context,
+
                                                         "Registered Successfully",
-                                                      );
-                                                    } else {
-                                                      print("failed");
-                                                      ToastNotification
-                                                          .showErrorToast(
-                                                        context,
-                                                        "Register user failed",
                                                       );
                                                     }
                                                   } catch (e) {
                                                     ToastNotification
                                                         .showErrorToast(
-                                                      context,
+
                                                       "An error occurred during registration.",
                                                     );
                                                   } finally {

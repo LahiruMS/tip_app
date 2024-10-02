@@ -168,11 +168,11 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                                     );
                                     // Display an error message if sign-in fails
                                     ToastNotification.showSuccessToast(
-                                        context, success!);
+                                         success!);
                                   } else {
                                     // Display an error message if sign-in fails
                                     ToastNotification.showErrorToast(
-                                        context, "Otp send is failed");
+                                         "Otp send is failed");
                                   }
                                 } catch (e) {
                                   if (kDebugMode) {
@@ -223,11 +223,11 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                                 if (forgotPasswordViewModel.message != null) {
                                   // Display an error message if sign-in fails
                                   ToastNotification.showSuccessToast(
-                                      context, "Again send otp success");
+                                       "Again send otp success");
                                 } else {
                                   // Display an error message if sign-in fails
                                   ToastNotification.showErrorToast(
-                                      context, "Again otp send is failed");
+                                       "Again otp send is failed");
                                 }
                               } catch (e) {
                                 if (kDebugMode) {

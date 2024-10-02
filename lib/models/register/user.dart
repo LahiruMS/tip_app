@@ -33,11 +33,11 @@ class AuthResponse {
 }
 
 class ErrorResponse {
-  final int statusCode;
-  final String timestamp;
-  final String path;
-  final String message;
-  final String error;
+  final int? statusCode;
+  final String? timestamp;
+  final String? path;
+  final String? message;
+  final String? error;
 
   ErrorResponse({
     required this.statusCode,

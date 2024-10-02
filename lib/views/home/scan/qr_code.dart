@@ -59,7 +59,6 @@ class _QRPageState extends State<QRPage> {
 
   void _showToastAndNavigateHome() {
     ToastNotification.showErrorToast(
-      context,
       'While scanning, an error occurred. Please try again.',
     );
     // Navigate to Home Screen

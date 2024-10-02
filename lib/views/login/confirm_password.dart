@@ -270,11 +270,11 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                                 );
                                 // Display a success message if password reset is successful
                                 ToastNotification.showSuccessToast(
-                                    context, success!);
+                                     success!);
                               } else {
                                 // Display an error message if password reset fails
                                 ToastNotification.showErrorToast(
-                                    context, "Password reset failed");
+                                     "Password reset failed");
                               }
                             } catch (e) {
                               // Handle any errors that occur during password reset

@@ -229,13 +229,13 @@ class _ReviewListItemState extends State<ReviewReplyListItem> {
                                 _isReplyVisible = false;
                               });
                               ToastNotification.showSuccessToast(
-                                  context, "Sent Reply");
+                                   "Sent Reply");
                             } else if (tipReviewModel.errorMessage != null) {
                               ToastNotification.showErrorToast(
-                                  context, tipReviewModel.errorMessage!);
+                                   tipReviewModel.errorMessage!);
                             } else {
                               ToastNotification.showErrorToast(
-                                  context, "Failed to send reply");
+                                   "Failed to send reply");
                             }
                             _replyController.clear();
                           }

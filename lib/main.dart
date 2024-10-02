@@ -1,13 +1,10 @@
 // import 'package:firebase_core/firebase_core.dart';
-import 'dart:io';
-
-import 'package:device_info/device_info.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:overlay_support/overlay_support.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tipapp/endpoints.dart';
@@ -27,6 +24,7 @@ import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
 import 'package:tipapp/views/home/switchAccount/switch_up.dart';
 import 'package:tipapp/views/login/login.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Ensure binding is initialized
@@ -108,15 +106,15 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'TipApp 2',
       navigatorKey: AppGlobal.navigatorKey,
+      builder: FToastBuilder(),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: const Color(0xFFF8F7FF),
@@ -131,7 +129,7 @@ class MyApp extends StatelessWidget {
           foregroundColor: Colors.black,
         ),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: MyHomePage(title: 'TipApp 2 Home Page'),
     );
   }
 }
