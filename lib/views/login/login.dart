@@ -41,6 +41,7 @@ class _LoginPageState extends State<LoginPage> {
           appBar: AppBar(
             toolbarHeight: 28, //
             forceMaterialTransparency: true,
+            automaticallyImplyLeading: false,
           ),
           body: SafeArea(
             child: LayoutBuilder(
@@ -268,6 +269,7 @@ class _LoginPageState extends State<LoginPage> {
                                               if (loginViewModel.authUser !=
                                                   null) {
                                                 // Navigate to HomePage on successful login
+                                                print(loginViewModel.authUser!.role);
                                                 if (loginViewModel
                                                         .authUser!.role ==
                                                     "both") {
@@ -280,7 +282,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   );
                                                   // Show success notification
                                                   ToastNotification
-                                                      .showSuccessToast(context,
+                                                      .showSuccessToast(
                                                           "Login Success");
                                                 } else {
                                                   var userType = loginViewModel
@@ -297,7 +299,7 @@ class _LoginPageState extends State<LoginPage> {
                                                     ),
                                                   );
                                                   ToastNotification
-                                                      .showSuccessToast(context,
+                                                      .showSuccessToast(
                                                           "Login Success");
                                                 }
                                               } else {
@@ -308,7 +310,7 @@ class _LoginPageState extends State<LoginPage> {
                                                       .errorMessage;
                                                   ToastNotification
                                                       .showErrorToast(
-                                                          context, e!);
+                                                           e!);
                                                 }
                                               }
                                             }
@@ -385,7 +387,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 ),
                                               );
                                               ToastNotification.showErrorToast(
-                                                  context,
+
                                                   "Please complete registration");
                                             }
                                             // Check for registered roles
@@ -400,7 +402,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   ),
                                                 );
                                                 ToastNotification
-                                                    .showSuccessToast(context,
+                                                    .showSuccessToast(
                                                         "Login Success");
                                               } else {
                                                 Navigator.pushReplacement(
@@ -414,7 +416,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   ),
                                                 );
                                                 ToastNotification
-                                                    .showSuccessToast(context,
+                                                    .showSuccessToast(
                                                         "Google sign-in success");
                                               }
                                             }
@@ -431,13 +433,13 @@ class _LoginPageState extends State<LoginPage> {
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
-                                              context,
+
                                               "Facebook sign-in failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Facebook sign-in failed");
+                                             "Facebook sign-in failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -520,7 +522,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   ),
                                                 );
                                                 ToastNotification.showErrorToast(
-                                                    context,
+
                                                     "Please complete registration");
                                               }
                                               // Check for registered roles
@@ -535,7 +537,7 @@ class _LoginPageState extends State<LoginPage> {
                                                     ),
                                                   );
                                                   ToastNotification
-                                                      .showSuccessToast(context,
+                                                      .showSuccessToast(
                                                           "Login Success");
                                                 } else {
                                                   Navigator.pushReplacement(
@@ -551,7 +553,7 @@ class _LoginPageState extends State<LoginPage> {
                                                     ),
                                                   );
                                                   ToastNotification
-                                                      .showSuccessToast(context,
+                                                      .showSuccessToast(
                                                           "Google sign-in success");
                                                 }
                                               }
@@ -568,13 +570,13 @@ class _LoginPageState extends State<LoginPage> {
                                           } else {
                                             // Display an error message if sign-in fails
                                             ToastNotification.showErrorToast(
-                                                context,
+
                                                 "Apple sign-in failed");
                                           }
                                         } catch (e) {
                                           // Handle any errors during sign-in
                                           ToastNotification.showErrorToast(
-                                              context, "Apple sign-in failed");
+                                               "Apple sign-in failed");
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
@@ -657,7 +659,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 ),
                                               );
                                               ToastNotification.showErrorToast(
-                                                  context,
+
                                                   "Please complete registration");
                                             }
                                             // Check for registered roles
@@ -672,7 +674,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   ),
                                                 );
                                                 ToastNotification
-                                                    .showSuccessToast(context,
+                                                    .showSuccessToast(
                                                         "Login Success");
                                               } else {
                                                 Navigator.pushReplacement(
@@ -686,7 +688,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   ),
                                                 );
                                                 ToastNotification
-                                                    .showSuccessToast(context,
+                                                    .showSuccessToast(
                                                         "Google sign-in success");
                                               }
                                             }
@@ -703,12 +705,12 @@ class _LoginPageState extends State<LoginPage> {
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
-                                              context, "Google sign-in failed");
+                                               "Google sign-in failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Google sign-in failed");
+                                             "Google sign-in failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(

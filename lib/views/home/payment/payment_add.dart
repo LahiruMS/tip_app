@@ -251,7 +251,7 @@ class _PaymentAddPageState extends State<PaymentAddPage> {
                                 ),
                               );
                               ToastNotification.showSuccessToast(
-                                  context, "Tip Sent");
+                                   "Tip Sent");
                               // Process payment logic
                               print('Processing payment...');
                             }

@@ -97,7 +97,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
           aspectRatio == (3 / 4) ||
           aspectRatio == (4 / 3))) {
         // Show an error message if the image is not square
-        ToastNotification.showErrorToast(context,
+        ToastNotification.showErrorToast(
             'Please select an image with a 1:1, 3:4, or 4:3 aspect ratio.');
         return;
       }
@@ -111,10 +111,10 @@ class _SignUpImageState extends State<SignUpImagePage> {
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
-        ToastNotification.showErrorToast(context, "Image upload failed");
+        ToastNotification.showErrorToast("Image upload failed");
       }
     } else {
-      ToastNotification.showErrorToast(context, "No image selected");
+      ToastNotification.showErrorToast("No image selected");
     }
   }
 

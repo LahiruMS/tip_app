@@ -4,6 +4,7 @@ import 'package:tipapp/viewModels/myProfile/view_profile_view_model.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+import 'package:tipapp/widgets/responsive_list.dart';
 import 'package:tipapp/widgets/review/review_tip_list_item.dart';
 
 class TipHistoryPage extends StatefulWidget {
@@ -19,8 +20,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadTipsBasedOnRole();
-      final profileViewModel =
-          Provider.of<ProfileViewModel>(context, listen: false);
+      final profileViewModel = Provider.of<ProfileViewModel>(context, listen: false);
       profileViewModel.fetchUserDetails();
     });
   }
@@ -56,8 +56,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
               builder: (context, constraints) {
                 final screenHeight = constraints.maxHeight;
                 final screenWidth = constraints.maxWidth;
-
-                return Column(
+                return ResponsiveList(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Center(child: LogoWithText()),
@@ -67,12 +66,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
                     _buildTipHistoryTitle(screenWidth),
                     SizedBox(height: screenHeight * 0.02),
                     Expanded(
-                      child: Stack(
-                        children: [
-                          _buildTipsList(
-                              tipViewModel, screenHeight, screenWidth),
-                        ],
-                      ),
+                      child: _buildTipsList(tipViewModel, screenHeight, screenWidth),
                     ),
                   ],
                 );
@@ -85,8 +79,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
   }
 
   /// This method builds the total tips section UI.
-  Widget _buildTotalTipsSection(
-      double screenHeight, ProfileViewModel viewModel) {
+  Widget _buildTotalTipsSection(double screenHeight, ProfileViewModel viewModel) {
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -96,7 +89,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
             style: const TextStyle(fontSize: 28.0, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: screenHeight * 0.02),
-         const Text(
+          const Text(
             'Total Tips Sent',
             style: TextStyle(
               fontSize: 16.0, // Font size
@@ -106,7 +99,6 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
             ),
             textAlign: TextAlign.center, // Center text alignment
           ),
-
           SizedBox(height: screenHeight * 0.03),
         ],
       ),
@@ -130,37 +122,22 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
   }
 
   /// This method builds the tips list UI.
-  Widget _buildTipsList(
-      TipViewModel viewModel, double screenHeight, double screenWidth) {
-    final totalItems =
-        (viewModel.tips?.length ?? 0) + (viewModel.tipper?.length ?? 0);
-    final cardHeight = (totalItems <= 4) ? screenHeight * 0.7 : null;
-
-    return SingleChildScrollView(
-      child: SafeArea(
-        child: SizedBox(
-          height: cardHeight,
-          child: Card(
-            color: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: EdgeInsets.all(screenWidth * 0.05),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: _buildTipsListContent(viewModel, screenHeight),
-              ),
-            ),
-          ),
+  Widget _buildTipsList(TipViewModel viewModel, double screenHeight, double screenWidth) {
+    return Card(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: EdgeInsets.all(screenWidth * 0.05),
+        child: Column(
+          children: _buildTipsListContent(viewModel, screenHeight),
         ),
       ),
     );
   }
 
   /// This method builds the content of the tips list, displaying service provider or tipper tips.
-  List<Widget> _buildTipsListContent(
-      TipViewModel viewModel, double screenHeight) {
+  List<Widget> _buildTipsListContent(TipViewModel viewModel, double screenHeight) {
     final tipsWidgets = <Widget>[];
 
     if (viewModel.userRole == null || viewModel.userRoleTagBoth == null) {
@@ -184,7 +161,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
                 name: '${tip.tipper.firstName} ${tip.tipper.lastName}',
                 amount: tip.amount,
                 date: tip.createdAt,
-                photoUrl: tip.tipper.profilePictureURL ,
+                photoUrl: tip.tipper.profilePictureURL,
               ),
             ),
           ),
@@ -204,8 +181,7 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
               (tipper) => Padding(
                 padding: EdgeInsets.only(bottom: screenHeight * 0.02),
                 child: ReviewTipListItem(
-                  name:
-                      '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
+                  name: '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
                   amount: tipper.amount,
                   date: tipper.createdAt,
                   photoUrl: tipper.serviceProvider.profilePictureUrl,

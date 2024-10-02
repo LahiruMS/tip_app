@@ -3,9 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
-import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/login/login.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/welcome_begin.dart';
@@ -319,26 +317,9 @@ class _LoginPageState extends State<SignUpPage> {
                                                     context,
                                                     MaterialPageRoute(
                                                       builder: (context) =>
-                                                          const WelcomeBeginPage(),
+                                                          const WelcomeBeginPage(initiator: "register"),
                                                     ),
                                                   );
-                                                } else if (registerViewModel
-                                                        .authErrorResponse!
-                                                        .message ==
-                                                    "An account with this email already exists") {
-                                                  final message =
-                                                      registerViewModel
-                                                          .authErrorResponse!
-                                                          .message;
-                                                  // Sign-up failed, show an error message
-                                                  ToastNotification
-                                                      .showErrorToast(
-                                                          context, message!);
-                                                } else {
-                                                  // Sign-up failed, show an error message
-                                                  ToastNotification
-                                                      .showErrorToast(context,
-                                                          "Sign-Up failed");
                                                 }
                                               } catch (e) {
                                                 // Handle any errors that occur during the sign-up process
@@ -413,7 +394,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );
@@ -424,18 +405,18 @@ class _LoginPageState extends State<SignUpPage> {
                                                       .data.role !=
                                                   "not_registered") {
                                             ToastNotification.showErrorToast(
-                                                context, "Already Sign Up");
+                                                 "Already Sign Up");
                                           }
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
-                                              context,
+
                                               "Facebook sign-up failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Facebook sign-up failed");
+                                             "Facebook sign-up failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -506,7 +487,7 @@ class _LoginPageState extends State<SignUpPage> {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) {
-                                                    return const WelcomeBeginPage();
+                                                    return const WelcomeBeginPage(initiator: "register");
                                                   },
                                                 ),
                                               );
@@ -519,18 +500,18 @@ class _LoginPageState extends State<SignUpPage> {
                                                         .role !=
                                                     "not_registered") {
                                               ToastNotification.showErrorToast(
-                                                  context, "Already Sign Up");
+                                                   "Already Sign Up");
                                             }
                                           } else {
                                             // Display an error message if sign-in fails
                                             ToastNotification.showErrorToast(
-                                                context,
+
                                                 "Apple sign-up failed");
                                           }
                                         } catch (e) {
                                           // Handle any errors during sign-in
                                           ToastNotification.showErrorToast(
-                                              context, "Apple sign-up failed");
+                                               "Apple sign-up failed");
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
@@ -604,7 +585,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );
@@ -615,17 +596,17 @@ class _LoginPageState extends State<SignUpPage> {
                                                       .data.role !=
                                                   "not_registered") {
                                             ToastNotification.showErrorToast(
-                                                context, "Already Sign Up");
+                                                 "Already Sign Up");
                                           }
                                         } else {
                                           // Display an error message if sign-in fails
                                           ToastNotification.showErrorToast(
-                                              context, "Google sign-up failed");
+                                               "Google sign-up failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast(
-                                            context, "Google sign-up failed");
+                                             "Google sign-up failed");
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(

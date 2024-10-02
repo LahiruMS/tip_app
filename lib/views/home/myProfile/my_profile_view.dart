@@ -61,7 +61,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
         if (profileViewModel.errorMessage != null) {
           // Handle error (e.g., show a snackbar or dialog)
           ToastNotification.showErrorToast(
-              context, "Failed to load user details");
+              "Failed to load user details");
         } else {
           _updateControllers(profileViewModel);
         }
@@ -132,22 +132,22 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
           });
 
           ToastNotification.showSuccessToast(
-              context, "Profile updated successfully");
+               "Profile updated successfully");
         } else {
           var error = profileViewModel.errorMessage ?? 'Unknown error occurred';
           ToastNotification.showErrorToast(
-              context, "Failed to update profile: $error");
+              "Failed to update profile: $error");
         }
       }).catchError((error, StackTrace) {
         print('Update failed: $error');
         print('Update failed: $StackTrace');
         ToastNotification.showErrorToast(
-            context, "An unexpected error occurred: $error");
+            "An unexpected error occurred: $error");
       });
     } catch (error) {
       print('Exception caught: $error');
       ToastNotification.showErrorToast(
-          context, "An error occurred during the save process: $error");
+          "An error occurred during the save process: $error");
     }
   }
 
@@ -167,7 +167,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
-        ToastNotification.showErrorToast(context, "Image upload failed.");
+        ToastNotification.showErrorToast("Image upload failed.");
       } else {
         setState(() {
           _uploadedProfilePictureUrl =

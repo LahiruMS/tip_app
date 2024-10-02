@@ -1,55 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/signUp/upload_sign_up.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 
 class WelcomeBeginPage extends StatelessWidget {
-  const WelcomeBeginPage({super.key});
+  final String initiator;
+
+  const WelcomeBeginPage({super.key, this.initiator = "login"});
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<RegisterViewModel>(
-      builder: (context, loginRole, child) {
-        final authUser = loginRole.authUser;
-        final loginBoth =
-            authUser?.role ?? 'unknown'; // Default value if authUser is null
+    constructChild(String loginBoth) {
+      return Scaffold(
+        appBar: AppBar(
+          forceMaterialTransparency: true,
+        ),
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final screenHeight = constraints.maxHeight;
+              final screenWidth = constraints.maxWidth;
+              final buttonWidth = screenWidth * 0.96;
 
-        return Scaffold(
-          appBar: AppBar(
-            forceMaterialTransparency: true,
-          ),
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final screenHeight = constraints.maxHeight;
-                final screenWidth = constraints.maxWidth;
-                final buttonWidth = screenWidth * 0.96;
-
-                return SingleChildScrollView(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Center(child: LogoWithText()),
-                        SizedBox(height: screenHeight * 0.08),
-                        _buildWelcomeText(screenHeight),
-                        SizedBox(height: screenHeight * 0.08),
-                        _buildRoleSelectionButtons(
-                            context, loginBoth, buttonWidth, screenHeight),
-                      ],
-                    ),
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Center(child: LogoWithText()),
+                      SizedBox(height: screenHeight * 0.08),
+                      _buildWelcomeText(screenHeight),
+                      SizedBox(height: screenHeight * 0.08),
+                      _buildRoleSelectionButtons(context, loginBoth, buttonWidth, screenHeight),
+                    ],
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
-        );
-      },
-    );
+        ),
+      );
+    }
+    if (initiator == "login") {
+      return Consumer<LoginViewModel>(
+        builder: (context, loginRole, child) {
+          return constructChild(loginRole.authUser?.role ?? 'unknown');
+        },
+      );
+    } else {
+      return Consumer<RegisterViewModel>(
+        builder: (context, loginRole, child) {
+          return constructChild(loginRole.authUser?.role ?? 'unknown');
+        },
+      );
+    }
   }
 
   Widget _buildWelcomeText(double screenHeight) {
@@ -68,8 +76,7 @@ class WelcomeBeginPage extends StatelessWidget {
           const Center(
             child: Text(
               'Please tip for the service you have received, rate my service and leave your feedback.',
-              textAlign: TextAlign
-                  .center, // This ensures text is aligned to the center
+              textAlign: TextAlign.center, // This ensures text is aligned to the center
               style: TextStyle(
                 fontSize: 15.0,
                 fontWeight: FontWeight.w400,
@@ -99,8 +106,7 @@ class WelcomeBeginPage extends StatelessWidget {
     );
   }
 
-  Widget _buildRoleSelectionButtons(BuildContext context, String loginBoth,
-      double buttonWidth, double screenHeight) {
+  Widget _buildRoleSelectionButtons(BuildContext context, String loginBoth, double buttonWidth, double screenHeight) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -133,8 +139,7 @@ class WelcomeBeginPage extends StatelessWidget {
     );
   }
 
-  Widget _buildElevatedButton(BuildContext context, String label, double width,
-      VoidCallback onPressed) {
+  Widget _buildElevatedButton(BuildContext context, String label, double width, VoidCallback onPressed) {
     return Center(
       child: SizedBox(
         width: width,
@@ -158,8 +163,7 @@ class WelcomeBeginPage extends StatelessWidget {
     );
   }
 
-  Widget _buildOutlineButton(BuildContext context, String label, double width,
-      VoidCallback onPressed) {
+  Widget _buildOutlineButton(BuildContext context, String label, double width, VoidCallback onPressed) {
     return Center(
       child: SizedBox(
         width: width,
@@ -188,11 +192,8 @@ class WelcomeBeginPage extends StatelessWidget {
     );
   }
 
-  void _navigateToRolePage(
-      BuildContext context, String loginBoth, String userType) {
-    final page = loginBoth == "both"
-        ? HomePage(userType: userType, loginBoth: loginBoth)
-        : SignUpImagePage(userType: userType);
+  void _navigateToRolePage(BuildContext context, String loginBoth, String userType) {
+    final page = loginBoth == "both" ? HomePage(userType: userType, loginBoth: loginBoth) : SignUpImagePage(userType: userType);
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => page),

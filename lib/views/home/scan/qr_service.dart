@@ -41,9 +41,9 @@ class _QRServicePageState extends State<QRServicePage> {
       final result = await ImageGallerySaver.saveImage(buffer);
       if (result != null && result['isSuccess']) {
         ToastNotification.showSuccessToast(
-            context, "QR downloaded successfully");
+             "QR downloaded successfully");
       } else {
-        ToastNotification.showErrorToast(context, "Error downloading QR");
+        ToastNotification.showErrorToast( "Error downloading QR");
       }
     } catch (e) {
       if (kDebugMode) {
@@ -98,6 +98,7 @@ class _QRServicePageState extends State<QRServicePage> {
                     key: _qrKey,
                     child: Container(
                       decoration: BoxDecoration(
+                        color: Colors.white,
                         border: Border.all(
                           color: Colors.black, // Set the border color to black
                           width: 2.0, // Adjust the border width as needed
