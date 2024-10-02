@@ -44,7 +44,7 @@ class UserService {
       required String tipDate,
       required int rating,
       required String comment,
-      required int amount}) async {
+      required double amount}) async {
     final String? accessToken = await _tokenStorage.getToken();
     final String url = '$_baseUrl/api/tip-management';
 

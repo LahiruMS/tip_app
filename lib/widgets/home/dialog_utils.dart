@@ -173,7 +173,7 @@ void _showCardPopupSingle(BuildContext context, String currentRole) {
               // Show a message saying "Already signed in"
               Navigator.pop(context); // Close the bottom sheet
               ToastNotification.showErrorToast(
-                  context, "You are already signed In");
+                   "You are already signed In");
             } else {
               // Switch role to tipper
               Navigator.pop(context);
@@ -185,7 +185,7 @@ void _showCardPopupSingle(BuildContext context, String currentRole) {
               // Show a message saying "Already signed in"
               Navigator.pop(context); // Close the bottom sheet
               ToastNotification.showErrorToast(
-                  context, "You are already signed In");
+                   "You are already signed In");
             } else {
               // Switch role to tipper
               Navigator.pop(context);
@@ -268,14 +268,14 @@ AlertDialog _buildRoleSwitchSinglePopup(
                       ),
                     );
                     ToastNotification.showSuccessToast(
-                      context,
+
                       "Successfully Registered as a $switchTo",
                     );
                     // }
                   } else {
                     // if (mounted) { // Check if still mounted
                     ToastNotification.showErrorToast(
-                      context,
+
                       "Sign-In Failed",
                     );
                     // }

@@ -415,7 +415,7 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                         //     : null, // D// Disable button but keep it visible
                         onPressed: () {
                           ToastNotification.showErrorToast(
-                            context,
+
                             "The withdrawal feature is currently unavailable.",
                           );
                           Future.delayed(const Duration(seconds: 2), () {

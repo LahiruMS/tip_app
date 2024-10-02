@@ -51,7 +51,7 @@ class QRServiceViewModel extends ChangeNotifier {
   }
 
   Future<void> createTip(
-      {required int totalAmount,
+      {required double totalAmount,
       required int totalRating,
       required String totalComment}) async {
     _setLoading(true);

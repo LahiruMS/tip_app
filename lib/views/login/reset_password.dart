@@ -139,11 +139,11 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                 );
                                 // Display an error message if sign-in fails
                                 ToastNotification.showSuccessToast(
-                                    context, success!);
+                                     success!);
                               } else {
                                 // Display an error message if sign-in fails
                                 ToastNotification.showErrorToast(
-                                    context, "Email send failed");
+                                     "Email send failed");
                               }
                             } catch (e) {
                               if (kDebugMode) {

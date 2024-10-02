@@ -335,12 +335,16 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/utils/formatters.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/payment/payment_add.dart';
 import 'package:tipapp/views/home/scan/success_tip_tp.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
+
+import '../../../utils/size.dart';
 
 class TipBalanceReviewPage extends StatefulWidget {
   final String profileUrl;
@@ -351,17 +355,16 @@ class TipBalanceReviewPage extends StatefulWidget {
 }
 
 class _TipBalancePageState extends State<TipBalanceReviewPage> {
-  int amount = 10;
+  double amount = 10.00;
   int rating = 0;
   String comment = '';
-  bool isEditing = false;
   bool isLoading = false;
   final TextEditingController _controller = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _controller.text = '$amount';
+    _controller.text = amount.toStringAsFixed(2);
   }
 
   void _onStarTap(int starIndex) {
@@ -426,9 +429,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           height: 80,
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: widget.profileUrl.isEmpty
-                  ? Image.asset('lib/utils/home/myprofile.png').image
-                  : NetworkImage(widget.profileUrl),
+              image: widget.profileUrl.isEmpty ? Image.asset('lib/utils/home/myprofile.png').image : NetworkImage(widget.profileUrl),
               fit: BoxFit.cover,
             ),
             borderRadius: BorderRadius.circular(40),
@@ -534,10 +535,10 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           ),
           const SizedBox(height: 20),
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _buildAmountButton(Icons.remove, () => _updateAmount(-10)),
-              _buildAmountDisplay(),
+              Expanded(child: _buildAmountDisplay()),
               _buildAmountButton(Icons.add, () => _updateAmount(10)),
             ],
           ),
@@ -559,62 +560,40 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
   }
 
   Widget _buildAmountDisplay() {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          isEditing = true;
-          _controller.text = amount.toString();
-          _controller.selection = TextSelection.fromPosition(
-            TextPosition(offset: _controller.text.length),
-          );
-        });
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 45.0),
-        child: isEditing
-            ? SizedBox(
-                width: 100,
-                child: TextField(
-                  cursorColor: Colors.white,
-                  controller: _controller,
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  style: const TextStyle(
-                    fontSize: 40.0,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
-                  onChanged: (value) {
-                    if (value.isNotEmpty) {
-                      setState(() {
-                        amount = int.parse(value);
-                      });
-                    }
-                  },
-                  onSubmitted: (value) {
-                    setState(() {
-                      amount = int.parse(value);
-                      isEditing = false;
-                    });
-                  },
-                  onEditingComplete: () {
-                    setState(() {
-                      isEditing = false;
-                    });
-                  },
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                  ),
-                ),
-              )
-            : Text(
-                '$amount.00',
-                style: const TextStyle(
-                  fontSize: 40.0,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                ),
-              ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5.0),
+      child: TextField(
+        cursorColor: Colors.white,
+        controller: _controller,
+        textAlign: TextAlign.center,
+        keyboardType: TextInputType.number,
+        inputFormatters: [decimalPointFormatter(2)],
+        style: TextStyle(
+          fontSize: 39.0 * responsiveScaleFactor,
+          fontWeight: FontWeight.w800,
+          color: Colors.white,
+        ),
+        onChanged: (value) {
+          if (value.isNotEmpty) {
+            setState(() {
+              amount = double.parse(value);
+              if (amount > 999999) {
+                amount = 999999;
+                _controller.text = amount.toString();
+              }
+              print(amount);
+            });
+          }
+        },
+        onSubmitted: (value) {
+          setState(() {
+            amount = double.parse(value);
+          });
+        },
+        decoration: const InputDecoration(
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+        ),
       ),
     );
   }
@@ -629,35 +608,27 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
               });
               if (rating != 0) {
                 if (amount > 1) {
-                  await viewModel.createTip(
-                      totalAmount: amount,
-                      totalRating: rating,
-                      totalComment: comment);
+                  await viewModel.createTip(totalAmount: amount, totalRating: rating, totalComment: comment);
                   if (viewModel.createdTip != null) {
-                    ToastNotification.showSuccessToast(context, "Tip Sent");
+                    ToastNotification.showSuccessToast("Tip Sent");
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                          builder: (context) => const SuccessTipTpPage()),
+                      MaterialPageRoute(builder: (context) => const SuccessTipTpPage()),
                     );
                   } else {
-                    ToastNotification.showErrorToast(
-                        context, "Tip Send Failed");
+                    ToastNotification.showErrorToast("Tip Send Failed");
                   }
                   if (kDebugMode) {
                     print(amount);
                   }
                 } else {
-                  ToastNotification.showErrorToast(
-                      context, "Minimum amount should be 1.00 AED");
+                  ToastNotification.showErrorToast("Minimum amount should be 1.00 AED");
                 }
               } else {
-                ToastNotification.showErrorToast(
-                    context, "Review star selection is required ");
+                ToastNotification.showErrorToast("Review star selection is required ");
               }
               setState(() {
-                isLoading =
-                    false; // Set loading back to false when operation is complete
+                isLoading = false; // Set loading back to false when operation is complete
               });
             },
       style: ElevatedButton.styleFrom(
@@ -685,9 +656,9 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
     );
   }
 
-  void _updateAmount(int change) {
+  void _updateAmount(double change) {
     setState(() {
-      int? currentAmount = int.tryParse(_controller.text);
+      double? currentAmount = double.tryParse(_controller.text);
       if (currentAmount != null) {
         amount = (currentAmount + change).clamp(1, 999999);
         _controller.text = '$amount';
