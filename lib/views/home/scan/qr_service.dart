@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:tipapp/endpoints.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
 import 'package:tipapp/views/home/review/review_with_reply.dart';
 import 'package:tipapp/views/home/scan/tip_balance.dart';
@@ -30,19 +31,16 @@ class _QRServicePageState extends State<QRServicePage> {
 
   Future<void> _downloadQRCode() async {
     try {
-      RenderRepaintBoundary boundary =
-          _qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      RenderRepaintBoundary boundary = _qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
       ui.Image image = await boundary.toImage();
-      ByteData? byteData =
-          await image.toByteData(format: ui.ImageByteFormat.png);
+      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
       Uint8List buffer = byteData!.buffer.asUint8List();
 
       final result = await ImageGallerySaver.saveImage(buffer);
       if (result != null && result['isSuccess']) {
-        ToastNotification.showSuccessToast(
-             "QR downloaded successfully");
+        ToastNotification.showSuccessToast("QR downloaded successfully");
       } else {
-        ToastNotification.showErrorToast( "Error downloading QR");
+        ToastNotification.showErrorToast("Error downloading QR");
       }
     } catch (e) {
       if (kDebugMode) {
@@ -104,7 +102,7 @@ class _QRServicePageState extends State<QRServicePage> {
                         ),
                       ),
                       child: QrImageView(
-                        data: viewModel.qrData!,
+                        data: "${EndPoints.frontendBaseUrl}/tip-provider/tip/${viewModel.qrData!}",
                         version: QrVersions.auto,
                         size: 250.0,
                         embeddedImageStyle: const QrEmbeddedImageStyle(
@@ -126,8 +124,7 @@ class _QRServicePageState extends State<QRServicePage> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                     ),
                     onPressed: () async {
                       await _downloadQRCode();
@@ -161,8 +158,7 @@ class _QRServicePageState extends State<QRServicePage> {
                       // Navigate to the Reviews page or handle this button's action
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                            builder: (context) => const ReviewWithReplyPage()),
+                        MaterialPageRoute(builder: (context) => const ReviewWithReplyPage()),
                       );
                     },
                     child: const Padding(
@@ -192,8 +188,7 @@ class _QRServicePageState extends State<QRServicePage> {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                            builder: (context) => const TipBalancePage()),
+                        MaterialPageRoute(builder: (context) => const TipBalancePage()),
                       );
                       // Navigate to the Tip Balance page or handle this button's action
                     },
