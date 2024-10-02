@@ -66,6 +66,7 @@ class RegisterViewModel extends ChangeNotifier {
   // Set authentication state for email/password login
   void _setAuthState(AuthUser? user) {
     _authUser = user;
+    FirebaseUtil().registerDevice(user?.keyCloakID ?? "");
     notifyListeners();
   }
 
