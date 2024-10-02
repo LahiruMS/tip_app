@@ -277,7 +277,7 @@ class _LoginPageState extends State<LoginPage> {
                                                     context,
                                                     MaterialPageRoute(
                                                       builder: (context) =>
-                                                          const WelcomeBeginPage(),
+                                                          const WelcomeBeginPage(initiator: "login"),
                                                     ),
                                                   );
                                                   // Show success notification
@@ -383,7 +383,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) =>
-                                                      const WelcomeBeginPage(),
+                                                      const WelcomeBeginPage(initiator: "register"),
                                                 ),
                                               );
                                               ToastNotification.showErrorToast(
@@ -398,7 +398,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   context,
                                                   MaterialPageRoute(
                                                     builder: (context) =>
-                                                        const WelcomeBeginPage(),
+                                                        const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
                                                 ToastNotification
@@ -425,7 +425,7 @@ class _LoginPageState extends State<LoginPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );
@@ -518,7 +518,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   context,
                                                   MaterialPageRoute(
                                                     builder: (context) =>
-                                                        const WelcomeBeginPage(),
+                                                        const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
                                                 ToastNotification.showErrorToast(
@@ -533,7 +533,7 @@ class _LoginPageState extends State<LoginPage> {
                                                     context,
                                                     MaterialPageRoute(
                                                       builder: (context) =>
-                                                          const WelcomeBeginPage(),
+                                                          const WelcomeBeginPage(initiator: "register"),
                                                     ),
                                                   );
                                                   ToastNotification
@@ -562,7 +562,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) {
-                                                    return const WelcomeBeginPage();
+                                                    return const WelcomeBeginPage(initiator: "register");
                                                   },
                                                 ),
                                               );
@@ -655,7 +655,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) =>
-                                                      const WelcomeBeginPage(),
+                                                      const WelcomeBeginPage(initiator: "register"),
                                                 ),
                                               );
                                               ToastNotification.showErrorToast(
@@ -670,7 +670,7 @@ class _LoginPageState extends State<LoginPage> {
                                                   context,
                                                   MaterialPageRoute(
                                                     builder: (context) =>
-                                                        const WelcomeBeginPage(),
+                                                        const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
                                                 ToastNotification
@@ -697,7 +697,7 @@ class _LoginPageState extends State<LoginPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );

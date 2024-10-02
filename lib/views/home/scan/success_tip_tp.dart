@@ -17,82 +17,93 @@ class _SuccessTipPageState extends State<SuccessTipTpPage> {
     final mediaQuery = MediaQuery.of(context);
     final screenWidth = mediaQuery.size.width;
 
+    void onBackPress(tipViewModel) {
+      tipViewModel.loadMain();
+      String userRole = tipViewModel.userRole ?? '';
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => HomePage(
+            userType: 'tp',
+            loginBoth: userRole == "both" ? userRole : 'tp',
+          ),
+        ),
+      );
+    }
+
+
     return Scaffold(
       appBar: AppBar(
           toolbarHeight: 28, forceMaterialTransparency: true, automaticallyImplyLeading: false),
       body: SafeArea(
         child: Consumer<TipViewModel>(
           builder: (context, tipViewModel, child) {
-            return SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.all(
-                    screenWidth * 0.058), // Adjust padding as needed
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Center(
-                      child: LogoWithText(),
-                    ),
-                    Center(
-                      child: Image.asset(
-                        'lib/utils/home/correct.png', // Ensure this path is correct
-                        width: screenWidth * 0.5, // Adjust the size as needed
+            return WillPopScope(
+              onWillPop: () async {
+                onBackPress(tipViewModel);
+                return true;
+              },
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.all(
+                      screenWidth * 0.058), // Adjust padding as needed
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Center(
+                        child: LogoWithText(),
                       ),
-                    ),
-                    const SizedBox(height: 20.0),
-                    const Center(
-                      child: Text(
-                        'Thank You!',
-                        style: TextStyle(
-                          fontSize: 24.0,
-                          fontWeight: FontWeight.bold,
+                      Center(
+                        child: Image.asset(
+                          'lib/utils/home/correct.png', // Ensure this path is correct
+                          width: screenWidth * 0.5, // Adjust the size as needed
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 10.0),
-                    const Center(
-                      child: Text(
-                        'Thank you for using the tipping app!',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w200,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20.0),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                      const SizedBox(height: 20.0),
+                      const Center(
+                        child: Text(
+                          'Thank You!',
+                          style: TextStyle(
+                            fontSize: 24.0,
+                            fontWeight: FontWeight.bold,
                           ),
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
-                        onPressed: () {
-                          tipViewModel.loadMain();
-                          String userRole = tipViewModel.userRole ?? '';
-
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => HomePage(
-                                userType: 'tp',
-                                loginBoth: userRole == "both" ? userRole : 'tp',
-                              ),
-                            ),
-                          );
-                        },
-                        child: const Text(
-                          'Back to Home',
-                          style: TextStyle(fontSize: 20, color: Colors.white),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 20.0), // Adjust spacing as needed
-                  ],
+                      const SizedBox(height: 10.0),
+                      const Center(
+                        child: Text(
+                          'Thank you for using the tipping app!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18.0,
+                            fontWeight: FontWeight.w200,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20.0),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.black,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                          ),
+                          onPressed: () {
+                            onBackPress(tipViewModel);
+                          },
+                          child: const Text(
+                            'Back to Home',
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20.0), // Adjust spacing as needed
+                    ],
+                  ),
                 ),
               ),
             );

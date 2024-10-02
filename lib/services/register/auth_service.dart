@@ -93,6 +93,7 @@ class AuthService {
         return FirebaseUserModel.fromFirebaseUser(firebaseUser);
       }
     } catch (e) {
+      print(e);
       _logError('An error occurred during Google Sign-In: $e');
     }
     return null;
