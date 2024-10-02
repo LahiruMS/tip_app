@@ -12,6 +12,7 @@ import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/review/review_tip_list_item.dart';
+import 'package:tipapp/widgets/size_provider.dart';
 
 class TipBalancePage extends StatefulWidget {
   const TipBalancePage({super.key});
@@ -409,6 +410,9 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
 }
 
 class _TipBalancePageState extends State<TipBalancePage> {
+  double topSectionHeight = 0.0;
+  double withdrawalSectionHeight = 0.0;
+
   @override
   void initState() {
     super.initState();
@@ -449,29 +453,49 @@ class _TipBalancePageState extends State<TipBalancePage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Center(child: LogoWithText()),
-                            SizedBox(height: screenHeight * 0.01),
-                            const Center(
-                              child: Text(
-                                'Tip Balance',
-                                style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w800),
+                            SizeProvider(
+                              onChildSize: (Size size) {
+                                setState(() {
+                                  topSectionHeight = size.height;
+                                });
+                              },
+                              child: Column(
+                                children: [
+                                  const Center(child: LogoWithText()),
+                                  SizedBox(height: screenHeight * 0.01),
+                                  const Center(
+                                    child: Text(
+                                      'Tip Balance',
+                                      style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w800),
+                                    ),
+                                  ),
+                                  SizedBox(height: screenHeight * 0.03),
+                                  _buildTotalTipsSection(screenHeight, viewModel),
+                                  SizedBox(height: screenHeight * 0.03),
+                                ],
                               ),
                             ),
-                            SizedBox(height: screenHeight * 0.03),
-                            _buildTotalTipsSection(screenHeight, viewModel),
-                            SizedBox(height: screenHeight * 0.03),
                             viewModel.isLoading
                                 ? const Center(
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                                     ),
                                   )
-                                : _buildTipsList(viewModel, screenHeight, screenWidth, buttonWidth),
+                                : ConstrainedBox(
+                                    constraints: BoxConstraints(minHeight: screenHeight - withdrawalSectionHeight - topSectionHeight),
+                                    child: _buildTipsList(viewModel, screenHeight, screenWidth, buttonWidth),
+                                  ),
                           ],
                         ),
                       ),
                     ),
-                    _buildWithdrawButtons(viewModel, screenHeight, screenWidth, buttonWidth)
+                    SizeProvider(
+                        onChildSize: (Size size) {
+                          setState(() {
+                            withdrawalSectionHeight = size.height;
+                          });
+                        },
+                        child: _buildWithdrawButtons(viewModel, screenHeight, screenWidth, buttonWidth))
                   ],
                 );
               },
