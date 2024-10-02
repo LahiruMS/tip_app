@@ -6,6 +6,7 @@ import 'package:tipapp/widgets/dataNo/empty_data.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/responsive_list.dart';
 import 'package:tipapp/widgets/review/review_tip_list_item.dart';
+import 'package:tipapp/widgets/size_provider.dart';
 
 class TipHistoryPage extends StatefulWidget {
   const TipHistoryPage({super.key});
@@ -15,6 +16,8 @@ class TipHistoryPage extends StatefulWidget {
 }
 
 class _TipHistoryPageState extends State<TipHistoryPage> {
+  double topSectionHeight = 0;
+
   @override
   void initState() {
     super.initState();
@@ -56,19 +59,33 @@ class _TipHistoryPageState extends State<TipHistoryPage> {
               builder: (context, constraints) {
                 final screenHeight = constraints.maxHeight;
                 final screenWidth = constraints.maxWidth;
-                return ResponsiveList(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Center(child: LogoWithText()),
-                    SizedBox(height: screenHeight * 0.03),
-                    _buildTotalTipsSection(screenHeight, profileViewModel),
-                    SizedBox(height: screenHeight * 0.03),
-                    _buildTipHistoryTitle(screenWidth),
-                    SizedBox(height: screenHeight * 0.02),
-                    Expanded(
-                      child: _buildTipsList(tipViewModel, screenHeight, screenWidth),
-                    ),
-                  ],
+                return SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizeProvider(
+                        onChildSize: (Size size) {
+                          setState(() {
+                            topSectionHeight = size.height;
+                          });
+                        },
+                        child: Column(
+                          children: [
+                            const Center(child: LogoWithText()),
+                            SizedBox(height: screenHeight * 0.03),
+                            _buildTotalTipsSection(screenHeight, profileViewModel),
+                            SizedBox(height: screenHeight * 0.03),
+                            _buildTipHistoryTitle(screenWidth),
+                            SizedBox(height: screenHeight * 0.02),
+                          ],
+                        ),
+                      ),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: screenHeight - topSectionHeight),
+                        child: _buildTipsList(tipViewModel, screenHeight, screenWidth),
+                      ),
+                    ],
+                  ),
                 );
               },
             );
