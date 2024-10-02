@@ -78,14 +78,12 @@ class RegisterViewModel extends ChangeNotifier {
 
   // Google Sign-In
   Future<void> signInWithGoogle() async {
-    _setFirebaseUser(
-        await _executeAuthOperation(_authService.signInWithGoogle));
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithGoogle));
   }
 
   // Facebook Sign-In
   Future<void> signInWithFacebook() async {
-    _setFirebaseUser(
-        await _executeAuthOperation(_authService.signInWithFacebook));
+    _setFirebaseUser(await _executeAuthOperation(_authService.signInWithFacebook));
   }
 
   Future<void> signInWithApple() async {
@@ -127,6 +125,12 @@ class RegisterViewModel extends ChangeNotifier {
       if (result is AuthResponse) {
         _authResponse = result; // Successful response
         _errorMessage = null; // Clear any previous error message
+        final authUser = await _authService.fetchAuthUserDetails();
+        if (authUser != null) {
+          final authenticatedUser = AuthUser.fromJson(authUser);
+          _setAuthState(authenticatedUser);
+          await FirebaseUtil().registerDevice(authenticatedUser.keyCloakID);
+        }
       } else if (result is ErrorResponse) {
         _authErrorResponse = result;
         _errorMessage = null;
@@ -240,8 +244,7 @@ class RegisterViewModel extends ChangeNotifier {
         } catch (e, stackTrace) {
           print(stackTrace);
           _errorMessage = 'Detail sign-up failed: $e';
-          _authDetailResponse =
-              null; // Clear authDetailResponse in case of error
+          _authDetailResponse = null; // Clear authDetailResponse in case of error
         }
       } else {
         _errorMessage = 'Sign-up is required before filling in details';

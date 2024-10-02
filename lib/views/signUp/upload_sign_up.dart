@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/utils/common.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
 import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
 import 'package:tipapp/views/signUp/bank_information.dart';
@@ -21,6 +23,8 @@ class SignUpImagePage extends StatefulWidget {
 }
 
 class _SignUpImageState extends State<SignUpImagePage> {
+  final FirebaseAuth auth = FirebaseAuth.instance;
+
   final _formKey = GlobalKey<FormState>();
   // final _usernameController = TextEditingController();
   final _firstNameController = TextEditingController();
@@ -43,9 +47,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
     _phoneController.addListener(() {
       setState(() {
         // Check if phone number is entered
-        _isPhoneNumberEntered = _phoneController.text.isNotEmpty ||
-            (_phoneController.text.isNotEmpty &&
-                _previousPhoneNumber != _phoneController.text);
+        _isPhoneNumberEntered = _phoneController.text.isNotEmpty || (_phoneController.text.isNotEmpty && _previousPhoneNumber != _phoneController.text);
 
         if (_isChecked && _isPhoneNumberEntered) {
           _isChecked = false; // Uncheck the checkbox, but don't clear WhatsApp
@@ -54,6 +56,25 @@ class _SignUpImageState extends State<SignUpImagePage> {
         _previousPhoneNumber = _phoneController.text;
       });
     });
+    if (auth.currentUser != null) {
+      setState(() {
+        List nameSegments = (auth.currentUser!.displayName ?? "").split(" ");
+        if (nameSegments.isNotEmpty) {
+          _firstNameController.text = nameSegments.first;
+          if (nameSegments.length > 1) {
+            _lastNameController.text = nameSegments.last;
+          }
+        }
+        _phoneController.text = auth.currentUser!.phoneNumber ?? "";
+      });
+      if (auth.currentUser!.photoURL != null) {
+        CommonService.urlToFile(auth.currentUser!.photoURL!).then((result) {
+          setState(() {
+            _image = result;
+          });
+        });
+      }
+    }
   }
 
   @override
@@ -93,12 +114,9 @@ class _SignUpImageState extends State<SignUpImagePage> {
       // Calculate the aspect ratio
       final aspectRatio = imageWidth / imageHeight;
 
-      if (!(aspectRatio == 1 ||
-          aspectRatio == (3 / 4) ||
-          aspectRatio == (4 / 3))) {
+      if (!(aspectRatio == 1 || aspectRatio == (3 / 4) || aspectRatio == (4 / 3))) {
         // Show an error message if the image is not square
-        ToastNotification.showErrorToast(
-            'Please select an image with a 1:1, 3:4, or 4:3 aspect ratio.');
+        ToastNotification.showErrorToast('Please select an image with a 1:1, 3:4, or 4:3 aspect ratio.');
         return;
       }
 
@@ -106,8 +124,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
         _image = file;
       });
 
-      final uploadViewModel =
-          Provider.of<UploadViewModel>(context, listen: false);
+      final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
@@ -188,12 +205,10 @@ class _SignUpImageState extends State<SignUpImagePage> {
                     Expanded(
                       child: SingleChildScrollView(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: screenWidth * 0.05),
+                          padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
                           child: Form(
                             key: _formKey,
-                            autovalidateMode:
-                                AutovalidateMode.onUserInteraction,
+                            autovalidateMode: AutovalidateMode.onUserInteraction,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: <Widget>[
@@ -203,57 +218,37 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     onTap: _pickImage,
                                     child: SizedBox(
                                       width: screenWidth * 0.96,
-                                      height: _image == null
-                                          ? screenWidth * 0.4
-                                          : screenWidth * 0.75,
+                                      height: _image == null ? screenWidth * 0.4 : screenWidth * 0.75,
                                       child: Card(
-                                        color: const Color.fromARGB(
-                                            255, 255, 255, 255),
+                                        color: const Color.fromARGB(255, 255, 255, 255),
                                         // elevation: 2,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                         ),
                                         child: Padding(
                                           padding: const EdgeInsets.all(16.0),
                                           child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
+                                            mainAxisAlignment: MainAxisAlignment.center,
                                             children: <Widget>[
                                               _image == null
                                                   ? const Column(
                                                       children: [
-                                                        Icon(
-                                                            Icons
-                                                                .camera_alt_outlined,
-                                                            size: 40,
-                                                            color:
-                                                                Color.fromARGB(
-                                                                    255,
-                                                                    219,
-                                                                    212,
-                                                                    212)),
+                                                        Icon(Icons.camera_alt_outlined, size: 40, color: Color.fromARGB(255, 219, 212, 212)),
                                                         SizedBox(height: 10),
                                                         Text(
                                                           'Upload Picture',
                                                           style: TextStyle(
-                                                            fontWeight:
-                                                                FontWeight.bold,
+                                                            fontWeight: FontWeight.bold,
                                                           ),
                                                         ),
                                                       ],
                                                     )
                                                   : LayoutBuilder(
-                                                      builder: (context,
-                                                          constraints) {
+                                                      builder: (context, constraints) {
                                                         return Image.file(
                                                           _image!,
-                                                          height: constraints
-                                                                  .maxWidth *
-                                                              0.5, // You can adjust this factor for the height
-                                                          width: constraints
-                                                                  .maxWidth *
-                                                              0.5, // 50% of the available width
+                                                          height: constraints.maxWidth * 0.5, // You can adjust this factor for the height
+                                                          width: constraints.maxWidth * 0.5, // 50% of the available width
                                                           fit: BoxFit.contain,
                                                         );
                                                       },
@@ -261,8 +256,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                               const SizedBox(height: 10),
                                               // Button to deselect or clear the image
                                               Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
+                                                mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   if (_image != null)
                                                     const Icon(
@@ -311,22 +305,18 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     Expanded(
                                       child: TextFormField(
                                         controller: _firstNameController,
-                                        decoration: _buildInputDecoration(
-                                            'First Name', null),
+                                        decoration: _buildInputDecoration('First Name', null),
                                         validator: validatedFirstName,
-                                        textCapitalization:
-                                            TextCapitalization.sentences,
+                                        textCapitalization: TextCapitalization.sentences,
                                       ),
                                     ),
                                     SizedBox(width: screenWidth * 0.02),
                                     Expanded(
                                       child: TextFormField(
                                         controller: _lastNameController,
-                                        decoration: _buildInputDecoration(
-                                            'Last Name', null),
+                                        decoration: _buildInputDecoration('Last Name', null),
                                         validator: validatedLastName,
-                                        textCapitalization:
-                                            TextCapitalization.sentences,
+                                        textCapitalization: TextCapitalization.sentences,
                                       ),
                                     ),
                                   ],
@@ -334,11 +324,9 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _addressController,
-                                  decoration: _buildInputDecoration(
-                                      'Address', Icons.location_on),
+                                  decoration: _buildInputDecoration('Address', Icons.location_on),
                                   validator: validatedAddress,
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
+                                  textCapitalization: TextCapitalization.sentences,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 DatePickerField(
@@ -349,26 +337,22 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _phoneController,
-                                  decoration: _buildInputDecoration(
-                                      'Phone', Icons.phone),
+                                  decoration: _buildInputDecoration('Phone', Icons.phone),
                                   validator: validatedRequiredPhoneNumber,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
-                                    FilteringTextInputFormatter.allow(RegExp(
-                                        r'[0-9\s\-\+\(\)]')), // Allows valid characters
+                                    FilteringTextInputFormatter.allow(RegExp(r'[0-9\s\-\+\(\)]')), // Allows valid characters
                                   ],
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _whatsappController,
-                                  decoration: _buildInputDecoration(
-                                      'WhatsApp', FontAwesomeIcons.whatsapp),
+                                  decoration: _buildInputDecoration('WhatsApp', FontAwesomeIcons.whatsapp),
                                   validator: validatedOptionalPhoneNumber,
                                   enabled: !_isChecked,
                                   keyboardType: TextInputType.phone,
                                   inputFormatters: [
-                                    FilteringTextInputFormatter.allow(RegExp(
-                                        r'[0-9\s\-\+\(\)]')), // Allows valid characters
+                                    FilteringTextInputFormatter.allow(RegExp(r'[0-9\s\-\+\(\)]')), // Allows valid characters
                                   ],
                                 ),
                                 SizedBox(height: screenHeight * 0.01),
@@ -385,14 +369,12 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                   _isChecked = value ?? false;
                                                   // If checked and phone number exists, replace WhatsApp field with phone number
                                                   if (_isChecked) {
-                                                    _whatsappController.text =
-                                                        _phoneController.text;
+                                                    _whatsappController.text = _phoneController.text;
                                                   }
                                                 });
                                               }
                                             : null, // Disable if phone number is not entered
-                                        activeColor:
-                                            const Color.fromARGB(255, 0, 0, 0),
+                                        activeColor: const Color.fromARGB(255, 0, 0, 0),
                                       ),
                                       const Text(
                                         'Use same number',
@@ -411,23 +393,18 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                     Expanded(
                                       child: TextFormField(
                                         controller: _countryController,
-                                        decoration: _buildInputDecoration(
-                                            'Country',
-                                            FontAwesomeIcons.globeAmericas),
+                                        decoration: _buildInputDecoration('Country', FontAwesomeIcons.globeAmericas),
                                         validator: validatedCountry,
-                                        textCapitalization:
-                                            TextCapitalization.sentences,
+                                        textCapitalization: TextCapitalization.sentences,
                                       ),
                                     ),
                                     SizedBox(width: screenWidth * 0.02),
                                     Expanded(
                                       child: TextFormField(
                                         controller: _cityController,
-                                        decoration: _buildInputDecoration(
-                                            'City', FontAwesomeIcons.city),
+                                        decoration: _buildInputDecoration('City', FontAwesomeIcons.city),
                                         validator: validatedCity,
-                                        textCapitalization:
-                                            TextCapitalization.sentences,
+                                        textCapitalization: TextCapitalization.sentences,
                                       ),
                                     ),
                                   ],
@@ -435,10 +412,8 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
                                   controller: _bioController,
-                                  decoration: _buildInputDecoration(
-                                      'Bio', FontAwesomeIcons.user),
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
+                                  decoration: _buildInputDecoration('Bio', FontAwesomeIcons.user),
+                                  textCapitalization: TextCapitalization.sentences,
                                   maxLength: 200,
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
@@ -450,36 +425,24 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         if (_formKey.currentState!.validate()) {
                                           // final username =
                                           //     _usernameController.text;
-                                          final firstName =
-                                              _firstNameController.text;
-                                          final lastName =
-                                              _lastNameController.text;
-                                          final address =
-                                              _addressController.text;
+                                          final firstName = _firstNameController.text;
+                                          final lastName = _lastNameController.text;
+                                          final address = _addressController.text;
                                           final dob = _dobController.text;
                                           final phone = _phoneController.text;
-                                          final whatsapp =
-                                              _whatsappController.text;
-                                          final country =
-                                              _countryController.text;
+                                          final whatsapp = _whatsappController.text;
+                                          final country = _countryController.text;
                                           final city = _cityController.text;
                                           final bio = _bioController.text;
                                           final userType = widget.userType;
-                                          final uploadViewModel =
-                                              Provider.of<UploadViewModel>(
-                                                  context,
-                                                  listen: false);
-                                          final String profilePictureURL =
-                                              uploadViewModel.uploadResponse
-                                                      ?.fileUrl ??
-                                                  '';
+                                          final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
+                                          final String profilePictureURL = uploadViewModel.uploadResponse?.fileUrl ?? '';
 
                                           if (userType == "sp") {
                                             Navigator.pushReplacement(
                                               context,
                                               MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      BankInformationPage(
+                                                  builder: (context) => BankInformationPage(
                                                         // username: username,
                                                         firstName: firstName,
                                                         lastName: lastName,
@@ -491,16 +454,14 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                         city: city,
                                                         bio: bio,
                                                         userType: userType,
-                                                        profilePictureURL:
-                                                            profilePictureURL,
+                                                        profilePictureURL: profilePictureURL,
                                                       )),
                                             );
                                           } else {
                                             Navigator.pushReplacement(
                                               context,
                                               MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      SignUpProfileViewPage(
+                                                  builder: (context) => SignUpProfileViewPage(
                                                         // username: username,
                                                         firstName: firstName,
                                                         lastName: lastName,
@@ -512,8 +473,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                         city: city,
                                                         bio: bio,
                                                         userType: userType,
-                                                        profilePictureURL:
-                                                            profilePictureURL,
+                                                        profilePictureURL: profilePictureURL,
                                                       )),
                                             );
                                           }
@@ -603,21 +563,16 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            const Color.fromARGB(255, 0, 0, 0),
+                                        backgroundColor: const Color.fromARGB(255, 0, 0, 0),
                                         shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(12),
                                         ),
                                       ),
                                       child: const Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 16),
+                                        padding: EdgeInsets.symmetric(vertical: 16),
                                         child: Text(
                                           'Next',
-                                          style: TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white),
+                                          style: TextStyle(fontSize: 16, color: Colors.white),
                                         ),
                                       ),
                                     ),
