@@ -22,7 +22,7 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
       appBar: AppBar(
         toolbarHeight: 28,
         forceMaterialTransparency: true,
-        automaticallyImplyLeading: false
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: Consumer<TipViewModel>(
@@ -30,9 +30,10 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
             return SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.all(
-                    screenWidth * 0.058), // Adjust padding as needed
+                    screenWidth * 0.058), // Adjust padding dynamically
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment
+                      .center, // Ensure all items are centered
                   children: [
                     const Center(
                       child: LogoWithText(),
@@ -40,7 +41,8 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
                     Center(
                       child: Image.asset(
                         'lib/utils/home/correct.png', // Ensure this path is correct
-                        width: screenWidth * 0.5, // Adjust the size as needed
+                        width: screenWidth *
+                            0.4, // Adjust the size to fit various screen widths
                       ),
                     ),
                     const SizedBox(height: 20.0),
@@ -55,7 +57,9 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
                     ),
                     const SizedBox(height: 10.0),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.0),
+                      padding: EdgeInsets.symmetric(
+                          horizontal:
+                              screenWidth * 0.05), // Adjust horizontal padding
                       child: Text(
                         'You have successfully withdrawn the amount',
                         textAlign: TextAlign.center,
@@ -91,7 +95,6 @@ class _SuccessWithdrawPageState extends State<SuccessWithdrawSpPage> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 20.0),
                     SizedBox(
                       width: double.infinity,
