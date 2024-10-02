@@ -54,6 +54,14 @@ class AuthService {
 
       if (response.statusCode == 200 && data['data'] != null) {
         final userData = data['data'] as Map<String, dynamic>;
+        final String? userRole = userData?['Role'] as String?;
+        final String? keyCloak = userData?['KeyCloakID'] as String?;
+        if (userRole != null) {
+          await _tokenStorage.saveUserRole(userRole);
+        }
+        if (keyCloak != null) {
+          await _tokenStorage.saveKeyCloakID(keyCloak);
+        }
         return userData;
       } else {
         if (kDebugMode) {
@@ -93,7 +101,6 @@ class AuthService {
         return FirebaseUserModel.fromFirebaseUser(firebaseUser);
       }
     } catch (e) {
-      print(e);
       _logError('An error occurred during Google Sign-In: $e');
     }
     return null;
