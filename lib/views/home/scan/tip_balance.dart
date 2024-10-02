@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/utils/formatters.dart';
+import 'package:tipapp/utils/size.dart';
 import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
 import 'package:tipapp/views/home/my-withdrawals/my-withdrawals.dart';
 import 'package:tipapp/views/home/scan/success_tip_sp.dart';
@@ -19,10 +21,9 @@ class TipBalancePage extends StatefulWidget {
 }
 
 void _showCardPopup(BuildContext context, TipViewModel viewModel) {
-  int amount = 10; // Initial amount
-  final TextEditingController _controller =
-      TextEditingController(); // Add this as well
-  bool isEditing = false; // Add this to the top of your stateful widget class
+  double amount = 10; // Initial amount
+
+  final TextEditingController _controller = TextEditingController(text: amount.toStringAsFixed(2));
 
 //   showModalBottomSheet(
 //     context: context,
@@ -221,9 +222,7 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
           return SafeArea(
             child: Padding(
               padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context)
-                    .viewInsets
-                    .bottom, // Adjust for keyboard
+                bottom: MediaQuery.of(context).viewInsets.bottom, // Adjust for keyboard
               ),
               child: Container(
                 decoration: const BoxDecoration(
@@ -233,8 +232,7 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                     topRight: Radius.circular(20.0),
                   ),
                 ),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0, vertical: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
                 child: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -248,119 +246,18 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                       ),
                       const SizedBox(height: 24),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           GestureDetector(
                             onTap: () {
                               setState(() {
-                                int? currentAmount =
-                                    int.tryParse(_controller.text);
-                                if (currentAmount != null &&
-                                    currentAmount > 0) {
+                                double? currentAmount = double.tryParse(_controller.text);
+                                if (currentAmount != null && currentAmount > 0) {
                                   amount = currentAmount - 10;
                                   if (amount < 0) amount = 0;
-                                  _controller.text = '$amount';
-                                  _controller.selection =
-                                      TextSelection.fromPosition(
-                                    TextPosition(
-                                        offset: _controller.text.length),
-                                  );
-                                }
-                              });
-                            },
-                            child: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                              ),
-                              child:
-                                  const Icon(Icons.remove, color: Colors.black),
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isEditing = true;
-                                _controller.text = amount.toString();
-                                _controller.selection =
-                                    TextSelection.fromPosition(
-                                  TextPosition(offset: _controller.text.length),
-                                );
-                              });
-                            },
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 45.0),
-                              child: isEditing
-                                  ? SizedBox(
-                                      width: 100,
-                                      child: TextField(
-                                        cursorColor: Colors.white,
-                                        controller: _controller,
-                                        textAlign: TextAlign.center,
-                                        keyboardType: TextInputType.number,
-                                        style: const TextStyle(
-                                          fontSize: 40.0,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
-                                        ),
-                                        onChanged: (value) {
-                                          if (value.isNotEmpty) {
-                                            setState(() {
-                                              amount = int.tryParse(value) ?? 0;
-                                              if (amount > 100) {
-                                                amount = 100;
-                                                _controller.text = '100';
-                                              }
-                                            });
-                                          }
-                                        },
-                                        onSubmitted: (value) {
-                                          setState(() {
-                                            amount = int.tryParse(value) ?? 0;
-                                            if (amount > 100) {
-                                              amount = 100;
-                                              _controller.text = '100';
-                                            }
-                                            isEditing = false;
-                                          });
-                                        },
-                                        onEditingComplete: () {
-                                          setState(() {
-                                            isEditing = false;
-                                          });
-                                        },
-                                        decoration: const InputDecoration(
-                                          border: InputBorder.none,
-                                        ),
-                                      ),
-                                    )
-                                  : Text(
-                                      '$amount.00',
-                                      style: const TextStyle(
-                                        fontSize: 40.0,
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                int? currentAmount =
-                                    int.tryParse(_controller.text);
-                                if (currentAmount != null &&
-                                    currentAmount < 100) {
-                                  amount = currentAmount + 10;
-                                  if (amount > 100) amount = 100;
-                                  _controller.text = '$amount';
-                                  _controller.selection =
-                                      TextSelection.fromPosition(
-                                    TextPosition(
-                                        offset: _controller.text.length),
+                                  _controller.text = amount.toStringAsFixed(2);
+                                  _controller.selection = TextSelection.fromPosition(
+                                    TextPosition(offset: _controller.text.length),
                                   );
                                 }
                               });
@@ -369,8 +266,68 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color:
-                                    amount >= 100 ? Colors.grey : Colors.white,
+                                color: amount <= 0 ? Colors.grey : Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.remove, color: Colors.black),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                              child: TextField(
+                                cursorColor: Colors.white,
+                                controller: _controller,
+                                textAlign: TextAlign.center,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [decimalPointFormatter(2)],
+                                style: TextStyle(
+                                  fontSize: 39.0 * responsiveScaleFactor,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                ),
+                                onChanged: (value) {
+                                  if (value.isNotEmpty) {
+                                    setState(() {
+                                      amount = double.tryParse(value) ?? 0;
+                                      if (amount > 100) {
+                                        amount = 100;
+                                        _controller.text = '100.00';
+                                      }
+                                    });
+                                  }
+                                },
+                                onSubmitted: (value) {
+                                  setState(() {
+                                    amount = double.tryParse(value) ?? 0;
+                                    if (amount > 100) {
+                                      amount = 100;
+                                      _controller.text = '100.00';
+                                    }
+                                  });
+                                },
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                double? currentAmount = double.tryParse(_controller.text);
+                                if (currentAmount != null && currentAmount < 100) {
+                                  amount = currentAmount + 10;
+                                  if (amount > 100) amount = 100;
+                                  _controller.text = amount.toStringAsFixed(2);
+                                }
+                              });
+                            },
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: amount >= 100 ? Colors.grey : Colors.white,
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(Icons.add, color: Colors.black),
@@ -378,7 +335,6 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 28),
                       const Text(
                         'AED',
                         style: TextStyle(
@@ -415,22 +371,19 @@ void _showCardPopup(BuildContext context, TipViewModel viewModel) {
                         //     : null, // D// Disable button but keep it visible
                         onPressed: () {
                           ToastNotification.showErrorToast(
-
                             "The withdrawal feature is currently unavailable.",
                           );
                           Future.delayed(const Duration(seconds: 2), () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    const SuccessWithdrawSpPage(),
+                                builder: (context) => const SuccessWithdrawSpPage(),
                               ),
                             );
                           });
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              amount > 0 ? Colors.white : Colors.grey,
+                          backgroundColor: amount > 0 ? Colors.white : Colors.grey,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -489,39 +442,36 @@ class _TipBalancePageState extends State<TipBalancePage> {
                 final screenHeight = constraints.maxHeight;
                 final screenWidth = constraints.maxWidth;
                 final buttonWidth = screenWidth * 0.96;
-
                 return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Center(child: LogoWithText()),
-                    SizedBox(height: screenHeight * 0.01),
-                    const Center(
-                      child: Text(
-                        'Tip Balance',
-                        style: TextStyle(
-                            fontSize: 20.0, fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    SizedBox(height: screenHeight * 0.03),
-                    _buildTotalTipsSection(screenHeight, viewModel),
-                    SizedBox(height: screenHeight * 0.03),
                     Expanded(
-                      child: Stack(
-                        children: [
-                          _buildTipsList(viewModel, screenHeight, screenWidth,
-                              buttonWidth),
-                          if (viewModel.isLoading)
-                            const Positioned.fill(
-                              child: Center(
-                                child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.black),
-                                ),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Center(child: LogoWithText()),
+                            SizedBox(height: screenHeight * 0.01),
+                            const Center(
+                              child: Text(
+                                'Tip Balance',
+                                style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w800),
                               ),
                             ),
-                        ],
+                            SizedBox(height: screenHeight * 0.03),
+                            _buildTotalTipsSection(screenHeight, viewModel),
+                            SizedBox(height: screenHeight * 0.03),
+                            viewModel.isLoading
+                                ? const Center(
+                                    child: CircularProgressIndicator(
+                                      valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                                    ),
+                                  )
+                                : _buildTipsList(viewModel, screenHeight, screenWidth, buttonWidth),
+                          ],
+                        ),
                       ),
                     ),
+                    _buildWithdrawButtons(viewModel, screenHeight, screenWidth, buttonWidth)
                   ],
                 );
               },
@@ -533,10 +483,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
   }
 
   Widget _buildTotalTipsSection(double screenHeight, TipViewModel viewModel) {
-    final formattedBalance = viewModel.balanceResponse?.balance != null
-        ? NumberFormat.currency(locale: 'en_AE', symbol: '', decimalDigits: 2)
-            .format(viewModel.balanceResponse?.balance)
-        : '0.00';
+    final formattedBalance = viewModel.balanceResponse?.balance != null ? NumberFormat.currency(locale: 'en_AE', symbol: '', decimalDigits: 2).format(viewModel.balanceResponse?.balance) : '0.00';
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -571,8 +518,67 @@ class _TipBalancePageState extends State<TipBalancePage> {
     );
   }
 
-  Widget _buildTipsList(TipViewModel viewModel, double screenHeight,
-      double screenWidth, double buttonWidth) {
+  Widget _buildWithdrawButtons(TipViewModel viewModel, double screenHeight, double screenWidth, double buttonWidth) {
+    return Column(
+      children: [
+        viewModel.balanceResponse?.balance != null && viewModel.balanceResponse!.balance > 0
+            ? SizedBox(
+                width: buttonWidth,
+                child: ElevatedButton(
+                  onPressed: () {
+                    _showCardPopup(context, viewModel);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      'Withdraw',
+                      style: TextStyle(fontSize: 16, color: Colors.white),
+                    ),
+                  ),
+                ),
+              )
+            : const SizedBox.shrink(),
+        SizedBox(height: screenHeight * 0.01),
+        viewModel.balanceResponse?.balance != null && viewModel.balanceResponse!.balance > 0
+            ? SizedBox(
+                width: buttonWidth,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const MyWithdrawals(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      'My Withdrawals',
+                      style: TextStyle(fontSize: 16, color: Colors.black),
+                    ),
+                  ),
+                ),
+              )
+            : const SizedBox.shrink(),
+        SizedBox(height: screenHeight * 0.01),
+      ],
+    );
+  }
+
+  Widget _buildTipsList(TipViewModel viewModel, double screenHeight, double screenWidth, double buttonWidth) {
     return Card(
       color: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -589,81 +595,20 @@ class _TipBalancePageState extends State<TipBalancePage> {
           children: [
             Center(child: _buildTipHistoryTitle(screenWidth)),
             SizedBox(height: screenHeight * 0.01),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: _buildTipsListContent(viewModel, screenHeight),
-                ),
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _buildTipsListContent(viewModel, screenHeight),
             ),
-            SizedBox(height: screenHeight * 0.01),
-            viewModel.balanceResponse?.balance != null &&
-                    viewModel.balanceResponse!.balance > 0
-                ? SizedBox(
-                    width: buttonWidth,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        _showCardPopup(context, viewModel);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Text(
-                          'Withdraw',
-                          style: TextStyle(fontSize: 16, color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-            SizedBox(height: screenHeight * 0.01),
-            viewModel.balanceResponse?.balance != null &&
-                    viewModel.balanceResponse!.balance > 0
-                ? SizedBox(
-                    width: buttonWidth,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const MyWithdrawals(),
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Text(
-                          'My Withdrawals',
-                          style: TextStyle(fontSize: 16, color: Colors.black),
-                        ),
-                      ),
-                    ),
-                  )
-                : const SizedBox.shrink(),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _buildTipsListContent(
-      TipViewModel viewModel, double screenHeight) {
+  List<Widget> _buildTipsListContent(TipViewModel viewModel, double screenHeight) {
     final tipsWidgets = <Widget>[];
 
-    if ((viewModel.userRole == "sp" || viewModel.userRole == "both") &&
-        viewModel.userRoleTagBoth == "sp") {
+    if ((viewModel.userRole == "sp" || viewModel.userRole == "both") && viewModel.userRoleTagBoth == "sp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
 
       // First check if viewModel.tips is null
@@ -699,13 +644,11 @@ class _TipBalancePageState extends State<TipBalancePage> {
             ),
           ),
         );
+        return tipsWidgets;
       }
-    } else {
-      tipsWidgets.add(const NoDataWidget());
     }
 
-    if ((viewModel.userRole == "tp" || viewModel.userRole == "both") &&
-        viewModel.userRoleTagBoth == "tp") {
+    if ((viewModel.userRole == "tp" || viewModel.userRole == "both") && viewModel.userRoleTagBoth == "tp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
       if (viewModel.tipper != null) {
         tipsWidgets.addAll(
@@ -713,8 +656,7 @@ class _TipBalancePageState extends State<TipBalancePage> {
             (tipper) => Padding(
               padding: EdgeInsets.only(bottom: screenHeight * 0.02),
               child: ReviewTipListItem(
-                name:
-                    '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
+                name: '${tipper.serviceProvider.firstName} ${tipper.serviceProvider.lastName}',
                 amount: tipper.amount,
                 date: tipper.createdAt,
                 photoUrl: tipper.serviceProvider.profilePictureUrl,
@@ -730,8 +672,11 @@ class _TipBalancePageState extends State<TipBalancePage> {
             ),
           ),
         );
+        return tipsWidgets;
       }
-    } else {
+    }
+
+    if (tipsWidgets.isEmpty) {
       tipsWidgets.add(const NoDataWidget());
     }
 

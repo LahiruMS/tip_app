@@ -41,6 +41,7 @@ class _LoginPageState extends State<LoginPage> {
           appBar: AppBar(
             toolbarHeight: 28, //
             forceMaterialTransparency: true,
+            automaticallyImplyLeading: false,
           ),
           body: SafeArea(
             child: LayoutBuilder(
@@ -268,6 +269,7 @@ class _LoginPageState extends State<LoginPage> {
                                               if (loginViewModel.authUser !=
                                                   null) {
                                                 // Navigate to HomePage on successful login
+                                                print(loginViewModel.authUser!.role);
                                                 if (loginViewModel
                                                         .authUser!.role ==
                                                     "both") {

@@ -613,8 +613,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                     totalRating: rating,
                     totalComment: comment,
                   );
-                  if (viewModel.createdTip != null &&
-                      viewModel.errorMessage == null) {
+                  if (viewModel.createdTip != null && viewModel.errorMessage == null) {
                     ToastNotification.showSuccessToast("Tip Sent");
                     Navigator.push(
                       context,
@@ -622,8 +621,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                     );
                   } else if (viewModel.errorMessage != null) {
                     // Display the error message from the backend
-                    ToastNotification.showErrorToast(
-                        context, viewModel.errorMessage!);
+                    ToastNotification.showErrorToast(viewModel.errorMessage!);
                   } else {
                     ToastNotification.showErrorToast("Tip Send Failed");
                   }
@@ -631,8 +629,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
                   ToastNotification.showErrorToast("Minimum amount should be 1.00 AED");
                 }
               } else {
-                ToastNotification.showErrorToast(
-                    "Review star selection is required");
+                ToastNotification.showErrorToast("Review star selection is required");
               }
               setState(() {
                 isLoading = false;
@@ -668,7 +665,7 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
       double? currentAmount = double.tryParse(_controller.text);
       if (currentAmount != null) {
         amount = (currentAmount + change).clamp(1, 999999);
-        _controller.text = '$amount';
+        _controller.text = amount.toStringAsFixed(2);
         _controller.selection = TextSelection.fromPosition(
           TextPosition(offset: _controller.text.length),
         );
