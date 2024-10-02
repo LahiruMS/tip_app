@@ -1,13 +1,22 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
+import 'package:tipapp/models/notifications/notificationsResponse.dart';
+import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:tipapp/viewModels/notifications/notificationViewModel.dart';
+import 'package:tipapp/views/home/aboutUs/about_us.dart';
+import 'package:tipapp/views/home/home.dart';
+import 'package:tipapp/views/home/myProfile/my_profile_view.dart';
+import 'package:tipapp/views/home/review/review.dart';
+import 'package:tipapp/views/home/scan/tip_balance.dart';
 import 'package:tipapp/widgets/dataNo/empty_data.dart';
+import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
 import 'package:tipapp/widgets/log_with_text.dart';
 import 'package:tipapp/widgets/notificationItemWidget.dart';
 
 class Notifications extends StatefulWidget {
-  const Notifications({super.key});
+  const Notifications({Key? key}) : super(key: key);
   @override
   _NotificationsState createState() => _NotificationsState();
 }
@@ -40,6 +49,53 @@ class _NotificationsState extends State<Notifications> {
         Provider.of<NotificationViewModel>(context, listen: false);
     viewModel.scrollController.dispose();
     super.dispose();
+  }
+
+  void _handleNotificationTap(NotificationItem notification) async {
+    final TokenStorage _tokenStorage = TokenStorage();
+
+    // Await the result of getUserRole
+    final userType = await _tokenStorage.getUserRole();
+    print('UserType: $userType'); // Debugging statement
+
+    final userRoleTagBoth = await _tokenStorage.getRoleTag();
+    print('RoleTag: $userRoleTagBoth'); // Debugging statement
+
+    if (notification.title == "New Tip Received") {
+      if (userType == "sp") {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const TipBalancePage()),
+        );
+      } else if (userType == "tp") {
+        ToastNotification.showErrorToast("You should be a service provider");
+      } else if (userType == "both" && userRoleTagBoth == "tp") {
+        ToastNotification.showErrorToast(
+            "You should switch as a service provider to open this notification");
+      } else if (userType == "both" && userRoleTagBoth == "sp") {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const TipBalancePage()),
+        );
+      }
+    } else if (notification.title == "New Comment Added") {
+      if (userType == "tp") {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const ReviewPage()),
+        );
+      } else if (userType == "sp") {
+        ToastNotification.showErrorToast("You should be a tipper");
+      } else if (userType == "both" && userRoleTagBoth == "sp") {
+        ToastNotification.showErrorToast(
+            "You should switch as a tipper to open this notification");
+      } else if (userType == "both" && userRoleTagBoth == "tp") {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const ReviewPage()),
+        );
+      }
+    }
   }
 
   @override
@@ -109,12 +165,10 @@ class _NotificationsState extends State<Notifications> {
                                                             CircularProgressIndicator())
                                                     : const SizedBox();
                                               } else {
-                                                return InkWell(
-                                                  onTap: () {},
-                                                  child: NotificationWidget(
-                                                      notification: viewModel
-                                                              .notifications?[
-                                                          index]),
+                                                return NotificationWidget(
+                                                  notification: viewModel
+                                                      .notifications?[index],
+                                                  onTap: _handleNotificationTap,
                                                 );
                                               }
                                             },
