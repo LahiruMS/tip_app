@@ -33,13 +33,18 @@ class _QRPageState extends State<QRPage> {
     this.controller = controller;
     controller.scannedDataStream.listen((scanData) {
       setState(() {
-        qrText = scanData.code!;
+        if (scanData.code != null) {
+          if (!scanData.code!.contains("http")) {
+            qrText = scanData.code!;
+          } else {
+            qrText = scanData.code!.split("/").last;
+          }
+        }
         showScanner = false; // Hide the scanner after scanning
       });
-
       // Navigate to AfterScanPage with the scanned data
       if (qrText.isNotEmpty) {
-        controller.pauseCamera(); 
+        controller.pauseCamera();
         _scanTimer?.cancel(); // Pause the camera after scanning
         Navigator.push(
           context,
@@ -171,8 +176,7 @@ class _QRPageState extends State<QRPage> {
                           Navigator.pop(context);
                         },
                         child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: spacingBetweenWidgetsMapButton),
+                          padding: EdgeInsets.symmetric(vertical: spacingBetweenWidgetsMapButton),
                           child: const Text(
                             'Back to Home',
                             style: TextStyle(fontSize: 20, color: Colors.white),
@@ -188,8 +192,7 @@ class _QRPageState extends State<QRPage> {
                         ),
                         onPressed: _toggleScanner,
                         child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: spacingBetweenWidgetsMapButton),
+                          padding: EdgeInsets.symmetric(vertical: spacingBetweenWidgetsMapButton),
                           child: const Text(
                             'Scan QR Code',
                             style: TextStyle(fontSize: 20, color: Colors.white),

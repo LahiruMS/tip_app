@@ -6,7 +6,6 @@ import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tipapp/viewModels/qr/qr_view_model.dart';
-import 'package:tipapp/views/home/review/review.dart';
 import 'package:tipapp/views/home/review/review_with_reply.dart';
 import 'package:tipapp/views/home/scan/tip_balance.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
