@@ -3,9 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
-import 'package:tipapp/views/development/development.dart';
 import 'package:tipapp/views/login/login.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tipapp/views/signUp/welcome_begin.dart';
@@ -319,7 +317,7 @@ class _LoginPageState extends State<SignUpPage> {
                                                     context,
                                                     MaterialPageRoute(
                                                       builder: (context) =>
-                                                          const WelcomeBeginPage(),
+                                                          const WelcomeBeginPage(initiator: "register"),
                                                     ),
                                                   );
                                                 }
@@ -396,7 +394,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );
@@ -489,7 +487,7 @@ class _LoginPageState extends State<SignUpPage> {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) {
-                                                    return const WelcomeBeginPage();
+                                                    return const WelcomeBeginPage(initiator: "register");
                                                   },
                                                 ),
                                               );
@@ -587,7 +585,7 @@ class _LoginPageState extends State<SignUpPage> {
                                               context,
                                               MaterialPageRoute(
                                                 builder: (context) {
-                                                  return const WelcomeBeginPage();
+                                                  return const WelcomeBeginPage(initiator: "register");
                                                 },
                                               ),
                                             );

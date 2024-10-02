@@ -112,7 +112,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TipApp',
+      title: 'TipApp 2',
       navigatorKey: AppGlobal.navigatorKey,
       builder: FToastBuilder(),
       debugShowCheckedModeBanner: false,
@@ -129,7 +129,7 @@ class MyApp extends StatelessWidget {
           foregroundColor: Colors.black,
         ),
       ),
-      home: MyHomePage(title: 'TipApp Home Page'),
+      home: MyHomePage(title: 'TipApp 2 Home Page'),
     );
   }
 }

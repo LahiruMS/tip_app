@@ -193,8 +193,6 @@ class WelcomeBeginPage extends StatelessWidget {
   }
 
   void _navigateToRolePage(BuildContext context, String loginBoth, String userType) {
-    print(111);
-    print(loginBoth);
     final page = loginBoth == "both" ? HomePage(userType: userType, loginBoth: loginBoth) : SignUpImagePage(userType: userType);
     Navigator.push(
       context,
