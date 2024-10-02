@@ -31,7 +31,6 @@ class QRServiceViewModel extends ChangeNotifier {
   Future<void> loadUserDetails() async {
     _isLoading = true;
     notifyListeners();
-
     try {
       final String? keyCloakID = qrData;
       // const String keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
@@ -56,8 +55,8 @@ class QRServiceViewModel extends ChangeNotifier {
       required String totalComment}) async {
     _setLoading(true);
     try {
-      final usersId = await _tokenStorage.getKeyCloakID();
       final keyCloakID = qrData;
+      final usersId = await _tokenStorage.getKeyCloakID();
       // final keyCloakID = "600db5ae-f6b2-43a1-b576-52377ab41433";
       if (usersId != null) {
         final response = await _userService.createTip(
@@ -68,11 +67,12 @@ class QRServiceViewModel extends ChangeNotifier {
           comment: totalComment,
           amount: totalAmount,
         );
-
-        if (response != null) {
-          _createdTip = response;
+        if (response['success']) {
+          _createdTip = response['data'];
+          _errorMessage = null;
         } else {
-          _setError('Failed to create invoice');
+          _errorMessage = response['message'];
+          _setError(response['error']);
         }
       } else {
         _setError('User ID not found');

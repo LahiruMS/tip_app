@@ -27,9 +27,53 @@ class AuthService {
     }
   }
 
+  // Fetch user details
+  Future<Map<String, dynamic>?> fetchAuthUserDetails() async {
+    try {
+      // Await the token retrieval
+      final String? accessToken = await _tokenStorage.getToken();
+
+      // Ensure we have a valid token
+      if (accessToken == null) {
+        if (kDebugMode) {
+          print('No access token found');
+        }
+        return null;
+      }
+
+      final headers = {
+        'Authorization': 'Bearer $accessToken',
+      };
+
+      final response = await http.get(
+        Uri.parse('$_baseUrl/api/user-details/me'),
+        headers: headers,
+      );
+
+      final Map<String, dynamic> data = jsonDecode(response.body);
+
+      if (response.statusCode == 200 && data['data'] != null) {
+        final userData = data['data'] as Map<String, dynamic>;
+        return userData;
+      } else {
+        if (kDebugMode) {
+          print('Failed to load user details: ${response.reasonPhrase}');
+        }
+        return null;
+      }
+    } catch (e, stackTrace) {
+      if (kDebugMode) {
+        print('Exception occurred while fetching user details: $e');
+        print('Exception occurred while fetching user details: $stackTrace');
+      }
+      return null;
+    }
+  }
+
 // Google Sign-In
   Future<FirebaseUserModel?> signInWithGoogle() async {
     try {
+      await _googleSignIn.signOut();
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) {
         _logError('Google sign-in was canceled by the user.');
@@ -122,11 +166,10 @@ class AuthService {
       request.headers.addAll(headers);
 
       http.StreamedResponse response = await request.send();
+      final responseData = await response.stream.bytesToString();
+      final decodedData = jsonDecode(responseData);
 
       if (response.statusCode == 200) {
-        final responseData = await response.stream.bytesToString();
-        final decodedData = jsonDecode(responseData);
-
         final String? accessToken = decodedData['data']['id_token'];
         if (accessToken != null) {
           await _tokenStorage.saveToken(accessToken);
@@ -178,11 +221,22 @@ class AuthService {
     }
   }
 
+  // Sign out from all providers
+  Future<void> signOut() async {
+    try {
+      await _auth.signOut();
+      await _googleSignIn.signOut();
+      // await _facebookAuth.logOut();
+      await _tokenStorage.deleteToken();
+    } catch (e) {
+      _logError('An error occurred during sign out: $e');
+    }
+  }
+
   Future<DetailUser?> detailSignUp(
     String keyCloakID,
     String userEmail,
     String token,
-    // String username,
     String firstName,
     String lastName,
     String address,
@@ -205,72 +259,79 @@ class AuthService {
     };
 
     var request = http.Request('POST', Uri.parse('$_baseUrl/api/user-details'));
-    if (userType == "sp") {
-      request.body = json.encode({
-        "KeyCloakID": keyCloakID,
-        // "Username": username,
-        "FirstName": firstName,
-        "LastName": lastName,
-        "Address": address,
-        "Email": userEmail,
-        "Phone": phone,
-        "Whatsapp": whatsapp,
-        "Country": country,
-        "City": city,
-        "Bio": bio,
-        "ProfilePictureURL": profilePictureURL,
-        "DateOfBirth": dob,
-        "Role": userType,
-        "accountNumber": accountNumber,
-        "bankName": bankName,
-        "ibanNumber": ibanNumber,
-        "paypalEmail": paypalEmail,
-      });
-    } else {
-      request.body = json.encode({
-        "KeyCloakID": keyCloakID,
-        // "Username": username,
-        "FirstName": firstName,
-        "LastName": lastName,
-        "Address": address,
-        "Email": userEmail,
-        "Phone": phone,
-        "Whatsapp": whatsapp,
-        "Country": country,
-        "City": city,
-        "Bio": bio,
-        "ProfilePictureURL": profilePictureURL,
-        "DateOfBirth": dob,
-        "Role": userType,
-      });
-    }
 
-    request.headers.addAll(headers);
-
-    http.StreamedResponse response = await request.send();
-    final responseData = await response.stream.bytesToString();
-
-    if (response.statusCode == 201) {
-      final decodedData = jsonDecode(responseData)['data'];
-
-      final String? userRole = decodedData?['Role'] as String?;
-      final String? keyCloak = decodedData?['KeyCloakID'] as String?;
-      if (userRole != null) {
-        // Store the user role securely
-        await _tokenStorage.saveUserRole(userRole);
+    try {
+      if (userType == "sp") {
+        request.body = json.encode({
+          "KeyCloakID": keyCloakID,
+          "FirstName": firstName,
+          "LastName": lastName,
+          "Address": address,
+          "Email": userEmail,
+          "Phone": phone,
+          "Whatsapp": whatsapp,
+          "Country": country,
+          "City": city,
+          "Bio": bio,
+          "ProfilePictureURL": profilePictureURL,
+          "DateOfBirth": dob,
+          "Role": userType,
+          "accountNumber": accountNumber,
+          "bankName": bankName,
+          "ibanNumber": ibanNumber,
+          "paypalEmail": paypalEmail,
+        });
+      } else {
+        request.body = json.encode({
+          "KeyCloakID": keyCloakID,
+          "FirstName": firstName,
+          "LastName": lastName,
+          "Address": address,
+          "Email": userEmail,
+          "Phone": phone,
+          "Whatsapp": whatsapp,
+          "Country": country,
+          "City": city,
+          "Bio": bio,
+          "ProfilePictureURL": profilePictureURL,
+          "DateOfBirth": dob,
+          "Role": userType,
+        });
       }
-      if (keyCloak != null) {
-        // Store the user role securely
-        await _tokenStorage.saveKeyCloakID(keyCloak);
-      }
-      return DetailUser.fromJson(decodedData);
-    } else {
-      try {
+
+      request.headers.addAll(headers);
+
+      http.StreamedResponse response = await request.send();
+      final responseData = await response.stream.bytesToString();
+
+      if (response.statusCode == 201) {
+        final decodedData = jsonDecode(responseData)['data'];
+
+        final String? userRole = decodedData?['Role'] as String?;
+        final String? keyCloak = decodedData?['KeyCloakID'] as String?;
+        if (userRole != null) {
+          await _tokenStorage.saveUserRole(userRole);
+        }
+        if (keyCloak != null) {
+          await _tokenStorage.saveKeyCloakID(keyCloak);
+        }
+
+        return DetailUser.fromJson(decodedData);
+      } else {
+        print("Request failed with status: ${response.statusCode}");
+        print("Response reason: ${response.reasonPhrase}");
+        print("Response data: $responseData");
+
         ErrorResponse errResponse = ErrorResponse.fromJson(json.decode(responseData));
         ToastNotification.showErrorToast(errResponse.message ?? "Detail sign-up failed");
-      } catch (e) {
-        print(e);
+
+        return null;
       }
+    } catch (e) {
+      // Catch any errors and log them
+
+      print("Error occurred: $e");
+
       return null;
     }
   }

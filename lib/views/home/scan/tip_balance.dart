@@ -662,7 +662,8 @@ class _TipBalancePageState extends State<TipBalancePage> {
       TipViewModel viewModel, double screenHeight) {
     final tipsWidgets = <Widget>[];
 
-    if (viewModel.userRole == "sp" || viewModel.userRoleTagBoth == "sp") {
+    if ((viewModel.userRole == "sp" || viewModel.userRole == "both") &&
+        viewModel.userRoleTagBoth == "sp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
 
       // First check if viewModel.tips is null
@@ -699,9 +700,12 @@ class _TipBalancePageState extends State<TipBalancePage> {
           ),
         );
       }
+    } else {
+      tipsWidgets.add(const NoDataWidget());
     }
 
-    if (viewModel.userRole == "tp" || viewModel.userRoleTagBoth == "tp") {
+    if ((viewModel.userRole == "tp" || viewModel.userRole == "both") &&
+        viewModel.userRoleTagBoth == "tp") {
       tipsWidgets.add(SizedBox(height: screenHeight * 0.02));
       if (viewModel.tipper != null) {
         tipsWidgets.addAll(
@@ -727,6 +731,8 @@ class _TipBalancePageState extends State<TipBalancePage> {
           ),
         );
       }
+    } else {
+      tipsWidgets.add(const NoDataWidget());
     }
 
     return tipsWidgets;

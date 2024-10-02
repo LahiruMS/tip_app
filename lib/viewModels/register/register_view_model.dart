@@ -3,13 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/models/login/social_user.dart';
+import 'package:tipapp/models/login/user.dart';
 import 'package:tipapp/models/register/register.dart';
 import 'package:tipapp/models/register/user.dart';
+import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:tipapp/services/firebase/firebase_util.dart';
 import 'package:tipapp/services/register/auth_service.dart';
 import 'package:validators/validators.dart';
 
 class RegisterViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
+  final TokenStorage _tokenStorage = TokenStorage();
 
   AuthResponse? _authResponse;
   AuthResponse? get authResponse => _authResponse;
@@ -28,6 +32,9 @@ class RegisterViewModel extends ChangeNotifier {
 
   LoginResponse? _socialResponse;
   LoginResponse? get socialResponse => _socialResponse;
+
+  AuthUser? _authUser;
+  AuthUser? get authUser => _authUser;
 
   Future<T?> _executeAuthOperation<T>(Future<T?> Function() operation) async {
     try {
@@ -54,6 +61,12 @@ class RegisterViewModel extends ChangeNotifier {
     if (kDebugMode) {
       print(message);
     }
+  }
+
+  // Set authentication state for email/password login
+  void _setAuthState(AuthUser? user) {
+    _authUser = user;
+    notifyListeners();
   }
 
   // Set Firebase user for social logins
@@ -86,11 +99,19 @@ class RegisterViewModel extends ChangeNotifier {
 
       if (result is LoginResponse) {
         _socialResponse = result; // Successful response
-        _errorMessage = null; // Clear any previous error message
+        _errorMessage = null;
+        // Clear any previous error message
       }
     } catch (e) {
       _errorMessage = 'Sign-up failed: $e'; // Catch unexpected errors
       _socialResponse = null; // Clear authResponse in case of error
+    } finally {
+      final authUser = await _authService.fetchAuthUserDetails();
+      if (authUser != null) {
+        final authenticatedUser = AuthUser.fromJson(authUser);
+        _setAuthState(authenticatedUser);
+        await FirebaseUtil().registerDevice(authenticatedUser.keyCloakID);
+      }
     }
 
     // Notify listeners (UI) of changes
@@ -118,6 +139,27 @@ class RegisterViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> _resetUserState() async {
+    _authUser = null;
+    _firebaseUser = null;
+    try {
+      // Clear secure storage asynchronously
+      await _tokenStorage.deleteToken();
+      await _tokenStorage.deleteUserRole();
+      await _tokenStorage.deleteKeyCloakID();
+      await _tokenStorage.deleteRoleTag();
+    } catch (e) {
+      print('Error clearing secure storage: $e');
+    }
+    notifyListeners();
+  }
+
+  // Sign out from all providers
+  Future<void> signOut() async {
+    await _authService.signOut();
+    _resetUserState();
+  }
+
   Future<void> detailSignUp(
       // String username,
       String firstName,
@@ -135,40 +177,38 @@ class RegisterViewModel extends ChangeNotifier {
       String? ibanNumber,
       String? paypalEmail,
       String? bankName) async {
-      if (_authResponse != null) {
-        try {
-          final keyCloakID = _authResponse!.user.userId;
-          final token = _authResponse!.accessToken;
-          final userEmail = _authResponse!.user.email;
+    if (_authResponse != null) {
+      try {
+        final keyCloakID = _authResponse!.user.userId;
+        final token = _authResponse!.accessToken;
+        final userEmail = _authResponse!.user.email;
 
-          _authDetailResponse = await _authService.detailSignUp(
-            keyCloakID,
-            userEmail,
-            token,
-            firstName,
-            lastName,
-            address,
-            dob,
-            phone,
-            whatsapp,
-            country,
-            city,
-            bio,
-            userType,
-            profilePictureURL,
-            accountNumber,
-            bankName,
-            ibanNumber,
-            paypalEmail,
-          );
-          _errorMessage = null; // Clear any previous error message
-        } catch (e) {
-          _errorMessage = 'Detail sign-up failed: $e';
-          _authDetailResponse =
-              null; // Clear authDetailResponse in case of error
-        }
-      } 
-     else {
+        _authDetailResponse = await _authService.detailSignUp(
+          keyCloakID,
+          userEmail,
+          token,
+          firstName,
+          lastName,
+          address,
+          dob,
+          phone,
+          whatsapp,
+          country,
+          city,
+          bio,
+          userType,
+          profilePictureURL,
+          accountNumber,
+          bankName,
+          ibanNumber,
+          paypalEmail,
+        );
+        _errorMessage = null; // Clear any previous error message
+      } catch (e) {
+        _errorMessage = 'Detail sign-up failed: $e';
+        _authDetailResponse = null; // Clear authDetailResponse in case of error
+      }
+    } else {
       if (_socialResponse != null) {
         try {
           final keyCloakID = _socialResponse!.data.userId;
@@ -196,7 +236,8 @@ class RegisterViewModel extends ChangeNotifier {
             paypalEmail,
           );
           _errorMessage = null; // Clear any previous error message
-        } catch (e) {
+        } catch (e, stackTrace) {
+          print(stackTrace);
           _errorMessage = 'Detail sign-up failed: $e';
           _authDetailResponse =
               null; // Clear authDetailResponse in case of error

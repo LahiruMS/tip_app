@@ -604,31 +604,38 @@ class _TipBalancePageState extends State<TipBalanceReviewPage> {
           ? null
           : () async {
               setState(() {
-                isLoading = true; // Set loading to true when button is pressed
+                isLoading = true;
               });
               if (rating != 0) {
                 if (amount > 1) {
-                  await viewModel.createTip(totalAmount: amount, totalRating: rating, totalComment: comment);
-                  if (viewModel.createdTip != null) {
+                  await viewModel.createTip(
+                    totalAmount: amount,
+                    totalRating: rating,
+                    totalComment: comment,
+                  );
+                  if (viewModel.createdTip != null &&
+                      viewModel.errorMessage == null) {
                     ToastNotification.showSuccessToast("Tip Sent");
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => const SuccessTipTpPage()),
                     );
+                  } else if (viewModel.errorMessage != null) {
+                    // Display the error message from the backend
+                    ToastNotification.showErrorToast(
+                        context, viewModel.errorMessage!);
                   } else {
                     ToastNotification.showErrorToast("Tip Send Failed");
-                  }
-                  if (kDebugMode) {
-                    print(amount);
                   }
                 } else {
                   ToastNotification.showErrorToast("Minimum amount should be 1.00 AED");
                 }
               } else {
-                ToastNotification.showErrorToast("Review star selection is required ");
+                ToastNotification.showErrorToast(
+                    "Review star selection is required");
               }
               setState(() {
-                isLoading = false; // Set loading back to false when operation is complete
+                isLoading = false;
               });
             },
       style: ElevatedButton.styleFrom(
