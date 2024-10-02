@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:tipapp/models/login/user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 

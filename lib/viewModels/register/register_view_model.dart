@@ -107,9 +107,7 @@ class RegisterViewModel extends ChangeNotifier {
     } finally {
       final authUser = await _authService.fetchAuthUserDetails();
       if (authUser != null) {
-        final authenticatedUser = AuthUser.fromJson(authUser);
-        _setAuthState(authenticatedUser);
-        await FirebaseUtil().registerDevice(authenticatedUser.keyCloakID);
+        _setAuthState(AuthUser.fromJson(authUser));
       }
     }
 
@@ -125,12 +123,6 @@ class RegisterViewModel extends ChangeNotifier {
       if (result is AuthResponse) {
         _authResponse = result; // Successful response
         _errorMessage = null; // Clear any previous error message
-        final authUser = await _authService.fetchAuthUserDetails();
-        if (authUser != null) {
-          final authenticatedUser = AuthUser.fromJson(authUser);
-          _setAuthState(authenticatedUser);
-          await FirebaseUtil().registerDevice(authenticatedUser.keyCloakID);
-        }
       } else if (result is ErrorResponse) {
         _authErrorResponse = result;
         _errorMessage = null;
@@ -249,6 +241,12 @@ class RegisterViewModel extends ChangeNotifier {
       } else {
         _errorMessage = 'Sign-up is required before filling in details';
       }
+    }
+    final authUser = await _authService.fetchAuthUserDetails();
+    if (authUser != null) {
+      final authenticatedUser = AuthUser.fromJson(authUser);
+      _setAuthState(authenticatedUser);
+      await FirebaseUtil().registerDevice(authenticatedUser.keyCloakID);
     }
     notifyListeners();
   }
