@@ -188,6 +188,8 @@ class AuthService {
         if (kDebugMode) {
           print('Failed with status code: ${response.statusCode}');
         }
+        ErrorResponse errResponse = ErrorResponse.fromJson(json.decode(responseData));
+        ToastNotification.showErrorToast(errResponse.message ?? "Sign-Up failed");
         return null;
       }
     } catch (e) {

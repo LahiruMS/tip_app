@@ -1,6 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/models/login/social_user.dart';
 import 'package:tipapp/models/login/user.dart';
@@ -125,7 +125,7 @@ class RegisterViewModel extends ChangeNotifier {
         _errorMessage = null; // Clear any previous error message
       } else if (result is ErrorResponse) {
         _authErrorResponse = result;
-        _errorMessage = null;
+        _errorMessage = _authErrorResponse?.message;
       }
     } catch (e) {
       _errorMessage = 'Sign-up failed: $e'; // Catch unexpected errors
@@ -139,6 +139,12 @@ class RegisterViewModel extends ChangeNotifier {
   Future<void> _resetUserState() async {
     _authUser = null;
     _firebaseUser = null;
+    _authResponse = null;
+    _authErrorResponse = null;
+    _errorMessage = null;
+    _authDetailResponse = null;
+    _socialResponse = null;
+    FirebaseAuth.instance.signOut();
     try {
       // Clear secure storage asynchronously
       await _tokenStorage.deleteToken();

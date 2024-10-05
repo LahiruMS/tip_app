@@ -14,15 +14,13 @@ class ToastNotification {
 
   // Show error message
   static void showErrorToast(String message, {int? duration}) {
-    _showToast(message, isSuccess: false, duration:duration);
+    _showToast(message, isSuccess: false, duration: duration);
   }
 
   // Private method to display toast
-  static void _showToast(String message,
-      {required bool isSuccess, int? duration}) {
+  static void _showToast(String message, {required bool isSuccess, int? duration}) {
     Widget toast = Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: 20.0, vertical: 15), // Increased vertical padding
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15), // Increased vertical padding
       constraints: const BoxConstraints(
         minHeight: 60.0, // Set minimum height
       ),
@@ -43,9 +41,7 @@ class ToastNotification {
         children: [
           Icon(
             isSuccess ? Icons.check_circle : Icons.error,
-            color: isSuccess
-                ? const Color.fromARGB(255, 14, 216, 122)
-                : const Color.fromARGB(255, 212, 0, 0),
+            color: isSuccess ? const Color.fromARGB(255, 14, 216, 122) : const Color.fromARGB(255, 212, 0, 0),
           ),
           const SizedBox(width: 12.0),
           Expanded(
@@ -79,10 +75,9 @@ class ToastNotification {
       );
     } else {
       fToast.showToast(
-        child: toast,
-        gravity: ToastGravity.CENTER, // Error toast doesn't expire automatically,
-        toastDuration: Duration(seconds: duration ?? 315)
-      );
+          child: toast,
+          gravity: ToastGravity.CENTER, // Error toast doesn't expire automatically,
+          toastDuration: Duration(seconds: duration ?? 3));
     }
   }
 }

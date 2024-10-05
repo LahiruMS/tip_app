@@ -32,6 +32,40 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscureText = true;
   bool isLoading = false;
 
+  void _openLoadingDialog(BuildContext context) {
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (BuildContext context) {
+        return const Center(
+          child: SizedBox(
+            width: 200,
+            height: 200,
+            child: AlertDialog(
+              alignment: Alignment.center,
+              contentPadding: EdgeInsets.zero,
+              insetPadding: EdgeInsets.zero,
+              content: SizedBox(
+                width: double.infinity,
+                height: double.infinity,
+                child: Center(
+                  child: SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: CircularProgressIndicator(
+                      color: Colors.black,
+                      strokeWidth: 3,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer2<LoginViewModel, RegisterViewModel>(
@@ -60,8 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         SizedBox(height: screenHeight * 0.01),
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: screenWidth * 0.05),
+                          padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
                           child: Form(
                             key: _formKey,
                             child: Column(
@@ -80,20 +113,17 @@ class _LoginPageState extends State<LoginPage> {
                                   text: const TextSpan(
                                     children: [
                                       TextSpan(
-                                        text:
-                                            'Tip for the service you have received and\n',
+                                        text: 'Tip for the service you have received and\n',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                         ),
                                       ),
                                       TextSpan(
                                         text: 'or leave Feedback',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                         ),
                                       ),
                                     ],
@@ -101,11 +131,9 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                                 SizedBox(height: screenHeight * 0.04),
                                 TextFormField(
-                                  cursorColor:
-                                      const Color.fromARGB(255, 0, 0, 0),
+                                  cursorColor: const Color.fromARGB(255, 0, 0, 0),
                                   style: const TextStyle(
-                                    color: Color.fromARGB(255, 0, 0,
-                                        0), // Set the text color to black
+                                    color: Color.fromARGB(255, 0, 0, 0), // Set the text color to black
                                   ),
                                   controller: _usernameController,
                                   decoration: InputDecoration(
@@ -114,61 +142,48 @@ class _LoginPageState extends State<LoginPage> {
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Color.fromARGB(255, 207, 197,
-                                            197), // Set the enabled border color
+                                        color: Color.fromARGB(255, 207, 197, 197), // Set the enabled border color
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Color.fromARGB(255, 0, 0,
-                                            0), // Set the focused border color
+                                        color: Color.fromARGB(255, 0, 0, 0), // Set the focused border color
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        vertical: 10.0),
+                                    contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
                                     labelText: 'Type your email',
                                     labelStyle: const TextStyle(
-                                      color: Color.fromARGB(255, 207, 197,
-                                          197), // Set the label text color
+                                      color: Color.fromARGB(255, 207, 197, 197), // Set the label text color
                                     ),
-                                    floatingLabelBehavior:
-                                        FloatingLabelBehavior.never,
+                                    floatingLabelBehavior: FloatingLabelBehavior.never,
                                     prefixIcon: const Icon(
                                       Icons.email,
-                                      color: Color.fromARGB(
-                                          255, 0, 0, 0), // Set the icon color
+                                      color: Color.fromARGB(255, 0, 0, 0), // Set the icon color
                                     ),
                                   ),
                                 ),
                                 SizedBox(height: screenHeight * 0.02),
                                 TextFormField(
-                                  cursorColor:
-                                      const Color.fromARGB(255, 0, 0, 0),
+                                  cursorColor: const Color.fromARGB(255, 0, 0, 0),
                                   controller: _passwordController,
                                   obscureText: _obscureText,
                                   style: const TextStyle(
-                                    color: Color.fromARGB(255, 0, 0,
-                                        0), // Set the text color to black
+                                    color: Color.fromARGB(255, 0, 0, 0), // Set the text color to black
                                   ),
                                   decoration: InputDecoration(
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        vertical: 10.0),
+                                    contentPadding: const EdgeInsets.symmetric(vertical: 10.0),
                                     labelText: 'Type your password',
                                     labelStyle: const TextStyle(
-                                      color: Color.fromARGB(255, 207, 197,
-                                          197), // Set the label text color
+                                      color: Color.fromARGB(255, 207, 197, 197), // Set the label text color
                                     ),
-                                    floatingLabelBehavior:
-                                        FloatingLabelBehavior.never,
+                                    floatingLabelBehavior: FloatingLabelBehavior.never,
                                     prefixIcon: Container(
-                                      padding: const EdgeInsets.all(
-                                          14), // Adjust padding as needed
+                                      padding: const EdgeInsets.all(14), // Adjust padding as needed
                                       child: SvgPicture.asset(
                                         'lib/utils/svg/password.svg',
-                                        color: const Color.fromARGB(255, 0, 0,
-                                            0), // Change color as needed
+                                        color: const Color.fromARGB(255, 0, 0, 0), // Change color as needed
                                         fit: BoxFit.contain,
                                       ),
                                     ),
@@ -177,39 +192,32 @@ class _LoginPageState extends State<LoginPage> {
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Color.fromARGB(255, 175, 174,
-                                            174), // Set the enabled border color
+                                        color: Color.fromARGB(255, 175, 174, 174), // Set the enabled border color
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Colors
-                                            .black, // Set the focused border color to black
+                                        color: Colors.black, // Set the focused border color to black
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
                                     errorBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Colors
-                                            .red, // Set the error border color
+                                        color: Colors.red, // Set the error border color
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
                                     focusedErrorBorder: OutlineInputBorder(
                                       borderSide: const BorderSide(
-                                        color: Colors
-                                            .red, // Set the focused error border color
+                                        color: Colors.red, // Set the focused error border color
                                       ),
                                       borderRadius: BorderRadius.circular(10.0),
                                     ),
                                     suffixIcon: IconButton(
                                       icon: Icon(
-                                        _obscureText
-                                            ? Icons.visibility_off
-                                            : Icons.visibility,
-                                        color:
-                                            const Color.fromARGB(255, 0, 0, 0),
+                                        _obscureText ? Icons.visibility_off : Icons.visibility,
+                                        color: const Color.fromARGB(255, 0, 0, 0),
                                       ),
                                       onPressed: () {
                                         setState(() {
@@ -231,17 +239,14 @@ class _LoginPageState extends State<LoginPage> {
                                     onPressed: () {
                                       Navigator.push(
                                         context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ResetPasswordPage()),
+                                        MaterialPageRoute(builder: (context) => const ResetPasswordPage()),
                                       );
                                       if (kDebugMode) {
                                         print('Forgot password pressed');
                                       }
                                     },
                                     style: TextButton.styleFrom(
-                                      foregroundColor: const Color.fromARGB(
-                                          255, 111, 111, 111),
+                                      foregroundColor: const Color.fromARGB(255, 111, 111, 111),
                                       overlayColor: Colors.transparent,
                                     ),
                                     child: const Text('Forgot Password?'),
@@ -256,8 +261,7 @@ class _LoginPageState extends State<LoginPage> {
                                             setState(() {
                                               isLoading = true;
                                             });
-                                            if (_formKey.currentState!
-                                                .validate()) {
+                                            if (_formKey.currentState!.validate()) {
                                               await loginViewModel.login(
                                                 _usernameController.text,
                                                 _passwordController.text,
@@ -266,51 +270,35 @@ class _LoginPageState extends State<LoginPage> {
                                               // Check if the widget is still mounted before using context
                                               if (!mounted) return;
 
-                                              if (loginViewModel.authUser !=
-                                                  null) {
+                                              if (loginViewModel.authUser != null) {
                                                 // Navigate to HomePage on successful login
                                                 print(loginViewModel.authUser!.role);
-                                                if (loginViewModel
-                                                        .authUser!.role ==
-                                                    "both") {
+                                                if (loginViewModel.authUser!.role == "both") {
                                                   Navigator.pushReplacement(
                                                     context,
                                                     MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          const WelcomeBeginPage(initiator: "login"),
+                                                      builder: (context) => const WelcomeBeginPage(initiator: "login"),
                                                     ),
                                                   );
                                                   // Show success notification
-                                                  ToastNotification
-                                                      .showSuccessToast(
-                                                          "Login Success");
+                                                  ToastNotification.showSuccessToast("Login Success");
                                                 } else {
-                                                  var userType = loginViewModel
-                                                      .authUser!.role;
+                                                  var userType = loginViewModel.authUser!.role;
                                                   Navigator.pushReplacement(
                                                     context,
                                                     MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          HomePage(
-                                                        userType: loginViewModel
-                                                            .authUser!.role,
+                                                      builder: (context) => HomePage(
+                                                        userType: loginViewModel.authUser!.role,
                                                         loginBoth: userType,
                                                       ),
                                                     ),
                                                   );
-                                                  ToastNotification
-                                                      .showSuccessToast(
-                                                          "Login Success");
+                                                  ToastNotification.showSuccessToast("Login Success");
                                                 }
                                               } else {
-                                                if (loginViewModel
-                                                        .errorMessage !=
-                                                    null) {
-                                                  final e = loginViewModel
-                                                      .errorMessage;
-                                                  ToastNotification
-                                                      .showErrorToast(
-                                                           e!);
+                                                if (loginViewModel.errorMessage != null) {
+                                                  final e = loginViewModel.errorMessage;
+                                                  ToastNotification.showErrorToast(e!);
                                                 }
                                               }
                                             }
@@ -319,15 +307,13 @@ class _LoginPageState extends State<LoginPage> {
                                             });
                                           },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor:
-                                          const Color.fromARGB(255, 0, 0, 0),
+                                      backgroundColor: const Color.fromARGB(255, 0, 0, 0),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
                                     child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 16),
+                                      padding: const EdgeInsets.symmetric(vertical: 16),
                                       child: isLoading
                                           ? const SizedBox(
                                               height: 16,
@@ -339,9 +325,7 @@ class _LoginPageState extends State<LoginPage> {
                                             )
                                           : const Text(
                                               'Sign In',
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.white),
+                                              style: TextStyle(fontSize: 16, color: Colors.white),
                                             ),
                                     ),
                                   ),
@@ -356,39 +340,28 @@ class _LoginPageState extends State<LoginPage> {
                                   child: ElevatedButton(
                                     onPressed: () async {
                                       try {
-                                        await registerViewModel
-                                            .signInWithFacebook();
+                                        _openLoadingDialog(context);
+                                        await registerViewModel.signInWithFacebook();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
 
-                                        if (registerViewModel.firebaseUser !=
-                                            null) {
-                                          final email = registerViewModel
-                                              .firebaseUser!.email;
-                                          await registerViewModel
-                                              .signSocialMapUp(email);
-                                          if (registerViewModel
-                                                  .socialResponse !=
-                                              null) {
-                                            final userSocialRole =
-                                                registerViewModel
-                                                    .socialResponse!.data.role;
+                                        if (registerViewModel.firebaseUser != null) {
+                                          final email = registerViewModel.firebaseUser!.email;
+                                          await registerViewModel.signSocialMapUp(email);
+                                          if (registerViewModel.socialResponse != null) {
+                                            final userSocialRole = registerViewModel.socialResponse!.data.role;
                                             print(userSocialRole);
                                             // Check if the user is not registered
-                                            if (userSocialRole ==
-                                                "not_registered") {
+                                            if (userSocialRole == "not_registered") {
                                               // Navigate to WelcomeBeginPage
                                               Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const WelcomeBeginPage(initiator: "register"),
+                                                  builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                 ),
                                               );
-                                              ToastNotification.showErrorToast(
-
-                                                  "Please complete registration");
+                                              ToastNotification.showErrorToast("Please complete registration");
                                             }
                                             // Check for registered roles
                                             else {
@@ -397,27 +370,21 @@ class _LoginPageState extends State<LoginPage> {
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const WelcomeBeginPage(initiator: "register"),
+                                                    builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
-                                                ToastNotification
-                                                    .showSuccessToast(
-                                                        "Login Success");
+                                                ToastNotification.showSuccessToast("Login Success");
                                               } else {
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        HomePage(
+                                                    builder: (context) => HomePage(
                                                       userType: userSocialRole,
                                                       loginBoth: userSocialRole,
                                                     ),
                                                   ),
                                                 );
-                                                ToastNotification
-                                                    .showSuccessToast(
-                                                        "Google sign-in success");
+                                                ToastNotification.showSuccessToast("Google sign-in success");
                                               }
                                             }
                                           } else {
@@ -432,45 +399,35 @@ class _LoginPageState extends State<LoginPage> {
                                           }
                                         } else {
                                           // Display an error message if sign-in fails
-                                          ToastNotification.showErrorToast(
-
-                                              "Facebook sign-in failed");
+                                          ToastNotification.showErrorToast("Facebook sign-in failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
-                                        ToastNotification.showErrorToast(
-                                             "Facebook sign-in failed");
+                                        ToastNotification.showErrorToast("Facebook sign-in failed");
+                                      } finally {
+                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 229, 237, 255),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                      backgroundColor: const Color.fromARGB(255, 229, 237, 255),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       elevation: 0,
-                                    ).copyWith(
-                                        overlayColor: WidgetStateProperty.all(
-                                            Colors.transparent)),
+                                    ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                     child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           FaIcon(
                                             FontAwesomeIcons.facebookF,
-                                            color: Color.fromARGB(
-                                                255, 29, 91, 225),
+                                            color: Color.fromARGB(255, 29, 91, 225),
                                           ),
                                           SizedBox(width: 15),
                                           Text(
                                             'Sign in with Facebook',
                                             style: TextStyle(
                                               fontSize: 16,
-                                              color: Color.fromARGB(
-                                                  255, 29, 91, 225),
+                                              color: Color.fromARGB(255, 29, 91, 225),
                                             ),
                                           ),
                                         ],
@@ -486,44 +443,30 @@ class _LoginPageState extends State<LoginPage> {
                                       onPressed: () async {
                                         // Handle sign in with Apple
                                         try {
-                                          await registerViewModel
-                                              .signInWithApple();
+                                          _openLoadingDialog(context);
+                                          await registerViewModel.signInWithApple();
 
                                           // Check if the widget is still mounted before using context
                                           if (!mounted) return;
 
-                                          if (registerViewModel.firebaseUser !=
-                                              null) {
-                                            final email = registerViewModel
-                                                .firebaseUser!.email;
+                                          if (registerViewModel.firebaseUser != null) {
+                                            final email = registerViewModel.firebaseUser!.email;
                                             print(email);
-                                            await registerViewModel
-                                                .signSocialMapUp(email);
-                                            print(registerViewModel
-                                                .socialResponse);
-                                            if (registerViewModel
-                                                    .socialResponse !=
-                                                null) {
-                                              final userSocialRole =
-                                                  registerViewModel
-                                                      .socialResponse!
-                                                      .data
-                                                      .role;
+                                            await registerViewModel.signSocialMapUp(email);
+                                            print(registerViewModel.socialResponse);
+                                            if (registerViewModel.socialResponse != null) {
+                                              final userSocialRole = registerViewModel.socialResponse!.data.role;
                                               print(userSocialRole);
                                               // Check if the user is not registered
-                                              if (userSocialRole ==
-                                                  "not_registered") {
+                                              if (userSocialRole == "not_registered") {
                                                 // Navigate to WelcomeBeginPage
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const WelcomeBeginPage(initiator: "register"),
+                                                    builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
-                                                ToastNotification.showErrorToast(
-
-                                                    "Please complete registration");
+                                                ToastNotification.showErrorToast("Please complete registration");
                                               }
                                               // Check for registered roles
                                               else {
@@ -532,29 +475,21 @@ class _LoginPageState extends State<LoginPage> {
                                                   Navigator.pushReplacement(
                                                     context,
                                                     MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          const WelcomeBeginPage(initiator: "register"),
+                                                      builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                     ),
                                                   );
-                                                  ToastNotification
-                                                      .showSuccessToast(
-                                                          "Login Success");
+                                                  ToastNotification.showSuccessToast("Login Success");
                                                 } else {
                                                   Navigator.pushReplacement(
                                                     context,
                                                     MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          HomePage(
-                                                        userType:
-                                                            userSocialRole,
-                                                        loginBoth:
-                                                            userSocialRole,
+                                                      builder: (context) => HomePage(
+                                                        userType: userSocialRole,
+                                                        loginBoth: userSocialRole,
                                                       ),
                                                     ),
                                                   );
-                                                  ToastNotification
-                                                      .showSuccessToast(
-                                                          "Google sign-in success");
+                                                  ToastNotification.showSuccessToast("Google sign-in success");
                                                 }
                                               }
                                             } else {
@@ -569,52 +504,38 @@ class _LoginPageState extends State<LoginPage> {
                                             }
                                           } else {
                                             // Display an error message if sign-in fails
-                                            ToastNotification.showErrorToast(
-
-                                                "Apple sign-in failed");
+                                            ToastNotification.showErrorToast("Apple sign-in failed");
                                           }
                                         } catch (e) {
                                           // Handle any errors during sign-in
-                                          ToastNotification.showErrorToast(
-                                               "Apple sign-in failed");
+                                          ToastNotification.showErrorToast("Apple sign-in failed");
+                                        } finally {
+                                          Navigator.of(context).pop();
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color.fromARGB(
-                                            255, 255, 255, 255),
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10)),
+                                        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                         elevation: 0,
-                                      ).copyWith(
-                                          overlayColor: WidgetStateProperty.all(
-                                              Colors.transparent)),
+                                      ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                       child: const Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 16),
+                                        padding: EdgeInsets.symmetric(vertical: 16),
                                         child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             FaIcon(
                                               FontAwesomeIcons.apple,
-                                              color:
-                                                  Color.fromARGB(255, 0, 0, 0),
+                                              color: Color.fromARGB(255, 0, 0, 0),
                                             ),
-                                            SizedBox(
-                                                width:
-                                                    25), // Add space between the icon and text
+                                            SizedBox(width: 25), // Add space between the icon and text
                                             Text(
                                               'Sign in with Apple',
                                               style: TextStyle(
                                                 fontSize: 16,
-                                                color: Color.fromARGB(
-                                                    255, 0, 0, 0),
+                                                color: Color.fromARGB(255, 0, 0, 0),
                                               ),
                                             ),
-                                            SizedBox(
-                                                width:
-                                                    25), // The space added to the right of the text
+                                            SizedBox(width: 25), // The space added to the right of the text
                                           ],
                                         ),
                                       ),
@@ -628,39 +549,27 @@ class _LoginPageState extends State<LoginPage> {
                                   child: ElevatedButton(
                                     onPressed: () async {
                                       try {
-                                        await registerViewModel
-                                            .signInWithGoogle();
+                                        _openLoadingDialog(context);
+                                        await registerViewModel.signInWithGoogle();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
 
-                                        if (registerViewModel.firebaseUser !=
-                                            null) {
-                                          final email = registerViewModel
-                                              .firebaseUser!.email;
-                                          await registerViewModel
-                                              .signSocialMapUp(email);
-                                          if (registerViewModel
-                                                  .socialResponse !=
-                                              null) {
-                                            final userSocialRole =
-                                                registerViewModel
-                                                    .socialResponse!.data.role;
-                                            print(userSocialRole);
+                                        if (registerViewModel.firebaseUser != null) {
+                                          final email = registerViewModel.firebaseUser!.email;
+                                          await registerViewModel.signSocialMapUp(email);
+                                          if (registerViewModel.socialResponse != null) {
+                                            final userSocialRole = registerViewModel.socialResponse!.data.role;
                                             // Check if the user is not registered
-                                            if (userSocialRole ==
-                                                "not_registered") {
+                                            if (userSocialRole == "not_registered") {
                                               // Navigate to WelcomeBeginPage
                                               Navigator.pushReplacement(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const WelcomeBeginPage(initiator: "register"),
+                                                  builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                 ),
                                               );
-                                              ToastNotification.showErrorToast(
-
-                                                  "Please complete registration");
+                                              ToastNotification.showErrorToast("Please complete registration");
                                             }
                                             // Check for registered roles
                                             else {
@@ -669,27 +578,21 @@ class _LoginPageState extends State<LoginPage> {
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const WelcomeBeginPage(initiator: "register"),
+                                                    builder: (context) => const WelcomeBeginPage(initiator: "register"),
                                                   ),
                                                 );
-                                                ToastNotification
-                                                    .showSuccessToast(
-                                                        "Login Success");
+                                                ToastNotification.showSuccessToast("Login Success");
                                               } else {
                                                 Navigator.pushReplacement(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        HomePage(
+                                                    builder: (context) => HomePage(
                                                       userType: userSocialRole,
                                                       loginBoth: userSocialRole,
                                                     ),
                                                   ),
                                                 );
-                                                ToastNotification
-                                                    .showSuccessToast(
-                                                        "Google sign-in success");
+                                                ToastNotification.showSuccessToast("Google sign-in success");
                                               }
                                             }
                                           } else {
@@ -704,44 +607,35 @@ class _LoginPageState extends State<LoginPage> {
                                           }
                                         } else {
                                           // Display an error message if sign-in fails
-                                          ToastNotification.showErrorToast(
-                                               "Google sign-in failed");
+                                          ToastNotification.showErrorToast("Google sign-in failed");
                                         }
                                       } catch (e) {
                                         // Handle any errors during sign-in
-                                        ToastNotification.showErrorToast(
-                                             "Google sign-in failed");
+                                        ToastNotification.showErrorToast("Google sign-in failed");
+                                      } finally {
+                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color.fromARGB(
-                                          255, 255, 237, 240),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                      backgroundColor: const Color.fromARGB(255, 255, 237, 240),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       elevation: 0,
-                                    ).copyWith(
-                                        overlayColor: WidgetStateProperty.all(
-                                            Colors.transparent)),
+                                    ).copyWith(overlayColor: WidgetStateProperty.all(Colors.transparent)),
                                     child: const Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 16),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           FaIcon(
                                             FontAwesomeIcons.google,
-                                            color: Color.fromARGB(
-                                                255, 221, 77, 66),
+                                            color: Color.fromARGB(255, 221, 77, 66),
                                           ),
                                           SizedBox(width: 12),
                                           Text(
                                             'Sign in with Google',
                                             style: TextStyle(
                                               fontSize: 16,
-                                              color: Color.fromARGB(
-                                                  255, 221, 77, 66),
+                                              color: Color.fromARGB(255, 221, 77, 66),
                                             ),
                                           ),
                                           SizedBox(width: 25),
@@ -765,14 +659,11 @@ class _LoginPageState extends State<LoginPage> {
                                       onPressed: () {
                                         Navigator.push(
                                           context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const SignUpPage()),
+                                          MaterialPageRoute(builder: (context) => const SignUpPage()),
                                         );
                                       },
                                       style: TextButton.styleFrom(
-                                        foregroundColor: const Color.fromARGB(
-                                            255, 54, 137, 219),
+                                        foregroundColor: const Color.fromARGB(255, 54, 137, 219),
                                         overlayColor: Colors.transparent,
                                       ),
                                       child: const Text(
@@ -780,14 +671,9 @@ class _LoginPageState extends State<LoginPage> {
                                         style: TextStyle(
                                           fontSize: 14.0,
                                           fontWeight: FontWeight.w400,
-                                          color: Color.fromARGB(
-                                              255, 0, 0, 0), // Text color
+                                          color: Color.fromARGB(255, 0, 0, 0), // Text color
                                           decoration: TextDecoration.underline,
-                                          decorationColor: Color.fromARGB(
-                                              255,
-                                              0,
-                                              0,
-                                              0), // Underline color matching text color
+                                          decorationColor: Color.fromARGB(255, 0, 0, 0), // Underline color matching text color
                                         ),
                                       ),
                                     ),

@@ -41,6 +41,15 @@ class _SignUpImageState extends State<SignUpImagePage> {
   bool _isPhoneNumberEntered = false;
   String _previousPhoneNumber = '';
 
+  Future<void> uploadImage(File image) async {
+    final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
+    await uploadViewModel.uploadFile(image.path);
+
+    if (uploadViewModel.uploadResponse == null) {
+      ToastNotification.showErrorToast("Image upload failed");
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -72,6 +81,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
           setState(() {
             _image = result;
           });
+          uploadImage(result);
         });
       }
     }
@@ -124,12 +134,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
         _image = file;
       });
 
-      final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
-      await uploadViewModel.uploadFile(_image!.path);
-
-      if (uploadViewModel.uploadResponse == null) {
-        ToastNotification.showErrorToast("Image upload failed");
-      }
+      await uploadImage(file);
     } else {
       ToastNotification.showErrorToast("No image selected");
     }

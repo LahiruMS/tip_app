@@ -429,6 +429,8 @@ class _TipBalancePageState extends State<TipBalancePage> {
 
   @override
   Widget build(BuildContext context) {
+    print(withdrawalSectionHeight);
+    print(topSectionHeight);
     return Scaffold(
       appBar: AppBar(
         forceMaterialTransparency: true,
@@ -438,70 +440,69 @@ class _TipBalancePageState extends State<TipBalancePage> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: SafeArea(
-        child: Consumer<TipViewModel>(
-          builder: (context, viewModel, child) {
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                final screenHeight = constraints.maxHeight;
-                final screenWidth = constraints.maxWidth;
-                final buttonWidth = screenWidth * 0.96;
-                return Column(
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizeProvider(
-                              onChildSize: (Size size) {
-                                setState(() {
-                                  topSectionHeight = size.height;
-                                });
-                              },
-                              child: Column(
-                                children: [
-                                  const Center(child: LogoWithText()),
-                                  SizedBox(height: screenHeight * 0.01),
-                                  const Center(
-                                    child: Text(
-                                      'Tip Balance',
-                                      style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w800),
-                                    ),
+      body: Consumer<TipViewModel>(
+        builder: (context, viewModel, child) {
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final screenHeight = constraints.maxHeight;
+              final screenWidth = constraints.maxWidth;
+              final buttonWidth = screenWidth * 0.96;
+              return Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizeProvider(
+                            onChildSize: (Size size) {
+                              setState(() {
+                                topSectionHeight = size.height;
+                              });
+                            },
+                            child: Column(
+                              children: [
+                                const Center(child: LogoWithText()),
+                                SizedBox(height: screenHeight * 0.01),
+                                const Center(
+                                  child: Text(
+                                    'Tip Balance',
+                                    style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.w800),
                                   ),
-                                  SizedBox(height: screenHeight * 0.03),
-                                  _buildTotalTipsSection(screenHeight, viewModel),
-                                  SizedBox(height: screenHeight * 0.03),
-                                ],
-                              ),
+                                ),
+                                SizedBox(height: screenHeight * 0.03),
+                                _buildTotalTipsSection(screenHeight, viewModel),
+                                SizedBox(height: screenHeight * 0.03),
+                              ],
                             ),
-                            viewModel.isLoading
-                                ? const Center(
-                                    child: CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
-                                    ),
-                                  )
-                                : ConstrainedBox(
-                                    constraints: BoxConstraints(minHeight: screenHeight - withdrawalSectionHeight - topSectionHeight),
-                                    child: _buildTipsList(viewModel, screenHeight, screenWidth, buttonWidth),
+                          ),
+                          viewModel.isLoading
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                                   ),
-                          ],
-                        ),
+                                )
+                              : ConstrainedBox(
+                                  constraints: BoxConstraints(minHeight: screenHeight - withdrawalSectionHeight - topSectionHeight),
+                                  child: _buildTipsList(viewModel, screenHeight, screenWidth, buttonWidth),
+                                ),
+                        ],
                       ),
                     ),
-                    SizeProvider(
-                        onChildSize: (Size size) {
-                          setState(() {
-                            withdrawalSectionHeight = size.height;
-                          });
-                        },
-                        child: _buildWithdrawButtons(viewModel, screenHeight, screenWidth, buttonWidth))
-                  ],
-                );
-              },
-            );
-          },
-        ),
+                  ),
+                  SizeProvider(
+                    onChildSize: (Size size) {
+                      setState(() {
+                        withdrawalSectionHeight = size.height;
+                      });
+                    },
+                    child: _buildWithdrawButtons(viewModel, buttonWidth),
+                  )
+                ],
+              );
+            },
+          );
+        },
       ),
     );
   }
@@ -542,64 +543,63 @@ class _TipBalancePageState extends State<TipBalancePage> {
     );
   }
 
-  Widget _buildWithdrawButtons(TipViewModel viewModel, double screenHeight, double screenWidth, double buttonWidth) {
-    return Column(
-      children: [
-        viewModel.balanceResponse?.balance != null && viewModel.balanceResponse!.balance > 0
-            ? SizedBox(
-                width: buttonWidth,
-                child: ElevatedButton(
-                  onPressed: () {
-                    _showCardPopup(context, viewModel);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
-                      'Withdraw',
-                      style: TextStyle(fontSize: 16, color: Colors.white),
-                    ),
-                  ),
+  Widget _buildWithdrawButtons(TipViewModel viewModel, double buttonWidth) {
+    if (viewModel.balanceResponse?.balance != null && viewModel.balanceResponse!.balance > 0) {
+      return Column(
+        children: [
+          SizedBox(
+            width: buttonWidth,
+            child: ElevatedButton(
+              onPressed: () {
+                _showCardPopup(context, viewModel);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              )
-            : const SizedBox.shrink(),
-        SizedBox(height: screenHeight * 0.01),
-        viewModel.balanceResponse?.balance != null && viewModel.balanceResponse!.balance > 0
-            ? SizedBox(
-                width: buttonWidth,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const MyWithdrawals(),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
-                      'My Withdrawals',
-                      style: TextStyle(fontSize: 16, color: Colors.black),
-                    ),
-                  ),
+              ),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  'Withdraw',
+                  style: TextStyle(fontSize: 16, color: Colors.white),
                 ),
-              )
-            : const SizedBox.shrink(),
-        SizedBox(height: screenHeight * 0.01),
-      ],
-    );
+              ),
+            ),
+          ),
+          SizedBox(height: screenHeight * 0.01),
+          SizedBox(
+            width: buttonWidth,
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const MyWithdrawals(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  'My Withdrawals',
+                  style: TextStyle(fontSize: 16, color: Colors.black),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: screenHeight * 0.01),
+        ],
+      );
+    }
+    return Container();
   }
 
   Widget _buildTipsList(TipViewModel viewModel, double screenHeight, double screenWidth, double buttonWidth) {

@@ -1,19 +1,12 @@
-import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:tipapp/services/firebase/firebase_util.dart';
-import 'package:tipapp/utils/constants.dart';
-import 'package:device_info/device_info.dart';
 import 'package:tipapp/models/login/user.dart';
 import 'package:tipapp/models/login/firebase_user.dart';
 import 'package:tipapp/services/login/auth_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
-import 'package:tipapp/services/notifications/notificationApiService.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final AuthService _authService = AuthService();
-  final NotificationApiService _notificationApiService =
-      NotificationApiService();
   final TokenStorage _tokenStorage = TokenStorage();
 
   AuthUser? _authUser;
@@ -26,8 +19,7 @@ class LoginViewModel extends ChangeNotifier {
 
   // Email and password login
   Future<void> login(String email, String password) async {
-    _setAuthState(
-        await _executeAuthOperation(() => _authService.login(email, password)));
+    _setAuthState(await _executeAuthOperation(() => _authService.login(email, password)));
   }
 
   // // Google Sign-In
@@ -85,6 +77,7 @@ class LoginViewModel extends ChangeNotifier {
   void _resetUserState() {
     _authUser = null;
     _firebaseUser = null;
+    _errorMessage = null;
     // Clear secure storage
     _tokenStorage.deleteToken();
     _tokenStorage.deleteUserRole();
