@@ -62,7 +62,6 @@ class _LoginPageState extends State<SignUpPage> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Consumer<RegisterViewModel>(
@@ -353,6 +352,7 @@ class _LoginPageState extends State<SignUpPage> {
                                       try {
                                         _openLoadingDialog(context);
                                         await registerViewModel.signInWithFacebook();
+                                        Navigator.of(context).pop();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
@@ -378,10 +378,9 @@ class _LoginPageState extends State<SignUpPage> {
                                           ToastNotification.showErrorToast("Facebook sign-up failed");
                                         }
                                       } catch (e) {
+                                        Navigator.of(context).pop();
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast("Facebook sign-up failed");
-                                      } finally {
-                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -421,6 +420,7 @@ class _LoginPageState extends State<SignUpPage> {
                                         try {
                                           _openLoadingDialog(context);
                                           await registerViewModel.signInWithApple();
+                                          Navigator.of(context).pop();
 
                                           // Check if the widget is still mounted before using context
                                           if (!mounted) return;
@@ -446,10 +446,9 @@ class _LoginPageState extends State<SignUpPage> {
                                             ToastNotification.showErrorToast("Apple sign-up failed");
                                           }
                                         } catch (e) {
+                                          Navigator.of(context).pop();
                                           // Handle any errors during sign-in
                                           ToastNotification.showErrorToast("Apple sign-up failed");
-                                        } finally {
-                                          Navigator.of(context).pop();
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
@@ -489,6 +488,7 @@ class _LoginPageState extends State<SignUpPage> {
                                       try {
                                         _openLoadingDialog(context);
                                         await registerViewModel.signInWithGoogle();
+                                        Navigator.of(context).pop();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
@@ -496,8 +496,8 @@ class _LoginPageState extends State<SignUpPage> {
                                         if (registerViewModel.firebaseUser != null) {
                                           final email = registerViewModel.firebaseUser!.email;
                                           await registerViewModel.signSocialMapUp(email);
+                                          print(registerViewModel.socialResponse?.data.role);
                                           if (registerViewModel.socialResponse != null && registerViewModel.socialResponse!.data.role == "not_registered") {
-                                            // Navigate to the home screen on successful sign-in
                                             Navigator.pushReplacement(
                                               context,
                                               MaterialPageRoute(
@@ -514,10 +514,9 @@ class _LoginPageState extends State<SignUpPage> {
                                           ToastNotification.showErrorToast("Google sign-up failed");
                                         }
                                       } catch (e) {
+                                        Navigator.of(context).pop();
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast("Google sign-up failed");
-                                      } finally {
-                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(

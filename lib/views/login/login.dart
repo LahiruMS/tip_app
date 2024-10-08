@@ -342,6 +342,7 @@ class _LoginPageState extends State<LoginPage> {
                                       try {
                                         _openLoadingDialog(context);
                                         await registerViewModel.signInWithFacebook();
+                                        Navigator.of(context).pop();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
@@ -402,10 +403,9 @@ class _LoginPageState extends State<LoginPage> {
                                           ToastNotification.showErrorToast("Facebook sign-in failed");
                                         }
                                       } catch (e) {
+                                        Navigator.of(context).pop();
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast("Facebook sign-in failed");
-                                      } finally {
-                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -445,6 +445,7 @@ class _LoginPageState extends State<LoginPage> {
                                         try {
                                           _openLoadingDialog(context);
                                           await registerViewModel.signInWithApple();
+                                          Navigator.of(context).pop();
 
                                           // Check if the widget is still mounted before using context
                                           if (!mounted) return;
@@ -507,10 +508,9 @@ class _LoginPageState extends State<LoginPage> {
                                             ToastNotification.showErrorToast("Apple sign-in failed");
                                           }
                                         } catch (e) {
+                                          Navigator.of(context).pop();
                                           // Handle any errors during sign-in
                                           ToastNotification.showErrorToast("Apple sign-in failed");
-                                        } finally {
-                                          Navigator.of(context).pop();
                                         }
                                       },
                                       style: ElevatedButton.styleFrom(
@@ -551,6 +551,7 @@ class _LoginPageState extends State<LoginPage> {
                                       try {
                                         _openLoadingDialog(context);
                                         await registerViewModel.signInWithGoogle();
+                                        Navigator.of(context).pop();
 
                                         // Check if the widget is still mounted before using context
                                         if (!mounted) return;
@@ -610,10 +611,9 @@ class _LoginPageState extends State<LoginPage> {
                                           ToastNotification.showErrorToast("Google sign-in failed");
                                         }
                                       } catch (e) {
+                                        Navigator.of(context).pop();
                                         // Handle any errors during sign-in
                                         ToastNotification.showErrorToast("Google sign-in failed");
-                                      } finally {
-                                        Navigator.of(context).pop();
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
