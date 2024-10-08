@@ -55,13 +55,11 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
     };
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final profileViewModel =
-          Provider.of<ProfileViewModel>(context, listen: false);
+      final profileViewModel = Provider.of<ProfileViewModel>(context, listen: false);
       profileViewModel.fetchUserDetails().then((_) {
         if (profileViewModel.errorMessage != null) {
           // Handle error (e.g., show a snackbar or dialog)
-          ToastNotification.showErrorToast(
-              "Failed to load user details");
+          ToastNotification.showErrorToast("Failed to load user details");
         } else {
           _updateControllers(profileViewModel);
         }
@@ -90,8 +88,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
         _controllers['country']!.text = user.country;
         _controllers['city']!.text = user.city;
         // _controllers['cardDetails']!.text = user.cardDetails!;
-        _controllers['paypalEmail']!.text =
-            user.paypal; // Placeholder or fetched data
+        _controllers['paypalEmail']!.text = user.paypal; // Placeholder or fetched data
         if (user.bankDetails != null) {
           _controllers['bankName']?.text = user.bankDetails!.bankName;
           _controllers['accountNumber']?.text = user.bankDetails!.accountNumber;
@@ -102,8 +99,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
   }
 
   void _onSave() {
-    final profileViewModel =
-        Provider.of<ProfileViewModel>(context, listen: false);
+    final profileViewModel = Provider.of<ProfileViewModel>(context, listen: false);
     final updatedDetails = {
       // "Username": _controllers['userName']!.text,
       "FirstName": _controllers['firstName']!.text,
@@ -115,8 +111,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
       "DateOfBirth": _controllers['dob']!.text,
       "Phone": _controllers['phone']!.text,
       "Whatsapp": _controllers['whatsApp']!.text,
-      "ProfilePictureURL": _uploadedProfilePictureUrl ??
-          profileViewModel.user?.profilePictureURL,
+      "ProfilePictureURL": _uploadedProfilePictureUrl ?? profileViewModel.user?.profilePictureURL,
       "accountNumber": _controllers['accountNumber']!.text,
       "bankName": _controllers['bankName']!.text,
       "ibanNumber": _controllers['ibanNumber']!.text,
@@ -131,23 +126,19 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
             _updateControllers(profileViewModel);
           });
 
-          ToastNotification.showSuccessToast(
-               "Profile updated successfully");
+          ToastNotification.showSuccessToast("Profile updated successfully");
         } else {
           var error = profileViewModel.errorMessage ?? 'Unknown error occurred';
-          ToastNotification.showErrorToast(
-              "Failed to update profile: $error");
+          ToastNotification.showErrorToast("Failed to update profile: $error");
         }
       }).catchError((error, StackTrace) {
         print('Update failed: $error');
         print('Update failed: $StackTrace');
-        ToastNotification.showErrorToast(
-            "An unexpected error occurred: $error");
+        ToastNotification.showErrorToast("An unexpected error occurred: $error");
       });
     } catch (error) {
       print('Exception caught: $error');
-      ToastNotification.showErrorToast(
-          "An error occurred during the save process: $error");
+      ToastNotification.showErrorToast("An error occurred during the save process: $error");
     }
   }
 
@@ -162,16 +153,15 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
       });
 
       // Start the upload process
-      final uploadViewModel =
-          Provider.of<UploadViewModel>(context, listen: false);
+      final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
       await uploadViewModel.uploadFile(_image!.path);
 
       if (uploadViewModel.uploadResponse == null) {
         ToastNotification.showErrorToast("Image upload failed.");
       } else {
         setState(() {
-          _uploadedProfilePictureUrl =
-              uploadViewModel.uploadResponse!.fileUrl; // Store the uploaded URL
+          _uploadedProfilePictureUrl = uploadViewModel.uploadResponse!.fileUrl; // Store the uploaded URL
+          uploadViewModel.uploadResponse = null;
         });
       }
     } else {
@@ -198,8 +188,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
     final verticalSpacingEdit = screenHeight * 0.005;
     final buttonWidth = screenWidth * 0.96;
     const double imageSize = 0.14; // You can adjust this percentage as needed
-    final verticalSpacing =
-        _isEditMode ? verticalSpacingMapTwo : verticalSpacingMapOne;
+    final verticalSpacing = _isEditMode ? verticalSpacingMapTwo : verticalSpacingMapOne;
 
     return Scaffold(
       appBar: AppBar(
@@ -247,8 +236,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                     const Center(
                       child: Padding(
                         padding: EdgeInsets.only(
-                          bottom:
-                              12.0, // You can adjust these based on your requirement
+                          bottom: 12.0, // You can adjust these based on your requirement
                         ),
                         child: Text(
                           'Edit Profile',
@@ -272,8 +260,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                       child: SingleChildScrollView(
                         child: Padding(
                           padding: EdgeInsets.only(
-                            bottom:
-                                verticalSpacingMapOne, // You can adjust these based on your requirement
+                            bottom: verticalSpacingMapOne, // You can adjust these based on your requirement
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,8 +287,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                               ? Image.network(
                                                   profilePictureURL,
                                                   fit: BoxFit.cover,
-                                                  errorBuilder: (context, error,
-                                                      stackTrace) {
+                                                  errorBuilder: (context, error, stackTrace) {
                                                     return Image.asset(
                                                       'lib/utils/home/myprofile.png',
                                                       fit: BoxFit.cover,
@@ -318,13 +304,11 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                               )),
                               SizedBox(height: screenHeight * 0.04),
                               Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: screenWidth * 0.05),
+                                padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
                                 child: Form(
                                   key: _formKey,
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       RowOfFields(
                                         label1: 'First Name',
@@ -340,8 +324,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         'Email',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                           fontWeight: FontWeight.w100,
                                         ),
                                       ),
@@ -356,8 +339,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         'Address',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                           fontWeight: FontWeight.w100,
                                         ),
                                       ),
@@ -373,8 +355,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         'Date of Birth',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                           fontWeight: FontWeight.w100,
                                         ),
                                       ),
@@ -382,8 +363,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       DatePickerField(
                                         controller: _controllers['dob']!,
                                         labelText: 'Date of Birth',
-                                        readOnly:
-                                            !_isEditMode, // Pass the edit mode state here
+                                        readOnly: !_isEditMode, // Pass the edit mode state here
                                       ),
 
                                       // CustomTextField(
@@ -396,8 +376,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         'Bio',
                                         style: TextStyle(
                                           fontSize: 15.0,
-                                          color: Color.fromARGB(
-                                              255, 111, 111, 111),
+                                          color: Color.fromARGB(255, 111, 111, 111),
                                           fontWeight: FontWeight.w100,
                                         ),
                                       ),
@@ -405,8 +384,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                       CustomTextField(
                                         "Bio",
                                         _controllers['bio']!,
-                                        readOnly:
-                                            !_isEditMode, // Set to true for read-only mode
+                                        readOnly: !_isEditMode, // Set to true for read-only mode
                                         validator: null,
                                         keyboardType: TextInputType.text,
                                         maxLength: 200,
@@ -418,10 +396,8 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         label2: 'WhatsApp',
                                         controller2: _controllers['whatsApp']!,
                                         readOnly: !_isEditMode,
-                                        validator1:
-                                            validatedRequiredPhoneNumber,
-                                        validator2:
-                                            validatedOptionalPhoneNumber,
+                                        validator1: validatedRequiredPhoneNumber,
+                                        validator2: validatedOptionalPhoneNumber,
                                         keyboardType: TextInputType.phone,
                                       ),
                                       SizedBox(height: verticalSpacing),
@@ -529,24 +505,19 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                         SizedBox(height: verticalSpacing),
                                         RowOfFields(
                                           label1: 'Bank Name',
-                                          controller1:
-                                              _controllers['bankName']!,
+                                          controller1: _controllers['bankName']!,
                                           label2: 'Account Number',
-                                          controller2:
-                                              _controllers['accountNumber']!,
+                                          controller2: _controllers['accountNumber']!,
                                           readOnly: !_isEditMode,
-                                          validator1:
-                                              FormValidators.validateBankName,
-                                          validator2: FormValidators
-                                              .validateAccountNumber,
+                                          validator1: FormValidators.validateBankName,
+                                          validator2: FormValidators.validateAccountNumber,
                                         ),
                                         SizedBox(height: verticalSpacing),
                                         const Text(
                                           'IBAN Number',
                                           style: TextStyle(
                                             fontSize: 15.0,
-                                            color: Color.fromARGB(
-                                                255, 111, 111, 111),
+                                            color: Color.fromARGB(255, 111, 111, 111),
                                             fontWeight: FontWeight.w100,
                                           ),
                                         ),
@@ -610,8 +581,7 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                               // });
 
                                               setState(() {
-                                                if (_formKey.currentState!
-                                                    .validate()) {
+                                                if (_formKey.currentState!.validate()) {
                                                   _onSave();
                                                   _isEditMode = false;
                                                 }
@@ -621,31 +591,21 @@ class _MyProfileViewPageState extends State<MyProfileViewPage> {
                                             }
                                           },
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor:
-                                                const Color.fromARGB(
-                                                    255, 0, 0, 0),
+                                            backgroundColor: const Color.fromARGB(255, 0, 0, 0),
                                             shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
+                                              borderRadius: BorderRadius.circular(12),
                                             ),
                                           ),
                                           child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 16),
+                                            padding: const EdgeInsets.symmetric(vertical: 16),
                                             child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
+                                              mainAxisAlignment: MainAxisAlignment.center,
                                               children: [
                                                 Text(
-                                                  _isEditMode
-                                                      ? 'Update'
-                                                      : 'Sign Out',
-                                                  style: const TextStyle(
-                                                      fontSize: 16,
-                                                      color: Colors.white),
+                                                  _isEditMode ? 'Update' : 'Sign Out',
+                                                  style: const TextStyle(fontSize: 16, color: Colors.white),
                                                 ),
-                                                SizedBox(
-                                                    width: screenWidth * 0.01),
+                                                SizedBox(width: screenWidth * 0.01),
                                                 if (!_isEditMode)
                                                   const Icon(
                                                     Icons.logout_rounded,

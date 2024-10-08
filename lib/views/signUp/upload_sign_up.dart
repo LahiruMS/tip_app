@@ -40,6 +40,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
   bool _isChecked = false;
   bool _isPhoneNumberEntered = false;
   String _previousPhoneNumber = '';
+  String _profilePictureURL = '';
 
   Future<void> uploadImage(File image) async {
     final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
@@ -47,6 +48,11 @@ class _SignUpImageState extends State<SignUpImagePage> {
 
     if (uploadViewModel.uploadResponse == null) {
       ToastNotification.showErrorToast("Image upload failed");
+    } else {
+      setState(() {
+        _profilePictureURL = uploadViewModel.uploadResponse!.fileUrl;
+        uploadViewModel.uploadResponse = null;
+      });
     }
   }
 
@@ -440,9 +446,6 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                           final city = _cityController.text;
                                           final bio = _bioController.text;
                                           final userType = widget.userType;
-                                          final uploadViewModel = Provider.of<UploadViewModel>(context, listen: false);
-                                          final String profilePictureURL = uploadViewModel.uploadResponse?.fileUrl ?? '';
-
                                           if (userType == "sp") {
                                             Navigator.pushReplacement(
                                               context,
@@ -459,7 +462,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                         city: city,
                                                         bio: bio,
                                                         userType: userType,
-                                                        profilePictureURL: profilePictureURL,
+                                                        profilePictureURL: _profilePictureURL,
                                                       )),
                                             );
                                           } else {
@@ -478,7 +481,7 @@ class _SignUpImageState extends State<SignUpImagePage> {
                                                         city: city,
                                                         bio: bio,
                                                         userType: userType,
-                                                        profilePictureURL: profilePictureURL,
+                                                        profilePictureURL: _profilePictureURL,
                                                       )),
                                             );
                                           }

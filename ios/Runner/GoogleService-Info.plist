@@ -7,7 +7,7 @@
 	<key>REVERSED_CLIENT_ID</key>
 	<string>com.googleusercontent.apps.1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>1009838864133-p32jruubvdc9fivbfe55ekbs2rash8d3.apps.googleusercontent.com</string>
+	<string>1009838864133-guvqeuqhk836qime1mcov7gtdl2og2d3.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyAfR1T2UPOxarOEKLwZRAwfkhZQ9m77v9M</string>
 	<key>GCM_SENDER_ID</key>
@@ -21,15 +21,15 @@
 	<key>STORAGE_BUCKET</key>
 	<string>tip-app-dev.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_GCM_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>GOOGLE_APP_ID</key>
 	<string>1:1009838864133:ios:9f67d79c619db361ab696c</string>
 </dict>
