@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
+
+class Routes {
+  static const login = '/login';
+  static const registration = '/registration';
+  static const registrationStep2 = '/registration-step-2';
+  static const registrationStep3 = '/registration-step-3';
+  static const registrationConfirmation = '/registration-confirmation';
+  static const dualRoleWelcome = '/dual-role-welcome';
+  static const verification = '/verification';
+  static const passwordReset = '/password-reset';
+  static const home = '/home';
+  static const profile = '/profile';
+  static const notifications = '/notifications';
+  static const reviews = '/reviews';
+  static const balance = '/balance';
+  static const withdrawals = '/withdrawals';
+  static const tipSuccess = "/tip-success";
+  static const withdrawalSuccess = "/withdrawal-success";
+  static const settings = '/settings';
+
+  static PageTransition? onGenerateRoute(route) {
+    switch (route.name) {
+      case login:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case registration:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case registrationStep2:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case registrationStep3:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case registrationConfirmation:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case dualRoleWelcome:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case verification:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case passwordReset:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case home:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case profile:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case notifications:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case reviews:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case balance:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case withdrawals:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case tipSuccess:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case withdrawalSuccess:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case settings:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      default:
+        return null;
+    }
+  }
+}
