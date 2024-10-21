@@ -2,19 +2,32 @@ import 'package:flutter/material.dart';
 import 'package:tipapp/config/themes/themes.dart';
 
 final inputDecoration = InputDecoration(
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10.0),
+  ),
   enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: BorderSide(
-      width: 0.5,
-      color: AppColors.grayLight.withOpacity(0.4),
+    borderSide: const BorderSide(
+      color: AppColors.grayLight,
     ),
+    borderRadius: BorderRadius.circular(10.0),
   ),
   focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: BorderSide(
-      width: 0.5,
-      color: AppColors.grayLight.withOpacity(0.7),
+    borderSide: const BorderSide(
+      color: Colors.black,
     ),
+    borderRadius: BorderRadius.circular(10.0),
+  ),
+  errorBorder: OutlineInputBorder(
+    borderSide: const BorderSide(
+      color: Colors.red,
+    ),
+    borderRadius: BorderRadius.circular(10.0),
+  ),
+  focusedErrorBorder: OutlineInputBorder(
+    borderSide: const BorderSide(
+      color: Colors.red,
+    ),
+    borderRadius: BorderRadius.circular(10.0),
   ),
   prefixIconConstraints: const BoxConstraints(minWidth: 50),
   suffixIconConstraints: const BoxConstraints(minWidth: 50),
@@ -29,13 +42,13 @@ class CustomInput extends StatelessWidget {
   final Widget? suffixIcon;
   final EdgeInsetsGeometry? padding;
   final dynamic onChange;
+  final String? Function(String?)? validator;
 
-  const CustomInput(
-      {super.key, required this.placeholder, this.controller, this.obscureText, this.prefixIcon, this.suffixIcon, this.padding, this.onChange});
+  const CustomInput({super.key, required this.placeholder, this.controller, this.obscureText, this.prefixIcon, this.suffixIcon, this.padding, this.onChange, this.validator});
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       controller: controller,
       obscureText: obscureText ?? false,
       onChanged: onChange ?? () {},
@@ -43,12 +56,13 @@ class CustomInput extends StatelessWidget {
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         labelText: placeholder,
-        labelStyle: Theme.of(context).textTheme.bodyMedium,
+        labelStyle: Theme.of(context).textTheme.bodyMediumPlaceholder,
         hintText: placeholder,
-        hintStyle: Theme.of(context).textTheme.bodyMedium,
-        contentPadding: padding ?? const EdgeInsets.all(20.0),
+        hintStyle: Theme.of(context).textTheme.bodyMediumPlaceholder,
+        contentPadding: padding ?? const EdgeInsets.all(10.0),
       ),
       style: Theme.of(context).textTheme.bodyMedium,
+      validator: validator,
     );
   }
 }

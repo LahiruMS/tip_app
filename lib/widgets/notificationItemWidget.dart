@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:tipapp/models/notifications/notificationsResponse.dart';
+import 'package:tipapp/services/notification/notification.service.dart';
 
 class NotificationWidget extends StatelessWidget {
   final NotificationItem? notification;
@@ -64,7 +64,7 @@ class NotificationWidget extends StatelessWidget {
                                 ),
                               )),
                           Text(
-                            notification?.notificationDate ?? "",
+                            notification?.date?.toIso8601String() ?? "",
                             style: const TextStyle(
                               color: Colors.grey,
                               fontSize: 12,

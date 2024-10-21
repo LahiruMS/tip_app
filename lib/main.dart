@@ -7,8 +7,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:tipapp/constants/keys.dart';
 import 'package:tipapp/constants/system.dart';
+import 'package:tipapp/screens/auth/login/login.dart';
+import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
-import 'package:tipapp/views/login/login.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:tipapp/config/firebase_options.dart';
@@ -27,23 +28,23 @@ void main() async {
     await dotenv.load(fileName: ".env");
   }
   Secrets.load();
+  List<Future> futures = [];
   if (DefaultFirebaseOptions.currentPlatform != null && Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    await FCMService.initialize();
+    futures.add(Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((result) {
+      return FCMService.initialize();
+    }));
   }
-  final firstLoad = await Cache.retrieve("firstLoad");
-  if (firstLoad == null) {
-    await Cache.save("firstLoad", "true");
-  }
+  futures.add(AuthService.getCurrentUser());
+  final futureResults = await Future.wait(futures);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarBrightness: Brightness.dark));
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
-    runApp(MyApp(firstLoad: firstLoad == null));
+    runApp(MyApp(authenticated: futureResults.last != null));
   });
 }
 
 class MyApp extends StatefulWidget {
-  final bool firstLoad;
-  const MyApp({super.key, this.firstLoad = true});
+  final bool authenticated;
+  const MyApp({super.key, this.authenticated = true});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -58,33 +59,33 @@ class _MyAppState extends State<MyApp> {
         child: BlocBuilder<GlobalBloc, GlobalState>(
           builder: (context, state) {
             return MaterialApp(
-                title: AppLocalizations.of(context)!.title,
-                debugShowCheckedModeBanner: false,
-                theme: Themes.list[state.theme],
-                navigatorKey: GlobalKeys.navigatorKey,
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                supportedLocales: AppLocalizations.supportedLocales,
-                locale: Locale(state.locale),
-                onGenerateRoute: Routes.onGenerateRoute,
-                home: UpgradeAlert(
-                    upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
-                    child: Stack(
-                      children: [
-                        BlocProvider(
-                          create: (context) => MainBloc()..add(CheckLoginStatus(context: context)),
-                          child: BlocBuilder<MainBloc, MainState>(
-                            builder: (context, state) {
-                              if (widget.firstLoad) {
-                                return const LoginPage();
-                              }
-                              return Container();
-                            },
-                          ),
+              title: AppLocalizations.of(context)!.title,
+              debugShowCheckedModeBanner: false,
+              theme: Themes.list[state.theme],
+              navigatorKey: GlobalKeys.navigatorKey,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: Locale(state.locale),
+              onGenerateRoute: Routes.onGenerateRoute,
+              home: UpgradeAlert(
+                  upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                  child: Stack(
+                    children: [
+                      BlocProvider(
+                        create: (context) => MainBloc()..add(CheckLoginStatus(context: context)),
+                        child: BlocBuilder<MainBloc, MainState>(
+                          builder: (context, state) {
+                            if (!widget.authenticated) {
+                              return const Login();
+                            }
+                            return Container();
+                          },
                         ),
-                        Container(),
-                      ],
-                    )),
-              );
+                      ),
+                      Container(),
+                    ],
+                  )),
+            );
           },
         ),
       ),

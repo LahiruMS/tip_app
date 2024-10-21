@@ -4,7 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'notification.g.dart';
 
 @JsonSerializable()
-class Notification extends Equatable {
+class NotificationItem extends Equatable {
   final int id;
   final String userID;
   final String? tipperID;
@@ -19,7 +19,7 @@ class Notification extends Equatable {
   final DateTime? sentAt;
   final DateTime createdAt;
 
-  Notification({
+  NotificationItem({
     required this.id,
     required this.userID,
     this.tipperID,
@@ -35,7 +35,7 @@ class Notification extends Equatable {
     required this.createdAt,
   });
 
-  factory Notification.fromJson(Map<String, dynamic> json) => _$NotificationFromJson(json);
+  factory NotificationItem.fromJson(Map<String, dynamic> json) => _$NotificationFromJson(json);
 
   Map<String, dynamic> toJson() => _$NotificationToJson(this);
 
@@ -43,7 +43,7 @@ class Notification extends Equatable {
     isRead = true;
   }
 
-  Notification copyWith({
+  NotificationItem copyWith({
     int? id,
     String? userID,
     String? tipperID,
@@ -58,7 +58,7 @@ class Notification extends Equatable {
     DateTime? sentAt,
     DateTime? createdAt,
   }) =>
-      Notification(
+      NotificationItem(
         id: id ?? this.id,
         userID: userID ?? this.userID,
         tipperID: tipperID ?? this.tipperID,

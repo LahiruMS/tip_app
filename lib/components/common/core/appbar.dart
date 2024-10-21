@@ -44,8 +44,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         gradient: backgroundColor == null
             ? LinearGradient(
                 colors: [
-                  AppColors.grayUltraDark.withOpacity(offsetFactor),
-                  AppColors.secondary.withOpacity(offsetFactor),
+                  AppColors.grayDark.withOpacity(offsetFactor),
+                  AppColors.border.withOpacity(offsetFactor),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
@@ -66,29 +66,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   child: title == null
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Row(
-                              children: [
-                                Text("A", style: Theme.of(context).textTheme.subHeadlineSBWhite),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 3, right: 3, bottom: 2),
-                                  child: Text("|", style: Theme.of(context).textTheme.subHeadlineSBWhite),
-                                ),
-                                Text("B", style: Theme.of(context).textTheme.subHeadlineSBWhite),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 3, right: 3, bottom: 2),
-                                  child: Text("|", style: Theme.of(context).textTheme.subHeadlineSBWhite),
-                                ),
-                                Text("C", style: Theme.of(context).textTheme.subHeadlineSBWhite),
-                              ],
-                            ),
-                            const SizedBox(width: 8),
-                            Text(AppLocalizations.of(context)!.network.toUpperCase(), style: Theme.of(context).textTheme.subHeadlineThinWhite),
-                          ],
+                          children: [ ],
                         )
                       : SizedBox(
                           width: MediaQuery.of(context).size.width * (!hideSettings ? 0.6 : 0.7),
-                          child: Center(child: Text(title!.toUpperCase(), style: Theme.of(context).textTheme.bodySBWhite, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                          child: Center(child: Text(title!.toUpperCase(), style: Theme.of(context).textTheme.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
                         ),
                 ),
               ),

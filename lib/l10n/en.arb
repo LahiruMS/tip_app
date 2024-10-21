@@ -3,11 +3,53 @@
 
   "title": "Tip App 2",
 
+  "theTippingApp": "The Tipping App",
+
   "@_GENERAL": "--------------------------------------------------------------------------------------------",
 
   "searchByCountryNameOrDialCode": "Search by country name or dial code",
-  
   "justPatchingThingsUp": "Just patching things up. This'll be over in a jiffy.",
+  "or": "Or",
+  "next": "Next",
+
+  "@_AUTH": "--------------------------------------------------------------------------------------------",
+
+  "typeYourEmail": "Type your email",
+  "typeYourPassword": "Type your password",
+  "enterYourEmailAddress": "Enter your email address",
+
+  "@_LOGIN": "--------------------------------------------------------------------------------------------",
+
+  "welcome": "Welcome",
+  "tipForTheServiceYouReceivedAnd": "Tip for the service you have received and\n",
+  "orLeaveFeedback": "or leave Feedback",
+  "forgotPasswordQ": "Forgot Password?",
+  "signInWithApple": "Sign in with Apple",
+  "signInWithFB": "Sign in with Facebook",
+  "signInWithGoogle": "Sign in with Google",
+  "dontHaveAnAccountYet": "Don’t have any account yet?",
+  "signUpHere": "'Sign Up Here",
+  "signIn": "Sign In",
+
+  "@_SIGN_UP": "--------------------------------------------------------------------------------------------",
+
+  "createAccount": "Create Account",
+  "confirmYourPassword": "Confirm your password",
+  "signUpWithApple": "Sign up with Apple",
+  "signUpWithFB": "Sign up with Facebook",
+  "signUpWithGoogle": "Sign up with Google",
+  "alreadyHaveAnAccount": "Already have an account?",
+  "signInHere": "'Sign In Here",
+  "signUp": "signUp",
+
+  "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",
+
+  "forgotPassword": "Forgot Password",
+  "pleaseEnterYourEmailToReceiveOTP": "Please enter your email address to receive an OTP code",
+  "otpSentToEmail": "OTP sent to email",
+  "weJustSentASixDigitOTP": "We just sent a 6 digit OTP to your email\n Enter code here to proceed",
+  "didntGetAnOTP": "Didn't get an OTP?",
+  "resendOTP": "Resend OTP",
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 

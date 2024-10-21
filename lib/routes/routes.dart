@@ -3,10 +3,10 @@ import 'package:page_transition/page_transition.dart';
 
 class Routes {
   static const login = '/login';
-  static const registration = '/registration';
-  static const registrationStep2 = '/registration-step-2';
-  static const registrationStep3 = '/registration-step-3';
-  static const registrationConfirmation = '/registration-confirmation';
+  static const signUp = '/sign-up';
+  static const signUpStep2 = '/sign-up-step-2';
+  static const signUpStep3 = '/sign-up-step-3';
+  static const signUpConfirmation = '/sign-up-confirmation';
   static const dualRoleWelcome = '/dual-role-welcome';
   static const verification = '/verification';
   static const passwordReset = '/password-reset';
@@ -24,13 +24,13 @@ class Routes {
     switch (route.name) {
       case login:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
-      case registration:
+      case signUp:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
-      case registrationStep2:
+      case signUpStep2:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
-      case registrationStep3:
+      case signUpStep3:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
-      case registrationConfirmation:
+      case signUpConfirmation:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case dualRoleWelcome:
         return PageTransition(child: Container(), type: PageTransitionType.fade);

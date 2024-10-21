@@ -6,7 +6,7 @@ part of 'notification.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Notification _$NotificationFromJson(Map<String, dynamic> json) => Notification(
+NotificationItem _$NotificationFromJson(Map<String, dynamic> json) => NotificationItem(
       id: json['NotificationID'] ?? 0,
       userID: json['UserID'] ?? '',
       tipperID: json['TipperID'],
@@ -22,7 +22,7 @@ Notification _$NotificationFromJson(Map<String, dynamic> json) => Notification(
       createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : DateTime.now(),
     );
 
-Map<String, dynamic> _$NotificationToJson(Notification instance) => <String, dynamic>{
+Map<String, dynamic> _$NotificationToJson(NotificationItem instance) => <String, dynamic>{
       'NotificationID': instance.id,
       'UserID': instance.userID,
       'TipperID': instance.tipperID,

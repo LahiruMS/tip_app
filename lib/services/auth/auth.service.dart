@@ -5,15 +5,15 @@ import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/utils/cache.dart';
 
 class AuthService {
-  static Future<User> getCurrentUser({bool useCache = true}) async {
-    final response = await Cache.preserveJson(
+  static Future<User?> getCurrentUser({bool useCache = true}) async {
+    final result = await Cache.preserveJson(
       "auth-user",
-      () async => http.get("/user-details/me", options: {"toast": false}),
+      () async => http.get("/user-details/me", options: {"toast": false}).then((response) => response?["data"]),
       expiry: const Duration(minutes: 5),
       useCache: useCache,
     );
-    final user = User.fromJson(response['data']);
-    return user;
+    if (result == null) return null;
+    return User.fromJson(result);
   }
 
   static Future<LoginResponse> login(String email, String password) async {
@@ -56,7 +56,7 @@ class AuthService {
     return SignUpResponse.fromJson(response["data"]);
   }
 
-   static Future forgotPassword(String email) {
+  static Future forgotPassword(String email) {
     return http.post("/auth/forgot-password", payload: {'email': email});
   }
 
