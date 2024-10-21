@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:abc/components/common/common.dart';
-import 'package:abc/state/ui/auth/register/register_bloc.dart';
+import 'package:tipapp/components/common/common.dart';
 
 class DateInput extends StatelessWidget {
   final String? initial;
@@ -16,7 +14,6 @@ class DateInput extends StatelessWidget {
     return CustomInput(
       controller: controller,
       placeholder: placeholder,
-      onChange: (String dob) => context.read<RegisterBloc>().add(SetGender(dob)),
       suffixIcon: Padding(
         padding: const EdgeInsets.only(right: 8),
         child: GestureDetector(

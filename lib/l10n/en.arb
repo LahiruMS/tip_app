@@ -3,5 +3,13 @@
 
   "title": "Tip App 2",
 
-  "@_GENERAL": {}
+  "@_GENERAL": "--------------------------------------------------------------------------------------------",
+
+  "searchByCountryNameOrDialCode": "Search by country name or dial code",
+  
+  "justPatchingThingsUp": "Just patching things up. This'll be over in a jiffy.",
+
+  "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
+
+  "youReceivedANewNotification": "You received a new notification"
 }

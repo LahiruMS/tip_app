@@ -4,6 +4,7 @@ import 'package:tipapp/config/themes/colors.dart';
 
 extension CustomStyles on TextTheme {
   TextStyle get bodyLargeSecondary => bodyLarge!.copyWith(color: AppColors.grayDark);
+  TextStyle get bodyMediumPlaceholder => bodyMedium!.copyWith(color: AppColors.grayMedium);
 }
 
 TextTheme lightTextTheme = GoogleFonts.poppinsTextTheme(const TextTheme(

@@ -1,9 +1,7 @@
 import 'dart:io';
-import 'dart:math' as math;
+import 'package:device_info/device_info.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter_web_browser/flutter_web_browser.dart';
-import 'package:path_provider/path_provider.dart';
 
 void openInAppBrowser(String url) {
   FlutterWebBrowser.openWebPage(
@@ -30,10 +28,20 @@ void openInAppBrowser(String url) {
   );
 }
 
-Future<File> urlToFile(String imageUrl) async {
-  Directory tempDir = await getTemporaryDirectory();
-  File file = File('${tempDir.path}${math.Random().nextInt(100)}.png');
-  http.Response response = await http.get(Uri.parse(imageUrl));
-  await file.writeAsBytes(response.bodyBytes);
-  return file;
+class DeviceInfo {
+  String deviceType;
+  String deviceId;
+  DeviceInfo({required this.deviceType, required this.deviceId});
+}
+
+Future<DeviceInfo> getDeviceInfo() async {
+  DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  if (Platform.isAndroid) {
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    return DeviceInfo(deviceType: "Android", deviceId: androidInfo.androidId);
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+    return DeviceInfo(deviceType: "iOS", deviceId: iosInfo.identifierForVendor);
+  }
+  return DeviceInfo(deviceType: Platform.operatingSystem, deviceId: "Unknown");
 }

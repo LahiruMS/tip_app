@@ -21,6 +21,7 @@ DateFormat dateStartFormatter = DateFormat('EEEE, hh - ');
 DateFormat dateEndFormatter = DateFormat('hha');
 DateFormat dateFormatter = DateFormat('y-MM-dd');
 DateFormat hourMinuteFormatter = DateFormat('hh:mma');
+DateFormat dateSlashFormatter = DateFormat('dd/MM/yyyy');
 
 formatToPrefixedWeekDay(DateTime date, {bool useToday = false}) {
   var suffix = "th";
@@ -60,7 +61,7 @@ String formatDuration(Duration d) {
 
 String formatDurationToTimer(duration) => duration != null ? RegExp(r'((^0*[1-9]\d*:)?\d{2}:\d{2})\.\d+$').firstMatch("$duration")?.group(1) ?? '$duration' : '00:00';
 
-int daysInMonth(DateTime date){
+int daysInMonth(DateTime date) {
   var firstDayThisMonth = DateTime(date.year, date.month, date.day);
   var firstDayNextMonth = DateTime(firstDayThisMonth.year, firstDayThisMonth.month + 1, firstDayThisMonth.day);
   return firstDayNextMonth.difference(firstDayThisMonth).inDays;

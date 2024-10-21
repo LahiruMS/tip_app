@@ -1,65 +1,56 @@
-// import 'dart:io';
-// import 'package:firebase_messaging/firebase_messaging.dart';
-// import 'package:flodash/flodash.dart';
-// import 'package:flutter/foundation.dart';
-// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:tipapp/components/common/core/notification.dart';
+import 'package:tipapp/constants/keys.dart';
+import 'package:tipapp/services/core/cache.service.dart';
 
-// class FCMService {
+class FCMService {
+  static final NotificationSnackBar _notificationSnackBar = NotificationSnackBar();
 
-//   @pragma('vm:entry-point')
-//   static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-//     if (kDebugMode) {
-//       print("Handling a background message: ${message.notification?.title}");
-//     }
-//   }
+  @pragma('vm:entry-point')
+  static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+    if (kDebugMode) {
+      print("Handling a background message: ${message.notification?.title}");
+    }
+  }
 
-//   static Future initialize() async {
-//     final FirebaseMessaging messaging = FirebaseMessaging.instance;
-//     final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-
-//     const AndroidNotificationChannel channel = AndroidNotificationChannel(
-//       'high_importance_channel',
-//       'High Importance Notifications',
-//       importance: Importance.max,
-//     );
-//     NotificationSettings settings = await messaging.requestPermission(sound: true);
-//     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-//       await flutterLocalNotificationsPlugin.initialize(
-//         const InitializationSettings(
-//           android: AndroidInitializationSettings("ic_launcher"),
-//           iOS: DarwinInitializationSettings(),
-//         ),
-//       );
-//       if (Platform.isIOS) {
-//         if (isFalsy(await flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(
-//               alert: true,
-//               badge: true,
-//               sound: true,
-//             ))) return;
-//         await messaging.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
-//       } else if (Platform.isAndroid) {
-//         if (isFalsy(await flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestPermission())) return;
-//         await flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(channel);
-//       }
-//       FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-//         RemoteNotification? notification = message.notification;
-//         AndroidNotification? android = message.notification?.android;
-//         if (notification != null && notification.android != null) {
-//           flutterLocalNotificationsPlugin.show(
-//               notification.hashCode,
-//               notification.title,
-//               notification.body,
-//               NotificationDetails(
-//                 android: AndroidNotificationDetails(
-//                   channel.id,
-//                   channel.name,
-//                   icon: android?.smallIcon,
-//                   importance: Importance.max,
-//                 ),
-//               ));
-//         }
-//       });
-//       FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-//     }
-//   }
-// }
+  static Future initialize() async {
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    await FirebaseMessaging.instance.setAutoInitEnabled(true);
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token != null) {
+        await CacheService.setFCMToken(token);
+      }
+    } else {
+      if (kDebugMode) {
+        print('User declined or has not accepted permission');
+      }
+    }
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      _notificationSnackBar.show(
+        title: message.notification?.title ?? "",
+        description: message.notification?.body ?? AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.youReceivedANewNotification,
+        durationInSecond: 5,
+      );
+    });
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
+    messaging.onTokenRefresh.listen((newToken) async {
+      final token = await CacheService.getFCMToken();
+      if (newToken != token) {
+        CacheService.setFCMToken(newToken);
+      }
+    });
+  }
+}

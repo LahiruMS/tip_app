@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:abc/config/themes/themes.dart';
+import 'package:tipapp/config/themes/themes.dart';
 
 final inputDecoration = InputDecoration(
   enabledBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(8),
     borderSide: BorderSide(
       width: 0.5,
-      color: AppColors.grayUltraLight.withOpacity(0.4),
+      color: AppColors.grayLight.withOpacity(0.4),
     ),
   ),
   focusedBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(8),
     borderSide: BorderSide(
       width: 0.5,
-      color: AppColors.grayUltraLight.withOpacity(0.7),
+      color: AppColors.grayLight.withOpacity(0.7),
     ),
   ),
   prefixIconConstraints: const BoxConstraints(minWidth: 50),
@@ -43,12 +43,12 @@ class CustomInput extends StatelessWidget {
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
         labelText: placeholder,
-        labelStyle: Theme.of(context).textTheme.bodyMediumGray,
+        labelStyle: Theme.of(context).textTheme.bodyMedium,
         hintText: placeholder,
-        hintStyle: Theme.of(context).textTheme.bodyMediumGray,
+        hintStyle: Theme.of(context).textTheme.bodyMedium,
         contentPadding: padding ?? const EdgeInsets.all(20.0),
       ),
-      style: Theme.of(context).textTheme.bodyDarkGray,
+      style: Theme.of(context).textTheme.bodyMedium,
     );
   }
 }

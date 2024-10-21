@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:abc/config/themes/themes.dart';
 
 import 'custom_input.dart';
 
@@ -19,7 +18,7 @@ class DropdownInput extends StatelessWidget {
       decoration: inputDecoration.copyWith(
         prefixIcon: prefixIcon,
         labelText: placeholder,
-        labelStyle: Theme.of(context).textTheme.bodyMediumGray,
+        labelStyle: Theme.of(context).textTheme.bodyMedium,
         contentPadding: padding ?? const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8),
       ),
       child: DropdownButtonHideUnderline(
@@ -35,11 +34,11 @@ class DropdownInput extends StatelessWidget {
             }
             return DropdownMenuItem<String>(
               value: value,
-              child: Text(label, style: Theme.of(context).textTheme.bodyDarkGray),
+              child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
             );
           }).toList(),
-          style: Theme.of(context).textTheme.bodyDarkGray,
-          hint: Text(placeholder, style: Theme.of(context).textTheme.bodyMediumGray),
+          style: Theme.of(context).textTheme.bodyMedium,
+          hint: Text(placeholder, style: Theme.of(context).textTheme.bodyMedium),
         ),
       ),
     );

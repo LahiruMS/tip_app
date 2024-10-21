@@ -1,160 +1,93 @@
-// import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
+import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tipapp/services/access_token/access_token.dart';
-import 'package:tipapp/services/notifications/notificationService.dart';
-import 'package:tipapp/viewModels/home/home_view_model.dart';
-import 'package:tipapp/viewModels/login/forgot_password_view_model.dart';
-import 'package:tipapp/viewModels/login/login_view_model.dart';
-import 'package:tipapp/viewModels/myProfile/view_profile_view_model.dart';
-import 'package:tipapp/viewModels/notifications/notificationViewModel.dart';
-import 'package:tipapp/viewModels/qr/qr_view_model.dart';
-import 'package:tipapp/viewModels/register/register_view_model.dart';
-import 'package:tipapp/viewModels/review/review_rating_summary_view_model.dart';
-import 'package:tipapp/viewModels/review/review_view_model.dart';
-import 'package:tipapp/viewModels/tipHistory/tip_history_view_model.dart';
-import 'package:tipapp/viewModels/upload/url_upload_view_model.dart';
-import 'package:tipapp/views/home/switchAccount/switch_up.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_phoenix/flutter_phoenix.dart';
+import 'package:tipapp/constants/keys.dart';
+import 'package:tipapp/constants/system.dart';
+import 'package:tipapp/services/core/firebase/fcm.service.dart';
 import 'package:tipapp/views/login/login.dart';
-import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
+import 'package:upgrader/upgrader.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:tipapp/config/firebase_options.dart';
+import 'package:tipapp/config/secrets.dart';
+import 'package:tipapp/config/themes/themes.dart';
+import 'package:tipapp/routes/routes.dart';
+import 'package:tipapp/state/main.dart';
+import 'package:tipapp/state/ui/global/global_bloc.dart';
+import 'package:tipapp/state/ui/main/main_bloc.dart';
+import 'package:tipapp/utils/utils.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); // Ensure binding is initialized
-  await Firebase.initializeApp(); // Initialize Firebase
-  FirebaseMessaging.onBackgroundMessage(backgroundHandler);
-  FirebaseMessaging messaging = FirebaseMessaging.instance;
-  await FirebaseMessaging.instance.setAutoInitEnabled(true);
-  // RemoteMessage? initialMessage =
-  //     await FirebaseMessaging.instance.getInitialMessage();
-  var prefs = await SharedPreferences.getInstance();
-  NotificationSettings settings = await messaging.requestPermission(
-    alert: true,
-    announcement: false,
-    badge: true,
-    carPlay: false,
-    criticalAlert: false,
-    provisional: false,
-    sound: true,
-  );
-  if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-    print('APNS Token: $apnsToken');
-    final token = await FirebaseMessaging.instance.getToken();
-
-    if (token != null) {
-      if (kDebugMode) {
-        print("FCM TOKEN:$token");
-      }
-      prefs.setString(FIREBASE_TOKEN, token);
-    }
-  } else {
-    if (kDebugMode) {
-      print('User declined or has not accepted permission');
-    }
+  WidgetsFlutterBinding.ensureInitialized();
+  if (Secrets.appEnv == AppEnv.local.name) {
+    HttpOverrides.global = AppHttpOverrides();
+    await dotenv.load(fileName: ".env");
   }
-
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    AppSnackBar appSnackBar = AppSnackBar();
-    appSnackBar.show(
-      title: message.notification?.title ?? "",
-      description:
-          message.notification?.body ?? "You received a new notification",
-      durationInSecond: 5, // Customize the duration as needed
-    );
-  });
-  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
-  messaging.onTokenRefresh.listen((newToken) {
-    var token = prefs.getString(FIREBASE_TOKEN);
-    if (newToken != token) {
-      prefs.setString(FIREBASE_TOKEN, newToken);
-    }
-  });
-  if (kDebugMode) {
-    print('User granted permission: ${settings.authorizationStatus}');
+  Secrets.load();
+  if (DefaultFirebaseOptions.currentPlatform != null && Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await FCMService.initialize();
   }
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (context) => LoginViewModel()),
-        ChangeNotifierProvider(create: (context) => NotificationViewModel()),
-        ChangeNotifierProvider(create: (context) => RegisterViewModel()),
-        ChangeNotifierProvider(create: (context) => ForgotPasswordViewModel()),
-        ChangeNotifierProvider(
-          create: (context) => HomeViewModel(TokenStorage()),
-        ),
-        ChangeNotifierProvider(create: (context) => ProfileViewModel()),
-        ChangeNotifierProvider(
-            create: (context) => QRServiceViewModel(TokenStorage())),
-        ChangeNotifierProvider(create: (_) => TipViewModel()),
-        ChangeNotifierProvider(create: (_) => TipReviewModel()),
-        ChangeNotifierProvider(create: (_) => UploadViewModel()),
-        ChangeNotifierProvider(create: (_) => RatingSummaryViewModel()),
-        ChangeNotifierProvider(create: (_) => UserViewModel()),
-        ChangeNotifierProvider(create: (context) => NotificationViewModel()),
-      ],
-      child: const MyApp(),
-    ),
-  );
+  final firstLoad = await Cache.retrieve("firstLoad");
+  if (firstLoad == null) {
+    await Cache.save("firstLoad", "true");
+  }
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarBrightness: Brightness.dark));
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
+    runApp(MyApp(firstLoad: firstLoad == null));
+  });
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyApp extends StatefulWidget {
+  final bool firstLoad;
+  const MyApp({super.key, this.firstLoad = true});
 
-  // This widget is the root of your application.
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'TipApp 2',
-      navigatorKey: AppGlobal.navigatorKey,
-      builder: FToastBuilder(),
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF8F7FF),
-        colorScheme:
-            ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 0, 0, 0)),
-        useMaterial3: true,
-        textTheme: GoogleFonts.poppinsTextTheme(
-          Theme.of(context).textTheme,
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF8F7FF),
-          foregroundColor: Colors.black,
+    return Phoenix(
+      child: MultiBlocProvider(
+        providers: rootBlocProviders,
+        child: BlocBuilder<GlobalBloc, GlobalState>(
+          builder: (context, state) {
+            return MaterialApp(
+                title: AppLocalizations.of(context)!.title,
+                debugShowCheckedModeBanner: false,
+                theme: Themes.list[state.theme],
+                navigatorKey: GlobalKeys.navigatorKey,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                locale: Locale(state.locale),
+                onGenerateRoute: Routes.onGenerateRoute,
+                home: UpgradeAlert(
+                    upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                    child: Stack(
+                      children: [
+                        BlocProvider(
+                          create: (context) => MainBloc()..add(CheckLoginStatus(context: context)),
+                          child: BlocBuilder<MainBloc, MainState>(
+                            builder: (context, state) {
+                              if (widget.firstLoad) {
+                                return const LoginPage();
+                              }
+                              return Container();
+                            },
+                          ),
+                        ),
+                        Container(),
+                      ],
+                    )),
+              );
+          },
         ),
       ),
-      home: MyHomePage(title: 'TipApp 2 Home Page'),
     );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  getData() {
-    var url = Uri.parse(EndPoints.baseUrl);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: LoginPage(),
-    );
-  }
-}
-
-Future<void> backgroundHandler(RemoteMessage message) async {
-  if (kDebugMode) {
-    print("Handling a background message: ${message.messageId}");
   }
 }

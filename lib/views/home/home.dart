@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/viewModels/home/home_view_model.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/notifications/notificationViewModel.dart';
@@ -41,8 +42,7 @@ class HomePage extends StatelessWidget {
       ],
       child: Consumer<HomeViewModel >(
         builder: (context, homeViewModel, child) {
-          final TokenStorage tokenStorage = TokenStorage();
-          tokenStorage.saveRoleTag(userType);
+          CacheService.setRoleTag(userType);
           final effectiveUserRole =
               userType == "both" ? homeViewModel.userRole : userType;
 

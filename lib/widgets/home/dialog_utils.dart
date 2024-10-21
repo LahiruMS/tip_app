@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/services/access_token/access_token.dart';
+import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/views/home/home.dart';
 import 'package:tipapp/views/home/switchAccount/switch_up.dart';
 import 'package:tipapp/widgets/errorBarSnack/notification_pop.dart';
@@ -113,7 +114,7 @@ AlertDialog _buildRoleSwitchPopup(BuildContext context, String switchToRole) {
               backgroundColor: Colors.black,
               textColor: Colors.white,
               onPressed: () async {
-                await _cacheService.saveRoleTag(switchToRole);
+                await CacheService.setRoleTag(switchToRole);
                 Navigator.of(context).pop();
                 Navigator.pushReplacement(
                   context,

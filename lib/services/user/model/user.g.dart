@@ -1,0 +1,66 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'user.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+User _$UserFromJson(Map<String, dynamic> json) => User(
+      id: json['id'] ?? 0,
+      keyCloakID: json['KeyCloakID'] ?? json['userid'] ?? '',
+      idToken: json['idToken'] ?? json['id_token'] ?? '',
+      username: json['Username'] ?? '',
+      firstName: json['FirstName'] ?? '',
+      lastName: json['LastName'] ?? '',
+      address: json['Address'] ?? '',
+      email: json['Email'] ?? json["email"] ?? '',
+      phone: json['Phone'] ?? '',
+      whatsapp: json['Whatsapp'] ?? '',
+      country: json['Country'] ?? '',
+      city: json['City'] ?? '',
+      bio: json['Bio'] ?? '',
+      paypal: json['Paypal'] ?? '',
+      profilePictureURL: json['ProfilePictureURL'] ?? '',
+      dateOfBirth: json['DateOfBirth'] ?? '',
+      role: UserRole.values.byName(json['Role'] ?? json["role"] ?? "unknown"),
+      status: UserStatus.values.byName(json['Status'] ?? "unknown"),
+      bankDetails: json['bankDetails'] != null ? BankDetails.fromJson(json["bankDetails"] is List ? json["bankDetails"][0] : json['bankDetails']) : null,
+      provider: json['Provider'] ?? '',
+      verificationCode: json['VerificationCode'],
+      stripeCustomerID: json['stripeCustomerId'] ?? '',
+      connectedBankAccountID: json['ConnectedBankAccountId'] ?? '',
+      totalTips: json['TotalTips'] != null ? double.parse(json['TotalTips']) : 0,
+      totalWithdrawal: json['TotalWithdrawal'] != null ? double.parse(json['TotalWithdrawal']) : 0,
+      totalTipsGiven: json['TotalTipsGiven'] != null ? double.parse(json['TotalTipsGiven']) : 0,
+      balance: json['balance'] != null ? double.parse(json['balance']) : 0,
+    );
+
+Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+      'id': instance.id,
+      'KeyCloakID': instance.keyCloakID,
+      'Username': instance.username,
+      'FirstName': instance.firstName,
+      'LastName': instance.lastName,
+      'Address': instance.address,
+      'Email': instance.email,
+      'Phone': instance.phone,
+      'Whatsapp': instance.whatsapp,
+      'Country': instance.country,
+      'City': instance.city,
+      'Bio': instance.bio,
+      'Paypal': instance.paypal,
+      'ProfilePictureURL': instance.profilePictureURL,
+      'DateOfBirth': instance.dateOfBirth,
+      'Role': instance.role.toString(),
+      'Status': instance.status.toString(),
+      'bankDetails': instance.bankDetails?.toJson(),
+      'Provider': instance.provider,
+      'VerificationCode': instance.verificationCode,
+      'stripeCustomerId': instance.stripeCustomerID,
+      'ConnectedBankAccountId': instance.connectedBankAccountID,
+      'TotalTips': instance.totalTips,
+      'TotalWithdrawal': instance.totalWithdrawal,
+      'TotalTipsGiven': instance.totalTipsGiven,
+      'balance': instance.balance,
+    };

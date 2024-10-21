@@ -1,0 +1,70 @@
+import 'package:tipapp/services/auth/dto/login.dart';
+import 'package:tipapp/services/auth/dto/sign_up.dart';
+import 'package:tipapp/services/core/api.service.dart';
+import 'package:tipapp/services/user/model/user.dart';
+import 'package:tipapp/utils/cache.dart';
+
+class AuthService {
+  static Future<User> getCurrentUser({bool useCache = true}) async {
+    final response = await Cache.preserveJson(
+      "auth-user",
+      () async => http.get("/user-details/me", options: {"toast": false}),
+      expiry: const Duration(minutes: 5),
+      useCache: useCache,
+    );
+    final user = User.fromJson(response['data']);
+    return user;
+  }
+
+  static Future<LoginResponse> login(String email, String password) async {
+    final response = await http.post("/auth/login", payload: {'email': email, 'password': password});
+    return LoginResponse.fromJson(response);
+  }
+
+  static Future<SignUpResponse> initiateSignUp(String email, String password) async {
+    final response = await http.post("/auth/sign-up", payload: {'email': email, 'password': password});
+    return SignUpResponse.fromJson(response);
+  }
+
+  static Future<SignUpResponse> initiatePartialSignUpWithEmail(String email) async {
+    final response = await http.post("/auth/sign-up-mobile", payload: {'email': email});
+    response["access_token"] = response["data"]?["id_token"];
+    return SignUpResponse.fromJson(response);
+  }
+
+  static Future<SignUpResponse> completeSignUp(User user) async {
+    Map<String, dynamic> payload = {
+      'KeyCloakID': user.keyCloakID,
+      'Username': user.username,
+      'FirstName': user.firstName,
+      'LastName': user.lastName,
+      'Address': user.address,
+      'Email': user.email,
+      'Phone': user.phone,
+      'Whatsapp': user.whatsapp,
+      'Country': user.country,
+      'City': user.city,
+      'Bio': user.bio,
+      'ProfilePictureURL': user.profilePictureURL,
+      'DateOfBirth': user.dateOfBirth,
+      'Role': user.role.toString(),
+    };
+    if (user.role == UserRole.SERVICE_PROVIDER && user.bankDetails != null) {
+      payload.addAll(user.bankDetails!.toJson());
+    }
+    final response = await http.post("/user-details", payload: payload);
+    return SignUpResponse.fromJson(response["data"]);
+  }
+
+   static Future forgotPassword(String email) {
+    return http.post("/auth/forgot-password", payload: {'email': email});
+  }
+
+  static Future verifyOTP(String email, String otp) {
+    return http.post("/auth/verify-otp", payload: {'email': email, 'otp': otp});
+  }
+
+  static Future resetPassword(String email, String otp, String password) {
+    return http.post("/auth/reset-password", payload: {'email': email, 'newPassword': password, 'otp': otp});
+  }
+}

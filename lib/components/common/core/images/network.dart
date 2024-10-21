@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:abc/components/common/core/skeleton.dart';
+import 'package:tipapp/components/common/core/skeleton.dart';
 
 class CustomNetworkImage extends StatelessWidget {
   final String url;

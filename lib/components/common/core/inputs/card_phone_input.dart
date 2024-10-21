@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:abc/config/themes/themes.dart';
+import 'package:tipapp/config/themes/themes.dart';
 
 class CardPhoneInput extends StatelessWidget {
   final String? value;
@@ -38,7 +38,7 @@ class CardPhoneInput extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: Theme.of(context).textTheme.subHeadlineMediumGray),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 10),
           InternationalPhoneNumberInput(
             onInputChanged: (PhoneNumber number) {},
@@ -60,7 +60,7 @@ class CardPhoneInput extends StatelessWidget {
               isDense: true,
               hintText: placeholder ?? label,
             ),
-            searchBoxDecoration: InputDecoration(contentPadding: const EdgeInsets.symmetric(horizontal: 8), hintStyle: Theme.of(context).textTheme.bodyMediumGray, hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode),
+            searchBoxDecoration: InputDecoration(contentPadding: const EdgeInsets.symmetric(horizontal: 8), hintStyle: Theme.of(context).textTheme.bodyMediumPlaceholder, hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode),
           ),
         ],
       ),

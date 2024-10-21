@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:tipapp/utils/constants.dart';
+import 'package:tipapp/constants/keys.dart';
 
 class ToastNotification {
   static final FToast fToast = FToast();
@@ -64,7 +64,7 @@ class ToastNotification {
       ),
     );
     if (!initialized) {
-      fToast.init(AppGlobal.navigatorKey.currentContext!);
+      fToast.init(GlobalKeys.navigatorKey.currentContext!);
       initialized = true;
     }
     if (isSuccess) {
