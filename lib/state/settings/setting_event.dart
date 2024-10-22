@@ -11,11 +11,6 @@ class SetAppLanguage extends SettingEvent {
   const SetAppLanguage(this.language);
 }
 
-class Logout extends SettingEvent {
-  BuildContext context;
-  Logout(this.context);
-}
-
 class FactoryReset extends SettingEvent {
   BuildContext context;
   FactoryReset(this.context);

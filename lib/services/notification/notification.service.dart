@@ -29,7 +29,7 @@ class NotificationService {
     return const PaginatedResponse<NotificationItem>(items: []);
   }
 
-  static Future<void> markAllAsRead(String id) async {
-    await http.patch("/notifications/mark-all-read");
+  static Future<void> markAllAsRead(String id) {
+    return http.patch("/notifications/mark-all-read");
   }
 }

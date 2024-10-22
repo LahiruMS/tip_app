@@ -7,7 +7,7 @@ import 'package:tipapp/types/types.dart';
 export "model/tip.dart";
 
 class TipService {
-  static Future<Tip> createTip({
+  static Future<Tip?> createTip({
     required String? tipperID,
     String? serviceProviderID,
     required String date,
@@ -25,14 +25,14 @@ class TipService {
       "Rating": rating,
       "Currency": currency.toString(),
     });
-    return Tip.fromJson(response["data"]);
+    return response != null ? Tip.fromJson(response["data"]) : null;
   }
 
-  static Future<Tip> addComment(int id, String comment) async {
+  static Future<Tip?> addComment(int id, String comment) async {
     final response = await http.patch("/tip-management/$id/add-comment", payload: {
       "comment": comment,
     });
-    return Tip.fromJson(response["data"]);
+    return response != null ? Tip.fromJson(response["data"]) : null;
   }
 
   static Future<PaginatedResponse<Tip>> getTipList(int page, {UserRole role = UserRole.TIPPER}) async {

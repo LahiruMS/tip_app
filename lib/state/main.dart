@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:tipapp/state/ui/global/global_bloc.dart';
-import 'package:tipapp/state/ui/loader/loader_bloc.dart';
-import 'package:tipapp/state/ui/profile/profile_bloc.dart' as profile;
-import 'package:tipapp/state/ui/settings/setting_bloc.dart';
+import 'package:tipapp/services/auth/auth.service.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart' as auth;
+import 'package:tipapp/state/global/global_bloc.dart';
+import 'package:tipapp/state/loader/loader_bloc.dart';
+import 'package:tipapp/state/profile/profile_bloc.dart' as profile;
+import 'package:tipapp/state/settings/setting_bloc.dart';
 
 List<BlocProvider> rootBlocProviders = [
   BlocProvider(create: (context) {
@@ -17,10 +19,20 @@ List<BlocProvider> rootBlocProviders = [
     bloc.add(LoadSettings());
     return bloc;
   }),
+  BlocProvider(create: (context) {
+    final bloc = auth.AuthBloc();
+    AuthService.getCurrentUser().then((user) {
+      if (user != null) {
+        bloc.add(auth.SetCurrentUser(user));
+      }
+    });
+    return bloc;
+  }),
   BlocProvider(create: (context) => LoaderBloc()),
   BlocProvider(create: (context) => profile.ProfileBloc()),
 ];
 
 void resetStates(BuildContext context) {
+  context.read<auth.AuthBloc>().add(auth.Reset());
   context.read<profile.ProfileBloc>().add(profile.Reset());
 }

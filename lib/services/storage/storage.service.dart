@@ -4,7 +4,7 @@ import 'package:tipapp/services/core/api.service.dart';
 import 'package:tipapp/services/storage/dto/upload.dart';
 
 class StorageService {
-  static Future<UploadResponse> uploadFile(File file) async {
+  static Future<UploadResponse?> uploadFile(File file) async {
     final response = await http.post(
       "/upload",
       headers: {
@@ -14,6 +14,6 @@ class StorageService {
         {'array_key': 'file', 'file': file}
       ],
     );
-    return UploadResponse.fromJson(response);
+    return response != null ? UploadResponse.fromJson(response) : null;
   }
 }

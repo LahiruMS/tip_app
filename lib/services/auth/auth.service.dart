@@ -1,13 +1,14 @@
 import 'package:tipapp/services/auth/dto/login.dart';
 import 'package:tipapp/services/auth/dto/sign_up.dart';
 import 'package:tipapp/services/core/api.service.dart';
+import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/utils/cache.dart';
 
 class AuthService {
   static Future<User?> getCurrentUser({bool useCache = true}) async {
     final result = await Cache.preserveJson(
-      "auth-user",
+      CacheService.authUserKey,
       () async => http.get("/user-details/me", options: {"toast": false}).then((response) => response?["data"]),
       expiry: const Duration(minutes: 5),
       useCache: useCache,
@@ -16,23 +17,24 @@ class AuthService {
     return User.fromJson(result);
   }
 
-  static Future<LoginResponse> login(String email, String password) async {
+  static Future<LoginResponse?> login(String email, String password) async {
     final response = await http.post("/auth/login", payload: {'email': email, 'password': password});
-    return LoginResponse.fromJson(response);
+    return response != null ? LoginResponse.fromJson(response) : null;
   }
 
-  static Future<SignUpResponse> initiateSignUp(String email, String password) async {
-    final response = await http.post("/auth/sign-up", payload: {'email': email, 'password': password});
-    return SignUpResponse.fromJson(response);
-  }
-
-  static Future<SignUpResponse> initiatePartialSignUpWithEmail(String email) async {
+  static Future<SignUpResponse?> initiateSocialLogin(String email) async {
     final response = await http.post("/auth/sign-up-mobile", payload: {'email': email});
+    if (response == email) return null;
     response["access_token"] = response["data"]?["id_token"];
     return SignUpResponse.fromJson(response);
   }
 
-  static Future<SignUpResponse> completeSignUp(User user) async {
+  static Future<SignUpResponse?> initiateSignUp(String email, String password) async {
+    final response = await http.post("/auth/sign-up", payload: {'email': email, 'password': password});
+    return response != null ? SignUpResponse.fromJson(response) : null;
+  }
+
+  static Future<SignUpResponse?> completeSignUp(User user) async {
     Map<String, dynamic> payload = {
       'KeyCloakID': user.keyCloakID,
       'Username': user.username,
@@ -53,7 +55,7 @@ class AuthService {
       payload.addAll(user.bankDetails!.toJson());
     }
     final response = await http.post("/user-details", payload: payload);
-    return SignUpResponse.fromJson(response["data"]);
+    return response != null ? SignUpResponse.fromJson(response["data"]) : null;
   }
 
   static Future forgotPassword(String email) {

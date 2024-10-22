@@ -6,7 +6,8 @@ class Cache {
   static const aOptions = AndroidOptions();
   static const iOptions = IOSOptions(accessibility: KeychainAccessibility.first_unlock);
 
-  static save(String key, String data, {Duration? expiry}) async {
+  static save(String key, dynamic data, {Duration? expiry}) async {
+    if (data is! String) data = jsonEncode(data);
     if (expiry != null) {
       final expiryDate = DateTime.now().add(expiry);
       data = "${expiryDate.millisecondsSinceEpoch}:$data";

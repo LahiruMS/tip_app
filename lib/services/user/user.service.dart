@@ -4,12 +4,12 @@ import 'package:tipapp/services/user/model/user.dart';
 export "model/user.dart";
 
 class UserService {
-  static Future<User> getUserByID(String id) async {
+  static Future<User?> getUserByID(String id) async {
     final response = await http.get("/user-details/keycloak/$id");
-    return User.fromJson(response["data"]);
+    return response != null ? User.fromJson(response["data"]) : null;
   }
 
-  static Future<User> updateCurrentUserProfile(User user) async {
+  static Future<User?> updateCurrentUserProfile(User user) async {
     final response = await http.patch("/user-details", payload: {
       "FirstName": user.firstName,
       "LastName": user.lastName,
@@ -26,11 +26,11 @@ class UserService {
       "ibanNumber": user.bankDetails?.ibanNumber,
       "Paypal": user.paypal,
     });
-    return User.fromJson(response["data"]);
+    return response != null ? User.fromJson(response["data"]) : null;
   }
 
-  static Future<User> updateCurrentUserRole(UserRole role) async {
+  static Future<User?> updateCurrentUserRole(UserRole role) async {
     final response = await http.patch("/user-details", payload: {"Role": role.toString()});
-    return User.fromJson(response["data"]);
+    return response != null ? User.fromJson(response["data"]) : null;
   }
 }

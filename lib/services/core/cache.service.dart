@@ -3,7 +3,8 @@ import 'package:tipapp/utils/cache.dart';
 class CacheService {
   static const String _fcmToken = "fcm-token";
   static const String _apiAccessToken = "api-access-token";
-  static const String _roleTag = "role-tag";
+  static const String _currentRole = "current-role-tag";
+  static const String authUserKey = "auth-user";
 
   static Future setFCMToken(String token) {
     return Cache.save(_fcmToken, token);
@@ -21,11 +22,15 @@ class CacheService {
     return Cache.retrieve(_apiAccessToken);
   }
 
-  static Future setRoleTag(String roleTag) {
-    return Cache.save(_roleTag, roleTag);
+  static Future setAuthUser(Map<String, dynamic> user) {
+    return Cache.save(authUserKey, user);
   }
 
-  static Future<String?> getRoleTag() {
-    return Cache.retrieve(_roleTag);
+  static Future setCurrentRole(String role) {
+    return Cache.save(_currentRole, role);
+  }
+
+  static Future<String?> getCurrentRole() {
+    return Cache.retrieve(_currentRole);
   }
 }

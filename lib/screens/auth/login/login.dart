@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
-import 'package:tipapp/state/ui/auth/login/login_bloc.dart';
+import 'package:tipapp/state/auth/login/login_bloc.dart';
 
 import 'mobile/mobile.dart';
 import 'tablet/tablet.dart';

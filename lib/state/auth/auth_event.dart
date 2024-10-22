@@ -1,0 +1,23 @@
+part of 'auth_bloc.dart';
+
+class AuthEvent {
+  const AuthEvent();
+}
+
+class Authenticate extends AuthEvent {
+  final BuildContext context;
+  final User user;
+  const Authenticate(this.context, this.user);
+}
+
+class SetCurrentUser extends AuthEvent {
+  final User user;
+  const SetCurrentUser(this.user);
+}
+
+class Logout extends AuthEvent {
+  final BuildContext context;
+  const Logout(this.context);
+}
+
+class Reset extends AuthEvent {}

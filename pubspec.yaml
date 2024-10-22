@@ -111,11 +111,11 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
 
-flutter_native_splash:
-  color: "#ffffff"
-  image: lib/utils/icons/app_icon.png
+# flutter_native_splash:
+#   color: "#ffffff"
+#   image: assets/images/logo.png
 
-flutter_launcher_icons:
-  android: "ic_launcher"
-  ios: true
-  image_path: "lib/utils/icons/app_icon.png"
+# flutter_launcher_icons:
+#   android: "ic_launcher"
+#   ios: true
+#   image_path: "assets/images/logo.png"

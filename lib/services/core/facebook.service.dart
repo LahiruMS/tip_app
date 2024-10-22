@@ -1,8 +1,15 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 class FacebookService {
-  static Future login() async {
+  static Future<OAuthCredential?> login() async {
     final LoginResult loginResult = await FacebookAuth.instance.login();
-    print(loginResult.accessToken?.tokenString);
+    if (loginResult.status == LoginStatus.success) {
+      final OAuthCredential credential = FacebookAuthProvider.credential(
+        loginResult.accessToken!.tokenString,
+      );
+      return credential;
+    }
+    return null;
   }
 }

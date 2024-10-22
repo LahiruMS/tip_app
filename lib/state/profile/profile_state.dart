@@ -14,17 +14,21 @@ class ProfileState extends Equatable {
   late ImagePicker picker;
 
   ProfileState({ImagePicker? picker, this.pickedImage, String? gender}) {
-    email ??= TextEditingController(text: "ranjana.deshan123@gmail.com");
-    firstName ??= TextEditingController(text: "Rasanjana");
-    lastName ??= TextEditingController(text: "Deshan");
-    nickName ??= TextEditingController(text: "rasanjana_deshan");
-    dateOfBirth ??= TextEditingController(text: "20-05-2023");
-    country ??= TextEditingController(text: "Sri Lanka");
-    telephone ??= TextEditingController(text: "714939279");
+    email ??= TextEditingController(text: "");
+    firstName ??= TextEditingController(text: "");
+    lastName ??= TextEditingController(text: "");
+    nickName ??= TextEditingController(text: "");
+    dateOfBirth ??= TextEditingController(text: "");
+    country ??= TextEditingController(text: "");
+    telephone ??= TextEditingController(text: "");
     this.picker = picker ?? ImagePicker();
   }
 
-  ProfileState copyWith({ImagePicker? picker, File? pickedImage, String? gender}) => ProfileState(picker: picker ?? this.picker, pickedImage: pickedImage ?? this.pickedImage, gender: gender ?? this.gender);
+  ProfileState copyWith({User? currentUser, ImagePicker? picker, File? pickedImage, String? gender}) => ProfileState(
+        picker: picker ?? this.picker,
+        pickedImage: pickedImage ?? this.pickedImage,
+        gender: gender ?? this.gender,
+      );
 
   @override
   List get props => [email, firstName, lastName, nickName, dateOfBirth, gender, country, telephone, picker, pickedImage];

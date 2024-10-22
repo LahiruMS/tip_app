@@ -23,9 +23,6 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
       emit(state.copyWith(appLanguage: event.language));
       Cache.save(settingsCacheKey, json.encode({...state.toJson(), "appLanguage": event.language}));
     });
-    on<Logout>((event, emit) {
-      resetStates(event.context);
-    });
     on<Reset>((event, emit) async {
       emit(SettingState());
     });

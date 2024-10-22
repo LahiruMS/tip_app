@@ -17,8 +17,8 @@ import 'package:tipapp/config/secrets.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/main.dart';
-import 'package:tipapp/state/ui/global/global_bloc.dart';
-import 'package:tipapp/state/ui/main/main_bloc.dart';
+import 'package:tipapp/state/global/global_bloc.dart';
+import 'package:tipapp/state/main/main_bloc.dart';
 import 'package:tipapp/utils/utils.dart';
 
 void main() async {
