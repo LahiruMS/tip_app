@@ -6,8 +6,9 @@ import 'package:tipapp/components/common/core/buttons/buttons.dart';
 class FacebookButton extends StatelessWidget {
   final bool? signIn;
   final bool? loading;
+  final bool? disabled;
   final VoidCallback onPressed;
-  const FacebookButton({super.key, this.signIn = true, this.loading = false, required this.onPressed});
+  const FacebookButton({super.key, this.signIn = true, this.loading = false, this.disabled = false, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +18,7 @@ class FacebookButton extends StatelessWidget {
       textColor: const Color.fromARGB(255, 29, 91, 225),
       prefixIcon: FontAwesomeIcons.facebookF,
       loading: loading,
+      disabled: disabled,
       onPressed: onPressed,
     );
   }

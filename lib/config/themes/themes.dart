@@ -13,7 +13,8 @@ class Themes {
       colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.light),
       textTheme: lightTextTheme,
       primaryTextTheme: Typography(platform: TargetPlatform.iOS).black,
-      appBarTheme: AppBarTheme(elevation: 0, titleTextStyle: lightTextTheme.displayLarge, backgroundColor: Colors.white, toolbarHeight: 60),
+      appBarTheme: AppBarTheme(elevation: 0, titleTextStyle: lightTextTheme.displayLarge, backgroundColor: AppColors.background, toolbarHeight: 60),
+      scaffoldBackgroundColor: AppColors.background,
       bottomAppBarTheme: const BottomAppBarTheme(
         color: Colors.white,
         elevation: 50,
@@ -30,6 +31,7 @@ class Themes {
         backgroundColor: Colors.black,
         toolbarHeight: 70,
       ),
+      scaffoldBackgroundColor: Colors.black,
       bottomAppBarTheme: const BottomAppBarTheme(
         color: Colors.black,
         elevation: 50,

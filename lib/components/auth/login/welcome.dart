@@ -15,18 +15,17 @@ class WelcomeText extends StatelessWidget {
             AppLocalizations.of(context)!.welcome,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
           ),
-          SizedBox(height: screenHeight * 0.001),
+          const SizedBox(height: 6),
           RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
+              style: Theme.of(context).textTheme.bodyLargeTeritary.copyWith(fontWeight: FontWeight.w400),
               children: [
                 TextSpan(
                   text: AppLocalizations.of(context)!.tipForTheServiceYouReceivedAnd,
-                  style: Theme.of(context).textTheme.titleSmallTeritary,
                 ),
                 TextSpan(
                   text: AppLocalizations.of(context)!.orLeaveFeedback,
-                  style: Theme.of(context).textTheme.titleSmallTeritary,
                 ),
               ],
             ),

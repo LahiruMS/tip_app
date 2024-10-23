@@ -58,7 +58,7 @@ class _MyAppState extends State<MyApp> {
         child: BlocBuilder<GlobalBloc, GlobalState>(
           builder: (context, state) {
             return MaterialApp(
-              title: AppLocalizations.of(context)!.title,
+              onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
               debugShowCheckedModeBanner: false,
               theme: Themes.list[state.theme],
               navigatorKey: GlobalKeys.navigatorKey,

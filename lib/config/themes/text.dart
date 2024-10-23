@@ -15,6 +15,10 @@ extension CustomStyles on TextTheme {
   TextStyle get bodyLargeSecondary => bodyLarge!.copyWith(color: AppColors.grayDark);
   TextStyle get bodyLargeTeritary => bodyLarge!.copyWith(color: AppColors.grayMedium);
   TextStyle get bodyLargeQuaternary => bodyLarge!.copyWith(color: AppColors.grayLight);
+  TextStyle get bodyLargePlaceholder => bodyLarge!.copyWith(color: AppColors.grayMedium);
+  TextStyle get bodyMediumSecondary => bodyMedium!.copyWith(color: AppColors.grayDark);
+  TextStyle get bodyMediumTeritary => bodyMedium!.copyWith(color: AppColors.grayMedium);
+  TextStyle get bodyMediumQuaternary => bodyMedium!.copyWith(color: AppColors.grayLight);
   TextStyle get bodyMediumPlaceholder => bodyMedium!.copyWith(color: AppColors.grayMedium);
 }
 

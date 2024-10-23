@@ -26,7 +26,7 @@ class DefaultFirebaseOptions {
 
   static FirebaseOptions ios = FirebaseOptions(
     apiKey: Secrets.firebaseApiKey!,
-    appId: Secrets.firebaseAppId!,
+    appId: Secrets.firebaseIOSAppId!,
     messagingSenderId: Secrets.firebaseMessagingSenderId!,
     projectId: Secrets.firebaseProjectId!,
     iosClientId: Secrets.firebaseIOSClientId,

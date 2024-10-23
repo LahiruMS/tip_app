@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 
@@ -11,14 +12,25 @@ class RoundedTextButton extends StatelessWidget {
   final BorderRadius? borderRadius;
   final IconData? prefixIcon;
   final bool? loading;
+  final bool? disabled;
 
-  const RoundedTextButton(this.text,
-      {super.key, required this.onPressed, this.color = AppColors.primary, this.padding, this.borderRadius, this.textColor = Colors.white, this.prefixIcon, this.loading = false});
+  const RoundedTextButton(
+    this.text, {
+    super.key,
+    required this.onPressed,
+    this.color = AppColors.primary,
+    this.padding,
+    this.borderRadius,
+    this.textColor = Colors.white,
+    this.prefixIcon,
+    this.loading = false,
+    this.disabled = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: onPressed,
+      onPressed: !disabled! ? onPressed : null,
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.all(color),
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
@@ -35,12 +47,9 @@ class RoundedTextButton extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: loading!
-                  ? SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(textColor!),
-                      ),
+                  ? SpinKitFadingCircle(
+                      color: textColor,
+                      size: 20.0,
                     )
                   : Icon(
                       prefixIcon,
@@ -48,7 +57,7 @@ class RoundedTextButton extends StatelessWidget {
                       color: textColor,
                     ),
             ),
-          Text(text, style: Theme.of(context).textTheme.titleMedium!.copyWith(color: textColor)),
+          Text(text, style: Theme.of(context).textTheme.titleMedium!.copyWith(color: textColor, fontWeight: FontWeight.w400)),
         ],
       ),
     );

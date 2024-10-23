@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/routes/routes.dart';
 
 class ForgotPasswordPrompt extends StatelessWidget {
@@ -14,7 +15,10 @@ class ForgotPasswordPrompt extends StatelessWidget {
         style: TextButton.styleFrom(
           overlayColor: Colors.transparent,
         ),
-        child: Text(AppLocalizations.of(context)!.forgotPasswordQ),
+        child: Text(
+          AppLocalizations.of(context)!.forgotPasswordQ,
+          style: Theme.of(context).textTheme.bodyMediumSecondary
+        ),
       ),
     );
   }

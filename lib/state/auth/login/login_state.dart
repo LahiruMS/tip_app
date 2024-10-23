@@ -6,7 +6,7 @@ class LoginState extends Equatable {
   final bool showPassword;
   final bool loading;
   final AuthType? attemptedType;
-  late final GlobalKey<FormState>? formKey;
+  GlobalKey<FormState>? formKey;
 
   LoginState({
     TextEditingController? emailController,
@@ -18,7 +18,7 @@ class LoginState extends Equatable {
   }) {
     this.emailController = emailController ?? TextEditingController();
     this.passwordController = passwordController ?? TextEditingController();
-    this.formKey ??= formKey ?? GlobalKey<FormState>();
+    this.formKey = formKey ?? GlobalKey<FormState>();
   }
 
   LoginState copyWith(

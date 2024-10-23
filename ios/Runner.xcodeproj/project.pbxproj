@@ -11,7 +11,6 @@
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		35D8B3FF660959FE1723E1A8 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2C3E3C7C8C5A4ECCA3549CB /* Pods_RunnerTests.framework */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
-		5C8077A42CAD15F900C64B37 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5C8077A32CAD15F900C64B37 /* GoogleService-Info.plist */; };
 		69C455202C9930810049B6E1 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 69C4551F2C9930810049B6E1 /* LaunchScreen.storyboard */; };
 		69C455222C993C390049B6E1 /* Entitlements.plist in Resources */ = {isa = PBXBuildFile; fileRef = 69C455212C993C390049B6E1 /* Entitlements.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
@@ -284,7 +283,6 @@
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				69C455202C9930810049B6E1 /* LaunchScreen.storyboard in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
-				5C8077A42CAD15F900C64B37 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -305,7 +303,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin\n";
 		};
 		5AA617E8A5D8FD59A8522FE8 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;

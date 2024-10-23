@@ -21,7 +21,7 @@ class EmailInput extends StatelessWidget {
             Icons.email,
           ),
           validator:
-              ValidationBuilder().required(AppLocalizations.of(context)!.pleaseEnterYourEmailAddress).email(AppLocalizations.of(context)!.pleaseEnterAValidEmailAddress).build(),
+              ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourEmailAddress).required().email(AppLocalizations.of(context)!.pleaseEnterAValidEmailAddress).build(),
         );
       },
     );

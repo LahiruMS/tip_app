@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart' as auth;
 import 'package:tipapp/state/global/global_bloc.dart';
@@ -8,7 +9,7 @@ import 'package:tipapp/state/loader/loader_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart' as profile;
 import 'package:tipapp/state/settings/setting_bloc.dart';
 
-List<BlocProvider> rootBlocProviders = [
+List<SingleChildWidget> rootBlocProviders = [
   BlocProvider(create: (context) {
     final bloc = GlobalBloc();
     PackageInfo.fromPlatform().then((PackageInfo packageInfo) => bloc.add(SetVersion(packageInfo.version)));
