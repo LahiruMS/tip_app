@@ -17,6 +17,9 @@
   "typeYourEmail": "Type your email",
   "typeYourPassword": "Type your password",
   "enterYourEmailAddress": "Enter your email address",
+  "pleaseEnterYourEmailAddress": "Please enter your email address",
+  "pleaseEnterYourPassword": "Please enter your password",
+  "pleaseEnterAValidEmailAddress": "Please enter a valid email address",
 
   "@_LOGIN": "--------------------------------------------------------------------------------------------",
 
@@ -41,6 +44,12 @@
   "alreadyHaveAnAccount": "Already have an account?",
   "signInHere": "'Sign In Here",
   "signUp": "signUp",
+  "pleaseCompleteYourRegistration": "Please complete your registration",
+  "pleaseConfirmYourPassword": "Please confirm your password",
+  "pleaseEnterYourBankName": "Please enter your bank name",
+  "pleaseEnterAValidAccountNumber": "Please enter a valid account number (8-20 digits)",
+  "pleaseEnterAValidIbanNumber": "Please enter a valid IBAN number",
+
 
   "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",
 

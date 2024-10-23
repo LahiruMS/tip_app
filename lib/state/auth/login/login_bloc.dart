@@ -16,8 +16,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginBloc() : super(LoginState()) {
     on<LoginSubmit>((event, emit) async {
       final authbloc = BlocProvider.of<AuthBloc>(event.context);
-      emit(state.copyWith(loading: true));
-      if (event.type == LoginType.EMAIL) {
+      emit(state.copyWith(loading: true, attemptedType: event.type));
+      if (event.type == AuthType.EMAIL) {
         if (state.formKey!.currentState!.validate()) {
           final result = await AuthService.login(state.emailController.text, state.passwordController.text);
           if (result != null && event.context.mounted) {
@@ -29,11 +29,11 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         }
       } else {
         AuthCredential? credential;
-        if (event.type == LoginType.APPLE) {
+        if (event.type == AuthType.APPLE) {
           credential = await AppleService.login();
-        } else if (event.type == LoginType.GOOGLE) {
+        } else if (event.type == AuthType.GOOGLE) {
           credential = await GoogleService.login();
-        } else if (event.type == LoginType.FACEBOOK) {
+        } else if (event.type == AuthType.FACEBOOK) {
           credential = await FacebookService.login();
         }
         if (credential != null && event.context.mounted) {

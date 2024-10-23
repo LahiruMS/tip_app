@@ -42,9 +42,11 @@ class CustomInput extends StatelessWidget {
   final Widget? suffixIcon;
   final EdgeInsetsGeometry? padding;
   final dynamic onChange;
+  final TextInputType? keyboardType;
   final String? Function(String?)? validator;
 
-  const CustomInput({super.key, required this.placeholder, this.controller, this.obscureText, this.prefixIcon, this.suffixIcon, this.padding, this.onChange, this.validator});
+  const CustomInput(
+      {super.key, required this.placeholder, this.controller, this.obscureText, this.prefixIcon, this.suffixIcon, this.padding, this.onChange, this.keyboardType, this.validator});
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +65,8 @@ class CustomInput extends StatelessWidget {
       ),
       style: Theme.of(context).textTheme.bodyMedium,
       validator: validator,
+      keyboardType: keyboardType,
+      onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
     );
   }
 }

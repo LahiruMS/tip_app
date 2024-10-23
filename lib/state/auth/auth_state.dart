@@ -1,5 +1,12 @@
 part of 'auth_bloc.dart';
 
+enum AuthType {
+  EMAIL,
+  GOOGLE,
+  FACEBOOK,
+  APPLE,
+}
+
 class AuthState extends Equatable {
   final User? currentUser;
 

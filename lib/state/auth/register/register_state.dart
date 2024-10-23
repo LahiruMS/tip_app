@@ -1,67 +1,76 @@
 part of 'register_bloc.dart';
 
 class RegisterState extends Equatable {
-  final String? email;
-  final String? password;
-  final String? confirmPassword;
-  final String? firstName;
-  final String? lastName;
-  final String? dateOfBirth;
-  final String? gender;
-  final String? country;
+  final TextEditingController? emailController;
+  final TextEditingController? passwordController;
+  final TextEditingController? confirmPasswordController;
+  final TextEditingController? firstNameController;
+  final TextEditingController? lastNameController;
+  final TextEditingController? dobController;
+  final TextEditingController? genderController;
+  final TextEditingController? countryController;
+  final bool loading;
   final bool showPassword;
   final bool showConfirmPassword;
+  final AuthType? attemptedType;
 
   const RegisterState({
-    this.email,
-    this.password,
-    this.confirmPassword,
+    this.emailController,
+    this.passwordController,
+    this.confirmPasswordController,
+    this.firstNameController,
+    this.lastNameController,
+    this.dobController,
+    this.genderController,
+    this.countryController,
     this.showPassword = false,
-    this.firstName,
-    this.lastName,
-    this.dateOfBirth,
-    this.gender,
-    this.country,
     this.showConfirmPassword = false,
+    this.loading = false,
+    this.attemptedType,
   });
 
   RegisterState copyWith({
-    bool? isLoggedIn,
-    String? email,
-    String? password,
-    String? confirmPassword,
+    TextEditingController? emailController,
+    TextEditingController? passwordController,
+    TextEditingController? confirmPasswordController,
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? dobController,
+    TextEditingController? genderController,
+    TextEditingController? countryController,
     bool? showPassword,
     bool? showConfirmPassword,
-    String? firstName,
-    String? lastName,
-    String? dateOfBirth,
-    String? gender,
-    String? country,
+    bool? loading,
+    AuthType? attemptedType,
   }) =>
       RegisterState(
-        email: email ?? this.email,
-        password: password ?? this.password,
+        emailController: emailController ?? this.emailController,
+        passwordController: passwordController ?? this.passwordController,
+        confirmPasswordController: confirmPasswordController ?? this.confirmPasswordController,
+        firstNameController: firstNameController ?? this.firstNameController,
+        lastNameController: lastNameController ?? this.lastNameController,
+        genderController: genderController ?? this.genderController,
+        dobController: dobController ?? this.dobController,
+        countryController: countryController ?? this.countryController,
         showPassword: showPassword ?? this.showPassword,
-        confirmPassword: confirmPassword ?? this.confirmPassword,
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
-        firstName: firstName ?? this.firstName,
-        lastName: lastName ?? this.lastName,
-        gender: gender ?? this.gender,
-        dateOfBirth: dateOfBirth ?? this.dateOfBirth,
-        country: country ?? this.country,
+        loading: loading ?? this.loading,
+        attemptedType: attemptedType ?? this.attemptedType,
       );
 
   @override
   List get props => [
-        email,
-        password,
+        emailController,
+        passwordController,
+        confirmPasswordController,
+        firstNameController,
+        lastNameController,
+        dobController,
+        genderController,
+        countryController,
         showPassword,
-        confirmPassword,
         showConfirmPassword,
-        firstName,
-        lastName,
-        dateOfBirth,
-        gender,
-        country,
+        loading,
+        attemptedType,
       ];
 }

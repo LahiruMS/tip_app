@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
+import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/notification/notification.service.dart';
@@ -18,8 +20,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       CacheService.setAuthUser(event.user.toJson());
       NotificationService.registerDevice(event.user.keyCloakID);
       emit(state.copyWith(currentUser: event.user));
-      if (event.user.role == UserRole.BOTH) {
+      if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED) {
         Navigator.pushReplacementNamed(event.context, Routes.dualRoleWelcome);
+        if (event.user.role == UserRole.NOT_REGISTERED) {
+          Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
+        }
       } else {
         Navigator.pushReplacementNamed(event.context, Routes.home);
       }

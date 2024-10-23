@@ -38,6 +38,7 @@ dependencies:
   device_info: ^2.0.3
   enhanced_http: 4.2.3
   equatable: 2.0.5
+  form_validator: 2.1.1
   firebase_auth: 5.3.0
   firebase_core: 3.5.0
   firebase_messaging: 15.1.2
