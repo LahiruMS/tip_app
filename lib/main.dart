@@ -70,16 +70,13 @@ class _MyAppState extends State<MyApp> {
                   upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
                   child: Stack(
                     children: [
-                      BlocProvider(
-                        create: (context) => MainBloc()..add(CheckLoginStatus(context: context)),
-                        child: BlocBuilder<MainBloc, MainState>(
-                          builder: (context, state) {
-                            if (!widget.authenticated) {
-                              return const Login();
-                            }
-                            return Container();
-                          },
-                        ),
+                      Builder(
+                        builder: (context) {
+                          if (!widget.authenticated) {
+                            return const Login();
+                          }
+                          return Container();
+                        },
                       ),
                       Container(),
                     ],

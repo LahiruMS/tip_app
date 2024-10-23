@@ -14,7 +14,7 @@ import firebase_messaging
 import flutter_secure_storage_macos
 import google_sign_in_ios
 import package_info_plus
-import path_provider_macos
+import path_provider_foundation
 import shared_preferences_foundation
 import sign_in_with_apple
 import sqflite_darwin
