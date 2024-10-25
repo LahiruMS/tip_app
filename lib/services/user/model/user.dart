@@ -11,9 +11,9 @@ enum UserRole {
   NOT_REGISTERED("not_registered"),
   UNKNOWN("unknown");
 
-  const UserRole(this.role);
+  const UserRole(this.text);
 
-  final String role;
+  final String text;
 }
 
 enum UserStatus {
@@ -21,9 +21,9 @@ enum UserStatus {
   INACTIVE("inactive"),
   UNKNOWN("unknown");
 
-  const UserStatus(this.status);
+  const UserStatus(this.text);
 
-  final String status;
+  final String text;
 }
 
 @JsonSerializable()

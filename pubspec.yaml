@@ -44,7 +44,7 @@ dependencies:
   firebase_messaging: 15.1.2
   font_awesome_flutter: 10.1.0
   flodash: 1.2.0
-  fluttertoast: 8.0.9
+  fluttertoast: 8.2.8
   flutter_bloc: 8.1.2
   flutter_dotenv: 5.0.2
   flutter_facebook_auth: 7.1.1

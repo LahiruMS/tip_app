@@ -30,7 +30,7 @@ class UserService {
   }
 
   static Future<User?> updateCurrentUserRole(UserRole role) async {
-    final response = await http.patch("/user-details", payload: {"Role": role.toString()});
+    final response = await http.patch("/user-details", payload: {"Role": role.text});
     return response != null ? User.fromJson(response["data"]) : null;
   }
 }

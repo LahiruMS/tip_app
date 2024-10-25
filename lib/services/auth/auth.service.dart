@@ -49,7 +49,7 @@ class AuthService {
       'Bio': user.bio,
       'ProfilePictureURL': user.profilePictureURL,
       'DateOfBirth': user.dateOfBirth,
-      'Role': user.role.toString(),
+      'Role': user.role.text,
     };
     if (user.role == UserRole.SERVICE_PROVIDER && user.bankDetails != null) {
       payload.addAll(user.bankDetails!.toJson());

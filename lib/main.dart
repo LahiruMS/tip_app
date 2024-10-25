@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:tipapp/constants/keys.dart';
 import 'package:tipapp/constants/system.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
@@ -58,6 +59,7 @@ class _MyAppState extends State<MyApp> {
         child: BlocBuilder<GlobalBloc, GlobalState>(
           builder: (context, state) {
             return MaterialApp(
+              builder: FToastBuilder(),
               onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
               debugShowCheckedModeBanner: false,
               theme: Themes.list[state.theme],
@@ -72,7 +74,7 @@ class _MyAppState extends State<MyApp> {
                     children: [
                       Builder(
                         builder: (context) {
-                          if (!widget.authenticated) {
+                         if (!widget.authenticated) {
                             return const Login();
                           }
                           return Container();

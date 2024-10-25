@@ -23,7 +23,7 @@ class Toast {
     ),
   };
 
-  static void show(String message, {ToastVariant variant = ToastVariant.success, int? duration = 3}) {
+  static void show(String message, {ToastVariant variant = ToastVariant.success, int? duration}) {
     Widget toast = Container(
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15), // Increased vertical padding
       constraints: const BoxConstraints(
@@ -49,7 +49,7 @@ class Toast {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(GlobalKeys.navigatorKey.currentContext!).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w400),
+              style: Theme.of(GlobalKeys.navigatorKey.currentContext!).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w400),
             ),
           ),
           IconButton(
@@ -64,7 +64,7 @@ class Toast {
       fToast.init(GlobalKeys.navigatorKey.currentContext!);
       initialized = true;
     }
-    fToast.showToast(child: toast, gravity: ToastGravity.CENTER, toastDuration: Duration(seconds: duration!));
+    fToast.showToast(child: toast, gravity: ToastGravity.CENTER, toastDuration: Duration(seconds: duration ?? 3));
   }
 
   static void success(String message, {int? duration}) {
