@@ -61,7 +61,7 @@ class CustomInput extends StatelessWidget {
         labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
         hintText: placeholder,
         hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        contentPadding: padding ?? const EdgeInsets.all(10.0),
+        contentPadding: padding ?? EdgeInsets.symmetric(horizontal:  prefixIcon != null ? 10 : 14, vertical: 10),
       ),
       style: Theme.of(context).textTheme.bodyLarge,
       validator: validator,

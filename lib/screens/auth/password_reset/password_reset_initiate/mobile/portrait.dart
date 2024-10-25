@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tipapp/components/auth/login/login.dart';
+import 'package:tipapp/components/auth/password_reset/password_reset.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/password_reset/password_reset_bloc.dart';
-import 'package:tipapp/utils/size.dart';
 
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
@@ -13,9 +12,7 @@ class Portrait extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ResponsiveList(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        SizedBox(height: MediaQuery.of(context).size.height * (isSmallScreen ? 0.07 : 0.12)),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: universalPadding),
           width: MediaQuery.of(context).size.width,
@@ -34,6 +31,7 @@ class Portrait extends StatelessWidget {
                     child: const Column(
                       children: [
                         EmailInput(),
+                        SizedBox(height: 25),
                         PrimaryAction(),
                       ],
                     ),

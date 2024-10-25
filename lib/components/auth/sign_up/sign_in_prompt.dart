@@ -16,7 +16,7 @@ class SignInPrompt extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyLargeQuaternary,
         ),
         TextButton(
-          onPressed: () => Navigator.pushNamed(context, Routes.login),
+          onPressed: Navigator.of(context).pop,
           style: TextButton.styleFrom(
             overlayColor: Colors.transparent,
           ),

@@ -1,6 +1,6 @@
-part of 'register_bloc.dart';
+part of 'sign_up_bloc.dart';
 
-class RegisterState extends Equatable {
+class SignUpState extends Equatable {
   final TextEditingController? emailController;
   final TextEditingController? passwordController;
   final TextEditingController? confirmPasswordController;
@@ -13,8 +13,9 @@ class RegisterState extends Equatable {
   final bool showPassword;
   final bool showConfirmPassword;
   final AuthType? attemptedType;
+  GlobalKey<FormState>? formKey;
 
-  const RegisterState({
+  SignUpState({
     this.emailController,
     this.passwordController,
     this.confirmPasswordController,
@@ -27,9 +28,12 @@ class RegisterState extends Equatable {
     this.showConfirmPassword = false,
     this.loading = false,
     this.attemptedType,
-  });
+    GlobalKey<FormState>? formKey
+  }) {
+    this.formKey = formKey ?? GlobalKey<FormState>();
+  }
 
-  RegisterState copyWith({
+  SignUpState copyWith({
     TextEditingController? emailController,
     TextEditingController? passwordController,
     TextEditingController? confirmPasswordController,
@@ -42,8 +46,9 @@ class RegisterState extends Equatable {
     bool? showConfirmPassword,
     bool? loading,
     AuthType? attemptedType,
+    GlobalKey<FormState>? formKey
   }) =>
-      RegisterState(
+      SignUpState(
         emailController: emailController ?? this.emailController,
         passwordController: passwordController ?? this.passwordController,
         confirmPasswordController: confirmPasswordController ?? this.confirmPasswordController,
@@ -56,6 +61,7 @@ class RegisterState extends Equatable {
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
         loading: loading ?? this.loading,
         attemptedType: attemptedType ?? this.attemptedType,
+        formKey: formKey ?? this.formKey,
       );
 
   @override

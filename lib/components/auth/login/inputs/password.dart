@@ -26,6 +26,7 @@ class PasswordInput extends StatelessWidget {
             ),
             onPressed: () => context.read<LoginBloc>().add(ToggleShowPassword()),
           ),
+          obscureText: !state.showPassword,
           validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourPassword).required().build(),
         );
       },

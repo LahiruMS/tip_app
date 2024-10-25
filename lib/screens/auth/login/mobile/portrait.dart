@@ -7,7 +7,6 @@ import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/login/login_bloc.dart';
-import 'package:tipapp/utils/size.dart';
 
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
@@ -15,9 +14,8 @@ class Portrait extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ResponsiveList(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        SizedBox(height: MediaQuery.of(context).size.height * (isSmallScreen ? 0.07 : 0.12)),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: universalPadding),
           width: MediaQuery.of(context).size.width,

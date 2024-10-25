@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:tipapp/screens/password_reset/password_reset_initiate/password_reset_initiate.dart';
+import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
+import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
 
 class Routes {
   static const login = '/login';
@@ -25,9 +26,9 @@ class Routes {
   static PageTransition? onGenerateRoute(route) {
     switch (route.name) {
       case login:
-        return PageTransition(child: Login(), type: PageTransitionType.fade);
+        return PageTransition(child: const Login(), type: PageTransitionType.fade);
       case signUp:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUp(), childCurrent: const Login(), type: PageTransitionType.fade);
       case signUpStep2:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case signUpStep3:
@@ -37,7 +38,7 @@ class Routes {
       case dualRoleWelcome:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case passwordResetInitiate:
-        return PageTransition(child: const ForgotPasswordInitiate(), type: PageTransitionType.fade);
+        return PageTransition(child: const ForgotPasswordInitiate(), childCurrent: const Login(), type: PageTransitionType.leftToRightJoined);
       case verification:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case home:
