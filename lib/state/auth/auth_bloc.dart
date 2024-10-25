@@ -1,10 +1,16 @@
+import 'dart:isolate';
+
+import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
+import 'package:tipapp/services/core/apple.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
+import 'package:tipapp/services/core/facebook.service.dart';
+import 'package:tipapp/services/core/google.service.dart';
 import 'package:tipapp/services/notification/notification.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/state/main.dart';
@@ -20,13 +26,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       CacheService.setAuthUser(event.user.toJson());
       NotificationService.registerDevice(event.user.keyCloakID);
       emit(state.copyWith(currentUser: event.user));
-      if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED) {
+      if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED || event.user.role == UserRole.UNKNOWN) {
         Navigator.pushReplacementNamed(event.context, Routes.dualRoleWelcome);
         if (event.user.role == UserRole.NOT_REGISTERED) {
           Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
         }
       } else {
         Navigator.pushReplacementNamed(event.context, Routes.home);
+      }
+      if (event.isSignUp && event.user.absolute()) {
+        Toast.info(AppLocalizations.of(event.context)!.youAlreadyHaveAnAccount);
       }
     });
     on<SetCurrentUser>((event, emit) {
@@ -40,5 +49,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<Reset>((event, emit) async {
       emit(const AuthState());
     });
+  }
+
+  static Future<firebase.UserCredential?> getSocialUserCredential(BuildContext context, AuthType attemptedAuthType) async {
+    firebase.AuthCredential? credential;
+    if (attemptedAuthType == AuthType.APPLE) {
+      credential = await AppleService.login();
+    } else if (attemptedAuthType == AuthType.GOOGLE) {
+      credential = await GoogleService.login();
+    } else if (attemptedAuthType == AuthType.FACEBOOK) {
+      credential = await FacebookService.login();
+    }
+    if (credential != null && context.mounted) {
+      return firebase.FirebaseAuth.instance.signInWithCredential(credential);
+    }
+    return null;
   }
 }

@@ -149,6 +149,11 @@ class User extends Equatable {
         balance: balance ?? this.balance,
       );
 
+  /// Used to check if the user entity is complete and not at an intermediate state
+  bool absolute() {
+    return role != UserRole.NOT_REGISTERED && role != UserRole.UNKNOWN;
+  }
+
   @override
   List<Object?> get props => [
         id,

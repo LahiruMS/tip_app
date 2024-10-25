@@ -11,6 +11,7 @@ import 'package:tipapp/constants/system.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
+import 'package:tipapp/services/user/model/user.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:tipapp/config/firebase_options.dart';
@@ -38,7 +39,7 @@ void main() async {
   final futureResults = await Future.wait(futures);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarBrightness: Brightness.light));
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
-    runApp(MyApp(authenticated: futureResults.last != null));
+    runApp(MyApp(authenticated: futureResults.last != null && (futureResults.last as User).absolute()));
   });
 }
 
@@ -74,10 +75,7 @@ class _MyAppState extends State<MyApp> {
                     children: [
                       Builder(
                         builder: (context) {
-                         if (!widget.authenticated) {
-                            return const Login();
-                          }
-                          return Container();
+                          return const Login();
                         },
                       ),
                       Container(),

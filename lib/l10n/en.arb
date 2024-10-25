@@ -45,11 +45,14 @@
   "signInHere": "Sign In Here",
   "signUp": "signUp",
   "confirmYourPassword": "Confirm your password",
+  "passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast6CharactersLong": "Password must contain at lease one uppercase letter, one lowercase letter, one number and must be at lease 6 characters long",
+  "passwordsDoNotMatch": "Passwords do not match",
   "pleaseCompleteYourRegistration": "Please complete your registration",
   "pleaseConfirmYourPassword": "Please confirm your password",
   "pleaseEnterYourBankName": "Please enter your bank name",
   "pleaseEnterAValidAccountNumber": "Please enter a valid account number (8-20 digits)",
   "pleaseEnterAValidIbanNumber": "Please enter a valid IBAN number",
+  "youAlreadyHaveAnAccount": "You already have an account",
 
 
   "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",

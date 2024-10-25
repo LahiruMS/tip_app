@@ -7,7 +7,8 @@ class AuthEvent {
 class Authenticate extends AuthEvent {
   final BuildContext context;
   final User user;
-  const Authenticate(this.context, this.user);
+  final bool isSignUp;
+  const Authenticate(this.context, this.user, {this.isSignUp = false});
 }
 
 class SetCurrentUser extends AuthEvent {

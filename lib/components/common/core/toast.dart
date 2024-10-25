@@ -5,6 +5,8 @@ import 'package:tipapp/constants/keys.dart';
 enum ToastVariant {
   success,
   error,
+  info,
+  warning,
 }
 
 class Toast {
@@ -20,6 +22,14 @@ class Toast {
     ToastVariant.error: const Icon(
       Icons.error,
       color: Color.fromARGB(255, 212, 0, 0),
+    ),
+    ToastVariant.info: const Icon(
+      Icons.info,
+      color: Color.fromARGB(255, 0, 0, 0),
+    ),
+    ToastVariant.warning: const Icon(
+      Icons.warning,
+      color: Color.fromARGB(255, 255, 193, 7),
     ),
   };
 
@@ -73,5 +83,13 @@ class Toast {
 
   static void error(String message, {int? duration}) {
     show(message, variant: ToastVariant.error, duration: duration);
+  }
+
+  static void info(String message, {int? duration}) {
+    show(message, variant: ToastVariant.info, duration: duration);
+  }
+
+  static void warning(String message, {int? duration}) {
+    show(message, variant: ToastVariant.warning, duration: duration);
   }
 }

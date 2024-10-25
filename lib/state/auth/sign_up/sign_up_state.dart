@@ -1,14 +1,14 @@
 part of 'sign_up_bloc.dart';
 
 class SignUpState extends Equatable {
-  final TextEditingController? emailController;
-  final TextEditingController? passwordController;
-  final TextEditingController? confirmPasswordController;
-  final TextEditingController? firstNameController;
-  final TextEditingController? lastNameController;
-  final TextEditingController? dobController;
-  final TextEditingController? genderController;
-  final TextEditingController? countryController;
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmPasswordController;
+  late final TextEditingController firstNameController;
+  late final TextEditingController lastNameController;
+  late final TextEditingController dobController;
+  late final TextEditingController genderController;
+  late final TextEditingController countryController;
   final bool loading;
   final bool showPassword;
   final bool showConfirmPassword;
@@ -16,20 +16,28 @@ class SignUpState extends Equatable {
   GlobalKey<FormState>? formKey;
 
   SignUpState({
-    this.emailController,
-    this.passwordController,
-    this.confirmPasswordController,
-    this.firstNameController,
-    this.lastNameController,
-    this.dobController,
-    this.genderController,
-    this.countryController,
+    TextEditingController? emailController,
+    TextEditingController? passwordController,
+    TextEditingController? confirmPasswordController,
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? dobController,
+    TextEditingController? genderController,
+    TextEditingController? countryController,
     this.showPassword = false,
     this.showConfirmPassword = false,
     this.loading = false,
     this.attemptedType,
     GlobalKey<FormState>? formKey
   }) {
+    this.emailController = emailController ?? TextEditingController();
+    this.passwordController = passwordController ?? TextEditingController();
+    this.confirmPasswordController = confirmPasswordController ?? TextEditingController();
+    this.firstNameController = firstNameController ?? TextEditingController();
+    this.lastNameController = lastNameController ?? TextEditingController();
+    this.dobController = dobController ?? TextEditingController();
+    this.genderController = genderController ?? TextEditingController();
+    this.countryController = countryController ?? TextEditingController();
     this.formKey = formKey ?? GlobalKey<FormState>();
   }
 

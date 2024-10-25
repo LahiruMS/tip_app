@@ -27,24 +27,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           }
         }
       } else {
-        AuthCredential? credential;
-        if (event.type == AuthType.APPLE) {
-          credential = await AppleService.login();
-        } else if (event.type == AuthType.GOOGLE) {
-          credential = await GoogleService.login();
-        } else if (event.type == AuthType.FACEBOOK) {
-          credential = await FacebookService.login();
-        }
-        if (credential != null && event.context.mounted) {
-          final userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
-          if (userCredential.user != null && event.context.mounted) {
-            final result = await AuthService.initiateSocialLogin(userCredential.user!.email!);
-            if (result != null && event.context.mounted) {
-              await CacheService.setAPIAccessToken(result.accessToken);
-              final user = await AuthService.getCurrentUser();
-              if (user != null && event.context.mounted) {
-                authbloc.add(Authenticate(event.context, user));
-              }
+        final userCredential = await AuthBloc.getSocialUserCredential(event.context, event.type);
+        if (userCredential?.user != null && event.context.mounted) {
+          final result = await AuthService.initiateSocialLogin(userCredential!.user!.email!);
+          if (result != null && event.context.mounted) {
+            await CacheService.setAPIAccessToken(result.accessToken);
+            final user = await AuthService.getCurrentUser();
+            if (user != null && event.context.mounted) {
+              authbloc.add(Authenticate(event.context, user));
             }
           }
         }

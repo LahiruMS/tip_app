@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tipapp/viewModels/login/login_view_model.dart';
 import 'package:tipapp/viewModels/register/register_view_model.dart';
-import 'package:tipapp/views/login/login.dart';
 import 'package:tipapp/widgets/switchAccount/dialog_button.dart';
 
 class SignOutDialog extends StatelessWidget {

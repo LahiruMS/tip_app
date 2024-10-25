@@ -11,7 +11,10 @@ class ConfirmPasswordInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.confirmPasswordController != current.confirmPasswordController || previous.showConfirmPassword != current.showConfirmPassword,
+      buildWhen: (previous, current) =>
+          previous.confirmPasswordController != current.confirmPasswordController ||
+          previous.showConfirmPassword != current.showConfirmPassword ||
+          previous.passwordController.text != current.passwordController.text,
       builder: (context, state) {
         return CustomInput(
           controller: state.confirmPasswordController,
@@ -27,7 +30,11 @@ class ConfirmPasswordInput extends StatelessWidget {
             onPressed: () => context.read<SignUpBloc>().add(ToggleShowConfirmPassword()),
           ),
           obscureText: !state.showConfirmPassword,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseConfirmYourPassword).required().build(),
+          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseConfirmYourPassword)
+              .required()
+              // ignore: prefer_interpolation_to_compose_strings
+              .regExp(RegExp(r'^' + state.passwordController.text + '\$'), AppLocalizations.of(context)!.passwordsDoNotMatch)
+              .build(),
         );
       },
     );
