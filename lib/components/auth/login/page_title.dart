@@ -3,8 +3,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/utils/utils.dart';
 
-class WelcomeText extends StatelessWidget {
-  const WelcomeText({super.key});
+class PageTitle extends StatelessWidget {
+  const PageTitle({super.key});
   @override
   Widget build(BuildContext context) {
     return Padding(

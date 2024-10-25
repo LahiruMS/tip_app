@@ -4,10 +4,10 @@ class LoginEvent {
   const LoginEvent();
 }
 
-class LoginSubmit extends LoginEvent {
+class FormSubmit extends LoginEvent {
   final AuthType type;
   final BuildContext context;
-  const LoginSubmit(this.context, this.type);
+  const FormSubmit(this.context, this.type);
 }
 
 class ToggleShowPassword extends LoginEvent {}

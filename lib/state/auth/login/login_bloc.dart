@@ -14,7 +14,7 @@ part 'login_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginBloc() : super(LoginState()) {
-    on<LoginSubmit>((event, emit) async {
+    on<FormSubmit>((event, emit) async {
       final authbloc = BlocProvider.of<AuthBloc>(event.context);
       emit(state.copyWith(loading: true, attemptedType: event.type));
       if (event.type == AuthType.EMAIL) {
@@ -23,8 +23,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
             authbloc.add(Authenticate(event.context, result.user));
-            state.emailController.clear();
-            state.passwordController.clear();
+            add(Reset());
           }
         }
       } else {

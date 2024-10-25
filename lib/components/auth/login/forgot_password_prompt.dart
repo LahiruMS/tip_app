@@ -11,14 +11,11 @@ class ForgotPasswordPrompt extends StatelessWidget {
     return Align(
       alignment: Alignment.centerRight,
       child: TextButton(
-        onPressed: () => Navigator.pushNamed(context, Routes.passwordReset),
+        onPressed: () => Navigator.pushNamed(context, Routes.passwordResetInitiate),
         style: TextButton.styleFrom(
           overlayColor: Colors.transparent,
         ),
-        child: Text(
-          AppLocalizations.of(context)!.forgotPasswordQ,
-          style: Theme.of(context).textTheme.bodyMediumSecondary
-        ),
+        child: Text(AppLocalizations.of(context)!.forgotPasswordQ, style: Theme.of(context).textTheme.bodyMediumSecondary),
       ),
     );
   }

@@ -11,9 +11,9 @@ class PrimaryAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LoginBloc, LoginState>(
-      buildWhen: (previous, current) => previous.emailController != current.emailController,
+      buildWhen: (previous, current) => previous.loading != current.loading || previous.attemptedType != current.attemptedType,
       builder: (context, state) {
-        final c = context.read<LoginBloc>();
+        final b = context.read<LoginBloc>();
         return Column(
           children: [
             RoundedTextButton(
@@ -21,7 +21,7 @@ class PrimaryAction extends StatelessWidget {
               loading: state.loading && state.attemptedType == AuthType.EMAIL,
               disabled: state.loading,
               onPressed: () {
-                c.add(LoginSubmit(context, AuthType.EMAIL));
+                b.add(FormSubmit(context, AuthType.EMAIL));
               },
             ),
           ],

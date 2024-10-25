@@ -26,7 +26,7 @@ class Portrait extends StatelessWidget {
             children: [
               const Branding(),
               const SizedBox(height: 20),
-              const WelcomeText(),
+              const PageTitle(),
               const SizedBox(height: 30),
               BlocBuilder<LoginBloc, LoginState>(
                 buildWhen: (previous, current) => previous.formKey != current.formKey,
