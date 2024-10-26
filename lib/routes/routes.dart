@@ -28,7 +28,7 @@ class Routes {
       case login:
         return PageTransition(child: const Login(), type: PageTransitionType.fade);
       case signUp:
-        return PageTransition(child: const SignUp(), childCurrent: const Login(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUp(), childCurrent: const Login(), type: PageTransitionType.leftToRightJoined);
       case signUpStep2:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case signUpStep3:
@@ -38,7 +38,7 @@ class Routes {
       case dualRoleWelcome:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case passwordResetInitiate:
-        return PageTransition(child: const ForgotPasswordInitiate(), childCurrent: const Login(), type: PageTransitionType.leftToRightJoined);
+        return PageTransition(child: const ForgotPasswordInitiate(), childCurrent: const Login(), type: PageTransitionType.rightToLeftJoined);
       case verification:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case home:

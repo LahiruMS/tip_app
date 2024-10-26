@@ -43,7 +43,7 @@
   "signUpWithGoogle": "Sign up with Google",
   "alreadyHaveAnAccount": "Already have an account?",
   "signInHere": "Sign In Here",
-  "signUp": "signUp",
+  "signUp": "Sign Up",
   "confirmYourPassword": "Confirm your password",
   "passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast6CharactersLong": "Password must contain at lease one uppercase letter, one lowercase letter, one number and must be at lease 6 characters long",
   "passwordsDoNotMatch": "Passwords do not match",

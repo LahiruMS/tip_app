@@ -13,21 +13,29 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        hideSettings: true,
-      ),
       resizeToAvoidBottomInset: false,
-      body: BlocProvider(
-        create: (context) => LoginBloc(),
-        child: MediaQuery.removePadding(
-          context: context,
-          removeTop: true,
-          child: ResponsiveSizer(builder: (context, orientation, screenType) {
-            return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-            // if (screenType == ScreenType.mobile) return const Mobile();
-            // return const Tablet();
-          }),
-        ),
+      body: CustomScrollView(
+        slivers: [
+          const CustomAppBar(),
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                BlocProvider(
+                  create: (context) => LoginBloc(),
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                      // if (screenType == ScreenType.mobile) return const Mobile();
+                      // return const Tablet();
+                    }),
+                  ),
+                )
+              ],
+            ),
+          )
+        ],
       ),
     );
   }

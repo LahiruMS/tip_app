@@ -4,7 +4,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/components/auth/login/login.dart';
 import 'package:tipapp/components/common/branding.dart';
-import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/login/login_bloc.dart';
 
@@ -13,7 +12,7 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ResponsiveList(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Container(
@@ -52,6 +51,7 @@ class Portrait extends StatelessWidget {
               const SocialActions(),
               const SizedBox(height: 4),
               const SignUpPrompt(),
+              const SizedBox(height: 15),
             ],
           ),
         ),

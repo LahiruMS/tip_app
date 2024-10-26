@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/auth/password_reset/password_reset.dart';
 import 'package:tipapp/components/common/branding.dart';
-import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/password_reset/password_reset_bloc.dart';
 
@@ -11,7 +10,7 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ResponsiveList(
+    return Column(
       children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: universalPadding),

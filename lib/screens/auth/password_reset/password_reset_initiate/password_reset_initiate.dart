@@ -12,22 +12,31 @@ class ForgotPasswordInitiate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        onBackPress: Navigator.of(context).pop,
-        hideSettings: true,
-      ),
       resizeToAvoidBottomInset: false,
-      body: BlocProvider(
-        create: (context) => PasswordResetBloc(),
-        child: MediaQuery.removePadding(
-          context: context,
-          removeTop: true,
-          child: ResponsiveSizer(builder: (context, orientation, screenType) {
-            return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-            // if (screenType == ScreenType.mobile) return const Mobile();
-            // return const Tablet();
-          }),
-        ),
+      body: CustomScrollView(
+        slivers: [
+          CustomAppBar(
+            onBackPress: Navigator.of(context).pop,
+          ),
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                BlocProvider(
+                  create: (context) => PasswordResetBloc(),
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                      // if (screenType == ScreenType.mobile) return const Mobile();
+                      // return const Tablet();
+                    }),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -16,7 +16,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
   SignUpBloc() : super(SignUpState()) {
     on<FormSubmit>((event, emit) async {
       final authbloc = BlocProvider.of<AuthBloc>(event.context);
-      emit(state.copyWith(loading: true));
+      emit(state.copyWith(loading: true, attemptedType: event.type));
       if (event.type == AuthType.EMAIL) {
         if (state.formKey!.currentState!.validate()) {
           final result = await AuthService.initiateSignUp(state.emailController.text, state.passwordController.text);

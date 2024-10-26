@@ -54,6 +54,7 @@ class Portrait extends StatelessWidget {
               const SocialActions(),
               const SizedBox(height: 4),
               const SignInPrompt(),
+              const SizedBox(height: 15),
             ],
           ),
         ),
