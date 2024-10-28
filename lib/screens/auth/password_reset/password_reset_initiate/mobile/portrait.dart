@@ -32,6 +32,7 @@ class Portrait extends StatelessWidget {
                         EmailInput(),
                         SizedBox(height: 25),
                         PrimaryAction(),
+                        SizedBox(height: universalPadding),
                       ],
                     ),
                   );

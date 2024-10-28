@@ -12,7 +12,6 @@ class ForgotPasswordInitiate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       body: CustomScrollView(
         slivers: [
           CustomAppBar(

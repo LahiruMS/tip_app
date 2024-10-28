@@ -27,10 +27,10 @@ class Portrait extends StatelessWidget {
               const PageTitle(),
               const SizedBox(height: 30),
               BlocBuilder<SignUpBloc, SignUpState>(
-                buildWhen: (previous, current) => previous.formKey != current.formKey,
+                buildWhen: (previous, current) => previous.step1FormKey != current.step1FormKey,
                 builder: (context, state) {
                   return Form(
-                    key: state.formKey,
+                    key: state.step1FormKey,
                     child: const Column(
                       children: [
                         EmailInput(),
@@ -54,7 +54,7 @@ class Portrait extends StatelessWidget {
               const SocialActions(),
               const SizedBox(height: 4),
               const SignInPrompt(),
-              const SizedBox(height: 15),
+              const SizedBox(height: universalPadding),
             ],
           ),
         ),

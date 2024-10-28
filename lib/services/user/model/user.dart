@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:json_annotation/json_annotation.dart';
 import 'package:tipapp/services/user/model/bank_details.dart';
 
@@ -152,6 +153,16 @@ class User extends Equatable {
   /// Used to check if the user entity is complete and not at an intermediate state
   bool absolute() {
     return role != UserRole.NOT_REGISTERED && role != UserRole.UNKNOWN;
+  }
+
+  User inflate(firebase.User user) {
+    return copyWith(
+      profilePictureURL: profilePictureURL.isEmpty ? user.photoURL ?? "" : profilePictureURL,
+      firstName: firstName.isEmpty ? user.displayName?.split(" ").first ?? "" : firstName,
+      lastName: lastName.isEmpty ? user.displayName?.split(" ").last ?? "" : lastName,
+      phone: phone.isEmpty ? user.phoneNumber ?? "" : phone,
+      email: email.isEmpty ? user.email ?? "" : email,
+    );
   }
 
   @override

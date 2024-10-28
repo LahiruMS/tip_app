@@ -3,39 +3,42 @@ import 'package:flutter_svg/svg.dart';
 import 'package:tipapp/components/common/common.dart';
 
 class DateInput extends StatelessWidget {
-  final String? initial;
-  final Function onDateSelect;
-  final String placeholder;
   final TextEditingController? controller;
-  const DateInput({super.key, this.initial, required this.onDateSelect, required this.placeholder, this.controller});
+  final String? initial;
+  final Function(String)? onDateSelect;
+  final String placeholder;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final String? Function(String?)? validator;
+  const DateInput({super.key, this.initial, this.controller, this.onDateSelect, required this.placeholder, this.prefixIcon, this.suffixIcon, this.validator});
 
   @override
   Widget build(BuildContext context) {
     return CustomInput(
       controller: controller,
       placeholder: placeholder,
-      suffixIcon: Padding(
-        padding: const EdgeInsets.only(right: 8),
-        child: GestureDetector(
-          onTap: () {
-            String? date = initial;
-            if (date != null && date.isNotEmpty && date.split("-").first.length != 4) {
-              date = date.split("-").reversed.join("-");
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
+      onTap: () {
+        String? date = initial;
+        if (date != null && date.isNotEmpty && date.split("-").first.length != 4) {
+          date = date.split("-").reversed.join("-");
+        }
+        showDatePicker(
+          context: context,
+          initialDate: date == null || date.isEmpty ? DateTime.now() : DateTime.parse(date),
+          firstDate: DateTime(1800),
+          lastDate: DateTime(2500),
+        ).then((date) {
+          if (date != null) {
+            final parsed = date.toString().substring(0, 10);
+            onDateSelect?.call(parsed);
+            if (controller != null) {
+              controller!.text = parsed;
             }
-            showDatePicker(
-              context: context,
-              initialDate: date == null || date.isEmpty ? DateTime.now() : DateTime.parse(date),
-              firstDate: DateTime(1800),
-              lastDate: DateTime(2500),
-            ).then((date) {
-              if (date != null) {
-                onDateSelect(date.toString().substring(0, 10));
-              }
-            });
-          },
-          child: SvgPicture.asset("assets/icons/events.svg"),
-        ),
-      ),
+          }
+        });
+      },
     );
   }
 }

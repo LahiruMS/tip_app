@@ -4,14 +4,23 @@ class SignUpEvent {
   const SignUpEvent();
 }
 
-class FormSubmit extends SignUpEvent {
+class StepOneFormSubmit extends SignUpEvent {
   final AuthType type;
   final BuildContext context;
-  const FormSubmit(this.context, this.type);
+  const StepOneFormSubmit(this.context, this.type);
 }
 
 class ToggleShowPassword extends SignUpEvent {}
 
 class ToggleShowConfirmPassword extends SignUpEvent {}
+
+class SetProfileImage extends SignUpEvent {
+  final File image;
+  const SetProfileImage(this.image);
+}
+
+class RemoveProfileImage extends SignUpEvent {}
+
+class ForceReload extends SignUpEvent {}
 
 class Reset extends SignUpEvent {}

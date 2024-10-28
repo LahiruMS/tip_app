@@ -11,17 +11,16 @@ class PrimaryAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.loading != current.loading || previous.attemptedType != current.attemptedType,
+      buildWhen: (previous, current) => previous.loading != current.loading,
       builder: (context, state) {
-        final b = context.read<SignUpBloc>();
         return Column(
           children: [
             RoundedTextButton(
-              AppLocalizations.of(context)!.signUp,
-              loading: state.loading && state.attemptedType == AuthType.EMAIL,
+              AppLocalizations.of(context)!.next,
+              loading: state.loading,
               disabled: state.loading,
               onPressed: () {
-                b.add(FormSubmit(context, AuthType.EMAIL));
+               
               },
             ),
           ],

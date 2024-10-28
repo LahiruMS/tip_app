@@ -16,6 +16,7 @@ class PasswordInput extends StatelessWidget {
       builder: (context, state) {
         return CustomInput(
           controller: state.passwordController,
+          onChange: (value) => context.read<SignUpBloc>().add(ForceReload()),
           placeholder: AppLocalizations.of(context)!.typeYourPassword,
           prefixIcon: const Icon(
             Icons.lock,

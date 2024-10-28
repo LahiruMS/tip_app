@@ -13,30 +13,39 @@ class SignUpState extends Equatable {
   late final TextEditingController bankNameController;
   late final TextEditingController accountNumberController;
   late final TextEditingController ibanController;
+  final File? profileImage;
   final bool loading;
   final bool showPassword;
   final bool showConfirmPassword;
   final AuthType? attemptedType;
-  GlobalKey<FormState>? formKey;
+  late int? forceReload;
+  GlobalKey<FormState>? step1FormKey;
+  GlobalKey<FormState>? step2FormKey;
+  GlobalKey<FormState>? step3FormKey;
 
-  SignUpState(
-      {TextEditingController? emailController,
-      TextEditingController? passwordController,
-      TextEditingController? confirmPasswordController,
-      TextEditingController? firstNameController,
-      TextEditingController? lastNameController,
-      TextEditingController? addressController,
-      TextEditingController? dobController,
-      TextEditingController? countryController,
-      TextEditingController? cityController,
-      TextEditingController? bankNameController,
-      TextEditingController? accountNumberController,
-      TextEditingController? ibanController,
-      this.showPassword = false,
-      this.showConfirmPassword = false,
-      this.loading = false,
-      this.attemptedType,
-      GlobalKey<FormState>? formKey}) {
+  SignUpState({
+    TextEditingController? emailController,
+    TextEditingController? passwordController,
+    TextEditingController? confirmPasswordController,
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? addressController,
+    TextEditingController? dobController,
+    TextEditingController? countryController,
+    TextEditingController? cityController,
+    TextEditingController? bankNameController,
+    TextEditingController? accountNumberController,
+    TextEditingController? ibanController,
+    this.profileImage,
+    this.showPassword = false,
+    this.showConfirmPassword = false,
+    this.loading = false,
+    this.attemptedType,
+    this.forceReload,
+    GlobalKey<FormState>? step1FormKey,
+    GlobalKey<FormState>? step2FormKey,
+    GlobalKey<FormState>? step3FormKey,
+  }) {
     this.emailController = emailController ?? TextEditingController();
     this.passwordController = passwordController ?? TextEditingController();
     this.confirmPasswordController = confirmPasswordController ?? TextEditingController();
@@ -49,27 +58,34 @@ class SignUpState extends Equatable {
     this.bankNameController = bankNameController ?? TextEditingController();
     this.accountNumberController = accountNumberController ?? TextEditingController();
     this.ibanController = ibanController ?? TextEditingController();
-    this.formKey = formKey ?? GlobalKey<FormState>();
+    this.step1FormKey = step1FormKey ?? GlobalKey<FormState>();
+    this.step2FormKey = step2FormKey ?? GlobalKey<FormState>();
+    this.step3FormKey = step3FormKey ?? GlobalKey<FormState>();
   }
 
-  SignUpState copyWith(
-          {TextEditingController? emailController,
-          TextEditingController? passwordController,
-          TextEditingController? confirmPasswordController,
-          TextEditingController? firstNameController,
-          TextEditingController? lastNameController,
-          TextEditingController? addressController,
-          TextEditingController? dobController,
-          TextEditingController? countryController,
-          TextEditingController? cityController,
-          TextEditingController? bankNameController,
-          TextEditingController? accountNumberController,
-          TextEditingController? ibanController,
-          bool? showPassword,
-          bool? showConfirmPassword,
-          bool? loading,
-          AuthType? attemptedType,
-          GlobalKey<FormState>? formKey}) =>
+  SignUpState copyWith({
+    TextEditingController? emailController,
+    TextEditingController? passwordController,
+    TextEditingController? confirmPasswordController,
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? addressController,
+    TextEditingController? dobController,
+    TextEditingController? countryController,
+    TextEditingController? cityController,
+    TextEditingController? bankNameController,
+    TextEditingController? accountNumberController,
+    TextEditingController? ibanController,
+    File? profileImage,
+    bool? showPassword,
+    bool? showConfirmPassword,
+    bool? loading,
+    AuthType? attemptedType,
+    int? forceReload,
+    GlobalKey<FormState>? step1FormKey,
+    GlobalKey<FormState>? step2FormKey,
+    GlobalKey<FormState>? step3FormKey,
+  }) =>
       SignUpState(
         emailController: emailController ?? this.emailController,
         passwordController: passwordController ?? this.passwordController,
@@ -83,11 +99,15 @@ class SignUpState extends Equatable {
         bankNameController: bankNameController ?? this.bankNameController,
         accountNumberController: accountNumberController ?? this.accountNumberController,
         ibanController: ibanController ?? this.ibanController,
+        profileImage: profileImage ?? this.profileImage,
         showPassword: showPassword ?? this.showPassword,
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
         loading: loading ?? this.loading,
         attemptedType: attemptedType ?? this.attemptedType,
-        formKey: formKey ?? this.formKey,
+        forceReload: forceReload ?? this.forceReload,
+        step1FormKey: step1FormKey ?? this.step1FormKey,
+        step2FormKey: step2FormKey ?? this.step2FormKey,
+        step3FormKey: step3FormKey ?? this.step3FormKey,
       );
 
   @override
@@ -104,9 +124,11 @@ class SignUpState extends Equatable {
         bankNameController,
         accountNumberController,
         ibanController,
+        profileImage,
         showPassword,
         showConfirmPassword,
         loading,
         attemptedType,
+        forceReload,
       ];
 }

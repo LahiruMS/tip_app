@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/components/auth/sign_up/step_two/step_two.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
@@ -27,32 +25,37 @@ class Portrait extends StatelessWidget {
               const PageTitle(),
               const SizedBox(height: 30),
               BlocBuilder<SignUpBloc, SignUpState>(
-                buildWhen: (previous, current) => previous.formKey != current.formKey,
+                buildWhen: (previous, current) => previous.step1FormKey != current.step1FormKey,
                 builder: (context, state) {
                   return Form(
-                    key: state.formKey,
+                    key: state.step2FormKey,
                     child: const Column(
                       children: [
-                        EmailInput(),
+                        ProfileImageInput(),
                         SizedBox(height: 15),
-                        PasswordInput(),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: FirstNameInput(),
+                            ),
+                            SizedBox(width: universalPadding),
+                            Expanded(
+                              child: LastNameInput(),
+                            ),
+                          ],
+                        ),
                         SizedBox(height: 15),
-                        ConfirmPasswordInput(),
+                        AddressInput(),
+                        SizedBox(height: 15),
+                        DOBInput(),
                         SizedBox(height: 15),
                         PrimaryAction(),
+                        SizedBox(height: universalPadding),
                       ],
                     ),
                   );
                 },
               ),
-              const SizedBox(height: 8),
-              Text(
-                AppLocalizations.of(context)!.or,
-                style: Theme.of(context).textTheme.bodyMediumSecondary,
-              ),
-              const SizedBox(height: 8),
-              const SocialActions(),
-              const SizedBox(height: 15),
             ],
           ),
         ),

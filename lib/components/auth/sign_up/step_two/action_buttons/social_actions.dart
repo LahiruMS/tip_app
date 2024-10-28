@@ -20,7 +20,7 @@ class SocialActions extends StatelessWidget {
               disabled: state.loading,
               signIn: false,
               onPressed: () {
-                b.add(FormSubmit(context, AuthType.APPLE));
+                b.add(StepOneFormSubmit(context, AuthType.APPLE));
               },
             ),
             const SizedBox(height: 8),
@@ -29,7 +29,7 @@ class SocialActions extends StatelessWidget {
               disabled: state.loading,
               signIn: false,
               onPressed: () {
-                b.add(FormSubmit(context, AuthType.GOOGLE));
+                b.add(StepOneFormSubmit(context, AuthType.GOOGLE));
               },
             ),
             const SizedBox(height: 8),
@@ -38,7 +38,7 @@ class SocialActions extends StatelessWidget {
               disabled: state.loading,
               signIn: false,
               onPressed: () {
-                b.add(FormSubmit(context, AuthType.FACEBOOK));
+                b.add(StepOneFormSubmit(context, AuthType.FACEBOOK));
               },
             ),
           ],

@@ -21,7 +21,7 @@ class PrimaryAction extends StatelessWidget {
               loading: state.loading && state.attemptedType == AuthType.EMAIL,
               disabled: state.loading,
               onPressed: () {
-                b.add(FormSubmit(context, AuthType.EMAIL));
+                b.add(StepOneFormSubmit(context, AuthType.EMAIL));
               },
             ),
           ],

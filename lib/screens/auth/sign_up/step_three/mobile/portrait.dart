@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/config/themes/themes.dart';
-import 'package:tipapp/components/auth/sign_up/step_two/step_two.dart';
+import 'package:tipapp/components/auth/sign_up/step_three/step_three.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -27,17 +27,12 @@ class Portrait extends StatelessWidget {
               const PageTitle(),
               const SizedBox(height: 30),
               BlocBuilder<SignUpBloc, SignUpState>(
-                buildWhen: (previous, current) => previous.formKey != current.formKey,
+                buildWhen: (previous, current) => previous.step1FormKey != current.step1FormKey,
                 builder: (context, state) {
                   return Form(
-                    key: state.formKey,
+                    key: state.step3FormKey,
                     child: const Column(
                       children: [
-                        EmailInput(),
-                        SizedBox(height: 15),
-                        PasswordInput(),
-                        SizedBox(height: 15),
-                        ConfirmPasswordInput(),
                         SizedBox(height: 15),
                         PrimaryAction(),
                       ],
@@ -52,7 +47,7 @@ class Portrait extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               const SocialActions(),
-              const SizedBox(height: 15),
+              const SizedBox(height: universalPadding),
             ],
           ),
         ),

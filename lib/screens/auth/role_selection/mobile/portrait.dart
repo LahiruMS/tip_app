@@ -21,7 +21,7 @@ class Portrait extends StatelessWidget {
               PageTitle(),
               SizedBox(height: 40),
               Selector(),
-              SizedBox(height: 15),
+              SizedBox(height: universalPadding),
             ],
           ),
         ),

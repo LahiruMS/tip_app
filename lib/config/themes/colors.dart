@@ -11,6 +11,7 @@ class AppColors {
   static const systemGold = Color.fromRGBO(244, 208, 27, 1);
 
   static const background = Color(0xFFF8F7FF);
+  static const inputBackground = Colors.white;
   static const skeletonBase = Color.fromRGBO(235, 235, 237, 1);
   static const skeletonHighlight = Color.fromRGBO(250, 250, 250, 1);
   static final divider = Colors.black.withOpacity(0.02);

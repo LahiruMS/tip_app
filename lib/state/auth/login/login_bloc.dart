@@ -1,12 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
-import 'package:tipapp/services/core/apple.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
-import 'package:tipapp/services/core/google.service.dart';
-import 'package:tipapp/services/core/facebook.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
 part 'login_event.dart';
@@ -34,7 +30,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             await CacheService.setAPIAccessToken(result.accessToken);
             final user = await AuthService.getCurrentUser();
             if (user != null && event.context.mounted) {
-              authbloc.add(Authenticate(event.context, user));
+              authbloc.add(Authenticate(event.context, user.inflate(userCredential.user!)));
             }
           }
         }

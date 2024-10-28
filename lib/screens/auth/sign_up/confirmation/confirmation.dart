@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 import 'mobile/mobile.dart';
 import 'tablet/tablet.dart';
@@ -13,7 +11,6 @@ class SignUpConfirmation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       body: CustomScrollView(
         slivers: [
           CustomAppBar(
@@ -22,9 +19,7 @@ class SignUpConfirmation extends StatelessWidget {
           SliverList(
             delegate: SliverChildListDelegate(
               [
-                BlocProvider(
-                  create: (context) => SignUpBloc(),
-                  child: MediaQuery.removePadding(
+                MediaQuery.removePadding(
                     context: context,
                     removeTop: true,
                     child: ResponsiveSizer(builder: (context, orientation, screenType) {
@@ -33,7 +28,6 @@ class SignUpConfirmation extends StatelessWidget {
                       // return const Tablet();
                     }),
                   ),
-                ),
               ],
             ),
           ),

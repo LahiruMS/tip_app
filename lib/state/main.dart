@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart' as auth;
+import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart' as signup;
 import 'package:tipapp/state/global/global_bloc.dart';
 import 'package:tipapp/state/loader/loader_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart' as profile;
@@ -29,6 +30,7 @@ List<SingleChildWidget> rootBlocProviders = [
     });
     return bloc;
   }),
+  BlocProvider(create: (context) => signup.SignUpBloc()),
   BlocProvider(create: (context) => LoaderBloc()),
   BlocProvider(create: (context) => profile.ProfileBloc()),
 ];

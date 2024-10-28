@@ -14,8 +14,9 @@ class ConfirmPasswordInput extends StatelessWidget {
     return BlocBuilder<SignUpBloc, SignUpState>(
       buildWhen: (previous, current) =>
           previous.confirmPasswordController != current.confirmPasswordController ||
+          previous.passwordController != current.passwordController ||
           previous.showConfirmPassword != current.showConfirmPassword ||
-          previous.passwordController.text != current.passwordController.text,
+          previous.forceReload != current.forceReload,
       builder: (context, state) {
         return CustomInput(
           controller: state.confirmPasswordController,

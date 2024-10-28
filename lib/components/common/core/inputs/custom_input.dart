@@ -3,31 +3,31 @@ import 'package:tipapp/config/themes/themes.dart';
 
 final inputDecoration = InputDecoration(
   border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(10.0),
+    borderRadius: BorderRadius.circular(8.0),
   ),
   enabledBorder: OutlineInputBorder(
-    borderSide: const BorderSide(
-      color: AppColors.grayLight,
+    borderSide: BorderSide(
+      color: AppColors.grayLight.withOpacity(0.5),
     ),
-    borderRadius: BorderRadius.circular(10.0),
+    borderRadius: BorderRadius.circular(8.0),
   ),
   focusedBorder: OutlineInputBorder(
     borderSide: const BorderSide(
       color: Colors.black,
     ),
-    borderRadius: BorderRadius.circular(10.0),
+    borderRadius: BorderRadius.circular(8.0),
   ),
   errorBorder: OutlineInputBorder(
     borderSide: const BorderSide(
       color: Colors.red,
     ),
-    borderRadius: BorderRadius.circular(10.0),
+    borderRadius: BorderRadius.circular(8.0),
   ),
   focusedErrorBorder: OutlineInputBorder(
     borderSide: const BorderSide(
       color: Colors.red,
     ),
-    borderRadius: BorderRadius.circular(10.0),
+    borderRadius: BorderRadius.circular(8.0),
   ),
   prefixIconConstraints: const BoxConstraints(minWidth: 50),
   suffixIconConstraints: const BoxConstraints(minWidth: 50),
@@ -43,10 +43,21 @@ class CustomInput extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final dynamic onChange;
   final TextInputType? keyboardType;
+  final void Function()? onTap;
   final String? Function(String?)? validator;
 
   const CustomInput(
-      {super.key, required this.placeholder, this.controller, this.obscureText, this.prefixIcon, this.suffixIcon, this.padding, this.onChange, this.keyboardType, this.validator});
+      {super.key,
+      required this.placeholder,
+      this.controller,
+      this.obscureText,
+      this.prefixIcon,
+      this.suffixIcon,
+      this.padding,
+      this.onChange,
+      this.keyboardType,
+      this.onTap,
+      this.validator});
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +72,14 @@ class CustomInput extends StatelessWidget {
         labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
         hintText: placeholder,
         hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        contentPadding: padding ?? EdgeInsets.symmetric(horizontal:  prefixIcon != null ? 10 : 14, vertical: 10),
+        fillColor: AppColors.inputBackground,
+        filled: true,
+        contentPadding: padding ?? EdgeInsets.symmetric(horizontal: prefixIcon != null ? 10 : 14, vertical: 10),
       ),
       style: Theme.of(context).textTheme.bodyLarge,
       validator: validator,
       keyboardType: keyboardType,
-      onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+      onTap: onTap,
     );
   }
 }

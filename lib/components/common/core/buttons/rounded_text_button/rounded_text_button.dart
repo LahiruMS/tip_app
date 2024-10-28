@@ -39,7 +39,7 @@ class RoundedTextButton extends StatelessWidget {
       style: ButtonStyle(
         side: WidgetStateProperty.all<BorderSide>(
           BorderSide(
-            color: outlineColor ?? buttonOutlineColor[type]!,
+            color: outlineColor ?? color ?? buttonOutlineColor[type]!,
             width: 1.0,
           ),
         ),
