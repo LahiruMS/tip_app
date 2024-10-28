@@ -31,11 +31,11 @@ class Routes {
       case signUp:
         return PageTransition(child: const SignUp(), childCurrent: const Login(), type: PageTransitionType.leftToRightJoined);
       case signUpStep2:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUpStepTwo(), type: PageTransitionType.fade);
       case signUpStep3:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUpStepThree(), type: PageTransitionType.fade);
       case signUpConfirmation:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUpConfirmation(), type: PageTransitionType.fade);
       case roleSelection:
         return PageTransition(child: const RoleSelection(), type: PageTransitionType.fade);
       case passwordResetInitiate:
