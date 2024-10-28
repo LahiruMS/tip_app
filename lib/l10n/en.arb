@@ -11,6 +11,9 @@
   "justPatchingThingsUp": "Just patching things up. This'll be over in a jiffy.",
   "or": "Or",
   "next": "Next",
+  "pleaseSelect": "Please Select",
+  "serviceProvider": "Service Provider",
+  "tipper": "Tipper",
 
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
@@ -63,6 +66,11 @@
   "weJustSentASixDigitOTP": "We just sent a 6 digit OTP to your email\n Enter code here to proceed",
   "didntGetAnOTP": "Didn't get an OTP?",
   "resendOTP": "Resend OTP",
+
+  "@_ROLE_SELECTION": "--------------------------------------------------------------------------------------------",
+  "pleaseTipForTheServiceYouHaveReceivedRateMyServiceAndLeaveYourFeedback": "Please tip for the service you have received, rate my service and leave your feedback",
+  "itHasBeenAPleasureToServeYou": "It has been a pleasure to serve you",
+  "iamThe": "I am the",
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 

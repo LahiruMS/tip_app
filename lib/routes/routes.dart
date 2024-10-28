@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
+import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
 
 class Routes {
@@ -10,7 +11,7 @@ class Routes {
   static const signUpStep2 = '/sign-up-step-2';
   static const signUpStep3 = '/sign-up-step-3';
   static const signUpConfirmation = '/sign-up-confirmation';
-  static const dualRoleWelcome = '/dual-role-welcome';
+  static const roleSelection = '/role-selection';
   static const passwordResetInitiate = '/password-reset';
   static const verification = '/verification';
   static const home = '/home';
@@ -35,8 +36,8 @@ class Routes {
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case signUpConfirmation:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
-      case dualRoleWelcome:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case roleSelection:
+        return PageTransition(child: const RoleSelection(), type: PageTransitionType.fade);
       case passwordResetInitiate:
         return PageTransition(child: const ForgotPasswordInitiate(), childCurrent: const Login(), type: PageTransitionType.rightToLeftJoined);
       case verification:

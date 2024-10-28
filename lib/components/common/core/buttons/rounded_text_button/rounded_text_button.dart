@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
+
+import 'variants.dart';
 
 class RoundedTextButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String text;
+  final ButtonType type;
   final Color? color;
   final Color? textColor;
+  final Color? outlineColor;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
   final IconData? prefixIcon;
@@ -18,10 +21,12 @@ class RoundedTextButton extends StatelessWidget {
     this.text, {
     super.key,
     required this.onPressed,
-    this.color = AppColors.primary,
+    this.type = ButtonType.primary,
+    this.color,
+    this.textColor,
+    this.outlineColor,
     this.padding,
     this.borderRadius,
-    this.textColor = Colors.white,
     this.prefixIcon,
     this.loading = false,
     this.disabled = false,
@@ -29,13 +34,19 @@ class RoundedTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
+    return OutlinedButton(
       onPressed: !disabled! ? onPressed : null,
       style: ButtonStyle(
-        backgroundColor: WidgetStateProperty.all(color),
+        side: WidgetStateProperty.all<BorderSide>(
+          BorderSide(
+            color: outlineColor ?? buttonOutlineColor[type]!,
+            width: 1.0,
+          ),
+        ),
+        backgroundColor: WidgetStateProperty.all(color ?? buttonColors[type]!),
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(12.0),
+            borderRadius: borderRadius ?? BorderRadius.circular(8.0),
           ),
         ),
         padding: WidgetStateProperty.all(padding ?? const EdgeInsets.all(universalPadding)),
@@ -48,16 +59,22 @@ class RoundedTextButton extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               child: loading!
                   ? SpinKitFadingCircle(
-                      color: textColor,
+                      color: textColor ?? buttonTextColor[type]!,
                       size: 20.0,
                     )
                   : Icon(
                       prefixIcon,
                       size: 20,
-                      color: textColor,
+                      color: textColor ?? buttonTextColor[type]!,
                     ),
             ),
-          Text(text, style: Theme.of(context).textTheme.titleMedium!.copyWith(color: textColor, fontWeight: FontWeight.w400)),
+          Text(
+            text,
+            style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                  color: textColor ?? buttonTextColor[type]!,
+                  fontWeight: FontWeight.w400,
+                ),
+          ),
         ],
       ),
     );

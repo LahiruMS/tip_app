@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/routes/routes.dart';
@@ -22,7 +23,10 @@ class CustomAppBar extends StatelessWidget {
       leading: onBackPress != null
           ? GestureDetector(
               onTap: onBackPress!,
-              child: const Icon(Icons.arrow_back_ios, color: AppColors.primary),
+              child: Icon(
+                Platform.isIOS ? Icons.arrow_back_ios : Icons.arrow_back,
+                color: AppColors.primary,
+              ),
             )
           : null,
       actions: [

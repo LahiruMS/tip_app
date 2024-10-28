@@ -27,7 +27,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       NotificationService.registerDevice(event.user.keyCloakID);
       emit(state.copyWith(currentUser: event.user));
       if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED || event.user.role == UserRole.UNKNOWN) {
-        Navigator.pushReplacementNamed(event.context, Routes.dualRoleWelcome);
+        Navigator.pushNamed(event.context, Routes.roleSelection);
         if (event.user.role == UserRole.NOT_REGISTERED) {
           Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
         }
@@ -40,6 +40,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
     on<SetCurrentUser>((event, emit) {
       emit(state.copyWith(currentUser: event.user));
+    });
+    on<SetActiveRole>((event, emit) {
+      emit(state.copyWith(activeRole: event.role));
     });
     on<Logout>((event, emit) {
       Cache.clear();

@@ -9,13 +9,15 @@ enum AuthType {
 
 class AuthState extends Equatable {
   final User? currentUser;
+  final UserRole? activeRole;
 
-  const AuthState({this.currentUser});
+  const AuthState({this.currentUser, this.activeRole});
 
-  AuthState copyWith({User? currentUser}) => AuthState(
+  AuthState copyWith({User? currentUser, UserRole? activeRole}) => AuthState(
         currentUser: currentUser ?? this.currentUser,
+        activeRole: activeRole ?? this.activeRole,
       );
 
   @override
-  List get props => [currentUser];
+  List get props => [currentUser, activeRole];
 }

@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:form_validator/form_validator.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
+import 'package:tipapp/validators/extensions.dart';
 
 class ConfirmPasswordInput extends StatelessWidget {
   const ConfirmPasswordInput({super.key});
@@ -32,8 +33,7 @@ class ConfirmPasswordInput extends StatelessWidget {
           obscureText: !state.showConfirmPassword,
           validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseConfirmYourPassword)
               .required()
-              // ignore: prefer_interpolation_to_compose_strings
-              .regExp(RegExp(r'^' + state.passwordController.text + '\$'), AppLocalizations.of(context)!.passwordsDoNotMatch)
+              .equals(state.passwordController.text, AppLocalizations.of(context)!.passwordsDoNotMatch)
               .build(),
         );
       },
