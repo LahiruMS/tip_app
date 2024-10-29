@@ -19,6 +19,7 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverAppBar(
       floating: true,
+      scrolledUnderElevation: 0,
       expandedHeight: 50,
       backgroundColor: Colors.transparent,
       leading: onBackPress != null

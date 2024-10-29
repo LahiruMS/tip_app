@@ -8,8 +8,11 @@ class SignUpState extends Equatable {
   late final TextEditingController lastNameController;
   late final TextEditingController addressController;
   late final TextEditingController dobController;
+  late final TextEditingController phoneController;
+  late final TextEditingController whatsappController;
   late final TextEditingController countryController;
   late final TextEditingController cityController;
+  late final TextEditingController bioController;
   late final TextEditingController bankNameController;
   late final TextEditingController accountNumberController;
   late final TextEditingController ibanController;
@@ -31,8 +34,11 @@ class SignUpState extends Equatable {
     TextEditingController? lastNameController,
     TextEditingController? addressController,
     TextEditingController? dobController,
+    TextEditingController? phoneController,
+    TextEditingController? whatsappController,
     TextEditingController? countryController,
     TextEditingController? cityController,
+    TextEditingController? bioController,
     TextEditingController? bankNameController,
     TextEditingController? accountNumberController,
     TextEditingController? ibanController,
@@ -53,8 +59,11 @@ class SignUpState extends Equatable {
     this.lastNameController = lastNameController ?? TextEditingController();
     this.addressController = addressController ?? TextEditingController();
     this.dobController = dobController ?? TextEditingController();
+    this.phoneController = phoneController ?? TextEditingController();
+    this.whatsappController = whatsappController ?? TextEditingController();
     this.countryController = countryController ?? TextEditingController();
     this.cityController = cityController ?? TextEditingController();
+    this.bioController = bioController ?? TextEditingController();
     this.bankNameController = bankNameController ?? TextEditingController();
     this.accountNumberController = accountNumberController ?? TextEditingController();
     this.ibanController = ibanController ?? TextEditingController();
@@ -71,8 +80,11 @@ class SignUpState extends Equatable {
     TextEditingController? lastNameController,
     TextEditingController? addressController,
     TextEditingController? dobController,
+    TextEditingController? phoneController,
+    TextEditingController? whatsappController,
     TextEditingController? countryController,
     TextEditingController? cityController,
+    TextEditingController? bioController,
     TextEditingController? bankNameController,
     TextEditingController? accountNumberController,
     TextEditingController? ibanController,
@@ -94,8 +106,11 @@ class SignUpState extends Equatable {
         lastNameController: lastNameController ?? this.lastNameController,
         addressController: addressController ?? this.addressController,
         dobController: dobController ?? this.dobController,
+        phoneController: phoneController ?? this.phoneController,
+        whatsappController: whatsappController ?? this.whatsappController,
         countryController: countryController ?? this.countryController,
         cityController: cityController ?? this.cityController,
+        bioController: bioController ?? this.bioController,
         bankNameController: bankNameController ?? this.bankNameController,
         accountNumberController: accountNumberController ?? this.accountNumberController,
         ibanController: ibanController ?? this.ibanController,
@@ -119,8 +134,11 @@ class SignUpState extends Equatable {
         lastNameController,
         addressController,
         dobController,
+        phoneController,
+        whatsappController,
         countryController,
         cityController,
+        bioController,
         bankNameController,
         accountNumberController,
         ibanController,

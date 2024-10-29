@@ -12,34 +12,25 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Branding(),
-              const SizedBox(height: 20),
-              const PageTitle(),
-              const SizedBox(height: 30),
-              BlocBuilder<PasswordResetBloc, PasswordResetState>(
-                buildWhen: (previous, current) => previous.formKey != current.formKey,
-                builder: (context, state) {
-                  return Form(
-                    key: state.formKey,
-                    child: const Column(
-                      children: [
-                        EmailInput(),
-                        SizedBox(height: 25),
-                        PrimaryAction(),
-                        SizedBox(height: universalPadding),
-                      ],
-                    ),
-                  );
-                },
+        const Branding(),
+        const SizedBox(height: 20),
+        const PageTitle(),
+        const SizedBox(height: 30),
+        BlocBuilder<PasswordResetBloc, PasswordResetState>(
+          buildWhen: (previous, current) => previous.formKey != current.formKey,
+          builder: (context, state) {
+            return Form(
+              key: state.formKey,
+              child: const Column(
+                children: [
+                  EmailInput(),
+                  SizedBox(height: 25),
+                  PrimaryAction(),
+                  SizedBox(height: universalPadding),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ],
     );

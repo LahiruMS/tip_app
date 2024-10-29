@@ -14,50 +14,57 @@ class Portrait extends StatelessWidget {
     return ResponsiveList(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Branding(),
-              const SizedBox(height: 20),
-              const PageTitle(),
-              const SizedBox(height: 30),
-              BlocBuilder<SignUpBloc, SignUpState>(
-                buildWhen: (previous, current) => previous.step1FormKey != current.step1FormKey,
-                builder: (context, state) {
-                  return Form(
-                    key: state.step2FormKey,
-                    child: const Column(
-                      children: [
-                        ProfileImageInput(),
-                        SizedBox(height: 15),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: FirstNameInput(),
-                            ),
-                            SizedBox(width: universalPadding),
-                            Expanded(
-                              child: LastNameInput(),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 15),
-                        AddressInput(),
-                        SizedBox(height: 15),
-                        DOBInput(),
-                        SizedBox(height: 15),
-                        PrimaryAction(),
-                        SizedBox(height: universalPadding),
-                      ],
-                    ),
-                  );
-                },
+        const Branding(),
+        const SizedBox(height: 20),
+        const PageTitle(),
+        const SizedBox(height: 30),
+        BlocBuilder<SignUpBloc, SignUpState>(
+          buildWhen: (previous, current) => previous.step2FormKey != current.step2FormKey,
+          builder: (context, state) {
+            return Form(
+              key: state.step2FormKey,
+              child: const Column(
+                children: [
+                  ProfileImageInput(),
+                  SizedBox(height: 15),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FirstNameInput(),
+                      ),
+                      SizedBox(width: universalPadding),
+                      Expanded(
+                        child: LastNameInput(),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15),
+                  AddressInput(),
+                  SizedBox(height: 15),
+                  DOBInput(),
+                  SizedBox(height: 15),
+                  PhoneNumberInput(),
+                  SizedBox(height: 15),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CountryInput(),
+                      ),
+                      SizedBox(width: universalPadding),
+                      Expanded(
+                        child: CityInput(),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 15),
+                  BioInput(),
+                  SizedBox(height: 15),
+                  PrimaryAction(),
+                  SizedBox(height: universalPadding),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ],
     );

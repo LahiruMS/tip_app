@@ -8,23 +8,14 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-          width: MediaQuery.of(context).size.width,
-          child: const Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Branding(),
-              SizedBox(height: 30),
-              PageTitle(),
-              SizedBox(height: 40),
-              Selector(),
-              SizedBox(height: universalPadding),
-            ],
-          ),
-        ),
+        Branding(),
+        SizedBox(height: 30),
+        PageTitle(),
+        SizedBox(height: 40),
+        Selector(),
+        SizedBox(height: universalPadding),
       ],
     );
   }

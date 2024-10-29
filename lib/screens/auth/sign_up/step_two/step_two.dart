@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/constants/constants.dart';
 
 import 'mobile/mobile.dart';
 import 'tablet/tablet.dart';
@@ -22,11 +23,14 @@ class SignUpStepTwo extends StatelessWidget {
                 MediaQuery.removePadding(
                   context: context,
                   removeTop: true,
-                  child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                    return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                    // if (screenType == ScreenType.mobile) return const Mobile();
-                    // return const Tablet();
-                  }),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: universalPadding),
+                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                      // if (screenType == ScreenType.mobile) return const Mobile();
+                      // return const Tablet();
+                    }),
+                  ),
                 ),
               ],
             ),

@@ -15,46 +15,37 @@ class Portrait extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Branding(),
-              const SizedBox(height: 20),
-              const PageTitle(),
-              const SizedBox(height: 30),
-              BlocBuilder<LoginBloc, LoginState>(
-                buildWhen: (previous, current) => previous.formKey != current.formKey,
-                builder: (context, state) {
-                  return Form(
-                    key: state.formKey,
-                    child: const Column(
-                      children: [
-                        EmailInput(),
-                        SizedBox(height: 15),
-                        PasswordInput(),
-                        ForgotPasswordPrompt(),
-                        PrimaryAction(),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: 8),
-              Text(
-                AppLocalizations.of(context)!.or,
-                style: Theme.of(context).textTheme.bodyMediumSecondary,
-              ),
-              const SizedBox(height: 8),
-              const SocialActions(),
-              const SizedBox(height: 4),
-              const SignUpPrompt(),
-              const SizedBox(height: universalPadding),
-            ],
-          ),
-        ),
+         const Branding(),
+            const SizedBox(height: 20),
+            const PageTitle(),
+            const SizedBox(height: 30),
+            BlocBuilder<LoginBloc, LoginState>(
+              buildWhen: (previous, current) => previous.formKey != current.formKey,
+              builder: (context, state) {
+                return Form(
+                  key: state.formKey,
+                  child: const Column(
+                    children: [
+                      EmailInput(),
+                      SizedBox(height: 15),
+                      PasswordInput(),
+                      ForgotPasswordPrompt(),
+                      PrimaryAction(),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 8),
+            Text(
+              AppLocalizations.of(context)!.or,
+              style: Theme.of(context).textTheme.bodyMediumSecondary,
+            ),
+            const SizedBox(height: 8),
+            const SocialActions(),
+            const SizedBox(height: 4),
+            const SignUpPrompt(),
+            const SizedBox(height: universalPadding),
       ],
     );
   }

@@ -44,6 +44,9 @@ class CustomInput extends StatelessWidget {
   final dynamic onChange;
   final TextInputType? keyboardType;
   final void Function()? onTap;
+  final TextCapitalization? textCapitalization;
+  final int? maxLength;
+  final int? maxLines;
   final String? Function(String?)? validator;
 
   const CustomInput(
@@ -57,6 +60,9 @@ class CustomInput extends StatelessWidget {
       this.onChange,
       this.keyboardType,
       this.onTap,
+      this.textCapitalization,
+      this.maxLength,
+      this.maxLines = 1,
       this.validator});
 
   @override
@@ -80,6 +86,9 @@ class CustomInput extends StatelessWidget {
       validator: validator,
       keyboardType: keyboardType,
       onTap: onTap,
+      textCapitalization: textCapitalization ?? TextCapitalization.none,
+      maxLength: maxLength,
+      maxLines: maxLines,
     );
   }
 }

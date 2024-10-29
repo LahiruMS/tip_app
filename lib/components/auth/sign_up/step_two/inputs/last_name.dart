@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:form_validator/form_validator.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 class LastNameInput extends StatelessWidget {

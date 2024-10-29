@@ -1,4 +1,4 @@
-export 'card_phone_input.dart';
+export 'phone_input.dart';
 export 'custom_input.dart';
 export 'date.dart';
 export 'dropdown_input.dart';
