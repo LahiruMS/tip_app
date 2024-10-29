@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/auth/sign_up/step_two/step_two.dart';
 import 'package:tipapp/components/common/branding.dart';
-import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
@@ -11,8 +10,7 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ResponsiveList(
-      mainAxisAlignment: MainAxisAlignment.start,
+    return Column(
       children: [
         const Branding(),
         const SizedBox(height: 20),
@@ -44,6 +42,10 @@ class Portrait extends StatelessWidget {
                   DOBInput(),
                   SizedBox(height: 15),
                   PhoneNumberInput(),
+                  SizedBox(height: 15),
+                  WhatsappInput(),
+                  SizedBox(height: 15),
+                  SameNumberSelector(),
                   SizedBox(height: 15),
                   Row(
                     children: [

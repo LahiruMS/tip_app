@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 class PhoneNumberInput extends StatelessWidget {
@@ -17,11 +16,7 @@ class PhoneNumberInput extends StatelessWidget {
         return PhoneInput(
           controller: state.phoneController,
           placeholder: AppLocalizations.of(context)!.phone,
-          prefixIcon: const Icon(
-            FontAwesomeIcons.phone,
-            size: 15,
-            color: AppColors.grayLight,
-          ),
+          onChange: (PhoneNumber number) => context.read<SignUpBloc>().add(ForceReload()),
         );
       },
     );

@@ -10,9 +10,11 @@ class PhoneInput extends StatelessWidget {
   final String? placeholder;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final bool showFlags;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
-  final dynamic onChange;
+  final Function(PhoneNumber)? onChange;
+  final String? Function(String?)? validator;
 
   const PhoneInput({
     super.key,
@@ -21,19 +23,27 @@ class PhoneInput extends StatelessWidget {
     this.value,
     this.prefixIcon,
     this.suffixIcon,
+    this.showFlags = true,
     this.padding,
     this.onChange,
     this.borderRadius,
+    this.validator,
   });
 
   @override
   Widget build(BuildContext context) {
     return InternationalPhoneNumberInput(
-      onInputChanged: (PhoneNumber number) {},
-      selectorConfig: const SelectorConfig(selectorType: PhoneInputSelectorType.BOTTOM_SHEET, setSelectorButtonAsPrefixIcon: true),
+      onInputChanged: onChange,
+      selectorConfig: SelectorConfig(
+        selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
+        setSelectorButtonAsPrefixIcon: true,
+        leadingPadding: 14,
+        trailingSpace: false,
+        showFlags: showFlags,
+      ),
       ignoreBlank: false,
       autoValidateMode: AutovalidateMode.disabled,
-      selectorTextStyle: const TextStyle(color: Colors.black),
+      selectorTextStyle: Theme.of(context).textTheme.bodyLarge,
       initialValue: PhoneNumber(isoCode: 'LK', phoneNumber: value ?? '', dialCode: '+94'),
       textFieldController: controller,
       formatInput: true,
@@ -47,13 +57,15 @@ class PhoneInput extends StatelessWidget {
         hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
         fillColor: AppColors.inputBackground,
         filled: true,
-        contentPadding: padding ?? EdgeInsets.symmetric(horizontal: prefixIcon != null ? 10 : 14, vertical: 10),
+        contentPadding: padding ?? const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       ),
       searchBoxDecoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-        hintStyle: Theme.of(context).textTheme.bodyMediumPlaceholder,
+        hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
         hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode,
       ),
+      textStyle: Theme.of(context).textTheme.bodyLarge,
+      validator: validator,
     );
   }
 }
