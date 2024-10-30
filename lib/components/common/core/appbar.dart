@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:tipapp/config/themes/themes.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 
 class CustomAppBar extends StatelessWidget {
@@ -25,9 +26,12 @@ class CustomAppBar extends StatelessWidget {
       leading: onBackPress != null
           ? GestureDetector(
               onTap: onBackPress!,
-              child: Icon(
-                Platform.isIOS ? Icons.arrow_back_ios : Icons.arrow_back,
-                color: AppColors.primary,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Icon(
+                  Platform.isIOS ? Icons.arrow_back_ios : Icons.arrow_back,
+                  color: AppColors.primary,
+                ),
               ),
             )
           : null,
@@ -41,6 +45,7 @@ class CustomAppBar extends StatelessWidget {
                 size: 27,
               )),
         if (actions != null) ...actions!,
+        if (settings || actions != null) const SizedBox(width: universalPadding),
       ],
     );
   }

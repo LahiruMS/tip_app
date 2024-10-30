@@ -1,25 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
+import 'package:tipapp/state/global/global_bloc.dart';
 
 class PhoneInput extends StatelessWidget {
   final String? value;
   final TextEditingController? controller;
-  final String? placeholder;
+  final String placeholder;
+  final String? hint;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool showFlags;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
   final Function(PhoneNumber)? onChange;
+  final bool readOnly;
+  final FloatingLabelBehavior? floatingLabelBehavior;
   final String? Function(String?)? validator;
 
   const PhoneInput({
     super.key,
     this.controller,
-    this.placeholder,
+    required this.placeholder,
+    this.hint,
     this.value,
     this.prefixIcon,
     this.suffixIcon,
@@ -27,6 +33,8 @@ class PhoneInput extends StatelessWidget {
     this.padding,
     this.onChange,
     this.borderRadius,
+    this.readOnly = false,
+    this.floatingLabelBehavior,
     this.validator,
   });
 
@@ -53,11 +61,14 @@ class PhoneInput extends StatelessWidget {
         suffixIcon: suffixIcon,
         labelText: placeholder,
         labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        hintText: placeholder,
+        hintText: hint ?? placeholder,
         hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
         fillColor: AppColors.inputBackground,
-        filled: true,
-        contentPadding: padding ?? const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        filled: !readOnly,
+        contentPadding: padding ?? EdgeInsets.symmetric(horizontal: readOnly ? 15 : 10, vertical: readOnly ? 2 : 10),
+        enabled: !readOnly,
+        floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
+        floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
       ),
       searchBoxDecoration: InputDecoration(
         contentPadding: const EdgeInsets.symmetric(horizontal: 8),
@@ -66,6 +77,8 @@ class PhoneInput extends StatelessWidget {
       ),
       textStyle: Theme.of(context).textTheme.bodyLarge,
       validator: validator,
+      isEnabled: !readOnly,
+      locale: context.read<GlobalBloc>().state.locale,
     );
   }
 }

@@ -1,3 +1,10 @@
-export 'email.dart';
-export 'password.dart';
-export 'confirm_password.dart';
+export 'first_name.dart';
+export 'last_name.dart';
+export 'bio.dart';
+export 'city.dart';
+export 'country.dart';
+export 'dob.dart';
+export 'address.dart';
+export 'image.dart';
+export 'phone.dart';
+export 'whatsapp.dart';

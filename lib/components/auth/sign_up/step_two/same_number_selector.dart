@@ -38,6 +38,7 @@ class _SameNumberSelectorState extends State<SameNumberSelector> {
                           } else {
                             state.whatsappController.clear();
                           }
+                          context.read<SignUpBloc>().add(ForceReload());
                         }
                       : null,
                 ),

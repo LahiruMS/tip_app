@@ -21,10 +21,12 @@ class SignUpState extends Equatable {
   final bool showPassword;
   final bool showConfirmPassword;
   final AuthType? attemptedType;
+  final bool editMode;
   late int? forceReload;
   GlobalKey<FormState>? step1FormKey;
   GlobalKey<FormState>? step2FormKey;
   GlobalKey<FormState>? step3FormKey;
+  GlobalKey<FormState>? confirmationFormKey;
 
   SignUpState({
     TextEditingController? emailController,
@@ -47,10 +49,12 @@ class SignUpState extends Equatable {
     this.showConfirmPassword = false,
     this.loading = false,
     this.attemptedType,
+    this.editMode = false,
     this.forceReload,
     GlobalKey<FormState>? step1FormKey,
     GlobalKey<FormState>? step2FormKey,
     GlobalKey<FormState>? step3FormKey,
+    GlobalKey<FormState>? confirmationFormKey,
   }) {
     this.emailController = emailController ?? TextEditingController();
     this.passwordController = passwordController ?? TextEditingController();
@@ -70,6 +74,7 @@ class SignUpState extends Equatable {
     this.step1FormKey = step1FormKey ?? GlobalKey<FormState>();
     this.step2FormKey = step2FormKey ?? GlobalKey<FormState>();
     this.step3FormKey = step3FormKey ?? GlobalKey<FormState>();
+    this.confirmationFormKey = confirmationFormKey ?? GlobalKey<FormState>();
   }
 
   SignUpState copyWith({
@@ -93,10 +98,12 @@ class SignUpState extends Equatable {
     bool? showConfirmPassword,
     bool? loading,
     AuthType? attemptedType,
+    bool? editMode,
     int? forceReload,
     GlobalKey<FormState>? step1FormKey,
     GlobalKey<FormState>? step2FormKey,
     GlobalKey<FormState>? step3FormKey,
+    GlobalKey<FormState>? confirmationFormKey,
   }) =>
       SignUpState(
         emailController: emailController ?? this.emailController,
@@ -119,10 +126,12 @@ class SignUpState extends Equatable {
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
         loading: loading ?? this.loading,
         attemptedType: attemptedType ?? this.attemptedType,
+        editMode: editMode ?? this.editMode,
         forceReload: forceReload ?? this.forceReload,
         step1FormKey: step1FormKey ?? this.step1FormKey,
         step2FormKey: step2FormKey ?? this.step2FormKey,
         step3FormKey: step3FormKey ?? this.step3FormKey,
+        confirmationFormKey: confirmationFormKey ?? this.confirmationFormKey,
       );
 
   @override
@@ -147,6 +156,7 @@ class SignUpState extends Equatable {
         showConfirmPassword,
         loading,
         attemptedType,
+        editMode,
         forceReload,
       ];
 }

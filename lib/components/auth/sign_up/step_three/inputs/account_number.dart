@@ -18,7 +18,7 @@ class AccountNumberInput extends StatelessWidget {
         return CustomInput(
           controller: state.accountNumberController,
           placeholder: AppLocalizations.of(context)!.accountNumber,
-          validator: ValidationBuilder().regExp(Regex.bankAccountNumber,  AppLocalizations.of(context)!.pleaseEnterAValidAccountNumber).required().build(),
+          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterAValidAccountNumber).regExp(Regex.bankAccountNumber,  AppLocalizations.of(context)!.pleaseEnterAValidAccountNumber).required().build(),
            prefixIcon: const Icon(
                 Icons.numbers,
                 size: 20,

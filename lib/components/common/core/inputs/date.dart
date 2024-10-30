@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:tipapp/components/common/common.dart';
 
 class DateInput extends StatelessWidget {
@@ -7,16 +6,20 @@ class DateInput extends StatelessWidget {
   final String? initial;
   final Function(String)? onDateSelect;
   final String placeholder;
+  final String? hint;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final bool readOnly;
+  final FloatingLabelBehavior? floatingLabelBehavior;
   final String? Function(String?)? validator;
-  const DateInput({super.key, this.initial, this.controller, this.onDateSelect, required this.placeholder, this.prefixIcon, this.suffixIcon, this.validator});
+  const DateInput({super.key, this.initial, this.controller, this.onDateSelect, required this.placeholder, this.hint, this.prefixIcon, this.suffixIcon, this.readOnly = false, this.floatingLabelBehavior, this.validator});
 
   @override
   Widget build(BuildContext context) {
     return CustomInput(
       controller: controller,
       placeholder: placeholder,
+      hint: hint,
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
       onTap: () {
@@ -39,6 +42,8 @@ class DateInput extends StatelessWidget {
           }
         });
       },
+      readOnly: readOnly,
+      floatingLabelBehavior: floatingLabelBehavior,
     );
   }
 }

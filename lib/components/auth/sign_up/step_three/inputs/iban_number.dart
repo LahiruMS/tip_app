@@ -18,7 +18,7 @@ class IBANInput extends StatelessWidget {
         return CustomInput(
           controller: state.ibanController,
           placeholder: AppLocalizations.of(context)!.ibanNumber,
-          validator: ValidationBuilder().regExp(Regex.iban,  AppLocalizations.of(context)!.pleaseEnterAValidIbanNumber).required().build(),
+          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterAValidIbanNumber).regExp(Regex.iban,  AppLocalizations.of(context)!.pleaseEnterAValidIbanNumber).required().build(),
            prefixIcon: const Icon(
                 Icons.credit_card,
                 size: 20,

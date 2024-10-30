@@ -7,6 +7,7 @@ import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
+import 'package:tipapp/services/storage/dto/upload.dart';
 import 'package:tipapp/services/storage/storage.service.dart';
 import 'package:tipapp/services/user/model/bank_details.dart';
 import 'package:tipapp/services/user/user.service.dart';
@@ -57,10 +58,6 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     });
     on<StepTwoFormSubmit>((event, emit) async {
       if (state.step2FormKey!.currentState!.validate()) {
-        if (state.profileImage == null) {
-          Toast.error(AppLocalizations.of(event.context)!.noImageSelected);
-          return;
-        }
         final authBloc = BlocProvider.of<AuthBloc>(event.context);
         if (authBloc.state.activeRole == UserRole.SERVICE_PROVIDER) {
           Navigator.of(event.context).pushNamed(Routes.signUpStep3);
@@ -76,36 +73,42 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     });
     on<CompleteSignUp>((event, emit) async {
       emit(state.copyWith(loading: true));
-      if (state.step3FormKey!.currentState!.validate()) {
-        final authBloc = BlocProvider.of<AuthBloc>(event.context);
-        final uploadResponse = await StorageService.uploadFile(state.profileImage!);
-        final response = await AuthService.completeSignUp(User(
-          keyCloakID: authBloc.state.currentUser!.keyCloakID,
-          username: authBloc.state.currentUser!.username,
-          firstName: state.firstNameController.text,
-          lastName: state.lastNameController.text,
-          address: state.addressController.text,
-          email: authBloc.state.currentUser!.email,
-          phone: state.phoneController.text,
-          whatsapp: state.whatsappController.text,
-          country: state.countryController.text,
-          city: state.cityController.text,
-          bio: state.bioController.text,
-          profilePictureURL: uploadResponse!.fileUrl,
-          dateOfBirth: state.dobController.text,
-          bankDetails: BankDetails(
-            accountNumber: state.accountNumberController.text,
-            bankName: state.bankNameController.text,
-            ibanNumber: state.ibanController.text,
-          ),
-        ));
-        if (response != null && event.context.mounted) {
-          await AuthService.getCurrentUser(useCache: false);
-          Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => route.isFirst);
-          Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
-        }
+
+      final authBloc = BlocProvider.of<AuthBloc>(event.context);
+      UploadResponse? uploadResponse;
+      if (state.profileImage != null) {
+        uploadResponse = await StorageService.uploadFile(state.profileImage!);
+      }
+      final response = await AuthService.completeSignUp(User(
+        keyCloakID: authBloc.state.currentUser!.keyCloakID,
+        username: authBloc.state.currentUser!.username,
+        firstName: state.firstNameController.text,
+        lastName: state.lastNameController.text,
+        address: state.addressController.text,
+        email: authBloc.state.currentUser!.email,
+        phone: state.phoneController.text,
+        whatsapp: state.whatsappController.text,
+        country: state.countryController.text,
+        city: state.cityController.text,
+        bio: state.bioController.text,
+        profilePictureURL: uploadResponse?.fileUrl ?? "",
+        dateOfBirth: state.dobController.text,
+        bankDetails: BankDetails(
+          accountNumber: state.accountNumberController.text,
+          bankName: state.bankNameController.text,
+          ibanNumber: state.ibanController.text,
+        ),
+      ));
+      if (response != null && event.context.mounted) {
+        await AuthService.getCurrentUser(useCache: false);
+        Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => route.isFirst);
+        Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
+        add(Reset());
       }
       emit(state.copyWith(loading: false));
+    });
+    on<ToggleEditMode>((event, emit) {
+      emit(state.copyWith(editMode: !state.editMode));
     });
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));

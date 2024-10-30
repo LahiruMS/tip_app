@@ -10,7 +10,7 @@ class WhatsappInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.whatsappController != current.whatsappController,
+      buildWhen: (previous, current) => previous.whatsappController != current.whatsappController || previous.forceReload != current.forceReload,
       builder: (context, state) {
         return PhoneInput(
           controller: state.whatsappController,

@@ -36,6 +36,8 @@ class SetProfileImage extends SignUpEvent {
 
 class RemoveProfileImage extends SignUpEvent {}
 
+class ToggleEditMode extends SignUpEvent {}
+
 class ForceReload extends SignUpEvent {}
 
 class Reset extends SignUpEvent {}

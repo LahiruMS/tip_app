@@ -37,6 +37,7 @@ final inputDecoration = InputDecoration(
 class CustomInput extends StatelessWidget {
   final TextEditingController? controller;
   final String placeholder;
+  final String? hint;
   final bool? obscureText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -47,11 +48,14 @@ class CustomInput extends StatelessWidget {
   final TextCapitalization? textCapitalization;
   final int? maxLength;
   final int? maxLines;
+  final bool readOnly;
+  final FloatingLabelBehavior? floatingLabelBehavior;
   final String? Function(String?)? validator;
 
   const CustomInput(
       {super.key,
       required this.placeholder,
+      this.hint,
       this.controller,
       this.obscureText,
       this.prefixIcon,
@@ -63,32 +67,43 @@ class CustomInput extends StatelessWidget {
       this.textCapitalization,
       this.maxLength,
       this.maxLines = 1,
+      this.readOnly = false,
+      this.floatingLabelBehavior,
       this.validator});
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText ?? false,
-      onChanged: onChange ?? (String value) {},
-      decoration: inputDecoration.copyWith(
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-        labelText: placeholder,
-        labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        hintText: placeholder,
-        hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        fillColor: AppColors.inputBackground,
-        filled: true,
-        contentPadding: padding ?? EdgeInsets.symmetric(horizontal: prefixIcon != null ? 10 : 14, vertical: 10),
+    return Transform.translate(
+      offset: Offset(0, readOnly ? -7.5 : 0),
+      child: TextFormField(
+        controller: controller,
+        obscureText: obscureText ?? false,
+        onChanged: onChange ?? (String value) {},
+        decoration: inputDecoration.copyWith(
+          prefixIcon: prefixIcon,
+          suffixIcon: suffixIcon,
+          labelText: placeholder,
+          labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
+          hintText: hint ?? placeholder,
+          hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
+          fillColor: AppColors.inputBackground,
+          filled: !readOnly,
+          contentPadding: padding ?? EdgeInsets.symmetric(horizontal: (prefixIcon != null ? 10 : 14), vertical: readOnly ? 2 : 10),
+          disabledBorder: InputBorder.none,
+          enabled: !readOnly,
+          floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
+          floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
+        ),
+        style: Theme.of(context).textTheme.bodyLarge,
+        validator: validator,
+        keyboardType: keyboardType,
+        onTap: onTap,
+        textCapitalization: textCapitalization ?? TextCapitalization.none,
+        maxLength: maxLength,
+        maxLines: maxLines,
+        readOnly: readOnly,
+        canRequestFocus: !readOnly,
       ),
-      style: Theme.of(context).textTheme.bodyLarge,
-      validator: validator,
-      keyboardType: keyboardType,
-      onTap: onTap,
-      textCapitalization: textCapitalization ?? TextCapitalization.none,
-      maxLength: maxLength,
-      maxLines: maxLines,
     );
   }
 }

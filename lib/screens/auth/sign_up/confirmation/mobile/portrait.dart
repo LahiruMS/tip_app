@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/components/auth/sign_up/confirmation/confirmation.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -17,37 +15,48 @@ class Portrait extends StatelessWidget {
       children: [
         const Branding(),
         const SizedBox(height: 20),
-        const PageTitle(),
-        const SizedBox(height: 30),
         BlocBuilder<SignUpBloc, SignUpState>(
-          buildWhen: (previous, current) => previous.step1FormKey != current.step1FormKey,
+          buildWhen: (previous, current) => previous.confirmationFormKey != current.confirmationFormKey,
           builder: (context, state) {
             return Form(
-              key: state.step1FormKey,
+              key: state.confirmationFormKey,
               child: const Column(
                 children: [
-                  EmailInput(),
+                  ProfileImageInput(),
+                  SizedBox(height: 30),
+                  Row(
+                    children: [
+                      Expanded(child: FirstNameInput()),
+                      SizedBox(width: universalPadding),
+                      Expanded(child: LastNameInput()),
+                    ],
+                  ),
                   SizedBox(height: 15),
-                  PasswordInput(),
+                  AddressInput(),
                   SizedBox(height: 15),
-                  ConfirmPasswordInput(),
+                  DOBInput(),
                   SizedBox(height: 15),
-                  PrimaryAction(),
+                  PhoneNumberInput(),
+                  SizedBox(height: 15),
+                  WhatsappInput(),
+                  SizedBox(height: 15),
+                  Row(
+                    children: [
+                      Expanded(child: CountryInput()),
+                      SizedBox(width: universalPadding),
+                      Expanded(child: CityInput()),
+                    ],
+                  ),
+                  SizedBox(height: 15),
+                  BioInput(),
                 ],
               ),
             );
           },
         ),
-        const SizedBox(height: 8),
-        Text(
-          AppLocalizations.of(context)!.or,
-          style: Theme.of(context).textTheme.bodyMediumSecondary,
-        ),
-        const SizedBox(height: 8),
-        const SocialActions(),
-        const SizedBox(height: 4),
-        const SignInPrompt(),
-        const SizedBox(height: universalPadding),
+        const SizedBox(height: 15),
+        const PrimaryAction(),
+        const SizedBox(height: 15),
       ],
     );
   }

@@ -24,7 +24,7 @@ class BioInput extends StatelessWidget {
           ),
           textCapitalization: TextCapitalization.sentences,
           maxLength: 200,
-          maxLines: 3,
+          maxLines: 2,
         );
       },
     );
