@@ -35,6 +35,7 @@ class CustomAppBar extends StatelessWidget {
               ),
             )
           : null,
+      automaticallyImplyLeading: false,
       actions: [
         if (settings)
           GestureDetector(

@@ -16,7 +16,7 @@ class _SameNumberSelectorState extends State<SameNumberSelector> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.forceReload != current.forceReload,
+      buildWhen: (previous, current) => previous.phone != current.phone,
       builder: (context, state) {
         return Align(
           alignment: Alignment.centerLeft,
@@ -28,17 +28,16 @@ class _SameNumberSelectorState extends State<SameNumberSelector> {
                 height: 24,
                 child: Checkbox(
                   value: _isChecked,
-                  onChanged: state.phoneController.text.isNotEmpty
+                  onChanged: state.phone.isNotEmpty
                       ? (bool? value) {
                           setState(() {
                             _isChecked = value!;
                           });
                           if (value!) {
-                            state.whatsappController.text = state.phoneController.text;
+                            context.read<SignUpBloc>().add(SetWhatsappNumber(state.phone));
                           } else {
-                            state.whatsappController.clear();
+                            context.read<SignUpBloc>().add(const SetWhatsappNumber(''));
                           }
-                          context.read<SignUpBloc>().add(ForceReload());
                         }
                       : null,
                 ),

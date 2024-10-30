@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/single_child_widget.dart';
-import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart' as auth;
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart' as signup;
 import 'package:tipapp/state/global/global_bloc.dart';
@@ -23,11 +22,7 @@ List<SingleChildWidget> rootBlocProviders = [
   }),
   BlocProvider(create: (context) {
     final bloc = auth.AuthBloc();
-    AuthService.getCurrentUser().then((user) {
-      if (user != null) {
-        bloc.add(auth.SetCurrentUser(user));
-      }
-    });
+    bloc.add(auth.RefreshUser(context));
     return bloc;
   }),
   BlocProvider(create: (context) => signup.SignUpBloc()),

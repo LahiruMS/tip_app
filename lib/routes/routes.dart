@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:tipapp/screens/auth/about_us/about_us.dart';
 import 'package:tipapp/screens/auth/home/home.dart';
 import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
@@ -17,6 +18,7 @@ class Routes {
   static const verification = '/verification';
   static const home = '/home';
   static const profile = '/profile';
+  static const aboutUs = '/about-us';
   static const notifications = '/notifications';
   static const reviews = '/reviews';
   static const balance = '/balance';
@@ -47,6 +49,8 @@ class Routes {
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case profile:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case aboutUs:
+        return PageTransition(child: const AboutUs(), type: PageTransitionType.fade);
       case notifications:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case reviews:

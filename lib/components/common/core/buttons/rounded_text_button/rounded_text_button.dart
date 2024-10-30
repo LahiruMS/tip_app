@@ -14,8 +14,10 @@ class RoundedTextButton extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
   final IconData? prefixIcon;
+  final IconData? suffixIcon;
   final bool? loading;
   final bool? disabled;
+  final MainAxisAlignment? mainAxisAlignment;
 
   const RoundedTextButton(
     this.text, {
@@ -28,8 +30,10 @@ class RoundedTextButton extends StatelessWidget {
     this.padding,
     this.borderRadius,
     this.prefixIcon,
+    this.suffixIcon,
     this.loading = false,
     this.disabled = false,
+    this.mainAxisAlignment,
   });
 
   @override
@@ -52,7 +56,7 @@ class RoundedTextButton extends StatelessWidget {
         padding: WidgetStateProperty.all(padding ?? const EdgeInsets.all(universalPadding)),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.center,
         children: [
           if (loading! || prefixIcon != null)
             Padding(
@@ -75,6 +79,15 @@ class RoundedTextButton extends StatelessWidget {
                   fontWeight: FontWeight.w400,
                 ),
           ),
+          if (suffixIcon != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Icon(
+                suffixIcon,
+                size: 20,
+                color: textColor ?? buttonTextColor[type]!,
+              ),
+            ),
         ],
       ),
     );

@@ -20,6 +20,8 @@
   "tipper": "Tipper",
   "confirm": "Confirm",
   "edit": "Edit",
+  "signOut": "Sign Out",
+  "noDataAvailable": "No data available",
 
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
@@ -106,6 +108,77 @@
   "pleaseTipForTheServiceYouHaveReceivedRateMyServiceAndLeaveYourFeedback": "Please tip for the service you have received, rate my service and leave your feedback",
   "itHasBeenAPleasureToServeYou": "It has been a pleasure to serve you",
   "iamThe": "I am the",
+
+  "@_HOME": "--------------------------------------------------------------------------------------------",
+
+  "switchAccounts": "Switch Accounts",
+  "signInAsATipper": "Sign in as a Tipper",
+  "signInAsAServiceProvider": "Sign in as a Service Provider",
+  "doYouReallyWantToSignInAsA": "Do you really want to sign in as a {role}",
+  "doYouReallyWantToSwitchTo": "Do you really want to switch to {role}",
+  "successfullyRegisteredAsA": "Successfully registered as a {role}",
+  "scanQRCode": "Scan QR Code",
+  "showQRCode":"Show QR Code",
+  "downloadQRCode": "Download QR Code",
+  "aboutUs": "About Us",
+  "howItWorks": "How it Works",
+  "tipHistory": "Tip History",
+  "tipBalance": "Tip Balance",
+  "myProfile": "My Profile",
+  "reviews": "Reviews",
+  "notifications": "Notifications",
+
+  "@_ABOUT_US": "--------------------------------------------------------------------------------------------",
+
+  "ourOrigins": "Our origins",  
+  "ourOriginsContent1": "A British project, TIP TAP THE TIPPING APP has been developed for the service providers. We have faced many challenges during COVID-19, with the world moving towards a cashless society. Therefore, we have developed this website and Applications [App] for you to be digitally [Tipped] and rewarded.\n\n",
+  "ourOriginsContent2": "TIP TAP THE TIPPING APP's technical team includes highly qualified customer service executives, engineers, and developers who have wide expertise in finance, customer services, computer science, programming, and diagnostics.",
+  "ourMissionAndVision": "Our mission and vision",
+  "ourMissionAndVisionContent": "Our mission and vision are to move with the times and increase the efficiency of the way you are rewarded [Tipped] for your hard work and look towards the future. To accomplish your requirements, we have developed this Website and App.\n\n",
+
+  "@_HOW_IT_WORKS": "--------------------------------------------------------------------------------------------",
+
+  "@_TIPPER": "----------------",
+
+  "onTheHomePageScanQRToGetSPDetails": "On the home page, scan the QR code to get the service provider details",
+  "viewSPDetails": "View Service Provider Details",
+  "youWillGetServiceProviderDetails": "You will get the service provider details after scanning the QR code",
+  "clickTipAndReview": "Click Tip & Service Review",
+  "underSPDetailsClickTipAndReview": "Under the service provider details, click the \"Tip & Service Review\" button",
+  "addTipRatingAndComment": "Add Tip, Rating, and Comment",
+  "enterTheAmountYouWantToTip": "Enter the amount you want to tip, the rating you wish to give, and a description or comment",
+  "submitYourTipAndReview": "Submit Your Tip & Review",
+  "clickSubmitToConfirmTipAndReview": "Click the \"Submit\" button to confirm your tip and review",
+  "choosePaymentMethod": "Choose Payment Method",
+  "ifYouHaveASavedCardYouCanProceedWithIt": "If you have a saved card, you can proceed with it. If you want to use a new card, click the \"Add Card\" button. Otherwise, skip the next step",
+  "addCardDetails": "Add Card Details",
+  "enterCardDetailsBothVisaAndMasterCardAreAllowed": "Enter your card details. Both Visa and MasterCard are allowed",
+  "proceedWithPayment": "Proceed with Payment",
+  "clickProceedToCompletePayment": "Click the \"Proceed\" button to complete the payment",
+
+  "@_SERVICE_PROVIDER": "----------------",
+
+  "clickTipBalanceIcon": "Click Tip Balance Icon",  
+  "onHomePageClickTipBalance": "On the home page, click on the \"Tip Balance\" icon to view your balance",
+  "viewTipBalance": "View Tip Balance",
+  "youCanSeeYourTotalTipBalanceAndAvailableAmount": "You can see your total tip balance and available amount to withdraw",
+  "clickTheWithdrawOption": "Click the Withdraw Option",
+  "clickOnWithdrawToProceed": "Click on the \"Withdraw\" button to proceed.",
+  "enterWithdrawAmount": "Enter Withdraw Amount",
+  "enterAmountYouWantToWithdrawAndClickWithdraw": "Enter the amount you want to withdraw, then click the \"Withdraw\" button to complete the process",
+
+  "@_TIP_HISTORY": "--------------------------------------------------------------------------------------------",
+  
+  "amount": "Amount",
+  "totalTipsSent": "Total Tips Sent",
+  "tipReceived": "Tip Received",
+
+  "@_REVIEWS": "--------------------------------------------------------------------------------------------",
+  
+  "customerRatings": "{ratingCount} customer ratings",
+  "stars": "{starCount} stars",
+  "feedback": "Feedback",
+  "outOfNumber": "{rating} out of {maxRating}",
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 

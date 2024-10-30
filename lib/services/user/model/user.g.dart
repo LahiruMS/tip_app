@@ -25,7 +25,7 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
       dateOfBirth: json['DateOfBirth'] ?? '',
       role: UserRole.values.firstWhere((element) => element.text == (json['Role'] ?? json["role"]), orElse: () => UserRole.UNKNOWN),
       status: UserStatus.values.firstWhere((element) => element.text == (json['Status']), orElse: () => UserStatus.UNKNOWN),
-      bankDetails: json['bankDetails'] != null ? BankDetails.fromJson(json["bankDetails"] is List ? json["bankDetails"][0] : json['bankDetails']) : null,
+      bankDetails: json['bankDetails'] != null && json["bankDetails"] is List && (json["bankDetails"] as List).isNotEmpty ? BankDetails.fromJson(json["bankDetails"][0]) : null,
       provider: json['Provider'] ?? '',
       verificationCode: json['VerificationCode'],
       stripeCustomerID: json['stripeCustomerId'] ?? '',

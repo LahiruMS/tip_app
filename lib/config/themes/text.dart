@@ -3,6 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:tipapp/config/themes/colors.dart';
 
 extension CustomStyles on TextTheme {
+  TextStyle get headlineLargeSecondary => headlineLarge!.copyWith(color: AppColors.grayDark);
+  TextStyle get headlineLargeTeritary => headlineLarge!.copyWith(color: AppColors.grayMedium);
+  TextStyle get headlineLargeQuaternary => headlineLarge!.copyWith(color: AppColors.grayLight);
+  TextStyle get headlineMediumSecondary => headlineMedium!.copyWith(color: AppColors.grayDark);
+  TextStyle get headlineMediumTeritary => headlineMedium!.copyWith(color: AppColors.grayMedium);
+  TextStyle get headlineMediumQuaternary => headlineMedium!.copyWith(color: AppColors.grayLight);
+  TextStyle get headlineSmallSecondary => headlineSmall!.copyWith(color: AppColors.grayDark);
+  TextStyle get headlineSmallTeritary => headlineSmall!.copyWith(color: AppColors.grayMedium);
+  TextStyle get headlineSmallQuaternary => headlineSmall!.copyWith(color: AppColors.grayLight);
   TextStyle get titleLargeSecondary => titleLarge!.copyWith(color: AppColors.grayDark);
   TextStyle get titleLargeTeritary => titleLarge!.copyWith(color: AppColors.grayMedium);
   TextStyle get titleLargeQuaternary => titleLarge!.copyWith(color: AppColors.grayLight);

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/auth/sign_up/confirmation/confirmation.dart';
 import 'package:tipapp/components/common/branding.dart';
+import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
+import 'package:tipapp/services/user/model/user.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 class Portrait extends StatelessWidget {
@@ -20,35 +24,52 @@ class Portrait extends StatelessWidget {
           builder: (context, state) {
             return Form(
               key: state.confirmationFormKey,
-              child: const Column(
+              child: Column(
                 children: [
-                  ProfileImageInput(),
-                  SizedBox(height: 30),
-                  Row(
+                  const ProfileImageInput(),
+                  const SizedBox(height: 30),
+                  const Row(
                     children: [
                       Expanded(child: FirstNameInput()),
                       SizedBox(width: universalPadding),
                       Expanded(child: LastNameInput()),
                     ],
                   ),
-                  SizedBox(height: 15),
-                  AddressInput(),
-                  SizedBox(height: 15),
-                  DOBInput(),
-                  SizedBox(height: 15),
-                  PhoneNumberInput(),
-                  SizedBox(height: 15),
-                  WhatsappInput(),
-                  SizedBox(height: 15),
-                  Row(
+                  const SizedBox(height: 15),
+                  const AddressInput(),
+                  const SizedBox(height: 15),
+                  const DOBInput(),
+                  const SizedBox(height: 15),
+                  const PhoneNumberInput(),
+                  const SizedBox(height: 15),
+                  const WhatsappInput(),
+                  const SizedBox(height: 15),
+                  const Row(
                     children: [
                       Expanded(child: CountryInput()),
                       SizedBox(width: universalPadding),
                       Expanded(child: CityInput()),
                     ],
                   ),
-                  SizedBox(height: 15),
-                  BioInput(),
+                  const SizedBox(height: 15),
+                  const BioInput(),
+                  if (context.read<AuthBloc>().state.currentUser!.role == UserRole.SERVICE_PROVIDER)
+                    Column(
+                      children: [
+                        const SizedBox(height: 15),
+                        TextDivider(text: AppLocalizations.of(context)!.bankDetails),
+                        const SizedBox(height: 15),
+                        const Row(
+                          children: [
+                            Expanded(child: BankNameInput()),
+                            SizedBox(width: universalPadding),
+                            Expanded(child: AccountNumberInput()),
+                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        const IBANInput(),
+                      ],
+                    ),
                 ],
               ),
             );

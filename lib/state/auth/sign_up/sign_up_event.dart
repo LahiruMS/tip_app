@@ -29,6 +29,16 @@ class ToggleShowPassword extends SignUpEvent {}
 
 class ToggleShowConfirmPassword extends SignUpEvent {}
 
+class SetPhoneNumber extends SignUpEvent {
+  final String phone;
+  const SetPhoneNumber(this.phone);
+}
+
+class SetWhatsappNumber extends SignUpEvent {
+  final String whatsapp;
+  const SetWhatsappNumber(this.whatsapp);
+}
+
 class SetProfileImage extends SignUpEvent {
   final File image;
   const SetProfileImage(this.image);

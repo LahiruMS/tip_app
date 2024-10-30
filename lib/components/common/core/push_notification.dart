@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tipapp/constants/keys.dart';
 import 'package:tipapp/utils/utils.dart';
 
-class NotificationSnackBar {
+class PushNotificationSnackBar {
   Future<void> show({
     required String title,
     required String description,
@@ -11,8 +11,7 @@ class NotificationSnackBar {
     int durationInSecond = 15,
     IconData icon = Icons.close,
   }) async {
-    BuildContext context = GlobalKeys.navigatorKey.currentState!
-        .context;
+    BuildContext context = GlobalKeys.navigatorKey.currentState!.context;
 
     final double snackBarTopPosition = screenHeight * 0.78;
 

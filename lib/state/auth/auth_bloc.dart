@@ -7,6 +7,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
+import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/apple.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/core/facebook.service.dart';
@@ -44,6 +45,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
     on<SetActiveRole>((event, emit) {
       emit(state.copyWith(activeRole: event.role));
+    });
+    on<RefreshUser>((event, emit) async {
+      final user = await AuthService.getCurrentUser();
+      if (user != null && event.context.mounted) {
+        emit(state.copyWith(currentUser: user));
+      }
     });
     on<Logout>((event, emit) {
       Cache.clear();

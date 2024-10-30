@@ -21,6 +21,11 @@ class SetActiveRole extends AuthEvent {
   const SetActiveRole(this.role);
 }
 
+class RefreshUser extends AuthEvent {
+  final BuildContext context;
+  const RefreshUser(this.context);
+}
+
 class Logout extends AuthEvent {
   final BuildContext context;
   const Logout(this.context);

@@ -11,12 +11,14 @@ class PhoneNumberInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.phoneController != current.phoneController,
+      buildWhen: (previous, current) => previous.phone != current.phone,
       builder: (context, state) {
         return PhoneInput(
-          controller: state.phoneController,
+          value: state.phone,
           placeholder: AppLocalizations.of(context)!.phone,
-          onChange: (PhoneNumber number) => context.read<SignUpBloc>().add(ForceReload()),
+          onChange: (PhoneNumber number){
+            context.read<SignUpBloc>().add(SetPhoneNumber(number.phoneNumber ?? ""));
+          },
         );
       },
     );

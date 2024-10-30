@@ -50,6 +50,12 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     on<ToggleShowConfirmPassword>((event, emit) {
       emit(state.copyWith(showConfirmPassword: !state.showConfirmPassword));
     });
+    on<SetPhoneNumber>((event, emit) {
+      emit(state.copyWith(phone: event.phone));
+    });
+    on<SetWhatsappNumber>((event, emit) {
+      emit(state.copyWith(whatsapp: event.whatsapp));
+    });
     on<SetProfileImage>((event, emit) async {
       emit(state.copyWith(profileImage: event.image));
     });
@@ -86,8 +92,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         lastName: state.lastNameController.text,
         address: state.addressController.text,
         email: authBloc.state.currentUser!.email,
-        phone: state.phoneController.text,
-        whatsapp: state.whatsappController.text,
+        phone: state.phone,
+        whatsapp: state.whatsapp,
         country: state.countryController.text,
         city: state.cityController.text,
         bio: state.bioController.text,
@@ -98,10 +104,15 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
           bankName: state.bankNameController.text,
           ibanNumber: state.ibanController.text,
         ),
+        role: authBloc.state.activeRole!,
       ));
       if (response != null && event.context.mounted) {
-        await AuthService.getCurrentUser(useCache: false);
-        Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => route.isFirst);
+        await AuthService.getCurrentUser(useCache: false).then((user) {
+          if (user != null) {
+            authBloc.add(SetCurrentUser(user));
+          }
+        });
+        Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => false);
         Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
         add(Reset());
       }

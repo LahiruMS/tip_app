@@ -8,14 +8,14 @@ class SignUpState extends Equatable {
   late final TextEditingController lastNameController;
   late final TextEditingController addressController;
   late final TextEditingController dobController;
-  late final TextEditingController phoneController;
-  late final TextEditingController whatsappController;
   late final TextEditingController countryController;
   late final TextEditingController cityController;
   late final TextEditingController bioController;
   late final TextEditingController bankNameController;
   late final TextEditingController accountNumberController;
   late final TextEditingController ibanController;
+  late final String phone;
+  late final String whatsapp;
   final File? profileImage;
   final bool loading;
   final bool showPassword;
@@ -36,14 +36,14 @@ class SignUpState extends Equatable {
     TextEditingController? lastNameController,
     TextEditingController? addressController,
     TextEditingController? dobController,
-    TextEditingController? phoneController,
-    TextEditingController? whatsappController,
     TextEditingController? countryController,
     TextEditingController? cityController,
     TextEditingController? bioController,
     TextEditingController? bankNameController,
     TextEditingController? accountNumberController,
     TextEditingController? ibanController,
+    this.phone = "",
+    this.whatsapp = "",
     this.profileImage,
     this.showPassword = false,
     this.showConfirmPassword = false,
@@ -63,8 +63,6 @@ class SignUpState extends Equatable {
     this.lastNameController = lastNameController ?? TextEditingController();
     this.addressController = addressController ?? TextEditingController();
     this.dobController = dobController ?? TextEditingController();
-    this.phoneController = phoneController ?? TextEditingController();
-    this.whatsappController = whatsappController ?? TextEditingController();
     this.countryController = countryController ?? TextEditingController();
     this.cityController = cityController ?? TextEditingController();
     this.bioController = bioController ?? TextEditingController();
@@ -85,14 +83,14 @@ class SignUpState extends Equatable {
     TextEditingController? lastNameController,
     TextEditingController? addressController,
     TextEditingController? dobController,
-    TextEditingController? phoneController,
-    TextEditingController? whatsappController,
     TextEditingController? countryController,
     TextEditingController? cityController,
     TextEditingController? bioController,
     TextEditingController? bankNameController,
     TextEditingController? accountNumberController,
     TextEditingController? ibanController,
+    String? phone,
+    String? whatsapp,
     File? profileImage,
     bool? showPassword,
     bool? showConfirmPassword,
@@ -113,14 +111,14 @@ class SignUpState extends Equatable {
         lastNameController: lastNameController ?? this.lastNameController,
         addressController: addressController ?? this.addressController,
         dobController: dobController ?? this.dobController,
-        phoneController: phoneController ?? this.phoneController,
-        whatsappController: whatsappController ?? this.whatsappController,
         countryController: countryController ?? this.countryController,
         cityController: cityController ?? this.cityController,
         bioController: bioController ?? this.bioController,
         bankNameController: bankNameController ?? this.bankNameController,
         accountNumberController: accountNumberController ?? this.accountNumberController,
         ibanController: ibanController ?? this.ibanController,
+        phone: phone ?? this.phone,
+        whatsapp: whatsapp ?? this.whatsapp,
         profileImage: profileImage ?? this.profileImage,
         showPassword: showPassword ?? this.showPassword,
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
@@ -143,14 +141,14 @@ class SignUpState extends Equatable {
         lastNameController,
         addressController,
         dobController,
-        phoneController,
-        whatsappController,
         countryController,
         cityController,
         bioController,
         bankNameController,
         accountNumberController,
         ibanController,
+        phone,
+        whatsapp,
         profileImage,
         showPassword,
         showConfirmPassword,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/components/home/role_switch_sheet/role_switch_sheet.dart';
 import 'package:tipapp/constants/constants.dart';
 
 import 'mobile/mobile.dart';
@@ -13,7 +14,14 @@ class Home extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          const CustomAppBar(),
+          const CustomAppBar(
+            actions: [
+              IconButton(
+                icon: Icon(Icons.repeat_on_rounded, size: 30.0, color: Colors.black),
+                onPressed: openRoleSwitchSheet,
+              ),
+            ],
+          ),
           SliverList(
             delegate: SliverChildListDelegate(
               [

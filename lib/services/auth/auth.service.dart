@@ -55,7 +55,7 @@ class AuthService {
       payload.addAll(user.bankDetails!.toJson());
     }
     final response = await http.post("/user-details", payload: payload);
-    return response != null ? SignUpResponse.fromJson(response["data"]) : null;
+    return response != null ? SignUpResponse.fromJson(response) : null;
   }
 
   static Future forgotPassword(String email) {

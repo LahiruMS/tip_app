@@ -91,6 +91,7 @@ class _ImageInputState extends State<ImageInput> {
                       color: _image == null ? AppColors.grayLight.withOpacity(0.5) : Colors.transparent,
                       width: widget.placeholder != null ? 0 : 1,
                     ),
+                    borderRadius: widget.circular ? BorderRadius.circular(widget.size / 2) : borderRadius,
                   ),
                   child: _image == null
                       ? loading

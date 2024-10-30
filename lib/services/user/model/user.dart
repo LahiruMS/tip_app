@@ -3,19 +3,11 @@ import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:json_annotation/json_annotation.dart';
 import 'package:tipapp/services/user/model/bank_details.dart';
 
+import 'user_role.dart';
+
+export 'user_role.dart';
+
 part 'user.g.dart';
-
-enum UserRole {
-  SERVICE_PROVIDER("sp"),
-  TIPPER("tp"),
-  BOTH("both"),
-  NOT_REGISTERED("not_registered"),
-  UNKNOWN("unknown");
-
-  const UserRole(this.text);
-
-  final String text;
-}
 
 enum UserStatus {
   ACTIVE("active"),

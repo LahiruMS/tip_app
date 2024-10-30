@@ -1,12 +1,12 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:tipapp/components/common/core/notification.dart';
+import 'package:tipapp/components/common/core/push_notification.dart';
 import 'package:tipapp/constants/keys.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 
 class FCMService {
-  static final NotificationSnackBar _notificationSnackBar = NotificationSnackBar();
+  static final PushNotificationSnackBar _notificationSnackBar = PushNotificationSnackBar();
 
   @pragma('vm:entry-point')
   static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
