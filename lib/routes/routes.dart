@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
+import 'package:tipapp/screens/auth/home/home.dart';
 import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
@@ -33,7 +34,7 @@ class Routes {
       case signUpStep2:
         return PageTransition(child: const SignUpStepTwo(), type: PageTransitionType.fade);
       case signUpStep3:
-        return PageTransition(child: const SignUpStepThree(), type: PageTransitionType.fade);
+        return PageTransition(child: const SignUpStepThree(), childCurrent: const SignUpStepTwo(), type: PageTransitionType.rightToLeftJoined);
       case signUpConfirmation:
         return PageTransition(child: const SignUpConfirmation(), type: PageTransitionType.fade);
       case roleSelection:
@@ -43,7 +44,7 @@ class Routes {
       case verification:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case home:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case profile:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case notifications:

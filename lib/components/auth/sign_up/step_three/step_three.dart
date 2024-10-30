@@ -1,3 +1,3 @@
-export 'action_buttons/action_buttons.dart';
+export 'primary_action.dart';
 export 'inputs/inputs.dart';
 export 'page_title.dart';

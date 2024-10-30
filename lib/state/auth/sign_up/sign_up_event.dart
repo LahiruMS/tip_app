@@ -10,6 +10,21 @@ class StepOneFormSubmit extends SignUpEvent {
   const StepOneFormSubmit(this.context, this.type);
 }
 
+class StepTwoFormSubmit extends SignUpEvent {
+  final BuildContext context;
+  const StepTwoFormSubmit(this.context);
+}
+
+class StepThreeFormSubmit extends SignUpEvent {
+  final BuildContext context;
+  const StepThreeFormSubmit(this.context);
+}
+
+class CompleteSignUp extends SignUpEvent {
+  final BuildContext context;
+  const CompleteSignUp(this.context);
+}
+
 class ToggleShowPassword extends SignUpEvent {}
 
 class ToggleShowConfirmPassword extends SignUpEvent {}

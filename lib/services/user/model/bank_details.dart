@@ -15,14 +15,14 @@ class BankDetails extends Equatable {
   final String stripeBankAccountId;
 
   const BankDetails({
-    required this.id,
+    this.id = 0,
+    this.accountName = "",
     required this.accountNumber,
-    required this.accountName,
     required this.bankName,
     required this.ibanNumber,
-    required this.paypalEmail,
-    required this.connectedAccountId,
-    required this.stripeBankAccountId,
+    this.paypalEmail = "",
+    this.connectedAccountId = "",
+    this.stripeBankAccountId = "",
   });
 
   factory BankDetails.fromJson(Map<String, dynamic> json) => _$BankDetailsFromJson(json);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 class PrimaryAction extends StatelessWidget {
@@ -20,7 +19,7 @@ class PrimaryAction extends StatelessWidget {
               loading: state.loading,
               disabled: state.loading,
               onPressed: () {
-               
+               context.read<SignUpBloc>().add(StepThreeFormSubmit(context));
               },
             ),
           ],

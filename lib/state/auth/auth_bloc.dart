@@ -32,6 +32,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
         }
       } else {
+        add(SetActiveRole(event.user.role));
         Navigator.pushReplacementNamed(event.context, Routes.home);
       }
       if (event.isSignUp && event.user.absolute()) {

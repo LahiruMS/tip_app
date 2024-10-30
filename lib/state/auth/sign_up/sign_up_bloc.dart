@@ -1,9 +1,15 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
+import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
+import 'package:tipapp/services/storage/storage.service.dart';
+import 'package:tipapp/services/user/model/bank_details.dart';
+import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
 part 'sign_up_event.dart';
@@ -48,6 +54,58 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     });
     on<RemoveProfileImage>((event, emit) {
       emit(state.copyWith(profileImage: null));
+    });
+    on<StepTwoFormSubmit>((event, emit) async {
+      if (state.step2FormKey!.currentState!.validate()) {
+        if (state.profileImage == null) {
+          Toast.error(AppLocalizations.of(event.context)!.noImageSelected);
+          return;
+        }
+        final authBloc = BlocProvider.of<AuthBloc>(event.context);
+        if (authBloc.state.activeRole == UserRole.SERVICE_PROVIDER) {
+          Navigator.of(event.context).pushNamed(Routes.signUpStep3);
+        } else {
+          Navigator.of(event.context).pushNamed(Routes.signUpConfirmation);
+        }
+      }
+    });
+    on<StepThreeFormSubmit>((event, emit) async {
+      if (state.step3FormKey!.currentState!.validate()) {
+        Navigator.of(event.context).pushNamed(Routes.signUpConfirmation);
+      }
+    });
+    on<CompleteSignUp>((event, emit) async {
+      emit(state.copyWith(loading: true));
+      if (state.step3FormKey!.currentState!.validate()) {
+        final authBloc = BlocProvider.of<AuthBloc>(event.context);
+        final uploadResponse = await StorageService.uploadFile(state.profileImage!);
+        final response = await AuthService.completeSignUp(User(
+          keyCloakID: authBloc.state.currentUser!.keyCloakID,
+          username: authBloc.state.currentUser!.username,
+          firstName: state.firstNameController.text,
+          lastName: state.lastNameController.text,
+          address: state.addressController.text,
+          email: authBloc.state.currentUser!.email,
+          phone: state.phoneController.text,
+          whatsapp: state.whatsappController.text,
+          country: state.countryController.text,
+          city: state.cityController.text,
+          bio: state.bioController.text,
+          profilePictureURL: uploadResponse!.fileUrl,
+          dateOfBirth: state.dobController.text,
+          bankDetails: BankDetails(
+            accountNumber: state.accountNumberController.text,
+            bankName: state.bankNameController.text,
+            ibanNumber: state.ibanController.text,
+          ),
+        ));
+        if (response != null && event.context.mounted) {
+          await AuthService.getCurrentUser(useCache: false);
+          Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => route.isFirst);
+          Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
+        }
+      }
+      emit(state.copyWith(loading: false));
     });
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));

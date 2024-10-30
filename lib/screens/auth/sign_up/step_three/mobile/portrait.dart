@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/components/auth/sign_up/step_three/step_three.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -26,21 +24,19 @@ class Portrait extends StatelessWidget {
               key: state.step3FormKey,
               child: const Column(
                 children: [
+                  BankNameInput(),
+                  SizedBox(height: 15),
+                  AccountNumberInput(),
+                  SizedBox(height: 15),
+                  IBANInput(),
                   SizedBox(height: 15),
                   PrimaryAction(),
+                  SizedBox(height: universalPadding),
                 ],
               ),
             );
           },
         ),
-        const SizedBox(height: 8),
-        Text(
-          AppLocalizations.of(context)!.or,
-          style: Theme.of(context).textTheme.bodyMediumSecondary,
-        ),
-        const SizedBox(height: 8),
-        const SocialActions(),
-        const SizedBox(height: universalPadding),
       ],
     );
   }

@@ -11,7 +11,7 @@ class PageTitle extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            AppLocalizations.of(context)!.createAccount,
+            AppLocalizations.of(context)!.bankDetails,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
           ),
         ],
