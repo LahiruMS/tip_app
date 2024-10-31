@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-
-import 'package:tipapp/components/how_it_works/how_it_works.dart';
+import 'package:tipapp/components/qr/service_provider/service_provider.dart';
 import 'package:tipapp/components/common/branding.dart';
+import 'package:tipapp/constants/constants.dart';
 
-class Portrait extends StatelessWidget {
-  const Portrait({super.key});
+class ServiceProvider extends StatelessWidget {
+  const ServiceProvider({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,8 +14,10 @@ class Portrait extends StatelessWidget {
         SizedBox(height: 30),
         PageTitle(),
         SizedBox(height: 30),
-        Carousel(),
+        QRCode(),
         SizedBox(height: 30),
+        ActionButtons(),
+        SizedBox(height: universalPadding),
       ],
     );
   }

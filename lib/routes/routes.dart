@@ -23,6 +23,7 @@ class Routes {
   static const verification = '/verification';
   static const home = '/home';
   static const qr = '/qr';
+  static const postQrScan = '/post-qr-scan';
   static const profile = '/profile';
   static const aboutUs = '/about-us';
   static const howItWorks = '/how-it-works';
@@ -56,6 +57,8 @@ class Routes {
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case qr:
         return PageTransition(child: const QR(), type: PageTransitionType.fade);
+      case postQrScan:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
       case profile:
         return PageTransition(child: const Profile(), type: PageTransitionType.fade);
       case aboutUs:

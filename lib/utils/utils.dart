@@ -5,4 +5,5 @@ export 'date.dart';
 export "file.dart";
 export "formatters.dart";
 export "misc.dart";
+export 'rendering.dart';
 export 'size.dart';

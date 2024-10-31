@@ -192,5 +192,14 @@
   "youShouldBeAServiceProvider": "You should be a service provider",
   "youShouldSwitchAsASPToOpenThisNotification": "You should switch as a service provider to open this notification",
   "youShouldBeATipper": "You should be a tipper",
-  "youShouldSwitchAsATPToOpenThisNotification": "You should switch as a tipper to open this notification"
+  "youShouldSwitchAsATPToOpenThisNotification": "You should switch as a tipper to open this notification",
+
+  "@_QR_CODE": "--------------------------------------------------------------------------------------------",
+
+  "qrCode": "QR Code",
+  "foundOnYourParcel": "Found on your parcel",
+  "qrDownloadedSuccessfully": "QR downloaded successfully",
+  "errorDownloadingQR": "Error downloading QR",
+  "tipappQRCode": "Tip App QR",
+  "backToHome": "Back to Home"
 }

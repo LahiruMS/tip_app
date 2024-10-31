@@ -12,6 +12,12 @@ class Portrait extends StatelessWidget {
       direction: Axis.vertical,
       children: [
         const Text("home"),
+         GestureDetector(
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.qr);
+          },
+          child: const Text("Go to QR"),
+        ),
         GestureDetector(
           onTap: () {
             Navigator.of(context).pushNamed(Routes.aboutUs);

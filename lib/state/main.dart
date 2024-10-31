@@ -8,6 +8,7 @@ import 'package:tipapp/state/global/global_bloc.dart';
 import 'package:tipapp/state/loader/loader_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart' as profile;
 import 'package:tipapp/state/notification/notification_bloc.dart' as notification;
+import 'package:tipapp/state/tip/tip_bloc.dart' as tip;
 import 'package:tipapp/state/settings/setting_bloc.dart';
 
 List<SingleChildWidget> rootBlocProviders = [
@@ -36,6 +37,7 @@ List<SingleChildWidget> rootBlocProviders = [
   BlocProvider(create: (context) => signup.SignUpBloc()),
   BlocProvider(create: (context) => LoaderBloc()),
   BlocProvider(create: (context) => profile.ProfileBloc()),
+  BlocProvider(create: (context) => tip.TipBloc()),
 ];
 
 void resetStates(BuildContext context) {
@@ -43,4 +45,5 @@ void resetStates(BuildContext context) {
   context.read<profile.ProfileBloc>().add(profile.Reset());
   context.read<signup.SignUpBloc>().add(signup.Reset());
   context.read<notification.NotificationBloc>().add(notification.Reset());
+  context.read<tip.TipBloc>().add(tip.Reset());
 }

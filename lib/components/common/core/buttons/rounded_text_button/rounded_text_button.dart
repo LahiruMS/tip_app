@@ -11,6 +11,7 @@ class RoundedTextButton extends StatelessWidget {
   final Color? color;
   final Color? textColor;
   final Color? outlineColor;
+  final TextStyle? textStyle;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
   final IconData? prefixIcon;
@@ -27,6 +28,7 @@ class RoundedTextButton extends StatelessWidget {
     this.color,
     this.textColor,
     this.outlineColor,
+    this.textStyle,
     this.padding,
     this.borderRadius,
     this.prefixIcon,
@@ -74,10 +76,10 @@ class RoundedTextButton extends StatelessWidget {
             ),
           Text(
             text,
-            style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  color: textColor ?? buttonTextColor[type]!,
-                  fontWeight: FontWeight.w400,
-                ),
+            style: (textStyle ?? Theme.of(context).textTheme.titleMedium!).copyWith(
+              color: textColor ?? buttonTextColor[type]!,
+              fontWeight: FontWeight.w400,
+            ),
           ),
           if (suffixIcon != null)
             Padding(
