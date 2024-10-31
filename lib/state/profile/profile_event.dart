@@ -4,10 +4,28 @@ abstract class ProfileEvent {
   const ProfileEvent();
 }
 
-class PickImage extends ProfileEvent {
-  final String path;
-
-  const PickImage(this.path);
+class FormSubmit extends ProfileEvent {
+  final BuildContext context;
+  const FormSubmit(this.context);
 }
+
+class SetPhoneNumber extends ProfileEvent {
+  final String phone;
+  const SetPhoneNumber(this.phone);
+}
+
+class SetWhatsappNumber extends ProfileEvent {
+  final String whatsapp;
+  const SetWhatsappNumber(this.whatsapp);
+}
+
+class SetProfileImage extends ProfileEvent {
+  final File image;
+  const SetProfileImage(this.image);
+}
+
+class RemoveProfileImage extends ProfileEvent {}
+
+class ToggleEditMode extends ProfileEvent {}
 
 class Reset extends ProfileEvent {}

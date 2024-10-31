@@ -57,7 +57,7 @@ class User extends Equatable {
     required this.firstName,
     required this.lastName,
     required this.address,
-    required this.email,
+    this.email = "",
     required this.phone,
     required this.whatsapp,
     required this.country,

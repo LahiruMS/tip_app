@@ -29,7 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(state.copyWith(currentUser: event.user));
       if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED || event.user.role == UserRole.UNKNOWN) {
         Navigator.pushNamed(event.context, Routes.roleSelection);
-        if (event.user.role == UserRole.NOT_REGISTERED) {
+        if (event.user.role != UserRole.BOTH) {
           Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
         }
       } else {
@@ -41,6 +41,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
     });
     on<SetCurrentUser>((event, emit) {
+      CacheService.setAuthUser(event.user.toJson());
       emit(state.copyWith(currentUser: event.user));
     });
     on<SetActiveRole>((event, emit) {

@@ -37,6 +37,7 @@ final inputDecoration = InputDecoration(
 class CustomInput extends StatelessWidget {
   final TextEditingController? controller;
   final String placeholder;
+  final String? value;
   final String? hint;
   final bool? obscureText;
   final Widget? prefixIcon;
@@ -57,6 +58,7 @@ class CustomInput extends StatelessWidget {
       required this.placeholder,
       this.hint,
       this.controller,
+      this.value,
       this.obscureText,
       this.prefixIcon,
       this.suffixIcon,
@@ -79,6 +81,7 @@ class CustomInput extends StatelessWidget {
         controller: controller,
         obscureText: obscureText ?? false,
         onChanged: onChange ?? (String value) {},
+        initialValue: value,
         decoration: inputDecoration.copyWith(
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon,

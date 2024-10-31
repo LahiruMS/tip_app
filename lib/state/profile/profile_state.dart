@@ -1,35 +1,111 @@
 part of 'profile_bloc.dart';
 
 class ProfileState extends Equatable {
-  TextEditingController? email;
-  TextEditingController? firstName;
-  TextEditingController? lastName;
-  TextEditingController? nickName;
-  TextEditingController? dateOfBirth;
-  TextEditingController? country;
-  TextEditingController? telephone;
-  String? gender;
+  late final TextEditingController firstNameController;
+  late final TextEditingController lastNameController;
+  late final TextEditingController addressController;
+  late final TextEditingController dobController;
+  late final TextEditingController countryController;
+  late final TextEditingController cityController;
+  late final TextEditingController bioController;
+  late final TextEditingController bankNameController;
+  late final TextEditingController accountNumberController;
+  late final TextEditingController ibanController;
+  late final String phone;
+  late final String whatsapp;
+  final File? profileImage;
+  final bool loading;
+  final bool editMode;
+  GlobalKey<FormState>? formKey;
 
-  late File? pickedImage;
-  late ImagePicker picker;
-
-  ProfileState({ImagePicker? picker, this.pickedImage, String? gender}) {
-    email ??= TextEditingController(text: "");
-    firstName ??= TextEditingController(text: "");
-    lastName ??= TextEditingController(text: "");
-    nickName ??= TextEditingController(text: "");
-    dateOfBirth ??= TextEditingController(text: "");
-    country ??= TextEditingController(text: "");
-    telephone ??= TextEditingController(text: "");
-    this.picker = picker ?? ImagePicker();
+  ProfileState({
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? addressController,
+    TextEditingController? dobController,
+    TextEditingController? countryController,
+    TextEditingController? cityController,
+    TextEditingController? bioController,
+    TextEditingController? bankNameController,
+    TextEditingController? accountNumberController,
+    TextEditingController? ibanController,
+    String? phone,
+    String? whatsapp,
+    this.profileImage,
+    this.loading = false,
+    this.editMode = false,
+    GlobalKey<FormState>? formKey,
+  }) {
+    final currentUser = BlocProvider.of<AuthBloc>(GlobalKeys.navigatorKey.currentContext!).state.currentUser!;
+    
+    this.firstNameController = firstNameController ?? TextEditingController(text: currentUser.firstName);
+    this.lastNameController = lastNameController ?? TextEditingController(text: currentUser.lastName);
+    this.addressController = addressController ?? TextEditingController(text: currentUser.address);
+    this.dobController = dobController ?? TextEditingController(text: currentUser.dateOfBirth);
+    this.countryController = countryController ?? TextEditingController(text: currentUser.country);
+    this.cityController = cityController ?? TextEditingController(text: currentUser.city);
+    this.bioController = bioController ?? TextEditingController(text: currentUser.bio);
+    this.bankNameController = bankNameController ?? TextEditingController(text: currentUser.bankDetails?.bankName);
+    this.accountNumberController = accountNumberController ?? TextEditingController(text: currentUser.bankDetails?.accountNumber);
+    this.ibanController = ibanController ?? TextEditingController(text: currentUser.bankDetails?.ibanNumber);
+    this.formKey = formKey ?? GlobalKey<FormState>();
+    this.phone = phone ?? currentUser.phone;
+    this.whatsapp = whatsapp ?? currentUser.whatsapp;
   }
 
-  ProfileState copyWith({User? currentUser, ImagePicker? picker, File? pickedImage, String? gender}) => ProfileState(
-        picker: picker ?? this.picker,
-        pickedImage: pickedImage ?? this.pickedImage,
-        gender: gender ?? this.gender,
+  ProfileState copyWith({
+    TextEditingController? firstNameController,
+    TextEditingController? lastNameController,
+    TextEditingController? addressController,
+    TextEditingController? dobController,
+    TextEditingController? countryController,
+    TextEditingController? cityController,
+    TextEditingController? bioController,
+    TextEditingController? bankNameController,
+    TextEditingController? accountNumberController,
+    TextEditingController? ibanController,
+    String? phone,
+    String? whatsapp,
+    File? profileImage,
+    bool? loading,
+    bool? editMode,
+    GlobalKey<FormState>? formKey,
+  }) =>
+      ProfileState(
+        firstNameController: firstNameController ?? this.firstNameController,
+        lastNameController: lastNameController ?? this.lastNameController,
+        addressController: addressController ?? this.addressController,
+        dobController: dobController ?? this.dobController,
+        countryController: countryController ?? this.countryController,
+        cityController: cityController ?? this.cityController,
+        bioController: bioController ?? this.bioController,
+        bankNameController: bankNameController ?? this.bankNameController,
+        accountNumberController: accountNumberController ?? this.accountNumberController,
+        ibanController: ibanController ?? this.ibanController,
+        phone: phone ?? this.phone,
+        whatsapp: whatsapp ?? this.whatsapp,
+        profileImage: profileImage ?? this.profileImage,
+        loading: loading ?? this.loading,
+        editMode: editMode ?? this.editMode,
+        formKey: formKey ?? this.formKey,
       );
 
   @override
-  List get props => [email, firstName, lastName, nickName, dateOfBirth, gender, country, telephone, picker, pickedImage];
+  List get props => [
+        firstNameController,
+        lastNameController,
+        addressController,
+        dobController,
+        countryController,
+        cityController,
+        bioController,
+        bankNameController,
+        accountNumberController,
+        ibanController,
+        phone,
+        whatsapp,
+        profileImage,
+        loading,
+        editMode,
+      ];
 }

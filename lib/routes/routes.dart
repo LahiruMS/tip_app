@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:tipapp/screens/auth/about_us/about_us.dart';
-import 'package:tipapp/screens/auth/home/home.dart';
+import 'package:tipapp/screens/about_us/about_us.dart';
+import 'package:tipapp/screens/home/home.dart';
 import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
+import 'package:tipapp/screens/profile/profile.dart';
 
 class Routes {
   static const login = '/login';
@@ -49,7 +50,7 @@ class Routes {
       case home:
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case profile:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const Profile(), type: PageTransitionType.fade);
       case aboutUs:
         return PageTransition(child: const AboutUs(), type: PageTransitionType.fade);
       case howItWorks:

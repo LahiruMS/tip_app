@@ -22,6 +22,7 @@
   "edit": "Edit",
   "signOut": "Sign Out",
   "noDataAvailable": "No data available",
+  "email": "Email",
 
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
@@ -179,6 +180,11 @@
   "stars": "{starCount} stars",
   "feedback": "Feedback",
   "outOfNumber": "{rating} out of {maxRating}",
+
+  "@_PROFILE": "--------------------------------------------------------------------------------------------",
+
+  "update": "Update",
+  "profileUpdatedSuccessfully": "Profile updated successfully",
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 

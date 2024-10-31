@@ -14,6 +14,6 @@ class LoginResponse {
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
         accessToken: json['access_token'] ?? "",
         refreshToken: json['refresh_token'] ?? "",
-        user: User.fromJson(json['user']),
+        user: User.fromJson(json['user'] ?? json['data']),
       );
 }

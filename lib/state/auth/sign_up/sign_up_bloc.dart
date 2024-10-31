@@ -107,11 +107,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         role: authBloc.state.activeRole!,
       ));
       if (response != null && event.context.mounted) {
-        await AuthService.getCurrentUser(useCache: false).then((user) {
-          if (user != null) {
-            authBloc.add(SetCurrentUser(user));
-          }
-        });
+        authBloc.add(SetCurrentUser(response.user));
         Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => false);
         Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
         add(Reset());

@@ -33,4 +33,5 @@ List<SingleChildWidget> rootBlocProviders = [
 void resetStates(BuildContext context) {
   context.read<auth.AuthBloc>().add(auth.Reset());
   context.read<profile.ProfileBloc>().add(profile.Reset());
+  context.read<signup.SignUpBloc>().add(signup.Reset());
 }
