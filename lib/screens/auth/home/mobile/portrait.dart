@@ -1,13 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:tipapp/routes/routes.dart';
 
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Wrap(
+      runSpacing: 80,
+      spacing: 80,
+      direction: Axis.vertical,
       children: [
-        Text("home")
+        const Text("home"),
+        GestureDetector(
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.aboutUs);
+          },
+          child: const Text("About Us"),
+        ),
+         GestureDetector(
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.howItWorks);
+          },
+          child: const Text("How it works"),
+        ),
       ],
     );
   }

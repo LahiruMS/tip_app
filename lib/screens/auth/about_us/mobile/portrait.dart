@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tipapp/components/auth/role_selection/role_selection.dart';
+import 'package:tipapp/components/about_us/about_us.dart';
 import 'package:tipapp/components/common/branding.dart';
 
 class Portrait extends StatelessWidget {
@@ -12,6 +12,8 @@ class Portrait extends StatelessWidget {
         Branding(),
         SizedBox(height: 30),
         PageTitle(),
+        SizedBox(height: 30),
+        Content(),
       ],
     );
   }

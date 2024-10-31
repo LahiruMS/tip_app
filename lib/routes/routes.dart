@@ -19,6 +19,7 @@ class Routes {
   static const home = '/home';
   static const profile = '/profile';
   static const aboutUs = '/about-us';
+  static const howItWorks = '/how-it-works';
   static const notifications = '/notifications';
   static const reviews = '/reviews';
   static const balance = '/balance';
@@ -51,6 +52,8 @@ class Routes {
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case aboutUs:
         return PageTransition(child: const AboutUs(), type: PageTransitionType.fade);
+      case howItWorks:
+        return PageTransition(child: Container(), type: PageTransitionType.fade);
       case notifications:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case reviews:

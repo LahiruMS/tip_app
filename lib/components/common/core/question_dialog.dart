@@ -26,7 +26,7 @@ void showQuestionDialog(BuildContext context, {required String question, require
               Text(
                 question,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMediumSecondary,
+                style: Theme.of(context).textTheme.headlineSmallSecondary,
               ),
             ],
           ),
@@ -41,7 +41,7 @@ void showQuestionDialog(BuildContext context, {required String question, require
                   onPressed: () => onYes(context),
                   padding: const EdgeInsets.symmetric(horizontal: universalPadding, vertical: 8),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 RoundedTextButton(
                   AppLocalizations.of(context)!.no,
                   type: ButtonType.secondary,
