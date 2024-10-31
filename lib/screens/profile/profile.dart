@@ -4,14 +4,29 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
 
 import 'mobile/mobile.dart';
 import 'tablet/tablet.dart';
 
-class Profile extends StatelessWidget {
+class Profile extends StatefulWidget {
   const Profile({super.key});
 
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
+
+   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      BlocProvider.of<AuthBloc>(context).add(RefreshUser(context));
+    });
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(

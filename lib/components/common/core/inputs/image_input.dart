@@ -29,6 +29,12 @@ class _ImageInputState extends State<ImageInput> {
   bool loading = false;
   File? _image;
 
+  @override
+  void dispose() {
+    _image?.delete();
+    super.dispose();
+  }
+
   void setImage(File image) {
     setState(() {
       _image = image;

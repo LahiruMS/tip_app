@@ -6,6 +6,7 @@ import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/passw
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
+import 'package:tipapp/screens/how_it_works/how_it_works.dart';
 import 'package:tipapp/screens/profile/profile.dart';
 
 class Routes {
@@ -54,7 +55,7 @@ class Routes {
       case aboutUs:
         return PageTransition(child: const AboutUs(), type: PageTransitionType.fade);
       case howItWorks:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const HowItWorks(), type: PageTransitionType.fade);
       case notifications:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case reviews:

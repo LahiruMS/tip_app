@@ -12,6 +12,7 @@ import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:tipapp/config/firebase_options.dart';
@@ -58,30 +59,37 @@ class _MyAppState extends State<MyApp> {
       child: MultiBlocProvider(
         providers: rootBlocProviders,
         child: BlocBuilder<GlobalBloc, GlobalState>(
-          builder: (context, state) {
-            return MaterialApp(
-              builder: FToastBuilder(),
-              onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
-              debugShowCheckedModeBanner: false,
-              theme: Themes.list[state.theme],
-              navigatorKey: GlobalKeys.navigatorKey,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              locale: Locale(state.locale),
-              onGenerateRoute: Routes.onGenerateRoute,
-              home: UpgradeAlert(
-                  upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
-                  child: Stack(
-                    children: [
-                      Builder(
-                        builder: (context) {
-                          return const Login();
-                        },
-                      ),
-                      Container(),
-                    ],
-                  )),
-            );
+          builder: (context, globalState) {
+            return BlocBuilder<AuthBloc, AuthState>(builder: (context, authState) {
+              return MaterialApp(
+                builder: FToastBuilder(),
+                onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
+                debugShowCheckedModeBanner: false,
+                theme: Themes.list[globalState.theme],
+                navigatorKey: GlobalKeys.navigatorKey,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                locale: Locale(globalState.locale),
+                onGenerateRoute: Routes.onGenerateRoute,
+                home: RefreshIndicator(
+                  onRefresh: () async {
+                    context.read<AuthBloc>().add(RefreshUser(context));
+                  },
+                  child: UpgradeAlert(
+                      upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                      child: Stack(
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              return const Login();
+                            },
+                          ),
+                          Container(),
+                        ],
+                      )),
+                ),
+              );
+            });
           },
         ),
       ),

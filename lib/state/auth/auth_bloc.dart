@@ -48,7 +48,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(state.copyWith(activeRole: event.role));
     });
     on<RefreshUser>((event, emit) async {
-      final user = await AuthService.getCurrentUser();
+      final user = await AuthService.getCurrentUser(useCache: false);
       if (user != null && event.context.mounted) {
         emit(state.copyWith(currentUser: user));
       }
