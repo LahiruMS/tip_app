@@ -29,6 +29,9 @@ extension CustomStyles on TextTheme {
   TextStyle get bodyMediumTeritary => bodyMedium!.copyWith(color: AppColors.grayMedium);
   TextStyle get bodyMediumQuaternary => bodyMedium!.copyWith(color: AppColors.grayLight);
   TextStyle get bodyMediumPlaceholder => bodyMedium!.copyWith(color: AppColors.grayMedium);
+  TextStyle get bodySmallSecondary => bodySmall!.copyWith(color: AppColors.grayDark);
+  TextStyle get bodySmallTeritary => bodySmall!.copyWith(color: AppColors.grayMedium);
+  TextStyle get bodySmallQuaternary => bodySmall!.copyWith(color: AppColors.grayLight);
 }
 
 TextTheme lightTextTheme = GoogleFonts.poppinsTextTheme(const TextTheme(

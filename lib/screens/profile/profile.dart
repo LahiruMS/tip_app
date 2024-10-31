@@ -18,66 +18,68 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-
-   @override
+  @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       BlocProvider.of<AuthBloc>(context).add(RefreshUser(context));
     });
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
           create: (context) => ProfileBloc(),
-          child: CustomScrollView(
-            slivers: [
-              CustomAppBar(
-                onBackPress: () {
-                  if (context.read<ProfileBloc>().state.editMode) {
-                    context.read<ProfileBloc>().add(ToggleEditMode());
-                  } else {
-                    Navigator.of(context).pop();
-                  }
-                },
-                actions: [
-                  BlocBuilder<ProfileBloc, ProfileState>(
-                    builder: (context, state) {
-                      if (state.editMode) {
-                        return const SizedBox();
-                      }
-                      return GestureDetector(
-                        onTap: () => context.read<ProfileBloc>().add(ToggleEditMode()),
-                        child: Text(
-                          AppLocalizations.of(context)!.edit,
-                          style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              SliverList(
-                delegate: SliverChildListDelegate(
-                  [
-                    MediaQuery.removePadding(
-                      context: context,
-                      removeTop: true,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                        child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                          return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                          // if (screenType == ScreenType.mobile) return const Mobile();
-                          // return const Tablet();
-                        }),
-                      ),
+          child: RefreshIndicator(
+            onRefresh: () async => context.read<AuthBloc>().add(RefreshUser(context)),
+            child: CustomScrollView(
+              slivers: [
+                CustomAppBar(
+                  onBackPress: () {
+                    if (context.read<ProfileBloc>().state.editMode) {
+                      context.read<ProfileBloc>().add(ToggleEditMode());
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                  actions: [
+                    BlocBuilder<ProfileBloc, ProfileState>(
+                      builder: (context, state) {
+                        if (state.editMode) {
+                          return const SizedBox();
+                        }
+                        return GestureDetector(
+                          onTap: () => context.read<ProfileBloc>().add(ToggleEditMode()),
+                          child: Text(
+                            AppLocalizations.of(context)!.edit,
+                            style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
-              ),
-            ],
+                SliverList(
+                  delegate: SliverChildListDelegate(
+                    [
+                      MediaQuery.removePadding(
+                        context: context,
+                        removeTop: true,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
+                          child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                            return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                            // if (screenType == ScreenType.mobile) return const Mobile();
+                            // return const Tablet();
+                          }),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           )),
     );
   }

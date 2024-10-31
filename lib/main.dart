@@ -71,23 +71,18 @@ class _MyAppState extends State<MyApp> {
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: Locale(globalState.locale),
                 onGenerateRoute: Routes.onGenerateRoute,
-                home: RefreshIndicator(
-                  onRefresh: () async {
-                    context.read<AuthBloc>().add(RefreshUser(context));
-                  },
-                  child: UpgradeAlert(
-                      upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
-                      child: Stack(
-                        children: [
-                          Builder(
-                            builder: (context) {
-                              return const Login();
-                            },
-                          ),
-                          Container(),
-                        ],
-                      )),
-                ),
+                home: UpgradeAlert(
+                    upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                    child: Stack(
+                      children: [
+                        Builder(
+                          builder: (context) {
+                            return const Login();
+                          },
+                        ),
+                        Container(),
+                      ],
+                    )),
               );
             });
           },

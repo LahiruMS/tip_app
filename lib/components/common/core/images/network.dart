@@ -12,6 +12,7 @@ class CustomNetworkImage extends StatelessWidget {
   final EdgeInsetsGeometry? margin;
   final VoidCallback? onPressed;
   final Widget? placeholder;
+  final Widget? errorWidget;
   final BoxFit? fit;
   final Function? onImageLoad;
 
@@ -26,6 +27,7 @@ class CustomNetworkImage extends StatelessWidget {
     this.margin,
     this.onPressed,
     this.placeholder,
+    this.errorWidget,
     this.fit,
     this.onImageLoad,
   });
@@ -36,7 +38,7 @@ class CustomNetworkImage extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: url,
       placeholder: (context, url) => placeholder ?? skeleton,
-      errorWidget: (context, url, error) => placeholder ?? skeleton,
+      errorWidget: (context, url, error) => errorWidget ?? placeholder ?? skeleton,
       imageBuilder: (context, imageProvider) {
         if (onImageLoad != null) {
           onImageLoad!(imageProvider);

@@ -7,6 +7,7 @@ import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart' as signup;
 import 'package:tipapp/state/global/global_bloc.dart';
 import 'package:tipapp/state/loader/loader_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart' as profile;
+import 'package:tipapp/state/notification/notification_bloc.dart' as notification;
 import 'package:tipapp/state/settings/setting_bloc.dart';
 
 List<SingleChildWidget> rootBlocProviders = [
@@ -25,6 +26,13 @@ List<SingleChildWidget> rootBlocProviders = [
     bloc.add(auth.RefreshUser(context));
     return bloc;
   }),
+  BlocProvider(create: (context) {
+    final bloc = notification.NotificationBloc();
+    bloc.state.pagingController.addPageRequestListener((pageKey) {
+      bloc.add(notification.FetchNotifications(page: pageKey));
+    });
+    return bloc;
+  }),
   BlocProvider(create: (context) => signup.SignUpBloc()),
   BlocProvider(create: (context) => LoaderBloc()),
   BlocProvider(create: (context) => profile.ProfileBloc()),
@@ -34,4 +42,5 @@ void resetStates(BuildContext context) {
   context.read<auth.AuthBloc>().add(auth.Reset());
   context.read<profile.ProfileBloc>().add(profile.Reset());
   context.read<signup.SignUpBloc>().add(signup.Reset());
+  context.read<notification.NotificationBloc>().add(notification.Reset());
 }

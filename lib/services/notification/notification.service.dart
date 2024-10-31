@@ -21,15 +21,15 @@ class NotificationService {
     });
   }
 
-  static Future<PaginatedResponse<NotificationItem>> getNotifications(int page) async {
-    final response = await http.get("/notifications?page=$page");
+  static Future<PaginatedResponse<NotificationItem>> getNotifications(int page, int limit) async {
+    final response = await http.get("/notifications?page=$page&limit=$limit");
     if (response['data'] != null && response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<NotificationItem>.fromJson(response['data'], NotificationItem.fromJson);
     }
     return const PaginatedResponse<NotificationItem>(items: []);
   }
 
-  static Future<void> markAllAsRead(String id) {
+  static Future<void> markAllAsRead() {
     return http.patch("/notifications/mark-all-read");
   }
 }

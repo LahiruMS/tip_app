@@ -7,7 +7,10 @@ import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
 import 'package:tipapp/screens/how_it_works/how_it_works.dart';
+import 'package:tipapp/screens/notifications/notifications.dart';
 import 'package:tipapp/screens/profile/profile.dart';
+import 'package:tipapp/screens/qr/qr.dart';
+import 'package:tipapp/screens/reviews/reviews.dart';
 
 class Routes {
   static const login = '/login';
@@ -19,6 +22,7 @@ class Routes {
   static const passwordResetInitiate = '/password-reset';
   static const verification = '/verification';
   static const home = '/home';
+  static const qr = '/qr';
   static const profile = '/profile';
   static const aboutUs = '/about-us';
   static const howItWorks = '/how-it-works';
@@ -50,6 +54,8 @@ class Routes {
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case home:
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
+      case qr:
+        return PageTransition(child: const QR(), type: PageTransitionType.fade);
       case profile:
         return PageTransition(child: const Profile(), type: PageTransitionType.fade);
       case aboutUs:
@@ -57,9 +63,9 @@ class Routes {
       case howItWorks:
         return PageTransition(child: const HowItWorks(), type: PageTransitionType.fade);
       case notifications:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const Notifications(), type: PageTransitionType.fade);
       case reviews:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const Reviews(), type: PageTransitionType.fade);
       case balance:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case withdrawals:

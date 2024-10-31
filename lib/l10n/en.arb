@@ -188,5 +188,9 @@
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 
-  "youReceivedANewNotification": "You received a new notification"
+  "youReceivedANewNotification": "You received a new notification",
+  "youShouldBeAServiceProvider": "You should be a service provider",
+  "youShouldSwitchAsASPToOpenThisNotification": "You should switch as a service provider to open this notification",
+  "youShouldBeATipper": "You should be a tipper",
+  "youShouldSwitchAsATPToOpenThisNotification": "You should switch as a tipper to open this notification"
 }
