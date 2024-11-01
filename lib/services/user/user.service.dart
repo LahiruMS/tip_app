@@ -4,9 +4,20 @@ import 'package:tipapp/services/user/model/user.dart';
 export "model/user.dart";
 
 class UserService {
-  static Future<User?> getUserByID(String id) async {
-    final response = await http.get("/user-details/keycloak/$id");
-    return response != null ? User.fromJson(response["data"]) : null;
+  static Future<User?> getUserByID(String id, {bool silent = false}) async {
+    Map<String, dynamic> options = {};
+    if (silent) {
+      options["toast"] = false;
+      options["returnError"] = true;
+    }
+    final response = await http.get("/user-details/keycloak/$id", options: options);
+    if (response != null) {
+      if (silent && response is String) {
+        throw response;
+      }
+      return User.fromJson(response["data"]);
+    }
+    return null;
   }
 
   static Future<User?> updateCurrentUserProfile(User user) async {

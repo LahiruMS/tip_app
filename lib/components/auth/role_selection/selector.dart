@@ -14,7 +14,7 @@ class Selector extends StatelessWidget {
     final b = context.read<AuthBloc>();
     b.add(SetActiveRole(role));
     if (b.state.currentUser?.role == UserRole.BOTH) {
-      Navigator.pushReplacementNamed(context, Routes.home);
+      Navigator.pushNamedAndRemoveUntil(context, Routes.home, (route) => false);
     } else {
       Navigator.pushNamed(context, Routes.signUpStep2);
     }

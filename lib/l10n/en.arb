@@ -23,6 +23,8 @@
   "signOut": "Sign Out",
   "noDataAvailable": "No data available",
   "email": "Email",
+  "typeHere": "Type here...",
+  "submit": "Submit",
 
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
@@ -201,5 +203,20 @@
   "qrDownloadedSuccessfully": "QR downloaded successfully",
   "errorDownloadingQR": "Error downloading QR",
   "tipappQRCode": "Tip App QR",
-  "backToHome": "Back to Home"
+  "backToHome": "Back to Home",
+
+  "@_QR_SCAN_RESULT": "--------------------------------------------------------------------------------------------",
+
+  "tipAndServiceReview": "Tip & Service Review",
+  "aboutMe": "About Me",
+  "age": "Age",
+  "tipAppID": "Tip App ID",
+  "backToQRScanPage": "Back to QR Scan Page",
+
+  "@_TIP_AND_REVIEW": "--------------------------------------------------------------------------------------------",
+
+  "rateMyService": "Rate my service",
+  "whatElseCanIDoToImproveMyService": "What else can I do to improve my service?",
+  "reviewStarSelectionIsRequired": "Review star selection is required",
+  "tipSent": "Tip sent"
 }

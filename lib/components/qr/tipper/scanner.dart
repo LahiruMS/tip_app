@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/qr/qr_bloc.dart';
+import 'package:tipapp/state/tip/tip_bloc.dart' as tip_bloc;
 import 'package:tipapp/utils/utils.dart';
 
 class Scanner extends StatefulWidget {
@@ -19,6 +20,7 @@ class _ScannerState extends State<Scanner> {
   @override
   void dispose() {
     _controller?.dispose();
+    context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     super.dispose();
   }
 
@@ -30,8 +32,10 @@ class _ScannerState extends State<Scanner> {
         scannedKeycloakId = scannedKeycloakId.split("/").last;
       }
       if (scannedKeycloakId.isNotEmpty) {
+        _controller!.pauseCamera();
         context.read<QRBloc>().add(ToggleShowScanner());
-        Navigator.pushReplacementNamed(context, Routes.postQrScan);
+        context.read<tip_bloc.TipBloc>().add(tip_bloc.SetScannedUserKeycloakId(scannedKeycloakId));
+        Navigator.pushNamed(context, Routes.postQrScan);
       }
     });
   }
@@ -40,7 +44,7 @@ class _ScannerState extends State<Scanner> {
   Widget build(BuildContext context) {
     return BlocBuilder<QRBloc, QRState>(
       builder: (context, state) {
-        final size = screenWidth * 0.65;
+        final size = screenWidth * 0.6;
         if (!state.showScanner) {
           return Icon(Icons.qr_code, size: size);
         }

@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:tipapp/components/common/core/skeleton.dart';
 
 class CustomNetworkImage extends StatelessWidget {
-  final String url;
+  final String? url;
   final double? width;
   final double? height;
   final double? size;
@@ -18,7 +18,7 @@ class CustomNetworkImage extends StatelessWidget {
 
   const CustomNetworkImage({
     super.key,
-    required this.url,
+    this.url,
     this.width,
     this.height,
     this.size,
@@ -36,7 +36,7 @@ class CustomNetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final skeleton = Skeleton(height: height ?? size, width: width ?? size, radius: radius ?? BorderRadius.circular(12), shape: shape, margin: margin);
     return CachedNetworkImage(
-      imageUrl: url,
+      imageUrl: url ?? "",
       placeholder: (context, url) => placeholder ?? skeleton,
       errorWidget: (context, url, error) => errorWidget ?? placeholder ?? skeleton,
       imageBuilder: (context, imageProvider) {

@@ -50,7 +50,11 @@ class CustomInput extends StatelessWidget {
   final int? maxLength;
   final int? maxLines;
   final bool readOnly;
+  final bool? filled;
   final FloatingLabelBehavior? floatingLabelBehavior;
+  final TextStyle? textStyle;
+  final TextAlign textAlign;
+  final OutlineInputBorder? enabledBorder;
   final String? Function(String?)? validator;
 
   const CustomInput(
@@ -70,7 +74,11 @@ class CustomInput extends StatelessWidget {
       this.maxLength,
       this.maxLines = 1,
       this.readOnly = false,
+      this.filled,
       this.floatingLabelBehavior,
+      this.textStyle,
+      this.textAlign = TextAlign.start,
+      this.enabledBorder,
       this.validator});
 
   @override
@@ -90,14 +98,16 @@ class CustomInput extends StatelessWidget {
           hintText: hint ?? placeholder,
           hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
           fillColor: AppColors.inputBackground,
-          filled: !readOnly,
+          filled: filled ?? !readOnly,
           contentPadding: padding ?? EdgeInsets.symmetric(horizontal: (prefixIcon != null ? 10 : 14), vertical: readOnly ? 2 : 10),
+          enabledBorder: enabledBorder,
           disabledBorder: InputBorder.none,
           enabled: !readOnly,
           floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
           floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
         ),
-        style: Theme.of(context).textTheme.bodyLarge,
+        style: textStyle ?? Theme.of(context).textTheme.bodyLarge,
+        textAlign: textAlign,
         validator: validator,
         keyboardType: keyboardType,
         onTap: onTap,

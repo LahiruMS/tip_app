@@ -48,6 +48,19 @@ class Portrait extends StatelessWidget {
           },
           child: const Text("Notifications"),
         ),
+        GestureDetector(
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.history);
+          },
+          child: const Text("Tip history"),
+        ),
+        GestureDetector(
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.balance);
+          },
+          child: const Text("Tip balance"),
+        ),
+        SizedBox(height: 40)
       ],
     );
   }

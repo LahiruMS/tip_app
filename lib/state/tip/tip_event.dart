@@ -12,6 +12,27 @@ class SetScannedUserKeycloakId extends TipEvent {
   const SetScannedUserKeycloakId(this.keycloakId);
 }
 
+class SetRating extends TipEvent {
+  final double rating;
+  const SetRating(this.rating);
+}
+
+class SetTipAmount extends TipEvent {
+  final double tipAmount;
+  const SetTipAmount(this.tipAmount);
+}
+
+class OnPlusTipAmount extends TipEvent {}
+
+class OnMinusTipAmount extends TipEvent {}
+
+class OnSubmit extends TipEvent {
+  final BuildContext context;
+  const OnSubmit(this.context);
+}
+
+class ResetTipInputs extends TipEvent {}
+
 class ForceReload extends TipEvent {}
 
 class Reset extends TipEvent {}

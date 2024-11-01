@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase;
+import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:tipapp/services/user/model/bank_details.dart';
 
@@ -145,6 +146,19 @@ class User extends Equatable {
   /// Used to check if the user entity is complete and not at an intermediate state
   bool absolute() {
     return role != UserRole.NOT_REGISTERED && role != UserRole.UNKNOWN;
+  }
+
+  int? age() {
+    if (dateOfBirth.isEmpty) {
+      return null;
+    }
+    DateTime birthDate = DateFormat('yyyy-MM-dd').parse(dateOfBirth);
+    DateTime currentDate = DateTime.now();
+    int age = currentDate.year - birthDate.year;
+    if (currentDate.month < birthDate.month || (currentDate.month == birthDate.month && currentDate.day < birthDate.day)) {
+      age--;
+    }
+    return age;
   }
 
   User inflate(firebase.User user) {

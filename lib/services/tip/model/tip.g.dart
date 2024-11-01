@@ -12,7 +12,7 @@ Tip _$TipFromJson(Map<String, dynamic> json) => Tip(
       tipper: json['tipper'] != null ? User.fromJson(json['tipper']) : null,
       serviceProviderID: json['ServiceProviderID'] ?? '',
       serviceProvider: json['serviceProvider'] != null ? User.fromJson(json['serviceProvider']) : null,
-      amount: json['Amount'] != null ? double.parse(json['Amount']) : 0,
+      amount: json['Amount'] != null ? double.parse(json['Amount'].toString()) : 0,
       date: DateTime.parse(json['TipDate']),
       review: json['Review'] ?? '',
       rating: json['Rating'] ?? 0,

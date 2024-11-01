@@ -4,34 +4,38 @@ class DataObject<T> extends Equatable {
   late final bool loading;
   late final bool initialFetchComplete;
   late final T data;
+  late final String? error;
 
-  DataObject<T> copyWith({bool? loading, bool? initialFetchComplete, T? data}) => DataObject<T>(
+  DataObject<T> copyWith({bool? loading, bool? initialFetchComplete, T? data, String? error}) => DataObject<T>(
         data ?? this.data,
         loading: loading ?? this.loading,
         initialFetchComplete: initialFetchComplete ?? this.initialFetchComplete,
+        error: error ?? this.error,
       );
 
-  DataObject(this.data, {this.loading = true, this.initialFetchComplete = false});
+  DataObject(this.data, {this.loading = true, this.initialFetchComplete = false, this.error});
 
   @override
-  List<Object?> get props => [loading, initialFetchComplete, data];
+  List<Object?> get props => [loading, initialFetchComplete, data, error];
 }
 
 class DataList<T> extends Equatable {
   late final bool loading;
   late final bool initialFetchComplete;
   late final List<T> data;
+  late final String? error;
 
-  DataList<T> copyWith({bool? loading, bool? initialFetchComplete, List<T>? data}) => DataList<T>(
+  DataList<T> copyWith({bool? loading, bool? initialFetchComplete, List<T>? data, String? error}) => DataList<T>(
         data ?? this.data,
         loading: loading ?? this.loading,
         initialFetchComplete: initialFetchComplete ?? this.initialFetchComplete,
+        error: error ?? this.error,
       );
 
-  DataList(this.data, {this.loading = true, this.initialFetchComplete = false});
+  DataList(this.data, {this.loading = true, this.initialFetchComplete = false, this.error});
 
   @override
-  List<Object?> get props => [loading, initialFetchComplete, data];
+  List<Object?> get props => [loading, initialFetchComplete, data, error];
 }
 
 class PaginatedResponse<T> extends Equatable {

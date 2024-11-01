@@ -10,7 +10,11 @@ import 'package:tipapp/screens/how_it_works/how_it_works.dart';
 import 'package:tipapp/screens/notifications/notifications.dart';
 import 'package:tipapp/screens/profile/profile.dart';
 import 'package:tipapp/screens/qr/qr.dart';
+import 'package:tipapp/screens/qr_post_scan/qr.dart';
 import 'package:tipapp/screens/reviews/reviews.dart';
+import 'package:tipapp/screens/tip_and_review/tip_and_review.dart';
+import 'package:tipapp/screens/tip_balance/tip_balance.dart';
+import 'package:tipapp/screens/tip_history/tip_history.dart';
 
 class Routes {
   static const login = '/login';
@@ -24,12 +28,14 @@ class Routes {
   static const home = '/home';
   static const qr = '/qr';
   static const postQrScan = '/post-qr-scan';
+  static const tipAndReview = '/tip-and-review';
   static const profile = '/profile';
   static const aboutUs = '/about-us';
   static const howItWorks = '/how-it-works';
   static const notifications = '/notifications';
   static const reviews = '/reviews';
-  static const balance = '/balance';
+  static const balance = '/tip-balance';
+  static const history = '/tip-history';
   static const withdrawals = '/withdrawals';
   static const tipSuccess = "/tip-success";
   static const withdrawalSuccess = "/withdrawal-success";
@@ -58,7 +64,9 @@ class Routes {
       case qr:
         return PageTransition(child: const QR(), type: PageTransitionType.fade);
       case postQrScan:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const QRPostScan(), childCurrent: const QR(), type: PageTransitionType.rightToLeftJoined);
+      case tipAndReview:
+        return PageTransition(child: const TipAndReview(), childCurrent: const QRPostScan(), type: PageTransitionType.bottomToTopJoined);
       case profile:
         return PageTransition(child: const Profile(), type: PageTransitionType.fade);
       case aboutUs:
@@ -70,7 +78,9 @@ class Routes {
       case reviews:
         return PageTransition(child: const Reviews(), type: PageTransitionType.fade);
       case balance:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const TipBalance(), type: PageTransitionType.fade);
+      case history:
+        return PageTransition(child: const TipHistory(), type: PageTransitionType.fade);
       case withdrawals:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case tipSuccess:
