@@ -13,11 +13,11 @@ EnhancedHttp http = EnhancedHttp(
       if (res is Map<String, dynamic>) {
         if (res["data"]?["message"] != null) {
           if (res["options"]?["toast"] == false) {
-            if (res["options"]?["returnError"]) return res["data"]["message"];
+            if (res["options"]?["returnError"] == true) return res["data"]["message"];
             return null;
           }
           Toast.error(res["data"]["message"]);
-          if (res["options"]?["returnError"]) return res["data"]["message"];
+          if (res["options"]?["returnError"] == true) return res["data"]["message"];
         }
       } else {
         Toast.error(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.justPatchingThingsUp);

@@ -9,4 +9,9 @@ class FormSubmit extends PasswordResetEvent {
   const FormSubmit(this.context);
 }
 
+class SetFormKey extends PasswordResetEvent {
+  final GlobalKey<FormState> key;
+  const SetFormKey(this.key);
+}
+
 class Reset extends PasswordResetEvent {}

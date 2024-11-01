@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:tipapp/components/common/common.dart';
 import 'package:tipapp/services/notification/notification.service.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 
@@ -32,6 +33,7 @@ class _InfiniteScrollViewState extends State<InfiniteScrollView> {
           notification: item,
           onTap: (notification) => notificationBloc.add(OnNotificationTap(context, notification)),
         ),
+        noItemsFoundIndicatorBuilder: (context) => NoDataWidget(),
       ),
     );
   }

@@ -7,45 +7,53 @@ import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/login/login_bloc.dart';
 
-class Portrait extends StatelessWidget {
+class Portrait extends StatefulWidget {
   const Portrait({super.key});
+
+  @override
+  State<Portrait> createState() => _PortraitState();
+}
+
+class _PortraitState extends State<Portrait> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    context.read<LoginBloc>().add(SetFormKey(_formKey));
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-         const Branding(),
-            const SizedBox(height: 20),
-            const PageTitle(),
-            const SizedBox(height: 30),
-            BlocBuilder<LoginBloc, LoginState>(
-              buildWhen: (previous, current) => previous.formKey != current.formKey,
-              builder: (context, state) {
-                return Form(
-                  key: state.formKey,
-                  child: const Column(
-                    children: [
-                      EmailInput(),
-                      SizedBox(height: 15),
-                      PasswordInput(),
-                      ForgotPasswordPrompt(),
-                      PrimaryAction(),
-                    ],
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 8),
-            Text(
-              AppLocalizations.of(context)!.or,
-              style: Theme.of(context).textTheme.bodyMediumSecondary,
-            ),
-            const SizedBox(height: 8),
-            const SocialActions(),
-            const SizedBox(height: 4),
-            const SignUpPrompt(),
-            const SizedBox(height: universalPadding),
+        const Branding(),
+        const SizedBox(height: 20),
+        const PageTitle(),
+        const SizedBox(height: 30),
+        Form(
+          key: _formKey,
+          child: const Column(
+            children: [
+              EmailInput(),
+              SizedBox(height: 15),
+              PasswordInput(),
+              ForgotPasswordPrompt(),
+              PrimaryAction(),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          AppLocalizations.of(context)!.or,
+          style: Theme.of(context).textTheme.bodyMediumSecondary,
+        ),
+        const SizedBox(height: 8),
+        const SocialActions(),
+        const SizedBox(height: 4),
+        const SignUpPrompt(),
+        const SizedBox(height: universalPadding),
       ],
     );
   }

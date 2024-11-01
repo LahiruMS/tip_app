@@ -218,5 +218,7 @@
   "rateMyService": "Rate my service",
   "whatElseCanIDoToImproveMyService": "What else can I do to improve my service?",
   "reviewStarSelectionIsRequired": "Review star selection is required",
-  "tipSent": "Tip sent"
+  "tipSent": "Tip sent",
+  "thankYou": "Thank You!",
+  "thankYouForUsingTippingApp": "Thank you for using the tipping app!"
 }

@@ -31,7 +31,19 @@ class OnSubmit extends TipEvent {
   const OnSubmit(this.context);
 }
 
+class FetchServiceProviderTips extends TipEvent {
+  final int? page;
+  const FetchServiceProviderTips({this.page});
+}
+
+class FetchTipperTips extends TipEvent {
+  final int? page;
+  const FetchTipperTips({this.page});
+}
+
 class ResetTipInputs extends TipEvent {}
+
+class InitializeListeners extends TipEvent {}
 
 class ForceReload extends TipEvent {}
 

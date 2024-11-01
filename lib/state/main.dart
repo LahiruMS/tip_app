@@ -17,23 +17,9 @@ List<SingleChildWidget> rootBlocProviders = [
     PackageInfo.fromPlatform().then((PackageInfo packageInfo) => bloc.add(SetVersion(packageInfo.version)));
     return bloc;
   }),
-  BlocProvider(create: (context) {
-    final bloc = SettingBloc();
-    bloc.add(LoadSettings());
-    return bloc;
-  }),
-  BlocProvider(create: (context) {
-    final bloc = auth.AuthBloc();
-    bloc.add(auth.RefreshUser(context));
-    return bloc;
-  }),
-  BlocProvider(create: (context) {
-    final bloc = notification.NotificationBloc();
-    bloc.state.pagingController.addPageRequestListener((pageKey) {
-      bloc.add(notification.FetchNotifications(page: pageKey));
-    });
-    return bloc;
-  }),
+  BlocProvider(create: (context) => SettingBloc()..add(LoadSettings())),
+  BlocProvider(create: (context) => auth.AuthBloc()..add(auth.RefreshUser(context))),
+  BlocProvider(create: (context) => notification.NotificationBloc()),
   BlocProvider(create: (context) => signup.SignUpBloc()),
   BlocProvider(create: (context) => LoaderBloc()),
   BlocProvider(create: (context) => profile.ProfileBloc()),

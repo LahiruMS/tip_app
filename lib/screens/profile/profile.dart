@@ -30,7 +30,9 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-          create: (context) => ProfileBloc(),
+        create: (context) => ProfileBloc()..add(SyncCurrentUserDetails()),
+        child: BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) => context.read<ProfileBloc>().add(SyncCurrentUserDetails()),
           child: RefreshIndicator(
             onRefresh: () async => context.read<AuthBloc>().add(RefreshUser(context)),
             child: CustomScrollView(
@@ -80,7 +82,9 @@ class _ProfileState extends State<Profile> {
                 ),
               ],
             ),
-          )),
+          ),
+        ),
+      ),
     );
   }
 }

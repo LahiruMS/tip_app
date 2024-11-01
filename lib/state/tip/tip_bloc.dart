@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/types/server_data.dart';
+import 'package:tipapp/utils/utils.dart';
 
 part 'tip_event.dart';
 part 'tip_state.dart';
@@ -55,8 +58,8 @@ class TipBloc extends Bloc<TipEvent, TipState> {
         if (response != null) {
           add(Reset());
           if (event.context.mounted) {
-            Toast.success(AppLocalizations.of(event.context)!.tipSent);
             Navigator.pushNamedAndRemoveUntil(event.context, Routes.tipSuccess, (route) => route.isFirst);
+            Toast.success(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.tipSent);
           }
         }
       } else {
@@ -67,11 +70,33 @@ class TipBloc extends Bloc<TipEvent, TipState> {
     on<ResetTipInputs>((event, emit) {
       emit(state.copyWith(tipAmount: 10, rating: 0, reviewController: TextEditingController()));
     });
+    on<FetchServiceProviderTips>((event, emit) async {
+      state.serviceProviderTipPagingController.processRequest(
+        (page, pageSize) => TipService.getTipList(page, pageSize, role: UserRole.SERVICE_PROVIDER),
+        event.page,
+      );
+    });
+    on<FetchTipperTips>((event, emit) async {
+      state.tipperTipPagingController.processRequest(
+        (page, pageSize) => TipService.getTipList(page, pageSize, role: UserRole.TIPPER),
+        event.page,
+      );
+    });
+    on<InitializeListeners>((event, emit) {
+      state.serviceProviderTipPagingController.addPageRequestListener((pageKey) {
+        add(FetchServiceProviderTips(page: pageKey));
+      });
+      state.tipperTipPagingController.addPageRequestListener((pageKey) {
+        add(FetchTipperTips(page: pageKey));
+      });
+    });
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });
     on<Reset>((event, emit) {
       emit(TipState());
+      add(InitializeListeners());
     });
+    add(InitializeListeners());
   }
 }

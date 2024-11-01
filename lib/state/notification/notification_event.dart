@@ -7,11 +7,9 @@ abstract class NotificationEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class FetchNotifications extends NotificationEvent with DataFetchEvent {
+class FetchNotifications extends NotificationEvent {
   final int? page;
-  FetchNotifications({this.page, bool? useLoader}) {
-    this.useLoader = useLoader ?? true;
-  }
+  const FetchNotifications({this.page});
 }
 
 class OnNotificationTap extends NotificationEvent {
@@ -21,6 +19,8 @@ class OnNotificationTap extends NotificationEvent {
 }
 
 class MarkAllAsRead extends NotificationEvent {}
+
+class InitializeListeners extends NotificationEvent {}
 
 class ForceReload extends NotificationEvent {}
 

@@ -5,8 +5,21 @@ import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
-class Portrait extends StatelessWidget {
+class Portrait extends StatefulWidget {
   const Portrait({super.key});
+
+  @override
+  State<Portrait> createState() => _PortraitState();
+}
+
+class _PortraitState extends State<Portrait> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    context.read<SignUpBloc>().add(SetStep3FormKey(_formKey));
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,26 +30,21 @@ class Portrait extends StatelessWidget {
         const SizedBox(height: 20),
         const PageTitle(),
         const SizedBox(height: 30),
-        BlocBuilder<SignUpBloc, SignUpState>(
-          buildWhen: (previous, current) => previous.step3FormKey != current.step3FormKey,
-          builder: (context, state) {
-            return Form(
-              key: state.step3FormKey,
-              child: const Column(
-                children: [
-                  BankNameInput(),
-                  SizedBox(height: 15),
-                  AccountNumberInput(),
-                  SizedBox(height: 15),
-                  IBANInput(),
-                  SizedBox(height: 15),
-                  PrimaryAction(),
-                  SizedBox(height: universalPadding),
-                ],
-              ),
-            );
-          },
-        ),
+        Form(
+          key: _formKey,
+          child: const Column(
+            children: [
+              BankNameInput(),
+              SizedBox(height: 15),
+              AccountNumberInput(),
+              SizedBox(height: 15),
+              IBANInput(),
+              SizedBox(height: 15),
+              PrimaryAction(),
+              SizedBox(height: universalPadding),
+            ],
+          ),
+        )
       ],
     );
   }

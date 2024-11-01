@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
@@ -79,7 +80,6 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     });
     on<CompleteSignUp>((event, emit) async {
       emit(state.copyWith(loading: true));
-
       final authBloc = BlocProvider.of<AuthBloc>(event.context);
       UploadResponse? uploadResponse;
       if (state.profileImage != null) {
@@ -106,16 +106,28 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         ),
         role: authBloc.state.activeRole!,
       ));
-      if (response != null && event.context.mounted) {
+      if (response != null) {
         authBloc.add(SetCurrentUser(response.user));
-        Navigator.of(event.context).pushNamedAndRemoveUntil(Routes.home, (route) => false);
-        Toast.success(AppLocalizations.of(event.context)!.registeredSuccessfully);
+        Navigator.of(GlobalKeys.navigatorKey.currentContext!).pushNamedAndRemoveUntil(Routes.home, (route) => false);
+        Toast.success(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.registeredSuccessfully);
         add(Reset());
       }
       emit(state.copyWith(loading: false));
     });
     on<ToggleEditMode>((event, emit) {
       emit(state.copyWith(editMode: !state.editMode));
+    });
+    on<SetStep1FormKey>((event, emit) {
+      emit(state.copyWith(step1FormKey: event.key));
+    });
+    on<SetStep2FormKey>((event, emit) {
+      emit(state.copyWith(step2FormKey: event.key));
+    });
+    on<SetStep3FormKey>((event, emit) {
+      emit(state.copyWith(step3FormKey: event.key));
+    });
+    on<SetConfirmationFormKey>((event, emit) {
+      emit(state.copyWith(confirmationFormKey: event.key));
     });
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));

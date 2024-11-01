@@ -40,6 +40,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     on<ToggleShowPassword>((event, emit) {
       emit(state.copyWith(showPassword: !state.showPassword));
     });
+    on<SetFormKey>((event, emit) {
+      emit(state.copyWith(formKey: event.key));
+    });
     on<Reset>((event, emit) {
       emit(LoginState());
     });

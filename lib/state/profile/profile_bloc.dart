@@ -66,6 +66,28 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         emit(state.copyWith(loading: false));
       }
     });
+    on<SetFormKey>((event, emit) {
+      emit(state.copyWith(formKey: event.key));
+    });
+    on<SyncCurrentUserDetails>((event, emit) {
+      final currentUser = BlocProvider.of<AuthBloc>(GlobalKeys.navigatorKey.currentContext!).state.currentUser;
+      if (currentUser != null) {
+        state.firstNameController.text = currentUser.firstName;
+        state.lastNameController.text = currentUser.lastName;
+        state.addressController.text = currentUser.address;
+        state.countryController.text = currentUser.country;
+        state.cityController.text = currentUser.city;
+        state.bioController.text = currentUser.bio;
+        state.dobController.text = currentUser.dateOfBirth;
+        state.bankNameController.text = currentUser.bankDetails?.bankName ?? "";
+        state.accountNumberController.text = currentUser.bankDetails?.accountNumber ?? "";
+        state.ibanController.text = currentUser.bankDetails?.ibanNumber ?? "";
+        emit(state.copyWith(
+          phone: currentUser.phone,
+          whatsapp: currentUser.whatsapp,
+        ));
+      }
+    });
     on<Reset>((event, emit) async {
       emit(ProfileState());
     });

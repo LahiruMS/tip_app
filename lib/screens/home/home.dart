@@ -19,7 +19,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   @override
   void initState() {
-    context.read<NotificationBloc>().add(FetchNotifications());
+    BlocProvider.of<NotificationBloc>(context).add(const FetchNotifications());
     super.initState();
   }
 

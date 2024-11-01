@@ -12,4 +12,9 @@ class FormSubmit extends LoginEvent {
 
 class ToggleShowPassword extends LoginEvent {}
 
+class SetFormKey extends LoginEvent {
+  final GlobalKey<FormState> key;
+  const SetFormKey(this.key);
+}
+
 class Reset extends LoginEvent {}

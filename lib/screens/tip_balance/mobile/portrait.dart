@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'package:tipapp/components/notifications/notifications.dart';
+import 'package:tipapp/components/tip_balance/tip_balance.dart';
 import 'package:tipapp/components/common/branding.dart';
 
 class Portrait extends StatelessWidget {
@@ -14,8 +13,9 @@ class Portrait extends StatelessWidget {
         SizedBox(height: 30),
         PageTitle(),
         SizedBox(height: 30),
-        InfiniteScrollView(),
+        Balance(),
         SizedBox(height: 30),
+        InfiniteScrollView()
       ],
     );
   }

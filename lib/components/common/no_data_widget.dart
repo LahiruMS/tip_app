@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NoDataWidget extends StatelessWidget {
-  final String message;
+  final String? message;
   final String imagePath;
   final double width;
   final double height;
 
   const NoDataWidget({
-    Key? key,
-    this.message = 'No data available',
-    this.imagePath = 'lib/utils/home/nodata.png',
-    this.width = 520.0, // Default width
-    this.height = 220.0, // Default height
-  }) : super(key: key);
+    super.key,
+    this.message,
+    this.imagePath = 'assets/images/nodata.png',
+    this.width = 520.0,
+    this.height = 220.0,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +28,10 @@ class NoDataWidget extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            message,
-            style: const TextStyle(fontSize: 12, color: Colors.blueGrey),
+            message ?? AppLocalizations.of(context)!.noDataAvailable,
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                  color: Colors.blueGrey,
+                ),
           ),
         ],
       ),

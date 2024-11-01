@@ -3,15 +3,14 @@ part of 'password_reset_bloc.dart';
 class PasswordResetState extends Equatable {
   late final TextEditingController emailController;
   final bool loading;
-  GlobalKey<FormState>? formKey;
+  final GlobalKey<FormState>? formKey;
 
   PasswordResetState({
     TextEditingController? emailController,
     this.loading = false,
-    GlobalKey<FormState>? formKey,
+    this.formKey,
   }) {
     this.emailController = emailController ?? TextEditingController();
-    this.formKey = formKey ?? GlobalKey<FormState>();
   }
 
   PasswordResetState copyWith({TextEditingController? emailController, bool? loading, GlobalKey<FormState>? formKey}) => PasswordResetState(
@@ -21,5 +20,5 @@ class PasswordResetState extends Equatable {
       );
 
   @override
-  List get props => [emailController, loading];
+  List get props => [emailController, loading, formKey];
 }

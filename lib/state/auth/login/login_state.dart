@@ -6,7 +6,7 @@ class LoginState extends Equatable {
   final bool showPassword;
   final bool loading;
   final AuthType? attemptedType;
-  GlobalKey<FormState>? formKey;
+  final GlobalKey<FormState>? formKey;
 
   LoginState({
     TextEditingController? emailController,
@@ -14,11 +14,10 @@ class LoginState extends Equatable {
     this.showPassword = false,
     this.loading = false,
     this.attemptedType,
-    GlobalKey<FormState>? formKey,
+    this.formKey,
   }) {
     this.emailController = emailController ?? TextEditingController();
     this.passwordController = passwordController ?? TextEditingController();
-    this.formKey = formKey ?? GlobalKey<FormState>();
   }
 
   LoginState copyWith(
@@ -38,5 +37,5 @@ class LoginState extends Equatable {
       );
 
   @override
-  List get props => [emailController, passwordController, showPassword, loading, attemptedType];
+  List get props => [emailController, passwordController, showPassword, loading, attemptedType, formKey];
 }

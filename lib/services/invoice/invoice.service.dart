@@ -11,7 +11,7 @@ class TipService {
       'PaymentMethod': "paymentMethod456",
       'TotalAmount': totalAmount,
       'Status': true,
-      "Currency": currency.toString(),
+      "Currency": currency.name,
     });
     return response != null ? CreateInvoiceResponse.fromJson(response["data"]) : null;
   }

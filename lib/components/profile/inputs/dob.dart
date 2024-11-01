@@ -20,6 +20,7 @@ class DOBInput extends StatelessWidget {
           validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourFirstName).required().build(),
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
+          disableFutureDates: true,
         );
       },
     );

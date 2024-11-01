@@ -48,6 +48,26 @@ class RemoveProfileImage extends SignUpEvent {}
 
 class ToggleEditMode extends SignUpEvent {}
 
+class SetStep1FormKey extends SignUpEvent {
+  final GlobalKey<FormState> key;
+  const SetStep1FormKey(this.key);
+}
+
+class SetStep2FormKey extends SignUpEvent {
+  final GlobalKey<FormState> key;
+  const SetStep2FormKey(this.key);
+}
+
+class SetStep3FormKey extends SignUpEvent {
+  final GlobalKey<FormState> key;
+  const SetStep3FormKey(this.key);
+}
+
+class SetConfirmationFormKey extends SignUpEvent {
+  final GlobalKey<FormState> key;
+  const SetConfirmationFormKey(this.key);
+}
+
 class ForceReload extends SignUpEvent {}
 
 class Reset extends SignUpEvent {}

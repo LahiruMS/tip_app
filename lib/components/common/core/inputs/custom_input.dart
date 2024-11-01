@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:tipapp/config/themes/themes.dart';
 
 final inputDecoration = InputDecoration(
@@ -36,14 +37,16 @@ final inputDecoration = InputDecoration(
 
 class CustomInput extends StatelessWidget {
   final TextEditingController? controller;
-  final String placeholder;
+  final String? placeholder;
   final String? value;
   final String? hint;
   final bool? obscureText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final Color? cursorColor;
   final EdgeInsetsGeometry? padding;
   final dynamic onChange;
+  final Function(PointerDownEvent)? onTapOutside;
   final TextInputType? keyboardType;
   final void Function()? onTap;
   final TextCapitalization? textCapitalization;
@@ -55,19 +58,22 @@ class CustomInput extends StatelessWidget {
   final TextStyle? textStyle;
   final TextAlign textAlign;
   final OutlineInputBorder? enabledBorder;
+  final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
 
   const CustomInput(
       {super.key,
-      required this.placeholder,
+      this.placeholder,
       this.hint,
       this.controller,
       this.value,
       this.obscureText,
       this.prefixIcon,
       this.suffixIcon,
+      this.cursorColor,
       this.padding,
       this.onChange,
+      this.onTapOutside,
       this.keyboardType,
       this.onTap,
       this.textCapitalization,
@@ -79,6 +85,7 @@ class CustomInput extends StatelessWidget {
       this.textStyle,
       this.textAlign = TextAlign.start,
       this.enabledBorder,
+      this.inputFormatters,
       this.validator});
 
   @override
@@ -89,6 +96,7 @@ class CustomInput extends StatelessWidget {
         controller: controller,
         obscureText: obscureText ?? false,
         onChanged: onChange ?? (String value) {},
+        onTapOutside: onTapOutside,
         initialValue: value,
         decoration: inputDecoration.copyWith(
           prefixIcon: prefixIcon,
@@ -107,6 +115,7 @@ class CustomInput extends StatelessWidget {
           floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
         ),
         style: textStyle ?? Theme.of(context).textTheme.bodyLarge,
+        cursorColor: cursorColor,
         textAlign: textAlign,
         validator: validator,
         keyboardType: keyboardType,
@@ -116,6 +125,7 @@ class CustomInput extends StatelessWidget {
         maxLines: maxLines,
         readOnly: readOnly,
         canRequestFocus: !readOnly,
+        inputFormatters: inputFormatters,
       ),
     );
   }

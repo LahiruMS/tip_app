@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/apple.service.dart';
@@ -29,7 +30,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(state.copyWith(currentUser: event.user));
       if (event.user.role == UserRole.BOTH || event.user.role == UserRole.NOT_REGISTERED || event.user.role == UserRole.UNKNOWN) {
         Navigator.pushNamed(event.context, Routes.roleSelection);
-        if (event.user.role != UserRole.BOTH) {
+        if (event.user.role != UserRole.BOTH && !event.isSignUp) {
           Toast.error(AppLocalizations.of(event.context)!.pleaseCompleteYourRegistration);
         }
       } else {
@@ -37,7 +38,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Navigator.pushNamedAndRemoveUntil(event.context, Routes.home, (route) => false);
       }
       if (event.isSignUp && event.user.absolute()) {
-        Toast.info(AppLocalizations.of(event.context)!.youAlreadyHaveAnAccount);
+        Toast.info(AppLocalizations .of(GlobalKeys.navigatorKey.currentContext!)!.youAlreadyHaveAnAccount);
       }
     });
     on<SetCurrentUser>((event, emit) {

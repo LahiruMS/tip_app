@@ -15,6 +15,8 @@ import 'package:tipapp/screens/reviews/reviews.dart';
 import 'package:tipapp/screens/tip_and_review/tip_and_review.dart';
 import 'package:tipapp/screens/tip_balance/tip_balance.dart';
 import 'package:tipapp/screens/tip_history/tip_history.dart';
+import 'package:tipapp/screens/tip_success/tip_success.dart';
+import 'package:tipapp/screens/withdrawal_success/withdrawal_success.dart';
 
 class Routes {
   static const login = '/login';
@@ -84,9 +86,9 @@ class Routes {
       case withdrawals:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case tipSuccess:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const TipSuccess(), type: PageTransitionType.fade);
       case withdrawalSuccess:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+        return PageTransition(child: const WithdrawalSuccess(), type: PageTransitionType.fade);
       case settings:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       default:

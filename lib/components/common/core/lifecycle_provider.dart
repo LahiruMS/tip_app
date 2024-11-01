@@ -4,7 +4,7 @@ class LifecycleProvider extends StatefulWidget {
   final Widget child;
   final Function(AppLifecycleState) onStateChange;
 
-  const LifecycleProvider({Key? key, required this.onStateChange, required this.child}) : super(key: key);
+  const LifecycleProvider({super.key, required this.onStateChange, required this.child});
 
   @override
   State<LifecycleProvider> createState() => _SizeProviderState();

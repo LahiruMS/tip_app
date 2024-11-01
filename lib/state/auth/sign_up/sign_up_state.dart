@@ -23,10 +23,10 @@ class SignUpState extends Equatable {
   final AuthType? attemptedType;
   final bool editMode;
   late int? forceReload;
-  GlobalKey<FormState>? step1FormKey;
-  GlobalKey<FormState>? step2FormKey;
-  GlobalKey<FormState>? step3FormKey;
-  GlobalKey<FormState>? confirmationFormKey;
+  final GlobalKey<FormState>? step1FormKey;
+  final GlobalKey<FormState>? step2FormKey;
+  final GlobalKey<FormState>? step3FormKey;
+  final GlobalKey<FormState>? confirmationFormKey;
 
   SignUpState({
     TextEditingController? emailController,
@@ -51,10 +51,10 @@ class SignUpState extends Equatable {
     this.attemptedType,
     this.editMode = false,
     this.forceReload,
-    GlobalKey<FormState>? step1FormKey,
-    GlobalKey<FormState>? step2FormKey,
-    GlobalKey<FormState>? step3FormKey,
-    GlobalKey<FormState>? confirmationFormKey,
+    this.step1FormKey,
+    this.step2FormKey,
+    this.step3FormKey,
+    this.confirmationFormKey,
   }) {
     this.emailController = emailController ?? TextEditingController();
     this.passwordController = passwordController ?? TextEditingController();
@@ -69,10 +69,6 @@ class SignUpState extends Equatable {
     this.bankNameController = bankNameController ?? TextEditingController();
     this.accountNumberController = accountNumberController ?? TextEditingController();
     this.ibanController = ibanController ?? TextEditingController();
-    this.step1FormKey = step1FormKey ?? GlobalKey<FormState>();
-    this.step2FormKey = step2FormKey ?? GlobalKey<FormState>();
-    this.step3FormKey = step3FormKey ?? GlobalKey<FormState>();
-    this.confirmationFormKey = confirmationFormKey ?? GlobalKey<FormState>();
   }
 
   SignUpState copyWith({
@@ -156,5 +152,9 @@ class SignUpState extends Equatable {
         attemptedType,
         editMode,
         forceReload,
+        step1FormKey,
+        step2FormKey,
+        step3FormKey,
+        confirmationFormKey,
       ];
 }

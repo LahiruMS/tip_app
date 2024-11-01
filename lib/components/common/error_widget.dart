@@ -1,8 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:tipapp/components/common/core/appbar.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/components/common/core/inputs/phone_input.dart';
 import 'package:tipapp/config/themes/themes.dart';
 
 class CustomErrorWidget extends StatelessWidget {

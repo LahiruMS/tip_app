@@ -24,6 +24,7 @@ class DOBInput extends StatelessWidget {
             size: 15,
             color: AppColors.grayLight,
           ),
+          disableFutureDates: true,
         );
       },
     );

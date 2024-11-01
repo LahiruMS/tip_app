@@ -23,7 +23,7 @@ class TipService {
       "TipDate": date,
       "Review": comment,
       "Rating": rating,
-      "Currency": currency.toString(),
+      "Currency": currency.name,
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
@@ -35,8 +35,8 @@ class TipService {
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
 
-  static Future<PaginatedResponse<Tip>> getTipList(int page, {UserRole role = UserRole.TIPPER}) async {
-    final response = await http.get("/tip-management/${role == UserRole.SERVICE_PROVIDER ? "service-provider" : "tipper"}?page=$page");
+  static Future<PaginatedResponse<Tip>> getTipList(int page, int limit, {UserRole role = UserRole.TIPPER}) async {
+    final response = await http.get("/tip-management/${role == UserRole.SERVICE_PROVIDER ? "service-provider" : "tipper"}?page=$page&limit=$limit");
     if (response['data'] != null && response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<Tip>.fromJson(response['data'], Tip.fromJson);
     }

@@ -30,10 +30,10 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
       verificationCode: json['VerificationCode'],
       stripeCustomerID: json['stripeCustomerId'] ?? '',
       connectedBankAccountID: json['ConnectedBankAccountId'] ?? '',
-      totalTips: json['TotalTips'] != null ? double.parse(json['TotalTips'].toString()) : 0,
-      totalWithdrawal: json['TotalWithdrawal'] != null ? double.parse(json['TotalWithdrawal'].toString()) : 0,
-      totalTipsGiven: json['TotalTipsGiven'] != null ? double.parse(json['TotalTipsGiven'].toString()) : 0,
-      balance: json['balance'] != null ? double.parse(json['balance'].toString()) : 0,
+      totalTips: json['TotalTips'] != null && json['TotalTips'] != "NaN" ? double.tryParse(json['TotalTips'].toString()) ?? 0 : 0,
+      totalWithdrawal: json['TotalWithdrawal'] != null && json['TotalWithdrawal'] != "NaN" ? double.tryParse(json['TotalWithdrawal'].toString()) ?? 0 : 0,
+      totalTipsGiven: json['TotalTipsGiven'] != null && json['TotalTipsGiven'] != "NaN" ? double.tryParse(json['TotalTipsGiven'].toString()) ?? 0 : 0,
+      balance: json['balance'] != null && json['balance'] != "NaN" ? double.tryParse(json['balance'].toString()) ?? 0 : 0,
     );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{

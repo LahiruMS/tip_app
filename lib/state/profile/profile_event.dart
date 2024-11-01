@@ -28,4 +28,11 @@ class RemoveProfileImage extends ProfileEvent {}
 
 class ToggleEditMode extends ProfileEvent {}
 
+class SetFormKey extends ProfileEvent {
+  final GlobalKey<FormState> key;
+  const SetFormKey(this.key);
+}
+
+class SyncCurrentUserDetails extends ProfileEvent {}
+
 class Reset extends ProfileEvent {}

@@ -8,29 +8,15 @@ import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/notification/notification.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
-import 'package:tipapp/types/types.dart';
+import 'package:tipapp/utils/pagination.dart';
 
 part 'notification_event.dart';
 part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
-  final pageSize = 10;
   NotificationBloc() : super(NotificationState()) {
     on<FetchNotifications>((event, emit) async {
-      if (event.useLoader) emit(state.copyWith(loading: true));
-      final page = event.page ?? state.pagingController.firstPageKey;
-      if (page == state.pagingController.firstPageKey && state.pagingController.itemList != null && state.pagingController.itemList!.isNotEmpty) {
-        state.pagingController.itemList = null;
-        state.pagingController.nextPageKey = state.pagingController.firstPageKey;
-      }
-      final response = await NotificationService.getNotifications(page, pageSize);
-      if (response.items.length < pageSize) {
-        state.pagingController.appendLastPage(response.items);
-      } else {
-        final nextPageKey = page + 1;
-        state.pagingController.appendPage(response.items, nextPageKey);
-      }
-      emit(state.copyWith(loading: false));
+      state.pagingController.processRequest(NotificationService.getNotifications, event.page);
     });
     on<OnNotificationTap>((event, emit) async {
       final authBloc = BlocProvider.of<AuthBloc>(event.context);
@@ -62,16 +48,23 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     });
     on<MarkAllAsRead>((event, emit) async {
       await NotificationService.markAllAsRead();
-      for (final notification in state.pagingController.itemList!) {
+      for (final notification in state.pagingController.itemList ?? []) {
         notification.markAsRead();
       }
       add(ForceReload());
+    });
+    on<InitializeListeners>((event, emit) async {
+      state.pagingController.addPageRequestListener((pageKey) {
+        add(FetchNotifications(page: pageKey));
+      });
     });
     on<ForceReload>((event, emit) async {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });
     on<Reset>((event, emit) async {
       emit(NotificationState());
+      add(InitializeListeners());
     });
+    add(InitializeListeners());
   }
 }
