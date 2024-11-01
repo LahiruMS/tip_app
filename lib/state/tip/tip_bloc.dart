@@ -17,6 +17,15 @@ part 'tip_state.dart';
 
 class TipBloc extends Bloc<TipEvent, TipState> {
   TipBloc() : super(TipState()) {
+    initializeListeners() {
+      state.serviceProviderTipPagingController.addPageRequestListener((pageKey) {
+        add(FetchServiceProviderTips(page: pageKey));
+      });
+      state.tipperTipPagingController.addPageRequestListener((pageKey) {
+        add(FetchTipperTips(page: pageKey));
+      });
+    }
+    initializeListeners();
     on<SetScannedUserKeycloakId>((event, emit) async {
       emit(state.copyWith(scannedUserKeycloakId: event.keycloakId));
       emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true)));
@@ -82,21 +91,12 @@ class TipBloc extends Bloc<TipEvent, TipState> {
         event.page,
       );
     });
-    on<InitializeListeners>((event, emit) {
-      state.serviceProviderTipPagingController.addPageRequestListener((pageKey) {
-        add(FetchServiceProviderTips(page: pageKey));
-      });
-      state.tipperTipPagingController.addPageRequestListener((pageKey) {
-        add(FetchTipperTips(page: pageKey));
-      });
-    });
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });
     on<Reset>((event, emit) {
       emit(TipState());
-      add(InitializeListeners());
+      initializeListeners();
     });
-    add(InitializeListeners());
   }
 }

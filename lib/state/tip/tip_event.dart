@@ -43,8 +43,6 @@ class FetchTipperTips extends TipEvent {
 
 class ResetTipInputs extends TipEvent {}
 
-class InitializeListeners extends TipEvent {}
-
 class ForceReload extends TipEvent {}
 
 class Reset extends TipEvent {}

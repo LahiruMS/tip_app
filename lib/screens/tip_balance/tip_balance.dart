@@ -24,32 +24,34 @@ class _TipBalanceState extends State<TipBalance> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: RefreshIndicator(
-        onRefresh: () async {
-          context.read<TipBloc>().state.serviceProviderTipPagingController.refresh();
-          context.read<AuthBloc>().add(RefreshUser(context));
-        },
-        child: CustomScrollView(
-          slivers: [
-            CustomAppBar(
-              onBackPress: Navigator.of(context).pop,
-            ),
-            SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                      // if (screenType == ScreenType.mobile) return const Mobile();
-                      // return const Tablet();
-                    }),
-                  )
-                ],
+      body: TwoToneContainer(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            context.read<TipBloc>().state.serviceProviderTipPagingController.refresh();
+            context.read<AuthBloc>().add(RefreshUser(context));
+          },
+          child: CustomScrollView(
+            slivers: [
+              CustomAppBar(
+                onBackPress: Navigator.of(context).pop,
               ),
-            ),
-          ],
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    MediaQuery.removePadding(
+                      context: context,
+                      removeTop: true,
+                      child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                        return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                        // if (screenType == ScreenType.mobile) return const Mobile();
+                        // return const Tablet();
+                      }),
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -37,7 +37,7 @@ class TipService {
 
   static Future<PaginatedResponse<Tip>> getTipList(int page, int limit, {UserRole role = UserRole.TIPPER}) async {
     final response = await http.get("/tip-management/${role == UserRole.SERVICE_PROVIDER ? "service-provider" : "tipper"}?page=$page&limit=$limit");
-    if (response['data'] != null && response['data'] is Map<String, dynamic>) {
+    if (response != null && response['data'] != null && response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<Tip>.fromJson(response['data'], Tip.fromJson);
     }
     return const PaginatedResponse<Tip>(items: []);

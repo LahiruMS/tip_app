@@ -6,7 +6,6 @@ import 'package:tipapp/components/common/common.dart';
 import 'package:tipapp/components/common/core/containers/list_container.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
-import 'package:tipapp/utils/utils.dart';
 
 import 'list_item.dart';
 
@@ -20,7 +19,6 @@ class InfiniteScrollView extends StatefulWidget {
 class _InfiniteScrollViewState extends State<InfiniteScrollView> {
   @override
   Widget build(BuildContext context) {
-    final tipBloc = context.read<TipBloc>();
     return ListContainer(
       child: Column(
         children: [
@@ -32,7 +30,7 @@ class _InfiniteScrollViewState extends State<InfiniteScrollView> {
           PagedListView<int, Tip>(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            pagingController: tipBloc.state.serviceProviderTipPagingController,
+            pagingController: context.read<TipBloc>().state.serviceProviderTipPagingController,
             builderDelegate: PagedChildBuilderDelegate<Tip>(
               itemBuilder: (context, item, index) => TipWidget(
                 tip: item,

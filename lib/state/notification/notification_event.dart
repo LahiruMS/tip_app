@@ -20,8 +20,6 @@ class OnNotificationTap extends NotificationEvent {
 
 class MarkAllAsRead extends NotificationEvent {}
 
-class InitializeListeners extends NotificationEvent {}
-
 class ForceReload extends NotificationEvent {}
 
 class Reset extends NotificationEvent {}

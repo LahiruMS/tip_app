@@ -15,6 +15,13 @@ part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   NotificationBloc() : super(NotificationState()) {
+    initializeListeners() {
+      state.pagingController.addPageRequestListener((pageKey) {
+        add(FetchNotifications(page: pageKey));
+      });
+    }
+
+    initializeListeners();
     on<FetchNotifications>((event, emit) async {
       state.pagingController.processRequest(NotificationService.getNotifications, event.page);
     });
@@ -53,18 +60,12 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       }
       add(ForceReload());
     });
-    on<InitializeListeners>((event, emit) async {
-      state.pagingController.addPageRequestListener((pageKey) {
-        add(FetchNotifications(page: pageKey));
-      });
-    });
     on<ForceReload>((event, emit) async {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });
     on<Reset>((event, emit) async {
       emit(NotificationState());
-      add(InitializeListeners());
+      initializeListeners();
     });
-    add(InitializeListeners());
   }
 }
