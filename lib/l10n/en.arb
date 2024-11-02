@@ -96,16 +96,16 @@
 
   "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",
 
-  "doYouReallyWantToSignOut": "Do you really want to sign out?",
-
-  "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",
-
   "forgotPassword": "Forgot Password",
   "pleaseEnterYourEmailToReceiveOTP": "Please enter your email address to receive an OTP code",
   "otpSentToEmail": "OTP sent to email",
   "weJustSentASixDigitOTP": "We just sent a 6 digit OTP to your email\n Enter code here to proceed",
+  "pleaseEnterTheOTPYouReceivedToProceed": "Please enter the otp you received to proceed",
   "didntGetAnOTP": "Didn't get an OTP?",
   "resendOTP": "Resend OTP",
+  "otpResent": "OTP Resent",
+  "resetPassword": "Reset Password",
+  "passwordResetSuccessfully": "Password reset successfully",
 
   "@_ROLE_SELECTION": "--------------------------------------------------------------------------------------------",
   "pleaseTipForTheServiceYouHaveReceivedRateMyServiceAndLeaveYourFeedback": "Please tip for the service you have received, rate my service and leave your feedback",
@@ -119,6 +119,7 @@
   "signInAsAServiceProvider": "Sign in as a Service Provider",
   "doYouReallyWantToSignInAsA": "Do you really want to sign in as a {role}",
   "doYouReallyWantToSwitchTo": "Do you really want to switch to {role}",
+  "doYouReallyWantToSignOut": "Do you really want to sign out?",
   "successfullyRegisteredAsA": "Successfully registered as a {role}",
   "scanQRCode": "Scan QR Code",
   "showQRCode":"Show QR Code",

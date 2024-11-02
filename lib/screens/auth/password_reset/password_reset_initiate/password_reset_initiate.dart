@@ -7,8 +7,20 @@ import 'package:tipapp/state/auth/password_reset/password_reset_bloc.dart';
 
 import 'mobile/mobile.dart';
 
-class ForgotPasswordInitiate extends StatelessWidget {
+class ForgotPasswordInitiate extends StatefulWidget {
   const ForgotPasswordInitiate({super.key});
+
+  @override
+  State<ForgotPasswordInitiate> createState() => _ForgotPasswordInitiateState();
+}
+
+class _ForgotPasswordInitiateState extends State<ForgotPasswordInitiate> {
+  
+  @override
+  void dispose() {
+    BlocProvider.of<PasswordResetBloc>(context).add(Reset());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,19 +33,16 @@ class ForgotPasswordInitiate extends StatelessWidget {
           SliverList(
             delegate: SliverChildListDelegate(
               [
-                BlocProvider(
-                  create: (context) => PasswordResetBloc(),
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                      child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                        return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                        // if (screenType == ScreenType.mobile) return const Mobile();
-                        // return const Tablet();
-                      }),
-                    ),
+                MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: universalPadding),
+                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                      // if (screenType == ScreenType.mobile) return const Mobile();
+                      // return const Tablet();
+                    }),
                   ),
                 )
               ],

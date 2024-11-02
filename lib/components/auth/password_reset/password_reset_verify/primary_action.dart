@@ -10,7 +10,7 @@ class PrimaryAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PasswordResetBloc, PasswordResetState>(
-      buildWhen: (previous, current) => previous.emailController != current.emailController,
+      buildWhen: (previous, current) => previous.loading != current.loading || previous.resendingOTP != current.resendingOTP,
       builder: (context, state) {
         final b = context.read<PasswordResetBloc>();
         return Column(
@@ -18,8 +18,9 @@ class PrimaryAction extends StatelessWidget {
             RoundedTextButton(
               AppLocalizations.of(context)!.next,
               loading: state.loading,
+              disabled: state.loading || state.resendingOTP,
               onPressed: () {
-                b.add(FormSubmit(context));
+                b.add(VerificationSubmit(context));
               },
             ),
           ],

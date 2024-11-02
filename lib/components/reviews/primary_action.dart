@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/constants/constants.dart';
+import 'package:tipapp/routes/routes.dart';
+import 'package:tipapp/services/user/user.service.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
+
+class PrimaryAction extends StatelessWidget {
+  const PrimaryAction({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.read<AuthBloc>().state.activeRole != UserRole.SERVICE_PROVIDER) {
+      return const SizedBox();
+    }
+    return Padding(
+      padding: const EdgeInsets.all(universalPadding),
+      child: RoundedTextButton(
+        AppLocalizations.of(context)!.tipBalance,
+        onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(Routes.balance, (route) => route.isFirst),
+        textStyle: Theme.of(context).textTheme.headlineMedium,
+      ),
+    );
+  }
+}

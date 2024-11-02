@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:tipapp/screens/about_us/about_us.dart';
+import 'package:tipapp/screens/auth/password_reset/password_reset_complete/password_reset_complete.dart';
+import 'package:tipapp/screens/auth/password_reset/password_reset_verify/password_reset_verify.dart';
 import 'package:tipapp/screens/home/home.dart';
 import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/password_reset_initiate.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
@@ -26,7 +28,8 @@ class Routes {
   static const signUpConfirmation = '/sign-up-confirmation';
   static const roleSelection = '/role-selection';
   static const passwordResetInitiate = '/password-reset';
-  static const verification = '/verification';
+  static const passwordResetVerification = '/password-reset-verification';
+  static const passwordResetCompletion = '/password-reset-complete';
   static const home = '/home';
   static const qr = '/qr';
   static const postQrScan = '/post-qr-scan';
@@ -59,8 +62,10 @@ class Routes {
         return PageTransition(child: const RoleSelection(), type: PageTransitionType.fade);
       case passwordResetInitiate:
         return PageTransition(child: const ForgotPasswordInitiate(), childCurrent: const Login(), type: PageTransitionType.rightToLeftJoined);
-      case verification:
-        return PageTransition(child: Container(), type: PageTransitionType.fade);
+      case passwordResetVerification:
+        return PageTransition(child: const ForgotPasswordVerification(), type: PageTransitionType.fade);
+      case passwordResetCompletion:
+        return PageTransition(child: const ForgotPasswordCompletion(), type: PageTransitionType.fade);
       case home:
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case qr:

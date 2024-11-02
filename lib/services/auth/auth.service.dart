@@ -24,7 +24,7 @@ class AuthService {
 
   static Future<SignUpResponse?> initiateSocialLogin(String email) async {
     final response = await http.post("/auth/sign-up-mobile", payload: {'email': email});
-    if (response == email) return null;
+    if (response == null) return null;
     response["access_token"] = response["data"]?["id_token"];
     return SignUpResponse.fromJson(response);
   }
