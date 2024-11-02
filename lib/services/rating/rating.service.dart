@@ -16,7 +16,7 @@ class RatingService {
       expiry: const Duration(minutes: 5),
       useCache: useCache,
     );
-    if (response == null) return const RatingSummary(overallRating: "0.0", totalRatings: 0, ratingDistributions: []);
+    if (response == null) return const RatingSummary(overallRating: 0, totalRatings: 0, ratingDistributions: []);
     return RatingSummary.fromJson(response["data"]);
   }
 }

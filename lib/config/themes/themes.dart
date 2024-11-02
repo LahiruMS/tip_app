@@ -18,7 +18,12 @@ class Themes {
     bottomAppBarTheme: const BottomAppBarTheme(
       color: Colors.white,
       elevation: 50,
-    )
+    ),
+    dividerTheme: DividerThemeData(
+      color: AppColors.divider,
+      space: 0,
+      thickness: 1,
+    ),
   );
 
   static final _dark = ThemeData(
@@ -36,6 +41,11 @@ class Themes {
     bottomAppBarTheme: const BottomAppBarTheme(
       color: Colors.black,
       elevation: 50,
+    ),
+    dividerTheme: DividerThemeData(
+      color: AppColors.divider,
+      space: 0,
+      thickness: 1,
     ),
   );
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tipapp/config/themes/themes.dart';
 
 class TextDivider extends StatelessWidget {
   final String text;
@@ -9,10 +8,8 @@ class TextDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Expanded(
+        const Expanded(
           child: Divider(
-            color: AppColors.divider,
-            thickness: 1,
             endIndent: 10,
           ),
         ),
@@ -20,10 +17,8 @@ class TextDivider extends StatelessWidget {
           text,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        Expanded(
+        const Expanded(
           child: Divider(
-            color: AppColors.divider,
-            thickness: 1,
             indent: 10,
           ),
         ),

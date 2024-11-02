@@ -33,7 +33,7 @@ class _InfiniteScrollViewState extends State<InfiniteScrollView> {
           notification: item,
           onTap: (notification) => notificationBloc.add(OnNotificationTap(context, notification)),
         ),
-        noItemsFoundIndicatorBuilder: (context) => NoDataWidget(),
+        noItemsFoundIndicatorBuilder: (context) => const NoDataWidget(),
       ),
     );
   }

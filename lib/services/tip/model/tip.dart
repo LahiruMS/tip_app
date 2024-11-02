@@ -15,7 +15,7 @@ class Tip extends Equatable {
   final DateTime date;
   final String review;
   final int rating;
-  final String? comment;
+  final String comment;
   final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;

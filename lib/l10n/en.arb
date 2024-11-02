@@ -220,5 +220,15 @@
   "reviewStarSelectionIsRequired": "Review star selection is required",
   "tipSent": "Tip sent",
   "thankYou": "Thank You!",
-  "thankYouForUsingTippingApp": "Thank you for using the tipping app!"
+  "thankYouForUsingTippingApp": "Thank you for using the tipping app!",
+
+  "@_REVIEWS": "--------------------------------------------------------------------------------------------",
+
+  "yourReviews": "Your Reviews",
+  "hideReply": "Hide Reply",
+  "viewReply": "View Reply",
+  "typeYourReplyHere": "Type your reply here",
+  "sentReply": "Sent Reply",
+  "hide": "Hide",
+  "reply": "Reply"
 }

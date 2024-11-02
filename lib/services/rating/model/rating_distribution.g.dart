@@ -8,7 +8,7 @@ part of 'rating_distribution.dart';
 
 RatingDistribution _$RatingDistributionFromJson(Map<String, dynamic> json) => RatingDistribution(
       rating: json['rating'] as int,
-      percentage: json['percentage'] as String,
+      percentage: json['percentage'] != null && json['percentage'] != "NaN" ? double.tryParse(json['percentage'].toString()) ?? 0 : 0,
     );
 
 Map<String, dynamic> _$RatingDistributionToJson(RatingDistribution instance) => <String, dynamic>{

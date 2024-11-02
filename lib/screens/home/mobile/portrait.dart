@@ -60,7 +60,7 @@ class Portrait extends StatelessWidget {
           },
           child: const Text("Tip balance"),
         ),
-        SizedBox(height: 40)
+        const SizedBox(height: 40)
       ],
     );
   }

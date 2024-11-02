@@ -67,9 +67,7 @@ class NotificationWidget extends StatelessWidget {
               ],
             ),
           ),
-          Divider(
-            height: 1,
-            color: AppColors.divider,
+          const Divider(
             indent: universalPadding,
             endIndent: universalPadding,
           ),

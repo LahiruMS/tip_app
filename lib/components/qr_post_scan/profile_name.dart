@@ -11,7 +11,7 @@ class ProfileName extends StatelessWidget {
           previous.scannedUser.data?.firstName != current.scannedUser.data?.firstName || previous.scannedUser.data?.lastName != current.scannedUser.data?.lastName,
       builder: (context, state) {
         return Text(
-          "${state.scannedUser.data?.firstName ?? ""} ${state.scannedUser.data?.lastName ?? ""}",
+          state.scannedUser.data!.fullName(),
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
         );
       },

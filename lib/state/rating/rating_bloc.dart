@@ -12,7 +12,7 @@ class RatingBloc extends Bloc<RatingEvent, RatingState> {
     on<FetchRatingSummary>((event, emit) async {
       if (!event.context.mounted) return;
       emit(state.copyWith(summary: state.summary.copyWith(loading: event.useLoader)));
-      final summary = await RatingService.getRatingSummary(useCache: event.useCache);
+      final summary = await RatingService.getRatingSummary(useCache: false);
       emit(state.copyWith(summary: DataObject(summary, loading: false, initialFetchComplete: true)));
     });
     on<ForceReload>((event, emit) async {

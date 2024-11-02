@@ -161,6 +161,14 @@ class User extends Equatable {
     return age;
   }
 
+  String fullName() {
+    String result = firstName;
+    if (lastName.isNotEmpty) {
+      result += " $lastName";
+    }
+    return result;
+  }
+
   User inflate(firebase.User user) {
     return copyWith(
       profilePictureURL: profilePictureURL.isEmpty ? user.photoURL ?? "" : profilePictureURL,

@@ -7,11 +7,11 @@ abstract class RatingEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class FetchRatingSummary extends RatingEvent with DataFetchEvent {
+class FetchRatingSummary extends RatingEvent {
   BuildContext context;
-  FetchRatingSummary(this.context, {bool? useLoader, bool? useCache}) {
+  late final bool useLoader;
+  FetchRatingSummary(this.context, {bool? useLoader}) {
     this.useLoader = useLoader ?? true;
-    this.useCache = useCache ?? false;
   }
 }
 

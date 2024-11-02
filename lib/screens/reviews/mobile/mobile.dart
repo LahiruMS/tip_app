@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
-import 'portrait.dart';
-import 'landscape.dart';
+import 'portrait/portrait.dart';
+import 'landscape/landscape.dart';
 
 class Mobile extends StatelessWidget {
   const Mobile({super.key});

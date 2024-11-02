@@ -20,7 +20,6 @@ class Rating extends StatelessWidget {
             ),
             const SizedBox(height: 15),
             RatingStars(
-              axis: Axis.horizontal,
               value: state.rating,
               onValueChanged: (r) => context.read<TipBloc>().add(SetRating(r)),
               starCount: 5,

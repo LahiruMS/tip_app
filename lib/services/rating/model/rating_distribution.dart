@@ -6,7 +6,7 @@ part 'rating_distribution.g.dart';
 @JsonSerializable()
 class RatingDistribution extends Equatable {
   final int rating;
-  final String percentage;
+  final double percentage;
 
   const RatingDistribution({
     required this.rating,
@@ -19,7 +19,7 @@ class RatingDistribution extends Equatable {
 
   RatingDistribution copyWith({
     int? rating,
-    String? percentage,
+    double? percentage,
   }) =>
       RatingDistribution(
         rating: rating ?? this.rating,

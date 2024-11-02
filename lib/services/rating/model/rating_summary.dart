@@ -6,7 +6,7 @@ part 'rating_summary.g.dart';
 
 @JsonSerializable()
 class RatingSummary extends Equatable {
-  final String overallRating;
+  final double overallRating;
   final int totalRatings;
   final List<RatingDistribution> ratingDistributions;
 
@@ -21,7 +21,7 @@ class RatingSummary extends Equatable {
   Map<String, dynamic> toJson() => _$RatingSummaryToJson(this);
 
   RatingSummary copyWith({
-    String? overallRating,
+    double? overallRating,
     int? totalRatings,
     List<RatingDistribution>? ratingDistributions,
   }) =>
