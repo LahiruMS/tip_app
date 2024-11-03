@@ -12,12 +12,12 @@ class ActionButtons extends StatelessWidget {
       children: [
         RoundedTextButton(
           AppLocalizations.of(context)!.reviews,
-          onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.reviews),
+          onPressed: () => Navigator.of(context).pushNamed(Routes.reviews),
         ),
         const SizedBox(height: 8),
         RoundedTextButton(
           AppLocalizations.of(context)!.tipBalance,
-          onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.balance),
+          onPressed: () => Navigator.of(context).pushNamed(Routes.balance),
         ),
       ],
     );

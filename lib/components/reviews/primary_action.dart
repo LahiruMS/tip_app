@@ -20,7 +20,6 @@ class PrimaryAction extends StatelessWidget {
       child: RoundedTextButton(
         AppLocalizations.of(context)!.tipBalance,
         onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(Routes.balance, (route) => route.isFirst),
-        textStyle: Theme.of(context).textTheme.headlineMedium,
       ),
     );
   }
