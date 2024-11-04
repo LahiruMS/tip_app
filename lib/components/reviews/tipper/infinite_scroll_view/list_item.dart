@@ -115,13 +115,13 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                       if (widget.tip.serviceProvider!.profilePictureURL.isNotEmpty)
                         ...([
                           SizedBox(
-                            height: 45,
-                            width: 45,
+                            height: 28,
+                            width: 28,
                             child: CustomNetworkImage(
                               url: widget.tip.serviceProvider!.profilePictureURL,
                               radius: BorderRadius.circular(25.0),
                               placeholder: Image.asset('assets/images/profile.png'),
-                              size: 45,
+                              size: 28,
                             ),
                           ),
                           const SizedBox(width: 8.0),

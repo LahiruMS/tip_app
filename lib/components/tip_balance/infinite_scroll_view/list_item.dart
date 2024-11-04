@@ -38,7 +38,7 @@ class TipWidget extends StatelessWidget {
                     SizedBox(
                       width: 190,
                       child: Text(
-                        '${tip.tipper!.firstName} ${tip.tipper!.lastName}',
+                        tip.tipper!.fullName(),
                         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                               fontWeight: FontWeight.bold,
                             ),

@@ -11,8 +11,6 @@ class Portrait extends StatelessWidget {
       children: [
         Branding(),
         SizedBox(height: 30),
-        PageTitle(),
-        SizedBox(height: 30),
         TipsSent(),
         SizedBox(height: 30),
         InfiniteScrollView()

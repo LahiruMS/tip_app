@@ -33,6 +33,7 @@ class PasswordInput extends StatelessWidget {
               .required()
               .regExp(Regex.password, AppLocalizations.of(context)!.passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast6CharactersLong)
               .build(),
+          autovalidateMode: AutovalidateMode.onUserInteraction,
         );
       },
     );

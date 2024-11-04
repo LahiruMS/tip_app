@@ -53,6 +53,7 @@ class CustomInput extends StatelessWidget {
   final int? maxLength;
   final int? maxLines;
   final bool readOnly;
+  final bool isDatePicker;
   final bool? filled;
   final FloatingLabelBehavior? floatingLabelBehavior;
   final TextStyle? textStyle;
@@ -60,33 +61,37 @@ class CustomInput extends StatelessWidget {
   final OutlineInputBorder? enabledBorder;
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
+  final AutovalidateMode? autovalidateMode;
 
-  const CustomInput(
-      {super.key,
-      this.placeholder,
-      this.hint,
-      this.controller,
-      this.value,
-      this.obscureText,
-      this.prefixIcon,
-      this.suffixIcon,
-      this.cursorColor,
-      this.padding,
-      this.onChange,
-      this.onTapOutside,
-      this.keyboardType,
-      this.onTap,
-      this.textCapitalization,
-      this.maxLength,
-      this.maxLines = 1,
-      this.readOnly = false,
-      this.filled,
-      this.floatingLabelBehavior,
-      this.textStyle,
-      this.textAlign = TextAlign.start,
-      this.enabledBorder,
-      this.inputFormatters,
-      this.validator});
+  const CustomInput({
+    super.key,
+    this.placeholder,
+    this.hint,
+    this.controller,
+    this.value,
+    this.obscureText,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.cursorColor,
+    this.padding,
+    this.onChange,
+    this.onTapOutside,
+    this.keyboardType,
+    this.onTap,
+    this.textCapitalization,
+    this.maxLength,
+    this.maxLines = 1,
+    this.readOnly = false,
+    this.isDatePicker = false,
+    this.filled,
+    this.floatingLabelBehavior,
+    this.textStyle,
+    this.textAlign = TextAlign.start,
+    this.enabledBorder,
+    this.inputFormatters,
+    this.validator,
+    this.autovalidateMode,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -113,6 +118,7 @@ class CustomInput extends StatelessWidget {
           enabled: !readOnly,
           floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
           floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
+          errorMaxLines: 3,
         ),
         style: textStyle ?? Theme.of(context).textTheme.bodyLarge,
         cursorColor: cursorColor,
@@ -123,9 +129,10 @@ class CustomInput extends StatelessWidget {
         textCapitalization: textCapitalization ?? TextCapitalization.none,
         maxLength: maxLength,
         maxLines: maxLines,
-        readOnly: readOnly,
+        readOnly: isDatePicker ? true : readOnly,
         canRequestFocus: !readOnly,
         inputFormatters: inputFormatters,
+        autovalidateMode: autovalidateMode,
       ),
     );
   }

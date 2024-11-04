@@ -12,7 +12,7 @@ class BankNameInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.firstNameController != current.firstNameController,
+      buildWhen: (previous, current) => previous.bankNameController != current.bankNameController,
       builder: (context, state) {
         return CustomInput(
           controller: state.bankNameController,

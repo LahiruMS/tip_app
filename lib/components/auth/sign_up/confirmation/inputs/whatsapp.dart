@@ -22,6 +22,7 @@ class WhatsappInput extends StatelessWidget {
           onChange: (PhoneNumber number){
             context.read<SignUpBloc>().add(SetWhatsappNumber(number.phoneNumber ?? ""));
           },
+          ignoreBlank: true,
         );
       },
     );

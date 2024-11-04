@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:form_validator/form_validator.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
+import 'package:tipapp/utils/utils.dart';
 
 class FirstNameInput extends StatelessWidget {
   const FirstNameInput({super.key});
@@ -20,6 +21,11 @@ class FirstNameInput extends StatelessWidget {
           validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourFirstName).required().build(),
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
+          textCapitalization: TextCapitalization.words,
+          keyboardType: TextInputType.name,
+          inputFormatters: [
+            alphabeticalFormatter(),
+          ],
         );
       },
     );

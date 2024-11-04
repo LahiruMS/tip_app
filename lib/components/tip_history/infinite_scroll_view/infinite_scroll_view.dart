@@ -3,10 +3,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tipapp/components/common/common.dart';
-import 'package:tipapp/components/common/core/containers/list_container.dart';
-import 'package:tipapp/components/tip_balance/infinite_scroll_view/list_item.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
+
+import 'list_item.dart';
 
 class InfiniteScrollView extends StatefulWidget {
   const InfiniteScrollView({super.key});

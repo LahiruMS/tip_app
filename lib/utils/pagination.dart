@@ -5,8 +5,7 @@ extension PagingControllerExt on PagingController {
   void processRequest(Future<PaginatedResponse<dynamic>> Function(int, int) request, int? page, {int pageSize = 10}) async {
     page ??= firstPageKey ?? 1;
     if (page == firstPageKey && itemList != null && itemList!.isNotEmpty) {
-      itemList = null;
-      nextPageKey = firstPageKey;
+      clear();
     }
     final response = await request(page!, pageSize);
     if (response.items.length < pageSize) {
@@ -15,5 +14,9 @@ extension PagingControllerExt on PagingController {
       final nextPageKey = page + 1;
       appendPage(response.items, nextPageKey);
     }
+  }
+  void clear() {
+    itemList = null;
+    nextPageKey = firstPageKey;
   }
 }

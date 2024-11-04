@@ -14,6 +14,7 @@ class PhoneInput extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool showFlags;
+  final bool ignoreBlank;
   final EdgeInsetsGeometry? padding;
   final BorderRadius? borderRadius;
   final Function(PhoneNumber)? onChange;
@@ -30,6 +31,7 @@ class PhoneInput extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.showFlags = true,
+    this.ignoreBlank = false,
     this.padding,
     this.onChange,
     this.borderRadius,
@@ -40,45 +42,50 @@ class PhoneInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InternationalPhoneNumberInput(
-      onInputChanged: onChange,
-      selectorConfig: SelectorConfig(
-        selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
-        setSelectorButtonAsPrefixIcon: true,
-        leadingPadding: 14,
-        trailingSpace: false,
-        showFlags: showFlags,
-      ),
-      ignoreBlank: false,
-      autoValidateMode: AutovalidateMode.disabled,
-      selectorTextStyle: Theme.of(context).textTheme.bodyLarge,
-      initialValue: PhoneNumber(isoCode: 'LK', phoneNumber: value ?? '', dialCode: '+94'),
-      textFieldController: controller,
-      formatInput: true,
-      keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
-      inputDecoration: inputDecoration.copyWith(
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-        labelText: placeholder,
-        labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        hintText: hint ?? placeholder,
-        hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        fillColor: AppColors.inputBackground,
-        filled: !readOnly,
-        contentPadding: padding ?? EdgeInsets.symmetric(horizontal: readOnly ? 15 : 10, vertical: readOnly ? 2 : 10),
-        enabled: !readOnly,
-        floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
-        floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
-      ),
-      searchBoxDecoration: InputDecoration(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-        hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-        hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode,
-      ),
-      textStyle: Theme.of(context).textTheme.bodyLarge,
-      validator: validator,
-      isEnabled: !readOnly,
-      locale: context.read<GlobalBloc>().state.locale,
-    );
+    return FutureBuilder<PhoneNumber>(
+        future:
+            value == null || value!.isEmpty ? Future.value(PhoneNumber(isoCode: 'AE', phoneNumber: value!, dialCode: '+971')) : PhoneNumber.getRegionInfoFromPhoneNumber(value!),
+        builder: (context, snapshot) {
+          return InternationalPhoneNumberInput(
+            onInputChanged: onChange,
+            selectorConfig: SelectorConfig(
+              selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
+              setSelectorButtonAsPrefixIcon: true,
+              leadingPadding: 14,
+              trailingSpace: false,
+              showFlags: showFlags,
+            ),
+            ignoreBlank: ignoreBlank,
+            autoValidateMode: AutovalidateMode.disabled,
+            selectorTextStyle: Theme.of(context).textTheme.bodyLarge,
+            initialValue: snapshot.data,
+            textFieldController: controller,
+            formatInput: true,
+            keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+            inputDecoration: inputDecoration.copyWith(
+              prefixIcon: prefixIcon,
+              suffixIcon: suffixIcon,
+              labelText: placeholder,
+              labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
+              hintText: hint ?? placeholder,
+              hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
+              fillColor: AppColors.inputBackground,
+              filled: !readOnly,
+              contentPadding: padding ?? EdgeInsets.symmetric(horizontal: readOnly ? 15 : 10, vertical: readOnly ? 2 : 10),
+              enabled: !readOnly,
+              floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
+              floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
+            ),
+            searchBoxDecoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
+              hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode,
+            ),
+            textStyle: Theme.of(context).textTheme.bodyLarge,
+            validator: validator,
+            isEnabled: !readOnly,
+            locale: context.read<GlobalBloc>().state.locale,
+          );
+        });
   }
 }

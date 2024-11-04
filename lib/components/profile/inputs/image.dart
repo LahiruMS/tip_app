@@ -9,7 +9,7 @@ class ProfileImageInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
-      buildWhen: (previous, current) => previous.profileImage != current.profileImage,
+      buildWhen: (previous, current) => previous.profileImage != current.profileImage || previous.editMode != current.editMode,
       builder: (context, state) {
         return ImageInput(
           image: state.profileImage,

@@ -6,6 +6,7 @@ import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
+import 'package:tipapp/state/tip/tip_bloc.dart' as tip;
 
 class PrimaryAction extends StatelessWidget {
   const PrimaryAction({super.key});
@@ -19,7 +20,10 @@ class PrimaryAction extends StatelessWidget {
       padding: const EdgeInsets.all(universalPadding),
       child: RoundedTextButton(
         AppLocalizations.of(context)!.tipBalance,
-        onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(Routes.balance, (route) => route.isFirst),
+        onPressed: () {
+          context.read<tip.TipBloc>().add(tip.Reset());
+          Navigator.of(context).pushNamed(Routes.balance);
+        },
       ),
     );
   }

@@ -18,6 +18,8 @@ class BioInput extends StatelessWidget {
           hint: AppLocalizations.of(context)!.notSpecifiedYet,
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
+          maxLength: 200,
+          maxLines: 2,
         );
       },
     );

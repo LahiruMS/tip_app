@@ -56,6 +56,7 @@ class DateInput extends StatelessWidget {
         });
       },
       readOnly: readOnly,
+      isDatePicker: true,
       floatingLabelBehavior: floatingLabelBehavior,
     );
   }

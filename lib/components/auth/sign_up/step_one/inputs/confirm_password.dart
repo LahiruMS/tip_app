@@ -36,6 +36,7 @@ class ConfirmPasswordInput extends StatelessWidget {
               .required()
               .equals(state.passwordController.text, AppLocalizations.of(context)!.passwordsDoNotMatch)
               .build(),
+          autovalidateMode: AutovalidateMode.onUserInteraction,
         );
       },
     );

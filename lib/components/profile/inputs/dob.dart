@@ -11,13 +11,13 @@ class DOBInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
-      buildWhen: (previous, current) => previous.firstNameController != current.firstNameController || previous.editMode != current.editMode,
+      buildWhen: (previous, current) => previous.dobController != current.dobController || previous.editMode != current.editMode,
       builder: (context, state) {
         return DateInput(
-          controller: state.firstNameController,
-          placeholder: AppLocalizations.of(context)!.firstName,
+          controller: state.dobController,
+          placeholder: AppLocalizations.of(context)!.dob,
           hint: AppLocalizations.of(context)!.notSpecifiedYet,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourFirstName).required().build(),
+          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourBirthday).required().build(),
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           disableFutureDates: true,

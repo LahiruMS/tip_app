@@ -32,6 +32,8 @@ class _PortraitState extends State<Portrait> {
       children: [
         const Branding(),
         const SizedBox(height: 20),
+        const PageTitle(),
+        const SizedBox(height: 20),
         Form(
           key: _formKey,
           child: Column(

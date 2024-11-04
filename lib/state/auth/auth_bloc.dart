@@ -56,6 +56,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     });
     on<Logout>((event, emit) {
       Cache.clear();
+      firebase.FirebaseAuth.instance.signOut();
       resetStates(event.context);
       Navigator.pushReplacementNamed(event.context, Routes.login);
     });

@@ -28,7 +28,7 @@ class _ImageInputState extends State<ImageInput> {
   final ImagePicker _picker = ImagePicker();
   bool loading = false;
   File? _image;
-  
+
   void setImage(File image) {
     setState(() {
       _image = image;
@@ -56,25 +56,27 @@ class _ImageInputState extends State<ImageInput> {
     super.initState();
   }
 
+  void onTap() async {
+    if (!widget.readOnly) {
+      final image = await _picker.pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        final file = File(image.path);
+        final decodedImage = await decodeImageFromList(file.readAsBytesSync());
+        final aspectRatio = decodedImage.width / decodedImage.height;
+        if (!(aspectRatio == 1 || aspectRatio == (3 / 4) || aspectRatio == (4 / 3))) {
+          if (context.mounted) Toast.show(AppLocalizations.of(context)!.pleaseSelectAnImageWithAspectRatio);
+          return;
+        } else {
+          setImage(file);
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () async {
-        if (!widget.readOnly) {
-          final image = await _picker.pickImage(source: ImageSource.gallery);
-          if (image != null) {
-            final file = File(image.path);
-            final decodedImage = await decodeImageFromList(file.readAsBytesSync());
-            final aspectRatio = decodedImage.width / decodedImage.height;
-            if (!(aspectRatio == 1 || aspectRatio == (3 / 4) || aspectRatio == (4 / 3))) {
-              if (context.mounted) Toast.show(AppLocalizations.of(context)!.pleaseSelectAnImageWithAspectRatio);
-              return;
-            } else {
-              setImage(file);
-            }
-          }
-        }
-      },
+      onTap: onTap,
       child: SizedBox(
         height: widget.size,
         child: AspectRatio(
@@ -97,7 +99,10 @@ class _ImageInputState extends State<ImageInput> {
                       ? loading
                           ? Skeleton(width: screenWidth)
                           : widget.placeholder != null
-                              ? widget.placeholder!
+                              ? GestureDetector(
+                                onTap: onTap,
+                                  child: widget.placeholder!,
+                                )
                               : Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
