@@ -4,6 +4,7 @@ import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/notification/notification.service.dart';
+import 'package:tipapp/utils/utils.dart';
 
 class NotificationWidget extends StatelessWidget {
   final NotificationItem? notification;
@@ -56,7 +57,7 @@ class NotificationWidget extends StatelessWidget {
                       const SizedBox(height: 3),
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
-                        child: Text(notification?.date?.toIso8601String() ?? "", style: Theme.of(context).textTheme.bodySmallTeritary),
+                        child: Text(notification?.date != null ? dateSlashFormatter.format(notification!.date!) : '', style: Theme.of(context).textTheme.bodySmallTeritary),
                       ),
                       Html(
                         data: notification?.message ?? "",
