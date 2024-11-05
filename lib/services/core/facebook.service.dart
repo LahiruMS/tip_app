@@ -12,4 +12,8 @@ class FacebookService {
     }
     return null;
   }
+
+  static Future<void> logout() async {
+    await FacebookAuth.instance.logOut();
+  }
 }

@@ -29,6 +29,11 @@ class ToggleShowPassword extends SignUpEvent {}
 
 class ToggleShowConfirmPassword extends SignUpEvent {}
 
+class ToggleUseSameNumber extends SignUpEvent {
+  final bool? value;
+  const ToggleUseSameNumber({this.value});
+}
+
 class SetPhoneNumber extends SignUpEvent {
   final String phone;
   const SetPhoneNumber(this.phone);

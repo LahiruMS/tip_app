@@ -21,38 +21,54 @@ class ProfileDetails extends StatelessWidget {
               "title": AppLocalizations.of(context)!.tipAppID,
               "value": state.scannedUser.data?.id.toString(),
             },
-            {
-              "title": AppLocalizations.of(context)!.aboutMe,
-              "value": state.scannedUser.data?.bio,
-            },
           ];
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: GridView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: universalPadding,
-                  mainAxisSpacing: universalPadding,
-                  childAspectRatio: 3,
-                ),
-                children: data
-                    .map((e) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              e["title"]!,
-                              style: Theme.of(context).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w500),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              e["value"] ?? AppLocalizations.of(context)!.notSpecifiedYet,
-                              style: Theme.of(context).textTheme.titleSmallTeritary.copyWith(fontWeight: FontWeight.w400),
-                            )
-                          ],
-                        ))
-                    .toList()),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                GridView(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: universalPadding,
+                      mainAxisSpacing: universalPadding,
+                      childAspectRatio: 3,
+                    ),
+                    children: data
+                        .map((e) => Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  e["title"]!,
+                                  style: Theme.of(context).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w500),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  e["value"] ?? AppLocalizations.of(context)!.notSpecifiedYet,
+                                  style: Theme.of(context).textTheme.titleSmallTeritary.copyWith(fontWeight: FontWeight.w400),
+                                )
+                              ],
+                            ))
+                        .toList()),
+                const SizedBox(height: universalPadding),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.aboutMe,
+                      style: Theme.of(context).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      state.scannedUser.data != null && state.scannedUser.data!.bio.isNotEmpty ? state.scannedUser.data!.bio : AppLocalizations.of(context)!.notSpecifiedYet,
+                      style: Theme.of(context).textTheme.titleSmallTeritary.copyWith(fontWeight: FontWeight.w400),
+                    )
+                  ],
+                )
+              ],
+            ),
           );
         });
   }

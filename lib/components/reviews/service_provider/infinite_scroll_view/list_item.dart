@@ -71,11 +71,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                   ],
                 ),
                 const SizedBox(height: 5.0),
-                Text(
+                SeeMoreText(
                   widget.tip.review.isEmpty ? '-' : widget.tip.review,
                   style: Theme.of(context).textTheme.bodyMediumQuaternary.copyWith(fontWeight: FontWeight.w900),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 5.0),
                 Row(

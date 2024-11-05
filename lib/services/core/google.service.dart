@@ -11,4 +11,8 @@ class GoogleService {
     );
     return credential;
   }
+
+  static Future<void> logout() async {
+    await GoogleSignIn().signOut();
+  }
 }

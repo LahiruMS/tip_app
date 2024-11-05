@@ -60,31 +60,33 @@ class _MyAppState extends State<MyApp> {
         providers: rootBlocProviders,
         child: BlocBuilder<GlobalBloc, GlobalState>(
           builder: (context, globalState) {
-            return BlocBuilder<AuthBloc, AuthState>(builder: (context, authState) {
-              return MaterialApp(
-                builder: FToastBuilder(),
-                onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
-                debugShowCheckedModeBanner: false,
-                theme: Themes.list[globalState.theme],
-                navigatorKey: GlobalKeys.navigatorKey,
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                supportedLocales: AppLocalizations.supportedLocales,
-                locale: Locale(globalState.locale),
-                onGenerateRoute: Routes.onGenerateRoute,
-                home: UpgradeAlert(
-                    upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
-                    child: Stack(
-                      children: [
-                        Builder(
-                          builder: (context) {
-                            return const Login();
-                          },
-                        ),
-                        Container(),
-                      ],
-                    )),
-              );
-            });
+            return BlocBuilder<AuthBloc, AuthState>(
+              builder: (context, authState) {
+                return MaterialApp(
+                  builder: FToastBuilder(),
+                  onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
+                  debugShowCheckedModeBanner: false,
+                  theme: Themes.list[globalState.theme],
+                  navigatorKey: GlobalKeys.navigatorKey,
+                  localizationsDelegates: AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  locale: Locale(globalState.locale),
+                  onGenerateRoute: Routes.onGenerateRoute,
+                  home: UpgradeAlert(
+                      upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                      child: Stack(
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              return const Login();
+                            },
+                          ),
+                          Container(),
+                        ],
+                      )),
+                );
+              },
+            );
           },
         ),
       ),

@@ -16,8 +16,10 @@ class PhoneNumberInput extends StatelessWidget {
         return PhoneInput(
           value: state.phone,
           placeholder: AppLocalizations.of(context)!.phone,
-          onChange: (PhoneNumber number){
-            context.read<SignUpBloc>().add(SetPhoneNumber(number.phoneNumber ?? ""));
+          onChange: (PhoneNumber number) {
+            context.read<SignUpBloc>()
+              ..add(SetPhoneNumber(number.phoneNumber ?? ""))
+              ..add(const ToggleUseSameNumber(value: false));
           },
         );
       },

@@ -39,6 +39,7 @@ class _PortraitState extends State<Portrait> {
               const ProfileImageInput(),
               const SizedBox(height: 30),
               const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: FirstNameInput()),
                   SizedBox(width: universalPadding),
@@ -55,6 +56,7 @@ class _PortraitState extends State<Portrait> {
               const WhatsappInput(),
               const SizedBox(height: 15),
               const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: CountryInput()),
                   SizedBox(width: universalPadding),

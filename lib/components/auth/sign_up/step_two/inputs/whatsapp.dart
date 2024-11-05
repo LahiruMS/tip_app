@@ -11,15 +11,16 @@ class WhatsappInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.whatsapp != current.whatsapp,
+      buildWhen: (previous, current) => previous.whatsapp != current.whatsapp || previous.useSameNumber != current.useSameNumber,
       builder: (context, state) {
         return PhoneInput(
           value: state.whatsapp,
           placeholder: AppLocalizations.of(context)!.whatsapp,
-          onChange: (PhoneNumber number){
+          onChange: (PhoneNumber number) {
             context.read<SignUpBloc>().add(SetWhatsappNumber(number.phoneNumber ?? ""));
           },
           ignoreBlank: true,
+          readOnly: state.useSameNumber,
         );
       },
     );

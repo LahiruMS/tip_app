@@ -18,9 +18,14 @@ class Balance extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.w400),
           ),
           SizedBox(height: screenHeight * 0.01),
-          Text(
-            context.read<AuthBloc>().state.currentUser!.balance.toStringAsFixed(2),
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w600, fontSize: 30),
+          BlocBuilder<AuthBloc, AuthState>(
+            buildWhen: (previous, current) => previous.currentUser!.balance != current.currentUser!.balance,
+            builder: (context, state) {
+              return Text(
+                state.currentUser!.balance.toStringAsFixed(2),
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w600, fontSize: 30),
+              );
+            }
           ),
           SizedBox(height: screenHeight * 0.01),
           Text(

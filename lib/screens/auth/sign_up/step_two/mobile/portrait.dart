@@ -36,14 +36,11 @@ class _PortraitState extends State<Portrait> {
               ProfileImageInput(),
               SizedBox(height: 15),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: FirstNameInput(),
-                  ),
+                  Expanded(child: FirstNameInput()),
                   SizedBox(width: universalPadding),
-                  Expanded(
-                    child: LastNameInput(),
-                  ),
+                  Expanded(child: LastNameInput()),
                 ],
               ),
               SizedBox(height: 15),
@@ -58,14 +55,11 @@ class _PortraitState extends State<Portrait> {
               SameNumberSelector(),
               SizedBox(height: 15),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: CountryInput(),
-                  ),
+                  Expanded(child: CountryInput()),
                   SizedBox(width: universalPadding),
-                  Expanded(
-                    child: CityInput(),
-                  ),
+                  Expanded(child: CityInput()),
                 ],
               ),
               SizedBox(height: 15),

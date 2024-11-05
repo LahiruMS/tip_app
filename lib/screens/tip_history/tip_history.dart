@@ -18,6 +18,7 @@ class _TipHistoryState extends State<TipHistory> {
   @override
   void initState() {
     context.read<TipBloc>().state.tipperTipPagingController.refresh();
+    context.read<AuthBloc>().add(RefreshUser(context));
     super.initState();
   }
 

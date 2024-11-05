@@ -4,19 +4,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
-class SameNumberSelector extends StatefulWidget {
+class SameNumberSelector extends StatelessWidget {
   const SameNumberSelector({super.key});
 
   @override
-  State<SameNumberSelector> createState() => _SameNumberSelectorState();
-}
-
-class _SameNumberSelectorState extends State<SameNumberSelector> {
-  bool _isChecked = false;
-  @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.phone != current.phone,
+      buildWhen: (previous, current) => previous.phone != current.phone || previous.useSameNumber != current.useSameNumber,
       builder: (context, state) {
         return Align(
           alignment: Alignment.centerLeft,
@@ -27,12 +21,10 @@ class _SameNumberSelectorState extends State<SameNumberSelector> {
                 width: 24,
                 height: 24,
                 child: Checkbox(
-                  value: _isChecked,
+                  value: state.useSameNumber,
                   onChanged: state.phone.isNotEmpty
                       ? (bool? value) {
-                          setState(() {
-                            _isChecked = value!;
-                          });
+                          context.read<SignUpBloc>().add(const ToggleUseSameNumber());
                           if (value!) {
                             context.read<SignUpBloc>().add(SetWhatsappNumber(state.phone));
                           } else {

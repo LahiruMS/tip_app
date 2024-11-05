@@ -3,7 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_rating_stars/flutter_rating_stars.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:tipapp/components/common/core/images/network.dart';
+import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/services/tip/model/tip.dart';
 
@@ -64,11 +64,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                   ],
                 ),
                 const SizedBox(height: 3.0),
-                Text(
+                SeeMoreText(
                   widget.tip.review.isEmpty ? '-' : widget.tip.review,
                   style: Theme.of(context).textTheme.bodyMediumQuaternary.copyWith(fontWeight: FontWeight.w900),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3.0),
                 Row(

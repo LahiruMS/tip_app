@@ -51,6 +51,9 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     on<ToggleShowConfirmPassword>((event, emit) {
       emit(state.copyWith(showConfirmPassword: !state.showConfirmPassword));
     });
+    on<ToggleUseSameNumber>((event, emit) {
+      emit(state.copyWith(useSameNumber: event.value ?? !state.useSameNumber));
+    });
     on<SetPhoneNumber>((event, emit) {
       emit(state.copyWith(phone: event.phone));
     });

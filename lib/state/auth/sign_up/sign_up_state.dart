@@ -21,6 +21,7 @@ class SignUpState extends Equatable {
   final bool showPassword;
   final bool showConfirmPassword;
   final AuthType? attemptedType;
+  final bool useSameNumber;
   final bool editMode;
   late int? forceReload;
   final GlobalKey<FormState>? step1FormKey;
@@ -49,6 +50,7 @@ class SignUpState extends Equatable {
     this.showConfirmPassword = false,
     this.loading = false,
     this.attemptedType,
+    this.useSameNumber = false,
     this.editMode = false,
     this.forceReload,
     this.step1FormKey,
@@ -92,6 +94,7 @@ class SignUpState extends Equatable {
     bool? showConfirmPassword,
     bool? loading,
     AuthType? attemptedType,
+    bool? useSameNumber,
     bool? editMode,
     int? forceReload,
     GlobalKey<FormState>? step1FormKey,
@@ -120,6 +123,7 @@ class SignUpState extends Equatable {
         showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
         loading: loading ?? this.loading,
         attemptedType: attemptedType ?? this.attemptedType,
+        useSameNumber: useSameNumber ?? this.useSameNumber,
         editMode: editMode ?? this.editMode,
         forceReload: forceReload ?? this.forceReload,
         step1FormKey: step1FormKey ?? this.step1FormKey,
@@ -150,6 +154,7 @@ class SignUpState extends Equatable {
         showConfirmPassword,
         loading,
         attemptedType,
+        useSameNumber,
         editMode,
         forceReload,
         step1FormKey,

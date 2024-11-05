@@ -25,6 +25,8 @@
   "email": "Email",
   "typeHere": "Type here...",
   "submit": "Submit",
+  "seeMore": "See more",
+  "seeLess": "See less",
 
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
@@ -170,6 +172,12 @@
   "clickOnWithdrawToProceed": "Click on the \"Withdraw\" button to proceed.",
   "enterWithdrawAmount": "Enter Withdraw Amount",
   "enterAmountYouWantToWithdrawAndClickWithdraw": "Enter the amount you want to withdraw, then click the \"Withdraw\" button to complete the process",
+
+  "@_TIP_BALANCE": "--------------------------------------------------------------------------------------------",
+
+  "withdraw": "Withdraw",
+  "myWithdraws": "My Withdraws",
+  "thisFeatureIsCurrentlyInDevelopment": "This feature is currently in development",
 
   "@_TIP_HISTORY": "--------------------------------------------------------------------------------------------",
   

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
 import 'package:tipapp/utils/utils.dart';
 
@@ -13,6 +14,7 @@ class ProfileImageInput extends StatelessWidget {
       builder: (context, state) {
         return ImageInput(
           image: state.profileImage,
+          imageUrl: context.read<AuthBloc>().state.currentUser!.profilePictureURL,
           onImageSelected: (image) => context.read<ProfileBloc>().add(SetProfileImage(image)),
           onImageRemoved: () => context.read<ProfileBloc>().add(RemoveProfileImage()),
           readOnly: !state.editMode,

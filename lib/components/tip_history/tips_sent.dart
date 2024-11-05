@@ -14,9 +14,14 @@ class TipsSent extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
       child: Column(
         children: [
-          Text(
-            context.read<AuthBloc>().state.currentUser!.totalTipsGiven.toStringAsFixed(2),
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w600, fontSize: 30),
+          BlocBuilder<AuthBloc, AuthState>(
+            buildWhen: (previous, current) => previous.currentUser!.totalTipsGiven != current.currentUser!.totalTipsGiven,
+            builder: (context, state) {
+              return Text(
+                state.currentUser!.totalTipsGiven.toStringAsFixed(2),
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w600, fontSize: 30),
+              );
+            },
           ),
           SizedBox(height: screenHeight * 0.02),
           Text(
