@@ -14,7 +14,7 @@ class ProfileImageInput extends StatelessWidget {
       builder: (context, state) {
         return ImageInput(
           image: state.profileImage,
-          imageUrl: context.read<AuthBloc>().state.currentUser!.profilePictureURL,
+          imageUrl: context.read<AuthBloc>().state.currentUser?.profilePictureURL ?? "",
           onImageSelected: (image) => context.read<ProfileBloc>().add(SetProfileImage(image)),
           onImageRemoved: () => context.read<ProfileBloc>().add(RemoveProfileImage()),
           readOnly: !state.editMode,

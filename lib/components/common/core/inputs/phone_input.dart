@@ -6,7 +6,7 @@ import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/state/global/global_bloc.dart';
 
-class PhoneInput extends StatelessWidget {
+class PhoneInput extends StatefulWidget {
   final String? value;
   final TextEditingController? controller;
   final String placeholder;
@@ -41,39 +41,57 @@ class PhoneInput extends StatelessWidget {
   });
 
   @override
+  State<PhoneInput> createState() => _PhoneInputState();
+}
+
+class _PhoneInputState extends State<PhoneInput> {
+  Future<PhoneNumber>? _phoneNumberFuture;
+
+  @override
+  void initState() {
+    _phoneNumberFuture = getPhoneNumber();
+    super.initState();
+  }
+
+  Future<PhoneNumber> getPhoneNumber() {
+    return widget.value == null || widget.value!.isEmpty
+        ? Future.value(PhoneNumber(isoCode: 'AE', phoneNumber: widget.value!, dialCode: '+971'))
+        : PhoneNumber.getRegionInfoFromPhoneNumber(widget.value!);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return FutureBuilder<PhoneNumber>(
-        future:
-            value == null || value!.isEmpty ? Future.value(PhoneNumber(isoCode: 'AE', phoneNumber: value!, dialCode: '+971')) : PhoneNumber.getRegionInfoFromPhoneNumber(value!),
+        future: _phoneNumberFuture,
         builder: (context, snapshot) {
           return InternationalPhoneNumberInput(
-            onInputChanged: onChange,
+            onInputChanged: widget.onChange,
             selectorConfig: SelectorConfig(
               selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
               setSelectorButtonAsPrefixIcon: true,
               leadingPadding: 14,
               trailingSpace: false,
-              showFlags: showFlags,
+              showFlags: widget.showFlags,
             ),
-            ignoreBlank: ignoreBlank,
+            ignoreBlank: widget.ignoreBlank,
             autoValidateMode: AutovalidateMode.disabled,
             selectorTextStyle: Theme.of(context).textTheme.bodyLarge,
             initialValue: snapshot.data,
-            textFieldController: controller,
+            textFieldController: widget.controller,
             formatInput: true,
             keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
             inputDecoration: inputDecoration.copyWith(
-              prefixIcon: prefixIcon,
-              suffixIcon: suffixIcon,
-              labelText: placeholder,
+              prefixIcon: widget.prefixIcon,
+              suffixIcon: widget.suffixIcon,
+              labelText: widget.placeholder,
               labelStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
-              hintText: hint ?? placeholder,
+              hintText: widget.hint ?? widget.placeholder,
               hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
               fillColor: AppColors.inputBackground,
-              filled: !readOnly,
-              contentPadding: padding ?? EdgeInsets.symmetric(horizontal: readOnly ? 15 : 10, vertical: readOnly ? 2 : 10),
-              enabled: !readOnly,
-              floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
+              filled: !widget.readOnly,
+              contentPadding: widget.padding ?? EdgeInsets.symmetric(horizontal: widget.readOnly ? 15 : 10, vertical: widget.readOnly ? 2 : 10),
+              enabled: !widget.readOnly,
+              floatingLabelBehavior: widget.floatingLabelBehavior ?? (widget.readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
               floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
             ),
             searchBoxDecoration: InputDecoration(
@@ -82,8 +100,8 @@ class PhoneInput extends StatelessWidget {
               hintText: AppLocalizations.of(context)!.searchByCountryNameOrDialCode,
             ),
             textStyle: Theme.of(context).textTheme.bodyLarge,
-            validator: validator,
-            isEnabled: !readOnly,
+            validator: widget.validator,
+            isEnabled: !widget.readOnly,
             locale: context.read<GlobalBloc>().state.locale,
           );
         });

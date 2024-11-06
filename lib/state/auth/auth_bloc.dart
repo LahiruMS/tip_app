@@ -38,7 +38,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Navigator.pushNamedAndRemoveUntil(event.context, Routes.home, (route) => false);
       }
       if (event.isSignUp && event.user.absolute()) {
-        Toast.info(AppLocalizations .of(GlobalKeys.navigatorKey.currentContext!)!.youAlreadyHaveAnAccount);
+        Toast.info(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.youAlreadyHaveAnAccount);
       }
     });
     on<SetCurrentUser>((event, emit) {

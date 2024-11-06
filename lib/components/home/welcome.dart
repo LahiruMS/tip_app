@@ -16,7 +16,7 @@ class Welcome extends StatelessWidget {
             buildWhen: (previous, current) => previous.activeRole != current.activeRole,
             builder: (context, state) {
               return Text(
-                "${AppLocalizations.of(context)!.welcome} ${state.activeRole!.localizedValue()}!",
+                "${AppLocalizations.of(context)!.welcome} ${state.activeRole?.localizedValue() ?? ""}!",
                 style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold),
               );
             }),

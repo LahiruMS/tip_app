@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:tipapp/components/common/core/circle_tab_indicator.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
@@ -20,9 +21,8 @@ class CustomTabBar extends StatelessWidget {
       labelColor: Colors.white,
       labelPadding: const EdgeInsets.all(0),
       indicatorPadding: const EdgeInsets.all(0),
-      indicator: BoxDecoration(borderRadius: BorderRadius.circular(100), shape: BoxShape.circle),
-      indicatorColor: Colors.white,
-      indicatorSize: TabBarIndicatorSize.label,
+      indicatorSize: TabBarIndicatorSize.tab,
+            indicator: CircleTabIndicator(color: Colors.white, radius: 3),
       onTap: (index) {
         if (index == 4) {
           showQuestionDialog(
@@ -42,7 +42,7 @@ class CustomTabBar extends StatelessWidget {
       tabs: [
         const Tab(
           icon: Icon(
-            Icons.home,
+            Icons.home_rounded,
             size: 30,
           ),
         ),

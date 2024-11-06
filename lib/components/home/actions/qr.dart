@@ -19,8 +19,8 @@ class QRAction extends StatelessWidget {
             Navigator.of(context).pushNamed(Routes.qr);
           },
           child: Container(
+              width: screenWidth,
               padding: const EdgeInsets.all(universalPadding * 2),
-              width: screenWidth * 0.75,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
@@ -36,8 +36,8 @@ class QRAction extends StatelessWidget {
               child: Column(
                 children: [
                   Icon(
-                    state.activeRole == UserRole.SERVICE_PROVIDER ? Icons.qr_code: Icons.qr_code_scanner_sharp,
-                    size: screenWidth * 0.4,
+                    state.activeRole == UserRole.SERVICE_PROVIDER ? Icons.qr_code : Icons.qr_code_scanner_sharp,
+                    size: screenWidth * 0.6,
                   ),
                   const SizedBox(height: 8),
                   Text(

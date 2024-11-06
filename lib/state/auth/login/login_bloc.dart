@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
+import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
 part 'login_event.dart';
@@ -28,8 +29,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           final result = await AuthService.initiateSocialLogin(userCredential!.user!.email!);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
-            final user = await AuthService.getCurrentUser();
-            if (user != null && event.context.mounted) {
+            User? user = await AuthService.getCurrentUser(useCache: false);
+            user ??= result.user;
+            if (event.context.mounted) {
               authbloc.add(Authenticate(event.context, user.inflate(userCredential.user!)));
             }
           }

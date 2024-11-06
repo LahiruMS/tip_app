@@ -36,8 +36,9 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
           final result = await AuthService.initiateSocialLogin(userCredential!.user!.email!);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
-            final user = await AuthService.getCurrentUser();
-            if (user != null && event.context.mounted) {
+            User? user = await AuthService.getCurrentUser(useCache: false);
+            user ??= result.user;
+            if (event.context.mounted) {
               authbloc.add(Authenticate(event.context, user.inflate(userCredential.user!), isSignUp: true));
             }
           }
