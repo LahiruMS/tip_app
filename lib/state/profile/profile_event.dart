@@ -26,7 +26,10 @@ class SetProfileImage extends ProfileEvent {
 
 class RemoveProfileImage extends ProfileEvent {}
 
-class ToggleEditMode extends ProfileEvent {}
+class ToggleEditMode extends ProfileEvent {
+  final bool? editMode;
+  const ToggleEditMode({this.editMode});
+}
 
 class SetFormKey extends ProfileEvent {
   final GlobalKey<FormState> key;

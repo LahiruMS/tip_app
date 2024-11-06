@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:tipapp/routes/routes.dart';
+import 'package:tipapp/services/user/model/user_role.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
+
+class TipAction extends StatelessWidget {
+  const TipAction({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AuthBloc, AuthState>(
+        buildWhen: (previous, current) => previous.activeRole != current.activeRole,
+        builder: (context, state) {
+          return GestureDetector(
+            onTap: () {
+              Navigator.of(context).pushNamed(state.activeRole == UserRole.SERVICE_PROVIDER ? Routes.balance : Routes.history);
+            },
+            child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.25),
+                      spreadRadius: 1,
+                      blurRadius: 5,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      state.activeRole == UserRole.SERVICE_PROVIDER ? Icons.account_balance : Icons.history,
+                      size: 40,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      state.activeRole == UserRole.SERVICE_PROVIDER ? AppLocalizations.of(context)!.tipBalance : AppLocalizations.of(context)!.tipHistory,
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                )),
+          );
+        });
+  }
+}

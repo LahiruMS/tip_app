@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tipapp/components/home/home.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 
 class Portrait extends StatelessWidget {
@@ -6,61 +8,20 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      runSpacing: 80,
-      spacing: 80,
-      direction: Axis.vertical,
+    return const Column(
       children: [
-        const Text("home"),
-         GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.qr);
-          },
-          child: const Text("Go to QR"),
+        Welcome(),
+        SizedBox(height: 22),
+        QRAction(),
+        SizedBox(height: 30),
+        Row(
+          children: [
+            Expanded(child: TipAction()),
+            SizedBox(width: universalPadding),
+            Expanded(child: ReviewAction()),
+          ],
         ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.aboutUs);
-          },
-          child: const Text("About Us"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.howItWorks);
-          },
-          child: const Text("How it works"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.profile);
-          },
-          child: const Text("Profile"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.reviews);
-          },
-          child: const Text("Reviews"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.notifications);
-          },
-          child: const Text("Notifications"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.history);
-          },
-          child: const Text("Tip history"),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).pushNamed(Routes.balance);
-          },
-          child: const Text("Tip balance"),
-        ),
-        const SizedBox(height: 40)
+        SizedBox(height: universalPadding)
       ],
     );
   }

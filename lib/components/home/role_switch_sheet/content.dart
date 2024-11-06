@@ -5,7 +5,6 @@ import 'package:tipapp/components/common/core/buttons/buttons.dart';
 import 'package:tipapp/components/common/core/buttons/rounded_text_button/variants.dart';
 import 'package:tipapp/components/common/core/question_dialog.dart';
 import 'package:tipapp/constants/constants.dart';
-import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 

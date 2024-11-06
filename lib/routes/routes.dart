@@ -69,7 +69,7 @@ class Routes {
       case home:
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case qr:
-        return PageTransition(child: const QR(), type: PageTransitionType.fade);
+        return PageTransition(child: const QR(), childCurrent: const Home(), type: PageTransitionType.bottomToTop);
       case postQrScan:
         return PageTransition(child: const QRPostScan(), childCurrent: const QR(), type: PageTransitionType.rightToLeftJoined);
       case tipAndReview:
@@ -83,11 +83,11 @@ class Routes {
       case notifications:
         return PageTransition(child: const Notifications(), type: PageTransitionType.fade);
       case reviews:
-        return PageTransition(child: const Reviews(), type: PageTransitionType.fade);
+        return PageTransition(child: const Reviews(), type: PageTransitionType.rightToLeft);
       case balance:
-        return PageTransition(child: const TipBalance(), type: PageTransitionType.fade);
+        return PageTransition(child: const TipBalance(), type: PageTransitionType.leftToRight);
       case history:
-        return PageTransition(child: const TipHistory(), type: PageTransitionType.fade);
+        return PageTransition(child: const TipHistory(), type: PageTransitionType.leftToRight);
       case withdrawals:
         return PageTransition(child: Container(), type: PageTransitionType.fade);
       case tipSuccess:

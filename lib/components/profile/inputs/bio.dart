@@ -19,7 +19,7 @@ class BioInput extends StatelessWidget {
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           maxLength: 200,
-          maxLines: 2,
+          maxLines: 7,
         );
       },
     );

@@ -29,7 +29,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(state.copyWith(profileImage: null));
     });
     on<ToggleEditMode>((event, emit) {
-      emit(state.copyWith(editMode: !state.editMode));
+      emit(state.copyWith(editMode: event.editMode ?? !state.editMode));
     });
     on<FormSubmit>((event, emit) async {
       if (state.formKey!.currentState!.validate()) {
