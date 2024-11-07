@@ -12,15 +12,31 @@ class Scanner extends StatefulWidget {
   State<Scanner> createState() => _ScannerState();
 }
 
-class _ScannerState extends State<Scanner> {
+class _ScannerState extends State<Scanner> with RouteAware {
+  final RouteObserver<PageRoute> _routeObserver = RouteObserver<PageRoute>();
   final GlobalKey _qrKey = GlobalKey();
   QRViewController? _controller;
 
   @override
+  void initState() {
+     WidgetsBinding.instance.addPostFrameCallback((_) async {
+        _routeObserver.subscribe(this, ModalRoute.of(context) as PageRoute);
+    });
+    super.initState();
+  }
+
+  @override
   void dispose() {
+    _routeObserver.unsubscribe(this);
     _controller?.dispose();
     context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     super.dispose();
+  }
+
+  @override
+  void didPopNext() {
+    super.didPopNext();
+    _controller?.resumeCamera();
   }
 
   void _onQRViewCreated(QRViewController controller) {
@@ -41,20 +57,20 @@ class _ScannerState extends State<Scanner> {
   @override
   Widget build(BuildContext context) {
     final size = screenWidth * 0.6;
-        return SizedBox(
-          height: size,
-          width: size,
-          child: QRView(
-            key: _qrKey,
-            onQRViewCreated: _onQRViewCreated,
-            overlay: QrScannerOverlayShape(
-              borderColor: Colors.red,
-              borderRadius: 10,
-              borderLength: 30,
-              borderWidth: 10,
-              cutOutSize: 300,
-            ),
-          ),
-        );
+    return SizedBox(
+      height: size,
+      width: size,
+      child: QRView(
+        key: _qrKey,
+        onQRViewCreated: _onQRViewCreated,
+        overlay: QrScannerOverlayShape(
+          borderColor: Colors.red,
+          borderRadius: 10,
+          borderLength: 30,
+          borderWidth: 10,
+          cutOutSize: 300,
+        ),
+      ),
+    );
   }
 }
