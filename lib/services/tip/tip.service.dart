@@ -40,6 +40,6 @@ class TipService {
     if (response != null && response['data'] != null && response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<Tip>.fromJson(response['data'], Tip.fromJson);
     }
-    return const PaginatedResponse<Tip>(items: []);
+    return PaginatedResponse<Tip>(items: []);
   }
 }

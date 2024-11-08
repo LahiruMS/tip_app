@@ -51,6 +51,7 @@ class CustomInput extends StatelessWidget {
   final void Function()? onTap;
   final TextCapitalization? textCapitalization;
   final int? maxLength;
+  final int? minLines;
   final int? maxLines;
   final bool readOnly;
   final bool isDatePicker;
@@ -80,6 +81,7 @@ class CustomInput extends StatelessWidget {
     this.onTap,
     this.textCapitalization,
     this.maxLength,
+    this.minLines = 1,
     this.maxLines = 1,
     this.readOnly = false,
     this.isDatePicker = false,
@@ -128,6 +130,7 @@ class CustomInput extends StatelessWidget {
         onTap: onTap,
         textCapitalization: textCapitalization ?? TextCapitalization.none,
         maxLength: maxLength,
+        minLines: minLines,
         maxLines: maxLines,
         readOnly: isDatePicker ? true : readOnly,
         canRequestFocus: !readOnly,

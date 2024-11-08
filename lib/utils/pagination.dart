@@ -2,12 +2,15 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tipapp/types/server_data.dart';
 
 extension PagingControllerExt on PagingController {
-  void processRequest(Future<PaginatedResponse<dynamic>> Function(int, int) request, int? page, {int pageSize = 10}) async {
+  Future processRequest<T>(Future<PaginatedResponse<T>> Function(int, int) request, int? page, {int pageSize = 10, T Function(T)? transfomer}) async {
     page ??= firstPageKey ?? 1;
     if (page == firstPageKey && itemList != null && itemList!.isNotEmpty) {
       clear();
     }
     final response = await request(page!, pageSize);
+    if (transfomer != null) {
+      response.runTransformers([transfomer]);
+    }
     if (response.items.length < pageSize) {
       appendLastPage(response.items);
     } else {

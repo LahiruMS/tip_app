@@ -18,8 +18,8 @@ class _LastNameInputState extends State<LastNameInput> {
   @override
   void initState() {
     final currentUser = context.read<AuthBloc>().state.currentUser;
-    if (currentUser?.lastName != null) {
-      context.read<SignUpBloc>().state.lastNameController.text = currentUser!.lastName;
+    if (currentUser != null && currentUser.lastName.isNotEmpty) {
+      context.read<SignUpBloc>().state.lastNameController.text = currentUser.lastName;
     }
     super.initState();
   }

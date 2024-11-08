@@ -28,7 +28,7 @@ class TipBloc extends Bloc<TipEvent, TipState> {
     initializeListeners();
     on<SetScannedUserKeycloakId>((event, emit) async {
       emit(state.copyWith(scannedUserKeycloakId: event.keycloakId));
-      emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true)));
+      emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true, error: null)));
       try {
         final user = await UserService.getUserByID(event.keycloakId, silent: true);
         if (user != null) {

@@ -39,13 +39,13 @@ class DataList<T> extends Equatable {
 }
 
 class PaginatedResponse<T> extends Equatable {
-  final List<T> items;
+  List<T> items;
   final int totalItems;
   final int itemsPerPage;
   final int totalPages;
   final int currentPage;
 
-  const PaginatedResponse({
+  PaginatedResponse({
     required this.items,
     this.totalItems = 0,
     this.itemsPerPage = 0,
@@ -56,13 +56,18 @@ class PaginatedResponse<T> extends Equatable {
   factory PaginatedResponse.fromJson(Map<String, dynamic> json, T Function(Map<String, dynamic>) fromJson) {
     final meta = json['meta'];
     return PaginatedResponse(
-      items:
-          json['items'] is List ? json['items'].map((item) => fromJson(item)).cast<T>().toList() : [],
+      items: json['items'] is List ? json['items'].map((item) => fromJson(item)).cast<T>().toList() : [],
       totalItems: meta?['totalItems'] ?? 0,
       itemsPerPage: meta?['itemsPerPage'] ?? 0,
       totalPages: meta?['totalPages'] ?? 0,
       currentPage: meta?['currentPage'] ?? 0,
     );
+  }
+
+  void runTransformers(List<T Function(T)> transformers) {
+    for (final transformer in transformers) {
+      items = items.map((item) => transformer(item)).toList();
+    }
   }
 
   @override

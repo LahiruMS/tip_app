@@ -22,7 +22,7 @@ class CustomTabBar extends StatelessWidget {
       labelPadding: const EdgeInsets.all(0),
       indicatorPadding: const EdgeInsets.all(0),
       indicatorSize: TabBarIndicatorSize.tab,
-            indicator: CircleTabIndicator(color: Colors.white, radius: 3),
+      indicator: CircleTabIndicator(color: Colors.white, radius: 3),
       onTap: (index) {
         if (index == 4) {
           showQuestionDialog(
@@ -47,12 +47,30 @@ class CustomTabBar extends StatelessWidget {
           ),
         ),
         BlocBuilder<NotificationBloc, NotificationState>(
-          buildWhen: (previous, current) => previous.pagingController.itemList != current.pagingController.itemList,
+          buildWhen: (previous, current) => previous.forceReload != current.forceReload,
           builder: (context, state) {
             return Tab(
-              icon: Icon(
-                state.hasUnreadNotifications() ? Icons.notifications_on_sharp : Icons.notifications,
-                size: 30,
+              icon: Stack(
+                children: [
+                  const Icon(
+                    Icons.notifications,
+                    size: 30,
+                  ),
+                  if (state.hasUnreadNotifications())
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        width: 6,
+                        height: 6,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                ],
               ),
             );
           },

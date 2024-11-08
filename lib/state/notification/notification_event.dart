@@ -9,7 +9,8 @@ abstract class NotificationEvent extends Equatable {
 
 class FetchNotifications extends NotificationEvent {
   final int? page;
-  const FetchNotifications({this.page});
+  final bool markAsRead;
+  const FetchNotifications({this.page, this.markAsRead = false});
 }
 
 class OnNotificationTap extends NotificationEvent {

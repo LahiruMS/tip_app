@@ -17,13 +17,20 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   NotificationBloc() : super(NotificationState()) {
     initializeListeners() {
       state.pagingController.addPageRequestListener((pageKey) {
-        add(FetchNotifications(page: pageKey));
+        add(FetchNotifications(page: pageKey, markAsRead: true));
       });
     }
 
     initializeListeners();
     on<FetchNotifications>((event, emit) async {
-      state.pagingController.processRequest(NotificationService.getNotifications, event.page);
+      await state.pagingController.processRequest(NotificationService.getNotifications, event.page,
+          transfomer: event.markAsRead
+              ? (NotificationItem item) {
+                  item.markAsRead();
+                  return item;
+                }
+              : null);
+      add(ForceReload());
     });
     on<OnNotificationTap>((event, emit) async {
       final authBloc = BlocProvider.of<AuthBloc>(event.context);
@@ -31,7 +38,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       final activeRole = authBloc.state.activeRole!;
       if (event.notification.title == "New Tip Received") {
         if (currentUser.role == UserRole.SERVICE_PROVIDER || (currentUser.role == UserRole.BOTH && activeRole == UserRole.SERVICE_PROVIDER)) {
-          Navigator.pushReplacementNamed(
+          Navigator.pushNamed(
             event.context,
             Routes.balance,
           );
@@ -42,7 +49,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         }
       } else if (event.notification.title == "New Comment Added") {
         if (currentUser.role == UserRole.TIPPER || (currentUser.role == UserRole.BOTH && activeRole == UserRole.TIPPER)) {
-          Navigator.pushReplacementNamed(
+          Navigator.pushNamed(
             event.context,
             Routes.reviews,
           );
@@ -55,9 +62,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     });
     on<MarkAllAsRead>((event, emit) async {
       await NotificationService.markAllAsRead();
-      for (final notification in state.pagingController.itemList ?? []) {
-        notification.markAsRead();
-      }
       add(ForceReload());
     });
     on<ForceReload>((event, emit) async {
