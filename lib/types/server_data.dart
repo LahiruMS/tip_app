@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:optional/optional_internal.dart';
 
 class DataObject<T> extends Equatable {
   late final bool loading;
@@ -6,11 +7,11 @@ class DataObject<T> extends Equatable {
   late final T data;
   late final String? error;
 
-  DataObject<T> copyWith({bool? loading, bool? initialFetchComplete, T? data, String? error}) => DataObject<T>(
+  DataObject<T> copyWith({bool? loading, bool? initialFetchComplete, T? data, Optional<String>? error}) => DataObject<T>(
         data ?? this.data,
         loading: loading ?? this.loading,
         initialFetchComplete: initialFetchComplete ?? this.initialFetchComplete,
-        error: error ?? this.error,
+        error: error?.orElseNull ?? this.error,
       );
 
   DataObject(this.data, {this.loading = true, this.initialFetchComplete = false, this.error});

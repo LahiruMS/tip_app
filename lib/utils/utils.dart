@@ -6,5 +6,6 @@ export "file.dart";
 export "formatters.dart";
 export "misc.dart";
 export 'pagination.dart';
+export 'phone_number.dart';
 export 'rendering.dart';
 export 'size.dart';

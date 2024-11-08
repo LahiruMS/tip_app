@@ -61,7 +61,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         if (response != null && event.context.mounted) {
           authBloc.add(SetCurrentUser(response));
           Toast.success(AppLocalizations.of(event.context)!.profileUpdatedSuccessfully);
-          add(ToggleEditMode());
+          add(const ToggleEditMode());
         }
         emit(state.copyWith(loading: false));
       }

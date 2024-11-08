@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
+import 'package:tipapp/utils/phone_number.dart';
 
 class PhoneNumberInput extends StatelessWidget {
   const PhoneNumberInput({super.key});
@@ -20,7 +21,7 @@ class PhoneNumberInput extends StatelessWidget {
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           onChange: (PhoneNumber number) {
-            context.read<SignUpBloc>().add(SetPhoneNumber(number.phoneNumber ?? ""));
+            context.read<SignUpBloc>().add(SetPhoneNumber(number.emptiableValue()));
           },
         );
       },

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
@@ -28,16 +29,16 @@ class TipBloc extends Bloc<TipEvent, TipState> {
     initializeListeners();
     on<SetScannedUserKeycloakId>((event, emit) async {
       emit(state.copyWith(scannedUserKeycloakId: event.keycloakId));
-      emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true, error: null)));
+      emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true, error: const Optional.empty())));
       try {
         final user = await UserService.getUserByID(event.keycloakId, silent: true);
         if (user != null) {
-          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(data: user, loading: false, error: null)));
+          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(data: user, loading: false)));
         } else {
-          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false, error: null)));
+          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false)));
         }
       } catch (error) {
-        emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false, error: error.toString())));
+        emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false, error: Optional.ofNullable(error.toString()))));
       }
     });
     on<SetRating>((event, emit) {

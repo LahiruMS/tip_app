@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
+import 'package:tipapp/utils/phone_number.dart';
 
 class PhoneNumberInput extends StatelessWidget {
   const PhoneNumberInput({super.key});
@@ -18,7 +19,7 @@ class PhoneNumberInput extends StatelessWidget {
           placeholder: AppLocalizations.of(context)!.phone,
           onChange: (PhoneNumber number) {
             context.read<SignUpBloc>()
-              ..add(SetPhoneNumber(number.phoneNumber ?? ""))
+              ..add(SetPhoneNumber(number.emptiableValue()))
               ..add(const ToggleUseSameNumber(value: false));
           },
         );

@@ -89,7 +89,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       if (state.profileImage != null) {
         uploadResponse = await StorageService.uploadFile(state.profileImage!);
       }
-      final response = await AuthService.completeSignUp(User(
+      User user = User(
         keyCloakID: authBloc.state.currentUser!.keyCloakID,
         username: authBloc.state.currentUser!.username,
         firstName: state.firstNameController.text,
@@ -103,13 +103,16 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         bio: state.bioController.text,
         profilePictureURL: uploadResponse?.fileUrl ?? "",
         dateOfBirth: state.dobController.text,
-        bankDetails: BankDetails(
+        role: authBloc.state.activeRole!,
+      );
+      if (authBloc.state.activeRole == UserRole.SERVICE_PROVIDER) {
+        user = user.copyWith(bankDetails: BankDetails(
           accountNumber: state.accountNumberController.text,
           bankName: state.bankNameController.text,
           ibanNumber: state.ibanController.text,
-        ),
-        role: authBloc.state.activeRole!,
-      ));
+        ));
+      }
+      final response = await AuthService.completeSignUp(user);
       if (response != null) {
         authBloc.add(SetCurrentUser(response.user));
         Navigator.of(GlobalKeys.navigatorKey.currentContext!).pushNamedAndRemoveUntil(Routes.home, (route) => false);
