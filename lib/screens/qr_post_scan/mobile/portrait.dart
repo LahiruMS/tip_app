@@ -26,7 +26,7 @@ class Portrait extends StatelessWidget {
                 child: CustomErrorWidget(
                   error: state.scannedUser.error!,
                   buttonText: AppLocalizations.of(context)!.backToHome,
-                  onPressed: () => Navigator.of(context).popUntil(ModalRoute.withName(Routes.home)),
+                  onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
                 ),
               );
             }
