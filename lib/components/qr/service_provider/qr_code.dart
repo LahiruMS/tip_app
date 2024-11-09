@@ -24,10 +24,12 @@ class _QRCodeState extends State<QRCode> {
       await bufferFromRepaintBoundary(_qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary),
       name: AppLocalizations.of(context)!.tipappQRCode,
     );
-    if (result != null && result['isSuccess'] && context.mounted) {
-      Toast.success(AppLocalizations.of(context)!.qrDownloadedSuccessfully);
-    } else {
-      Toast.error(AppLocalizations.of(context)!.errorDownloadingQR);
+    if (context.mounted) {
+      if (result != null && result['isSuccess']) {
+        Toast.success(AppLocalizations.of(context)!.qrDownloadedSuccessfully);
+      } else {
+        Toast.error(AppLocalizations.of(context)!.errorDownloadingQR);
+      }
     }
   }
 

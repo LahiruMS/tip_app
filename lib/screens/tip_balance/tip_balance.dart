@@ -18,7 +18,7 @@ class TipBalance extends StatefulWidget {
 class _TipBalanceState extends State<TipBalance> {
   @override
   void initState() {
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<TipBloc>().state.serviceProviderTipPagingController.refresh();
     });
     context.read<AuthBloc>().add(RefreshUser(context));

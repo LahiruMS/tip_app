@@ -78,7 +78,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                         baselineType: TextBaseline.alphabetic,
                         child: SvgPicture.asset(
                           'assets/images/svg/add-reply-vector.svg',
-                          color: Colors.grey,
+                          colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.srcIn),
                           fit: BoxFit.contain,
                           width: 8.0,
                           height: 14.0,
@@ -126,7 +126,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                         ]),
                       Expanded(
                         child: Text(
-                          widget.tip.comment!,
+                          widget.tip.comment,
                           style: const TextStyle(
                             fontSize: 13.0,
                             fontWeight: FontWeight.w900,

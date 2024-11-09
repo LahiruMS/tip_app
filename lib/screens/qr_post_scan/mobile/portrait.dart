@@ -5,7 +5,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/qr_post_scan/qr_post_scan.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
-import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 
 class Portrait extends StatelessWidget {

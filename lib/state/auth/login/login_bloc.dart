@@ -19,7 +19,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           final result = await AuthService.login(state.emailController.text, state.passwordController.text);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
-            authbloc.add(Authenticate(event.context, result.user));
+            if (event.context.mounted) authbloc.add(Authenticate(event.context, result.user));
             add(Reset());
           }
         }

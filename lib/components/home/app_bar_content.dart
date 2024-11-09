@@ -14,7 +14,7 @@ actionsForCurrentTab(int index) {
               return const SizedBox();
             }
             return GestureDetector(
-              onTap: () => context.read<ProfileBloc>().add(ToggleEditMode()),
+              onTap: () => context.read<ProfileBloc>().add(const ToggleEditMode()),
               child: Text(
                 AppLocalizations.of(context)!.edit,
                 style: Theme.of(context).textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),

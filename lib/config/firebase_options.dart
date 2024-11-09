@@ -14,6 +14,7 @@ class DefaultFirebaseOptions {
           print('DefaultFirebaseOptions have not been configured for this platform - '
             'you can reconfigure this by running the FlutterFire CLI again.');
         }
+        return null;
     }
   }
 

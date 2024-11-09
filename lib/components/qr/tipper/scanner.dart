@@ -46,7 +46,7 @@ class _ScannerState extends State<Scanner> with RouteAware {
       if (scannedKeycloakId.contains("http")) {
         scannedKeycloakId = scannedKeycloakId.split("/").last;
       }
-      if (scannedKeycloakId.isNotEmpty) {
+      if (scannedKeycloakId.isNotEmpty && context.mounted) {
         _controller!.pauseCamera();
         context.read<tip_bloc.TipBloc>().add(tip_bloc.SetScannedUserKeycloakId(scannedKeycloakId));
         Navigator.pushNamed(context, Routes.postQrScan);

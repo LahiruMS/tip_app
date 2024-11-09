@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tipapp/components/common/common.dart';
-import 'package:tipapp/components/common/core/containers/list_container.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 

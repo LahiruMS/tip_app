@@ -26,7 +26,7 @@ class NotificationService {
     if (response['data'] != null && response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<NotificationItem>.fromJson(response['data'], NotificationItem.fromJson);
     }
-    return PaginatedResponse<NotificationItem>(items: []);
+    return PaginatedResponse<NotificationItem>(items: const []);
   }
 
   static Future<void> markAllAsRead() {
