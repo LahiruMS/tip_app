@@ -21,7 +21,9 @@ class _ProfileState extends State<Profile> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       BlocProvider.of<AuthBloc>(context).add(RefreshUser(context));
-      BlocProvider.of<ProfileBloc>(context).add(const ToggleEditMode(editMode: false));
+      BlocProvider.of<ProfileBloc>(context)
+        ..add(const ToggleEditMode(editMode: false))
+        ..add(SyncCurrentUserDetails());
     });
   }
 
