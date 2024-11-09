@@ -28,7 +28,8 @@ class RefreshUser extends AuthEvent {
 
 class Logout extends AuthEvent {
   final BuildContext context;
-  const Logout(this.context);
+  final bool navigate;
+  const Logout(this.context, {this.navigate = true});
 }
 
 class Reset extends AuthEvent {}

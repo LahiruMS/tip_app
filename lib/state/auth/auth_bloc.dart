@@ -58,7 +58,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       FacebookService.logout();
       firebase.FirebaseAuth.instance.signOut();
       resetStates(event.context);
-      Navigator.pushReplacementNamed(event.context, Routes.login);
+      if (event.navigate) {
+        Navigator.pushReplacementNamed(event.context, Routes.login);
+      }
     });
     on<Reset>((event, emit) async {
       emit(const AuthState());
