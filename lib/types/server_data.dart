@@ -11,7 +11,7 @@ class DataObject<T> extends Equatable {
         data ?? this.data,
         loading: loading ?? this.loading,
         initialFetchComplete: initialFetchComplete ?? this.initialFetchComplete,
-        error: error?.orElseNull ?? this.error,
+        error: error != null ? error.orElseNull : this.error,
       );
 
   DataObject(this.data, {this.loading = true, this.initialFetchComplete = false, this.error});
@@ -26,11 +26,11 @@ class DataList<T> extends Equatable {
   late final List<T> data;
   late final String? error;
 
-  DataList<T> copyWith({bool? loading, bool? initialFetchComplete, List<T>? data, String? error}) => DataList<T>(
+  DataList<T> copyWith({bool? loading, bool? initialFetchComplete, List<T>? data, Optional<String>? error}) => DataList<T>(
         data ?? this.data,
         loading: loading ?? this.loading,
         initialFetchComplete: initialFetchComplete ?? this.initialFetchComplete,
-        error: error ?? this.error,
+        error: error != null ? error.orElseNull : this.error,
       );
 
   DataList(this.data, {this.loading = true, this.initialFetchComplete = false, this.error});
