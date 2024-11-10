@@ -84,7 +84,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                       baselineType: TextBaseline.alphabetic,
                       child: SvgPicture.asset(
                         'assets/images/svg/add-reply-vector.svg',
-                        color: Colors.grey,
+                        colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.srcIn),
                         fit: BoxFit.contain,
                         width: 8.0, // Adjust size as needed
                         height: 14.0, // Adjust size as needed
@@ -136,7 +136,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                           String reply = _replyController.text.trim();
                           if (reply.isNotEmpty) {
                             final response = await TipService.addComment(widget.tip.id, reply);
-                            if (response != null) {
+                            if (response != null && context.mounted) {
                               setState(() => _isReplyVisible = false);
                               Toast.success(AppLocalizations.of(context)!.sentReply);
                               _replyController.clear();

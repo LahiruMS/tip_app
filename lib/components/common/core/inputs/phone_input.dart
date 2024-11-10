@@ -53,6 +53,20 @@ class _PhoneInputState extends State<PhoneInput> {
     super.initState();
   }
 
+  @override
+  void didUpdateWidget(covariant PhoneInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != oldWidget.value && widget.value != null && widget.value!.isNotEmpty) {
+      PhoneNumber.getRegionInfoFromPhoneNumber(widget.value!).then((value) {
+        if (value.phoneNumber != null) {
+          setState(() {
+            _phoneNumberFuture = Future.value(value);
+          });
+        }
+      }).catchError((e) { });
+    }
+  }
+
   Future<PhoneNumber> getPhoneNumber() {
     return widget.value == null || widget.value!.isEmpty
         ? Future.value(PhoneNumber(isoCode: 'AE', phoneNumber: widget.value!, dialCode: '+971'))

@@ -38,4 +38,6 @@ class SetFormKey extends ProfileEvent {
 
 class SyncCurrentUserDetails extends ProfileEvent {}
 
+class ForceReload extends ProfileEvent {}
+
 class Reset extends ProfileEvent {}

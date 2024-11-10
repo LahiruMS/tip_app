@@ -17,6 +17,7 @@ class ProfileState extends Equatable {
   final bool loading;
   final bool editMode;
   final GlobalKey<FormState>? formKey;
+  final int? forceReload;
 
   ProfileState({
     TextEditingController? firstNameController,
@@ -35,6 +36,7 @@ class ProfileState extends Equatable {
     this.loading = false,
     this.editMode = false,
     this.formKey,
+    this.forceReload,
   }) {
     final currentUser = BlocProvider.of<AuthBloc>(GlobalKeys.navigatorKey.currentContext!).state.currentUser!;
     this.firstNameController = firstNameController ?? TextEditingController(text: currentUser.firstName);
@@ -64,10 +66,11 @@ class ProfileState extends Equatable {
     TextEditingController? ibanController,
     String? phone,
     String? whatsapp,
-    File? profileImage,
+    Optional<File>? profileImage,
     bool? loading,
     bool? editMode,
     GlobalKey<FormState>? formKey,
+    int? forceReload,
   }) =>
       ProfileState(
         firstNameController: firstNameController ?? this.firstNameController,
@@ -82,10 +85,11 @@ class ProfileState extends Equatable {
         ibanController: ibanController ?? this.ibanController,
         phone: phone ?? this.phone,
         whatsapp: whatsapp ?? this.whatsapp,
-        profileImage: profileImage ?? this.profileImage,
+        profileImage: profileImage != null ? profileImage.orElseNull : this.profileImage,
         loading: loading ?? this.loading,
         editMode: editMode ?? this.editMode,
         formKey: formKey ?? this.formKey,
+        forceReload: forceReload ?? this.forceReload,
       );
 
   @override
@@ -106,5 +110,6 @@ class ProfileState extends Equatable {
         loading,
         editMode,
         formKey,
+        forceReload,
       ];
 }

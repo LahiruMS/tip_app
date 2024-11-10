@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart' as tip_bloc;
 import 'package:tipapp/utils/utils.dart';
+
+bool scanned = false;
 
 class Scanner extends StatefulWidget {
   const Scanner({super.key});
@@ -13,41 +16,44 @@ class Scanner extends StatefulWidget {
 }
 
 class _ScannerState extends State<Scanner> with RouteAware {
-  final RouteObserver<PageRoute> _routeObserver = RouteObserver<PageRoute>();
-  final GlobalKey _qrKey = GlobalKey();
-  QRViewController? _controller;
+  final GlobalKey qrKey = GlobalKey();
+  late final QRViewController controller;
 
   @override
   void initState() {
-     WidgetsBinding.instance.addPostFrameCallback((_) async {
-        _routeObserver.subscribe(this, ModalRoute.of(context) as PageRoute);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      routeObserver.subscribe(this, ModalRoute.of(context) as PageRoute);
+      context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     });
     super.initState();
   }
 
   @override
   void dispose() {
-    _routeObserver.unsubscribe(this);
-    _controller?.dispose();
-    context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
+    routeObserver.unsubscribe(this);
+    controller.dispose();
     super.dispose();
   }
 
   @override
   void didPopNext() {
     super.didPopNext();
-    _controller?.resumeCamera();
+    context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
+    controller.resumeCamera();
+    scanned = false;
   }
 
   void _onQRViewCreated(QRViewController controller) {
-    _controller = controller;
-    _controller!.scannedDataStream.listen((scanData) {
+    this.controller = controller;
+    this.controller.scannedDataStream.listen((scanData) {
+      if (scanned) return;
       String scannedKeycloakId = scanData.code ?? '';
       if (scannedKeycloakId.contains("http")) {
         scannedKeycloakId = scannedKeycloakId.split("/").last;
       }
       if (scannedKeycloakId.isNotEmpty && context.mounted) {
-        _controller!.pauseCamera();
+        this.controller.pauseCamera();
+        scanned = true;
         context.read<tip_bloc.TipBloc>().add(tip_bloc.SetScannedUserKeycloakId(scannedKeycloakId));
         Navigator.pushNamed(context, Routes.postQrScan);
       }
@@ -61,7 +67,7 @@ class _ScannerState extends State<Scanner> with RouteAware {
       height: size,
       width: size,
       child: QRView(
-        key: _qrKey,
+        key: qrKey,
         onQRViewCreated: _onQRViewCreated,
         overlay: QrScannerOverlayShape(
           borderColor: Colors.red,

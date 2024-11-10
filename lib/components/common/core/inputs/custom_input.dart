@@ -103,7 +103,10 @@ class CustomInput extends StatelessWidget {
         controller: controller,
         obscureText: obscureText ?? false,
         onChanged: onChange ?? (String value) {},
-        onTapOutside: onTapOutside,
+        onTapOutside: onTapOutside ??
+            (event) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
         initialValue: value,
         decoration: inputDecoration.copyWith(
           prefixIcon: prefixIcon,

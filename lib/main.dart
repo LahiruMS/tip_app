@@ -6,8 +6,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:tipapp/constants/keys.dart';
-import 'package:tipapp/constants/system.dart';
+import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
@@ -68,6 +67,7 @@ class _MyAppState extends State<MyApp> {
                   debugShowCheckedModeBanner: false,
                   theme: Themes.list[globalState.theme],
                   navigatorKey: GlobalKeys.navigatorKey,
+                  navigatorObservers: [routeObserver],
                   localizationsDelegates: AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   locale: Locale(globalState.locale),

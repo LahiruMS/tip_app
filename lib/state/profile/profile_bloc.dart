@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
+import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/storage/dto/upload.dart';
@@ -23,10 +24,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(state.copyWith(whatsapp: event.whatsapp));
     });
     on<SetProfileImage>((event, emit) async {
-      emit(state.copyWith(profileImage: event.image));
+      emit(state.copyWith(profileImage: Optional.ofNullable(event.image)));
     });
     on<RemoveProfileImage>((event, emit) {
-      emit(state.copyWith(profileImage: null));
+      emit(state.copyWith(profileImage: const Optional.empty()));
     });
     on<ToggleEditMode>((event, emit) {
       emit(state.copyWith(editMode: event.editMode ?? !state.editMode));
@@ -87,6 +88,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           whatsapp: currentUser.whatsapp,
         ));
       }
+    });
+    on<ForceReload>((event, emit) async {
+      emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });
     on<Reset>((event, emit) async {
       emit(ProfileState());

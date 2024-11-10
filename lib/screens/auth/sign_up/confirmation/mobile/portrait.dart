@@ -72,6 +72,7 @@ class _PortraitState extends State<Portrait> {
                     TextDivider(text: AppLocalizations.of(context)!.bankDetails),
                     const SizedBox(height: 15),
                     const Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(child: BankNameInput()),
                         SizedBox(width: universalPadding),

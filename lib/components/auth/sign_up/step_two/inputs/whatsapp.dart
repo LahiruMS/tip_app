@@ -15,7 +15,6 @@ class WhatsappInput extends StatelessWidget {
       buildWhen: (previous, current) => previous.whatsapp != current.whatsapp || previous.useSameNumber != current.useSameNumber,
       builder: (context, state) {
         return PhoneInput(
-          key: ValueKey(state.useSameNumber),
           value: state.whatsapp,
           placeholder: AppLocalizations.of(context)!.whatsapp,
           onChange: (PhoneNumber number) {

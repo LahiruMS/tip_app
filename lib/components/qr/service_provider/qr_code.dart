@@ -20,11 +20,11 @@ class _QRCodeState extends State<QRCode> {
   final GlobalKey _qrKey = GlobalKey();
 
   Future<void> _downloadQR() async {
-    final result = await ImageGallerySaver.saveImage(
-      await bufferFromRepaintBoundary(_qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary),
-      name: AppLocalizations.of(context)!.tipappQRCode,
-    );
     if (context.mounted) {
+      final result = await ImageGallerySaver.saveImage(
+        await bufferFromRepaintBoundary(_qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary),
+        name: AppLocalizations.of(context)!.tipappQRCode,
+      );
       if (result != null && result['isSuccess']) {
         Toast.success(AppLocalizations.of(context)!.qrDownloadedSuccessfully);
       } else {
