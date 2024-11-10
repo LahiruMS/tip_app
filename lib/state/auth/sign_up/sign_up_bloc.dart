@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
+import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
@@ -62,10 +63,10 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       emit(state.copyWith(whatsapp: event.whatsapp));
     });
     on<SetProfileImage>((event, emit) async {
-      emit(state.copyWith(profileImage: event.image));
+      emit(state.copyWith(profileImage: Optional.ofNullable(event.image)));
     });
     on<RemoveProfileImage>((event, emit) {
-      emit(state.copyWith(profileImage: null));
+      emit(state.copyWith(profileImage: const Optional.empty()));
     });
     on<StepTwoFormSubmit>((event, emit) async {
       if (state.step2FormKey!.currentState!.validate()) {

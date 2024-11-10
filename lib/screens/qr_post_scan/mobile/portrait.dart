@@ -19,6 +19,12 @@ class Portrait extends StatelessWidget {
         BlocBuilder<TipBloc, TipState>(
           buildWhen: (previous, current) => previous.scannedUser != current.scannedUser,
           builder: (context, state) {
+            if (state.scannedUser.loading) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: universalPadding),
+                child: CircularProgressIndicator(),
+              );
+            }
             if (state.scannedUser.error != null) {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: universalPadding),
