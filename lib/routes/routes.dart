@@ -69,9 +69,9 @@ class Routes {
       case home:
         return PageTransition(child: const Home(), type: PageTransitionType.fade);
       case qr:
-        return PageTransition(child: const QR(), childCurrent: const Home(), type: PageTransitionType.bottomToTop);
+        return PageTransition(child: const QR(), type: PageTransitionType.bottomToTop);
       case postQrScan:
-        return PageTransition(child: const QRPostScan(), childCurrent: const QR(), type: PageTransitionType.rightToLeftJoined);
+        return PageTransition(child: const QRPostScan(), type: PageTransitionType.rightToLeft);
       case tipAndReview:
         return PageTransition(child: const TipAndReview(), childCurrent: const QRPostScan(), type: PageTransitionType.bottomToTopJoined);
       case profile:

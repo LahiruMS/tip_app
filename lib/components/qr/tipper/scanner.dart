@@ -25,6 +25,7 @@ class _ScannerState extends State<Scanner> with RouteAware {
       routeObserver.subscribe(this, ModalRoute.of(context) as PageRoute);
       context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     });
+    scanned = false;
     super.initState();
   }
 
