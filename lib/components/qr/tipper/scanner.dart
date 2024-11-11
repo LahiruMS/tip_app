@@ -6,8 +6,6 @@ import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart' as tip_bloc;
 import 'package:tipapp/utils/utils.dart';
 
-bool scanned = false;
-
 class Scanner extends StatefulWidget {
   const Scanner({super.key});
 
@@ -16,7 +14,7 @@ class Scanner extends StatefulWidget {
 }
 
 class _ScannerState extends State<Scanner> with RouteAware {
-  final GlobalKey qrKey = GlobalKey();
+  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
   late final QRViewController controller;
 
   @override
@@ -25,7 +23,6 @@ class _ScannerState extends State<Scanner> with RouteAware {
       routeObserver.subscribe(this, ModalRoute.of(context) as PageRoute);
       context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     });
-    scanned = false;
     super.initState();
   }
 
@@ -41,21 +38,21 @@ class _ScannerState extends State<Scanner> with RouteAware {
     super.didPopNext();
     context.read<tip_bloc.TipBloc>().add(tip_bloc.Reset());
     controller.resumeCamera();
-    scanned = false;
   }
 
   void _onQRViewCreated(QRViewController controller) {
     this.controller = controller;
     this.controller.scannedDataStream.listen((scanData) {
-      if (scanned) return;
+      if (!context.mounted) return;
+      final tipBloc = context.read<tip_bloc.TipBloc>();
+      if (tipBloc.state.scannedUserKeycloakId != null) return;
       String scannedKeycloakId = scanData.code ?? '';
       if (scannedKeycloakId.contains("http")) {
         scannedKeycloakId = scannedKeycloakId.split("/").last;
       }
       if (scannedKeycloakId.isNotEmpty && context.mounted) {
         this.controller.pauseCamera();
-        scanned = true;
-        context.read<tip_bloc.TipBloc>().add(tip_bloc.SetScannedUserKeycloakId(scannedKeycloakId));
+        tipBloc.add(tip_bloc.SetScannedUserKeycloakId(scannedKeycloakId));
         Navigator.pushNamed(context, Routes.postQrScan);
       }
     });
