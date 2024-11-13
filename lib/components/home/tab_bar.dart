@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tipapp/components/common/core/circle_tab_indicator.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/themes.dart';
@@ -8,11 +9,17 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 
 class CustomTabBar extends StatelessWidget {
-  final double? tabRotateAngle;
-  final EdgeInsetsGeometry? tabPadding;
+  final int currentTabIndex;
   final List<int> disabled = const [];
 
-  const CustomTabBar({super.key, this.tabRotateAngle, this.tabPadding});
+  const CustomTabBar({super.key, required this.currentTabIndex});
+
+  Color getTabColor(int index) {
+    if (disabled.contains(index)) {
+      return AppColors.grayMedium;
+    }
+    return currentTabIndex == index ? Colors.white : AppColors.grayMedium;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +47,12 @@ class CustomTabBar extends StatelessWidget {
         }
       },
       tabs: [
-        const Tab(
-          icon: Icon(
-            Icons.home_rounded,
-            size: 30,
+        Tab(
+          icon: SvgPicture.asset(
+            "assets/images/svg/home.svg",
+            width: 28,
+            height: 28,
+            colorFilter: ColorFilter.mode(getTabColor(0), BlendMode.srcIn),
           ),
         ),
         BlocBuilder<NotificationBloc, NotificationState>(
@@ -52,9 +61,11 @@ class CustomTabBar extends StatelessWidget {
             return Tab(
               icon: Stack(
                 children: [
-                  const Icon(
-                    Icons.notifications,
-                    size: 30,
+                  SvgPicture.asset(
+                    "assets/images/svg/notifications.svg",
+                    width: 28,
+                    height: 28,
+                    colorFilter: ColorFilter.mode(getTabColor(1), BlendMode.srcIn),
                   ),
                   if (state.hasUnreadNotifications())
                     Positioned(
@@ -75,22 +86,34 @@ class CustomTabBar extends StatelessWidget {
             );
           },
         ),
-        const Tab(
-          icon: Icon(
-            Icons.help,
-            size: 30,
+        Tab(
+          icon: SvgPicture.asset(
+            "assets/images/svg/help.svg",
+            width: 30,
+            height: 30,
+            colorFilter: ColorFilter.mode(getTabColor(2), BlendMode.srcIn),
           ),
         ),
-        const Tab(
-          icon: Icon(
-            Icons.person,
-            size: 30,
+        Tab(
+          icon: Transform.translate(
+            offset: const Offset(0, -2),
+            child: SvgPicture.asset(
+              "assets/images/svg/person.svg",
+              width: 28,
+              height: 28,
+              colorFilter: ColorFilter.mode(getTabColor(3), BlendMode.srcIn),
+            ),
           ),
         ),
-        const Tab(
-          icon: Icon(
-            Icons.logout,
-            size: 30,
+        Tab(
+          icon: Transform.translate(
+            offset: const Offset(0, -3),
+            child: SvgPicture.asset(
+              "assets/images/svg/logout.svg",
+              width: 28,
+              height: 28,
+              colorFilter: ColorFilter.mode(getTabColor(4), BlendMode.srcIn),
+            ),
           ),
         ),
       ],

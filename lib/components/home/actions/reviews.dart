@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/utils/size.dart';
 
@@ -31,9 +32,10 @@ class ReviewAction extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.list,
-                  size: 40 / responsiveScaleFactor,
+                SvgPicture.asset(
+                  "assets/images/svg/reviews.svg",
+                  width: 24 / responsiveScaleFactor,
+                  height: 24 / responsiveScaleFactor,
                 ),
                 const SizedBox(width: 12),
                 Text(

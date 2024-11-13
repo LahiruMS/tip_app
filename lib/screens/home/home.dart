@@ -101,9 +101,9 @@ class _HomeState extends State<Home> {
               ),
             ],
           ),
-          bottomNavigationBar: const BottomAppBar(
+          bottomNavigationBar: BottomAppBar(
             color: AppColors.primary,
-            child: CustomTabBar(),
+            child: CustomTabBar(currentTabIndex: tabIndex),
           ),
         );
       }),

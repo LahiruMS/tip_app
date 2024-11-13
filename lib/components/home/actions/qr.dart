@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/user/user.service.dart';
@@ -36,9 +37,16 @@ class QRAction extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Icon(
-                    state.activeRole == UserRole.SERVICE_PROVIDER ? Icons.qr_code : Icons.qr_code_scanner_sharp,
-                    size: screenWidth * 0.6,
+                  SizedBox(
+                    width: screenWidth * 0.6,
+                    height: screenWidth * 0.6,
+                    child: state.activeRole == UserRole.SERVICE_PROVIDER
+                        ? SvgPicture.asset(
+                            "assets/images/svg/qr-code-2.svg",
+                          )
+                        : Image.asset(
+                            "assets/images/qr-scan.png",
+                          ),
                   ),
                   const SizedBox(height: 8),
                   Text(
