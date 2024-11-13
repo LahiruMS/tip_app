@@ -13,6 +13,7 @@ class QRAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
+      buildWhen: (previous, current) => previous.activeRole != current.activeRole,
       builder: (context, state) {
         return GestureDetector(
           onTap: () {
