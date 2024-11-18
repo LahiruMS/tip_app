@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:tipapp/config/themes/text.dart';
 
 import 'colors.dart';
@@ -13,7 +14,13 @@ class Themes {
     colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.light),
     textTheme: lightTextTheme,
     primaryTextTheme: Typography(platform: TargetPlatform.iOS).black,
-    appBarTheme: AppBarTheme(elevation: 0, titleTextStyle: lightTextTheme.displayLarge, backgroundColor: AppColors.background, toolbarHeight: 60),
+    appBarTheme: AppBarTheme(
+      elevation: 0,
+      titleTextStyle: lightTextTheme.displayLarge,
+      backgroundColor: AppColors.background,
+      toolbarHeight: 60,
+      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.black, statusBarBrightness: Brightness.light),
+    ),
     scaffoldBackgroundColor: AppColors.background,
     bottomAppBarTheme: const BottomAppBarTheme(
       color: Colors.white,
@@ -27,15 +34,16 @@ class Themes {
   );
 
   static final _dark = ThemeData(
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     primaryColor: AppColors.primary,
-    colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.dark),
+    colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.light),
     textTheme: darkTextTheme,
     appBarTheme: AppBarTheme(
       elevation: 0,
       titleTextStyle: darkTextTheme.displayLarge,
       backgroundColor: Colors.black,
       toolbarHeight: 70,
+      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.black, statusBarBrightness: Brightness.light),
     ),
     scaffoldBackgroundColor: Colors.black,
     bottomAppBarTheme: const BottomAppBarTheme(
