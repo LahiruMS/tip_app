@@ -20,7 +20,6 @@
 *.idea/
 
 # VS Code related
-.vscode/
 *.code-workspace
 
 # Generated files
@@ -48,34 +47,15 @@ local.properties
 **/ios/Pods/
 **/ios/.symlinks/
 **/ios/Flutter/App.framework
-**/ios/Flutter/Flutter.podspec
-**/ios/Flutter/Flutter.xcframework
-**/ios/Flutter/Flutter.dylib
-**/ios/Flutter/Flutter.framework
 **/ios/Flutter/Flutter.xcframework
 **/ios/Flutter/Flutter.dylib
 
 # Xcode related
 **/ios/Runner.xcworkspace
-**/ios/Pods/
-**/ios/.symlinks/
-**/ios/Flutter/App.framework
-**/ios/Flutter/Flutter.podspec
-**/ios/Flutter/Flutter.xcframework
-**/ios/Flutter/Flutter.dylib
-**/ios/Flutter/Flutter.framework
-**/ios/Flutter/Flutter.xcframework
-**/ios/Flutter/Flutter.dylib
 
 # Misc
 *.DS_Store
-*.class
-*.lock
-*.log
-*.pyc
-*.pyo
 *.so
-*.swp
 .idea
 .vscode
 

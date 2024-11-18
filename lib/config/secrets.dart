@@ -1,5 +1,5 @@
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:tipapp/constants/system.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class Secrets {
   static String? appEnv = String.fromEnvironment("APP_ENV", defaultValue: AppEnv.local.name);
@@ -29,8 +29,7 @@ class Secrets {
     webUrl = (const bool.hasEnvironment(_webUrl) ? const String.fromEnvironment(_webUrl) : dotenv.env[_webUrl])!;
     firebaseApiKey = (const bool.hasEnvironment(_firebaseApiKey) ? const String.fromEnvironment(_firebaseApiKey) : dotenv.env[_firebaseApiKey])!;
     firebaseAppId = (const bool.hasEnvironment(_firebaseAppId) ? const String.fromEnvironment(_firebaseAppId) : dotenv.env[_firebaseAppId])!;
-    firebaseMessagingSenderId =
-        (const bool.hasEnvironment(_firebaseMessagingSenderId) ? const String.fromEnvironment(_firebaseMessagingSenderId) : dotenv.env[_firebaseMessagingSenderId])!;
+    firebaseMessagingSenderId = (const bool.hasEnvironment(_firebaseMessagingSenderId) ? const String.fromEnvironment(_firebaseMessagingSenderId) : dotenv.env[_firebaseMessagingSenderId])!;
     firebaseProjectId = (const bool.hasEnvironment(_firebaseProjectId) ? const String.fromEnvironment(_firebaseProjectId) : dotenv.env[_firebaseProjectId])!;
     firebaseIOSApiKey = (const bool.hasEnvironment(_firebaseIOSApiKey) ? const String.fromEnvironment(_firebaseIOSApiKey) : dotenv.env[_firebaseIOSApiKey])!;
     firebaseIOSAppId = (const bool.hasEnvironment(_firebaseIOSAppId) ? const String.fromEnvironment(_firebaseIOSAppId) : dotenv.env[_firebaseIOSAppId])!;
