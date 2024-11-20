@@ -3,7 +3,7 @@ description: "Extremely simple mobile application for tipping"
 
 publish_to: "none"
 
-version: 1.0.1+4
+version: 1.0.1+5
 
 environment:
   sdk: ">=3.4.3 <4.0.0"

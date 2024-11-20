@@ -19,7 +19,7 @@ class Themes {
       titleTextStyle: lightTextTheme.displayLarge,
       backgroundColor: AppColors.background,
       toolbarHeight: 60,
-      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.black, statusBarBrightness: Brightness.light),
+      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.dark),
     ),
     scaffoldBackgroundColor: AppColors.background,
     bottomAppBarTheme: const BottomAppBarTheme(
@@ -43,7 +43,7 @@ class Themes {
       titleTextStyle: darkTextTheme.displayLarge,
       backgroundColor: Colors.black,
       toolbarHeight: 70,
-      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.black, statusBarBrightness: Brightness.light),
+      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.light),
     ),
     scaffoldBackgroundColor: Colors.black,
     bottomAppBarTheme: const BottomAppBarTheme(
