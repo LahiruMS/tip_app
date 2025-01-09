@@ -30,7 +30,7 @@ class NotificationWidget extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 25,
-                  backgroundColor: Colors.black,
+                  backgroundColor: AppColors.systemRedcolor,
                   child: ClipOval(
                     child: CustomNetworkImage(
                       url: notification!.tipperProfilePictureUrl,
@@ -51,13 +51,21 @@ class NotificationWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 6),
                         child: Text(
                           notification?.title ?? "",
-                          style: Theme.of(context).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold),
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium!
+                              .copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                       const SizedBox(height: 3),
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
-                        child: Text(notification?.date != null ? dateSlashFormatter.format(notification!.date!) : '', style: Theme.of(context).textTheme.bodySmallTeritary),
+                        child: Text(
+                            notification?.date != null
+                                ? dateSlashFormatter.format(notification!.date!)
+                                : '',
+                            style:
+                                Theme.of(context).textTheme.bodySmallTeritary),
                       ),
                       Html(
                         data: notification?.message ?? "",

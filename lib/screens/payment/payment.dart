@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/components/tip_and_review/tip_and_review.dart';
 import 'package:tipapp/constants/constants.dart';
 
+import '../../components/common/core/new_appbar.dart';
 import 'mobile/mobile.dart';
 
-class TipAndReview extends StatelessWidget {
-  const TipAndReview({super.key});
+class PaymentScreen extends StatelessWidget {
+  const PaymentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Check if arguments are passed
+    final args = ModalRoute.of(context)?.settings.arguments as Map?;
+
     return Scaffold(
       body: Column(
         children: [
+
           Expanded(
             child: CustomScrollView(
               slivers: [
-                CustomAppBar(
-                  onBackPress: Navigator.of(context).pop,
-                ),
+
                 SliverList(
                   delegate: SliverChildListDelegate(
                     [
@@ -27,12 +29,15 @@ class TipAndReview extends StatelessWidget {
                         context: context,
                         removeTop: true,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: universalPadding),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: universalPadding),
                           child: ResponsiveSizer(
+
                             builder: (context, orientation, screenType) {
                               return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
                               // if (screenType == ScreenType.mobile) return const Mobile();
                               // return const Tablet();
+
                             },
                           ),
                         ),
@@ -43,7 +48,6 @@ class TipAndReview extends StatelessWidget {
               ],
             ),
           ),
-          const TipSection(),
         ],
       ),
     );

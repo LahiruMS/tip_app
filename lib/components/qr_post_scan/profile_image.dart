@@ -9,11 +9,13 @@ class ProfileImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TipBloc, TipState>(
-      buildWhen: (previous, current) => previous.scannedUser.data?.profilePictureURL != current.scannedUser.data?.profilePictureURL,
+      buildWhen: (previous, current) =>
+          previous.scannedUser.data?.profilePictureURL !=
+          current.scannedUser.data?.profilePictureURL,
       builder: (context, state) {
         return SizedBox(
-          height: 150,
-          width: 150,
+          height: 100,
+          width: 100,
           child: CustomNetworkImage(
             url: state.scannedUser.data?.profilePictureURL,
             radius: BorderRadius.circular(75),

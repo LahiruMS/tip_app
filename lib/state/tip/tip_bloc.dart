@@ -1,7 +1,9 @@
+import 'dart:io';
+
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:equatable/equatable.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
@@ -13,39 +15,53 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/types/server_data.dart';
 import 'package:tipapp/utils/utils.dart';
 
+import '../../screens/tips/give_tip.dart';
+import '../../services/storage/storage.service.dart';
+
 part 'tip_event.dart';
 part 'tip_state.dart';
 
 class TipBloc extends Bloc<TipEvent, TipState> {
   TipBloc() : super(TipState()) {
     initializeListeners() {
-      state.serviceProviderTipPagingController.addPageRequestListener((pageKey) {
+      state.serviceProviderTipPagingController
+          .addPageRequestListener((pageKey) {
         add(FetchServiceProviderTips(page: pageKey));
       });
       state.tipperTipPagingController.addPageRequestListener((pageKey) {
         add(FetchTipperTips(page: pageKey));
       });
     }
+
     initializeListeners();
     on<SetScannedUserKeycloakId>((event, emit) async {
       emit(state.copyWith(scannedUserKeycloakId: event.keycloakId));
-      emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: true, error: const Optional.empty())));
+      emit(state.copyWith(
+          scannedUser: state.scannedUser
+              .copyWith(loading: true, error: const Optional.empty())));
       try {
-        final user = await UserService.getUserByID(event.keycloakId, silent: true);
+        final user =
+            await UserService.getUserByID(event.keycloakId, silent: true);
         if (user != null) {
-          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(data: user, loading: false)));
+          emit(state.copyWith(
+              scannedUser:
+                  state.scannedUser.copyWith(data: user, loading: false)));
         } else {
-          emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false)));
+          emit(state.copyWith(
+              scannedUser: state.scannedUser.copyWith(loading: false)));
         }
       } catch (error) {
-        emit(state.copyWith(scannedUser: state.scannedUser.copyWith(loading: false, error: Optional.ofNullable(error.toString()))));
+        emit(state.copyWith(
+            scannedUser: state.scannedUser.copyWith(
+                loading: false, error: Optional.ofNullable(error.toString()))));
       }
     });
+
     on<SetRating>((event, emit) {
       emit(state.copyWith(rating: event.rating));
     });
     on<SetTipAmount>((event, emit) {
-      emit(state.copyWith(tipAmount: event.tipAmount.clamp(1, 999999)));
+      emit(state.copyWith(tipAmount: event.tipAmount.clamp(0, 999999)));
     });
     on<OnPlusTipAmount>((event, emit) {
       add(SetTipAmount(state.tipAmount + 10));
@@ -53,10 +69,30 @@ class TipBloc extends Bloc<TipEvent, TipState> {
     on<OnMinusTipAmount>((event, emit) {
       add(SetTipAmount(state.tipAmount - 10));
     });
+
+    on<UploadReviewImage>((event, emit) async {
+      try {
+        // Upload the image using StorageService
+        final response = await StorageService.uploadFile(event.image);
+        if (response != null) {
+          // Update the state with the image URL
+          emit(state.copyWith(reviewImageUrl: response.fileUrl));
+        } else {
+          // Handle failure case
+          Toast.error("Image upload failed");
+        }
+      } catch (e) {
+        // Handle errors during upload
+        Toast.error("An error occurred while uploading the image");
+      }
+    });
+
     on<OnSubmit>((event, emit) async {
       emit(state.copyWith(isSubmitting: true));
+
       if (state.rating > 0) {
         final currentUser = event.context.read<AuthBloc>().state.currentUser;
+
         final response = await TipService.createTip(
           tipperID: currentUser!.keyCloakID,
           serviceProviderID: state.scannedUser.data!.keyCloakID,
@@ -65,33 +101,86 @@ class TipBloc extends Bloc<TipEvent, TipState> {
           comment: state.reviewController.text,
           amount: state.tipAmount,
         );
+
         if (response != null) {
-          add(Reset());
+          add(ResetTipInputs());
+
           if (event.context.mounted) {
-            Navigator.pushNamedAndRemoveUntil(event.context, Routes.tipSuccess, (route) => route.isFirst);
-            Toast.success(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.tipSent);
+            if (state.tipAmount == 0) {
+              // Navigate to feedback success and show the appropriate toast
+              Navigator.pushNamedAndRemoveUntil(event.context,
+                  Routes.feedackSucsess, (route) => route.isFirst);
+              Toast.success(
+                  AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
+                      .reviews);
+            } else if (state.tipAmount > 0) {
+              // Navigate to payments and show the appropriate toast
+              Navigator.pushNamedAndRemoveUntil(
+                  event.context, Routes.payment, (route) => route.isFirst);
+              Toast.success(
+                  AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
+                      .tipSent);
+            }
           }
         }
       } else {
-        Toast.error(AppLocalizations.of(event.context)!.reviewStarSelectionIsRequired);
+        // Handle the case where the rating is not greater than 0, if needed
+        // Uncomment the line below if you want to show an error message
+        // Toast.error(AppLocalizations.of(event.context)!.reviewStarSelectionIsRequired);
       }
+
       emit(state.copyWith(isSubmitting: false));
     });
-    on<ResetTipInputs>((event, emit) {
-      emit(state.copyWith(tipAmount: 10, rating: 0, reviewController: TextEditingController()));
+
+    on<OnNextButtonPressed>((event, emit) async {
+      // Check if rating is 0
+      if (state.rating == 0) {
+        Toast.error(
+            AppLocalizations.of(event.context)!.reviewStarSelectionIsRequired);
+      } else {
+        // Navigate to GiveTips screen
+        if (event.context.mounted) {
+          Navigator.push(
+            event.context,
+            MaterialPageRoute(builder: (context) => GiveTips()),
+          );
+        }
+      }
     });
+
+    on<ResetTipInputs>((event, emit) {
+      add(RemoveReviewImage());
+      emit(state.copyWith(
+        tipAmount: 0,
+        rating: 0,
+        reviewController: TextEditingController(), // Clears review input
+      ));
+    });
+
     on<FetchServiceProviderTips>((event, emit) async {
       state.serviceProviderTipPagingController.processRequest(
-        (page, pageSize) => TipService.getTipList(page, pageSize, role: UserRole.SERVICE_PROVIDER),
+        (page, pageSize) => TipService.getTipList(page, pageSize,
+            role: UserRole.SERVICE_PROVIDER),
         event.page,
       );
     });
     on<FetchTipperTips>((event, emit) async {
       state.tipperTipPagingController.processRequest(
-        (page, pageSize) => TipService.getTipList(page, pageSize, role: UserRole.TIPPER),
+        (page, pageSize) =>
+            TipService.getTipList(page, pageSize, role: UserRole.TIPPER),
         event.page,
       );
     });
+
+    on<SetReview>((event, emit) {
+      state.reviewController.text = event.review;
+      emit(state.copyWith());
+    });
+
+    on<RemoveReviewImage>((event, emit) {
+      emit(state.copyWith(reviewImageUrl: ''));
+    });
+
     on<ForceReload>((event, emit) {
       emit(state.copyWith(forceReload: DateTime.now().millisecondsSinceEpoch));
     });

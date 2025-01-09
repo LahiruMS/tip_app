@@ -9,7 +9,9 @@ class ProfileImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TipBloc, TipState>(
-      buildWhen: (previous, current) => previous.scannedUser.data?.profilePictureURL != current.scannedUser.data?.profilePictureURL,
+      buildWhen: (previous, current) =>
+          previous.scannedUser.data?.profilePictureURL !=
+          current.scannedUser.data?.profilePictureURL,
       builder: (context, state) {
         return SizedBox(
           height: 100,
@@ -18,7 +20,7 @@ class ProfileImage extends StatelessWidget {
             url: state.scannedUser.data?.profilePictureURL,
             radius: BorderRadius.circular(50),
             errorWidget: Image.asset(
-              'assets/images/profile.png',
+              'assets/images/person.png',
               fit: BoxFit.contain,
             ),
           ),

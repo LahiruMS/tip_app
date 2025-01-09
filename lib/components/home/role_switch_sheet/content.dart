@@ -15,14 +15,16 @@ class RoleSwitchContent extends StatelessWidget {
 
   void onRoleSelected(BuildContext context, UserRole role) {
     final authBloc = context.read<AuthBloc>();
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(); // Close the RoleSwitchContent dialog first.
     if (authBloc.state.activeRole != role) {
       showQuestionDialog(
         context,
         question: authBloc.state.currentUser!.role != UserRole.BOTH
-            ? AppLocalizations.of(context)!.doYouReallyWantToSignInAsA(role.localizedValue())
-            : AppLocalizations.of(context)!.doYouReallyWantToSwitchTo(role.localizedValue()),
-        onYes: (BuildContext context) async {
+            ? AppLocalizations.of(context)!
+                .doYouReallyWantToSignInAsA(role.localizedValue())
+            : AppLocalizations.of(context)!
+                .doYouReallyWantToSwitchTo(role.localizedValue()),
+        onYes: (BuildContext dialogContext) async {
           if (authBloc.state.currentUser!.role != UserRole.BOTH) {
             await UserService.updateCurrentUserRole(UserRole.BOTH).then((user) {
               if (user != null) {
@@ -31,10 +33,12 @@ class RoleSwitchContent extends StatelessWidget {
             });
           }
           authBloc.add(SetActiveRole(role));
-          if (context.mounted) Navigator.of(context).pop();
+          if (dialogContext.mounted)
+            Navigator.of(dialogContext).pop(); // Close dialog.
         },
-        onNo: (BuildContext context) {
-          if (context.mounted) Navigator.of(context).pop();
+        onNo: (BuildContext dialogContext) {
+          if (dialogContext.mounted)
+            Navigator.of(dialogContext).pop(); // Close dialog.
         },
       );
     }
@@ -56,36 +60,52 @@ class RoleSwitchContent extends StatelessWidget {
                   alignment: Alignment.center,
                   child: Text(
                     AppLocalizations.of(context)!.switchAccounts,
-                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.w700),
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineSmall!
+                        .copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 ...(state.activeRole == UserRole.SERVICE_PROVIDER
                     ? [
                         RoundedTextButton(
                           AppLocalizations.of(context)!.serviceProvider,
-                          onPressed: () => onRoleSelected(context, UserRole.SERVICE_PROVIDER),
+                          onPressed: () => onRoleSelected(
+                              context, UserRole.SERVICE_PROVIDER),
                           suffixIcon: Icons.check_circle,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          horizontalPadding: 24.0, // Add horizontal padding
                         ),
                         RoundedTextButton(
-                          state.currentUser!.role != UserRole.BOTH ? AppLocalizations.of(context)!.signInAsATipper : AppLocalizations.of(context)!.tipper,
-                          onPressed: () => onRoleSelected(context, UserRole.TIPPER),
+                          state.currentUser!.role != UserRole.BOTH
+                              ? AppLocalizations.of(context)!.signInAsATipper
+                              : AppLocalizations.of(context)!.tipper,
+                          onPressed: () =>
+                              onRoleSelected(context, UserRole.TIPPER),
                           type: ButtonType.secondary,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          horizontalPadding: 24.0, // Add horizontal padding
                         ),
                       ]
                     : [
                         RoundedTextButton(
                           AppLocalizations.of(context)!.tipper,
-                          onPressed: () => onRoleSelected(context, UserRole.TIPPER),
+                          onPressed: () =>
+                              onRoleSelected(context, UserRole.TIPPER),
                           suffixIcon: Icons.check_circle,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          horizontalPadding: 24.0, // Add horizontal padding
                         ),
                         RoundedTextButton(
-                          state.currentUser!.role != UserRole.BOTH ? AppLocalizations.of(context)!.signInAsAServiceProvider : AppLocalizations.of(context)!.serviceProvider,
-                          onPressed: () => onRoleSelected(context, UserRole.SERVICE_PROVIDER),
+                          state.currentUser!.role != UserRole.BOTH
+                              ? AppLocalizations.of(context)!
+                                  .signInAsAServiceProvider
+                              : AppLocalizations.of(context)!.serviceProvider,
+                          onPressed: () => onRoleSelected(
+                              context, UserRole.SERVICE_PROVIDER),
                           type: ButtonType.secondary,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          horizontalPadding: 24.0, // Add horizontal padding
                         ),
                       ]),
                 Container(height: 10),

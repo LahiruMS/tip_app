@@ -29,6 +29,7 @@
   "seeLess": "See less",
   "tipApp": "Tip App",
 
+
   "@_AUTH": "--------------------------------------------------------------------------------------------",
 
   "typeYourEmail": "Type your email",
@@ -182,7 +183,8 @@
 
   "@_TIP_HISTORY": "--------------------------------------------------------------------------------------------",
   
-  "amount": "Amount",
+  "amount": "Tip Amount",
+  "aed": "AED",
   "totalTipsSent": "Total Tips Sent",
   "tipReceived": "Tip Received",
 
@@ -229,8 +231,10 @@
   "whatElseCanIDoToImproveMyService": "What else can I do to improve my service?",
   "reviewStarSelectionIsRequired": "Review star selection is required",
   "tipSent": "Tip sent",
+  "reviewSent": "Review sent",
   "thankYou": "Thank You!",
   "thankYouForUsingTippingApp": "Thank you for using the tipping app!",
+  "skip": "Skip",
 
   "@_REVIEWS": "--------------------------------------------------------------------------------------------",
 

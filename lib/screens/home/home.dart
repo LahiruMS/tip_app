@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
-import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/components/home/home.dart';
 import 'package:tipapp/config/themes/colors.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -12,6 +11,8 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 import 'package:tipapp/utils/size.dart';
 
+import '../../components/common/core/appbar.dart';
+import '../../services/user/model/user_role.dart';
 import 'mobile/mobile.dart';
 
 class Home extends StatefulWidget {
@@ -33,6 +34,8 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<AuthBloc>().state;
+
     return DefaultTabController(
       length: 5,
       initialIndex: tabIndex,
@@ -48,22 +51,85 @@ class _HomeState extends State<Home> {
         return Scaffold(
           body: Stack(
             children: [
-              if (tabIndex == 0) Positioned(
-                bottom: 0,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+              if (tabIndex == 0)
+                if (state.activeRole == UserRole.SERVICE_PROVIDER)
+                  Positioned(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Color.fromARGB(255, 56, 6, 7),
+                            AppColors.systemRedcolor,
+                            AppColors.systemRed,
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
+                        borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(70),
+                          bottomRight: Radius.circular(70),
+                        ),
+                      ),
+                      height: screenHeight * 0.54,
+                      width: screenWidth,
+                      child: Stack(
+                        children: [
+                          // First rotated rectangle
+                          Positioned(
+                            top: -60,
+                            right: -330,
+                            child: Transform.rotate(
+                              angle: -0.6,
+                              child: Container(
+                                width: 371,
+                                height: 367,
+                                decoration: BoxDecoration(
+                                  color: AppColors.systemBrown,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                            ),
+                          ),
+                          // Second rotated rectangle
+                          Positioned(
+                            top: -20,
+                            right: -330,
+                            child: Transform.rotate(
+                              angle: -0.6,
+                              child: Container(
+                                width: 370,
+                                height: 367,
+                                decoration: BoxDecoration(
+                                  color: AppColors.systemRedcolor,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else if (state.activeRole == UserRole.TIPPER)
+                  Positioned(
+                    bottom: 0,
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(20),
+                          topRight: Radius.circular(20),
+                        ),
+                      ),
+                      height: screenHeight * 0.4,
+                      width: screenWidth,
+                    ),
                   ),
-                  height: screenHeight * 0.4,
-                  width: screenWidth,
-                ),
-              ),
               NestedScrollView(
                 headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                  CustomAppBar(
-                    actions: actionsForCurrentTab(tabIndex),
-                  )
+                  // CustomAppBar(
+                  //   actions: actionsForCurrentTab(tabIndex),
+                  // ),
                 ],
                 body: TabBarView(
                   physics: const NeverScrollableScrollPhysics(),
@@ -71,7 +137,9 @@ class _HomeState extends State<Home> {
                     RefreshIndicator(
                       onRefresh: () async {
                         context.read<AuthBloc>().add(RefreshUser(context));
-                        context.read<NotificationBloc>().add(const FetchNotifications());
+                        context
+                            .read<NotificationBloc>()
+                            .add(const FetchNotifications());
                       },
                       child: CustomScrollView(
                         slivers: [
@@ -79,12 +147,14 @@ class _HomeState extends State<Home> {
                             delegate: SliverChildListDelegate(
                               [
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                                  child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                                    return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                                    // if (screenType == ScreenType.mobile) return const Mobile();
-                                    // return const Tablet();
-                                  }),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: universalPadding),
+                                  child: ResponsiveSizer(
+                                    builder: (context, orientation, screenType) {
+                                      return const Mobile();
+                                      // TODO: Adjust for mobile and tablet layouts
+                                    },
+                                  ),
                                 )
                               ],
                             ),
@@ -102,11 +172,17 @@ class _HomeState extends State<Home> {
             ],
           ),
           bottomNavigationBar: BottomAppBar(
-            color: AppColors.primary,
-            child: CustomTabBar(currentTabIndex: tabIndex),
+            color: state.activeRole == UserRole.SERVICE_PROVIDER
+                ? Colors.transparent
+                : AppColors.primary,
+            child: CustomTabBar(
+              currentTabIndex: tabIndex,
+              activeRole: state.activeRole,
+            ),
           ),
         );
       }),
     );
   }
+
 }

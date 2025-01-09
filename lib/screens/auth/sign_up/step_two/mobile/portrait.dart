@@ -25,7 +25,10 @@ class _PortraitState extends State<Portrait> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Branding(),
+        const Branding(
+          width: 120.0,
+          height: 120.0,
+        ),
         const SizedBox(height: 20),
         const PageTitle(),
         const SizedBox(height: 30),

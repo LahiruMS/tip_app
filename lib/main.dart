@@ -1,26 +1,27 @@
 import 'dart:io';
+
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:upgrader/upgrader.dart';
-import 'package:tipapp/state/main.dart';
-import 'package:tipapp/utils/utils.dart';
-import 'package:tipapp/routes/routes.dart';
-import 'package:tipapp/config/secrets.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tipapp/constants/constants.dart';
-import 'package:tipapp/state/auth/auth_bloc.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:tipapp/config/themes/themes.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:tipapp/config/firebase_options.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:tipapp/services/user/model/user.dart';
-import 'package:tipapp/state/global/global_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:tipapp/config/firebase_options.dart';
+import 'package:tipapp/config/secrets.dart';
+import 'package:tipapp/config/themes/themes.dart';
+import 'package:tipapp/constants/constants.dart';
+import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
+import 'package:tipapp/services/user/model/user.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
+import 'package:tipapp/state/global/global_bloc.dart';
+import 'package:tipapp/state/main.dart';
+import 'package:tipapp/utils/utils.dart';
+import 'package:upgrader/upgrader.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,15 +32,22 @@ void main() async {
   Secrets.load();
   List<Future> futures = [];
   if (DefaultFirebaseOptions.currentPlatform != null && Firebase.apps.isEmpty) {
-    futures.add(Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).then((result) {
+    futures.add(
+        Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+            .then((result) {
       return FCMService.initialize();
     }));
   }
   futures.add(AuthService.getCurrentUser());
   final futureResults = await Future.wait(futures);
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarBrightness: Brightness.light));
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
-    runApp(MyApp(authenticated: futureResults.last != null && (futureResults.last as User).absolute()));
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarBrightness: Brightness.light));
+  SystemChrome.setPreferredOrientations(
+      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
+    runApp(MyApp(
+        authenticated: futureResults.last != null &&
+            (futureResults.last as User).absolute()));
   });
 }
 
@@ -63,17 +71,22 @@ class _MyAppState extends State<MyApp> {
               builder: (context, authState) {
                 return MaterialApp(
                   builder: FToastBuilder(),
-                  onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
+                  onGenerateTitle: (context) =>
+                      AppLocalizations.of(context)!.title,
                   debugShowCheckedModeBanner: false,
                   theme: Themes.list[globalState.theme],
                   navigatorKey: GlobalKeys.navigatorKey,
                   navigatorObservers: [routeObserver],
-                  localizationsDelegates: AppLocalizations.localizationsDelegates,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   locale: Locale(globalState.locale),
                   onGenerateRoute: Routes.onGenerateRoute,
                   home: UpgradeAlert(
-                    upgrader: Upgrader(dialogStyle: Platform.isIOS ? UpgradeDialogStyle.cupertino : UpgradeDialogStyle.material),
+                    upgrader: Upgrader(
+                        dialogStyle: Platform.isIOS
+                            ? UpgradeDialogStyle.cupertino
+                            : UpgradeDialogStyle.material),
                     child: Stack(
                       children: [
                         Builder(

@@ -6,6 +6,6 @@ class UploadResponse {
   });
 
   factory UploadResponse.fromJson(Map<String, dynamic> json) => UploadResponse(
-        fileUrl: json['fileUrl'] ?? "",
-      );
+    fileUrl: json['fileUrl'] ?? "",
+  );
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/auth/sign_up/confirmation/confirmation.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
@@ -30,7 +30,10 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const Branding(),
+        const Branding(
+          width: 120.0,
+          height: 120.0,
+        ),
         const SizedBox(height: 20),
         Form(
           key: _formKey,
@@ -65,11 +68,13 @@ class _PortraitState extends State<Portrait> {
               ),
               const SizedBox(height: 15),
               const BioInput(),
-              if (context.read<AuthBloc>().state.activeRole == UserRole.SERVICE_PROVIDER)
+              if (context.read<AuthBloc>().state.activeRole ==
+                  UserRole.SERVICE_PROVIDER)
                 Column(
                   children: [
                     const SizedBox(height: 15),
-                    TextDivider(text: AppLocalizations.of(context)!.bankDetails),
+                    TextDivider(
+                        text: AppLocalizations.of(context)!.bankDetails),
                     const SizedBox(height: 15),
                     const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,

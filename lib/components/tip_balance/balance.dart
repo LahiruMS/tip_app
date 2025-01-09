@@ -15,7 +15,7 @@ class Balance extends StatelessWidget {
         children: [
           Text(
             AppLocalizations.of(context)!.amount,
-            style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.w400),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w300),
           ),
           SizedBox(height: screenHeight * 0.01),
           BlocBuilder<AuthBloc, AuthState>(

@@ -40,7 +40,10 @@ class ReviewAction extends StatelessWidget {
                 const SizedBox(width: 12),
                 Text(
                   AppLocalizations.of(context)!.reviews,
-                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium!
+                      .copyWith(fontSize: 13),
                 ),
               ],
             )),

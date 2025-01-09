@@ -14,7 +14,11 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Branding(),
+        const Branding(
+          width: 108.0,
+          height: 108.0,
+          text: 'The Tipping App',
+        ),
         const SizedBox(height: 30),
         BlocBuilder<TipBloc, TipState>(
           buildWhen: (previous, current) => previous.scannedUser != current.scannedUser,

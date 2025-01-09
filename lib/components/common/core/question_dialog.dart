@@ -5,10 +5,16 @@ import 'package:tipapp/components/common/core/buttons/rounded_text_button/varian
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 
-void showQuestionDialog(BuildContext context, {required String question, required Function(BuildContext context) onYes, required Function(BuildContext context) onNo}) {
+void showQuestionDialog(
+  BuildContext context, {
+  required String question,
+  required Function(BuildContext dialogContext) onYes,
+  required Function(BuildContext dialogContext) onNo,
+}) {
   showDialog(
     context: context,
-    builder: (BuildContext context) {
+    barrierDismissible: false, // Prevent accidental dismissal.
+    builder: (BuildContext dialogContext) {
       return AlertDialog(
         backgroundColor: AppColors.background,
         content: Container(
@@ -26,7 +32,7 @@ void showQuestionDialog(BuildContext context, {required String question, require
               Text(
                 question,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmallSecondary,
+                style: Theme.of(dialogContext).textTheme.headlineSmallSecondary,
               ),
             ],
           ),
@@ -37,16 +43,26 @@ void showQuestionDialog(BuildContext context, {required String question, require
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 RoundedTextButton(
-                  AppLocalizations.of(context)!.yes,
-                  onPressed: () => onYes(context),
-                  padding: const EdgeInsets.symmetric(horizontal: universalPadding, vertical: 8),
+                  AppLocalizations.of(dialogContext)!.yes,
+                  onPressed: () {
+                    onYes(dialogContext); // Pass dialog context to onYes.
+                  },
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: universalPadding,
+                    vertical: 8,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 RoundedTextButton(
-                  AppLocalizations.of(context)!.no,
+                  AppLocalizations.of(dialogContext)!.no,
                   type: ButtonType.secondary,
-                  onPressed: () => onNo(context),
-                  padding: const EdgeInsets.symmetric(horizontal: universalPadding, vertical: 8),
+                  onPressed: () {
+                    onNo(dialogContext); // Pass dialog context to onNo.
+                  },
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: universalPadding,
+                    vertical: 8,
+                  ),
                 ),
               ],
             ),

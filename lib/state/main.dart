@@ -12,6 +12,8 @@ import 'package:tipapp/state/notification/notification_bloc.dart' as notificatio
 import 'package:tipapp/state/tip/tip_bloc.dart' as tip;
 import 'package:tipapp/state/settings/setting_bloc.dart';
 
+import 'auth/auth_bloc.dart';
+
 List<SingleChildWidget> rootBlocProviders = [
   BlocProvider(create: (context) {
     final bloc = GlobalBloc();

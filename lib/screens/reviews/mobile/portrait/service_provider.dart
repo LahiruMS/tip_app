@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tipapp/components/reviews/service_provider/service_provider.dart';
-import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';
+
+import '../../../../components/common/core/new_appbar.dart';
 
 class ServiceProvider extends StatelessWidget {
   const ServiceProvider({super.key});
@@ -10,8 +11,8 @@ class ServiceProvider extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        Branding(),
         SizedBox(height: 30),
+        CustomAppBarRow(),
         PageTitle(),
         SizedBox(height: 30),
         Summary(),

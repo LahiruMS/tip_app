@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tipapp/components/profile/profile.dart';
-import 'package:tipapp/components/common/branding.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/components/profile/profile.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
+
+import '../../../components/common/core/new_appbar2.dart';
 
 class Portrait extends StatefulWidget {
   const Portrait({super.key});
@@ -30,10 +31,12 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const Branding(),
-        const SizedBox(height: 20),
+        const SizedBox(height: 30),
+        const CustomAppBarRow2(
+          isProfileScreen: true,
+        ),
         const PageTitle(),
-        const SizedBox(height: 20),
+        const SizedBox(height: 5),
         Form(
           key: _formKey,
           child: Column(
@@ -69,11 +72,15 @@ class _PortraitState extends State<Portrait> {
               ),
               const SizedBox(height: 15),
               const BioInput(),
-              if (context.read<AuthBloc>().state.currentUser!.role == UserRole.SERVICE_PROVIDER || context.read<AuthBloc>().state.currentUser!.role == UserRole.BOTH)
+              if (context.read<AuthBloc>().state.currentUser!.role ==
+                      UserRole.SERVICE_PROVIDER ||
+                  context.read<AuthBloc>().state.currentUser!.role ==
+                      UserRole.BOTH)
                 Column(
                   children: [
                     const SizedBox(height: 15),
-                    TextDivider(text: AppLocalizations.of(context)!.bankDetails),
+                    TextDivider(
+                        text: AppLocalizations.of(context)!.bankDetails),
                     const SizedBox(height: 15),
                     const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,

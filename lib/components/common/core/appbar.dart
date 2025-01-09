@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
@@ -21,7 +23,7 @@ class CustomAppBar extends StatelessWidget {
     return SliverAppBar(
       floating: true,
       scrolledUnderElevation: 0,
-      expandedHeight: 50,
+      expandedHeight: 100,
       backgroundColor: Colors.transparent,
       leading: onBackPress != null
           ? GestureDetector(
@@ -45,8 +47,30 @@ class CustomAppBar extends StatelessWidget {
                 color: AppColors.primary,
                 size: 27,
               )),
+
+        // Add Notification Icon
+        GestureDetector(
+          onTap: () {
+            // Handle notification icon tap, e.g., navigate to a notifications page
+            Navigator.pushNamed(
+                context, Routes.notifications); // Replace with your route
+          },
+          child: Padding(
+            padding: const EdgeInsets.only(
+              right: 18,
+            ),
+            child: SvgPicture.asset(
+              'assets/images/svg/notifications.svg', // Path to your SVG file
+              height: 24,
+              width: 24,
+              color: AppColors.primary, // Change the color if needed
+            ),
+          ),
+        ),
+
         if (actions != null) ...actions!,
-        if (settings || actions != null) const SizedBox(width: universalPadding),
+        if (settings || actions != null)
+          const SizedBox(width: universalPadding),
       ],
     );
   }

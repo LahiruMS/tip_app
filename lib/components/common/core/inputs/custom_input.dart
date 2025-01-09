@@ -63,6 +63,8 @@ class CustomInput extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
   final AutovalidateMode? autovalidateMode;
+  final Function(String)? onChanged;  // Add this line
+
 
   const CustomInput({
     super.key,
@@ -93,6 +95,7 @@ class CustomInput extends StatelessWidget {
     this.inputFormatters,
     this.validator,
     this.autovalidateMode,
+    this.onChanged,
   });
 
   @override
@@ -117,12 +120,21 @@ class CustomInput extends StatelessWidget {
           hintStyle: Theme.of(context).textTheme.bodyLargePlaceholder,
           fillColor: AppColors.inputBackground,
           filled: filled ?? !readOnly,
-          contentPadding: padding ?? EdgeInsets.symmetric(horizontal: (prefixIcon != null ? 10 : 14), vertical: readOnly ? 2 : 10),
+          contentPadding: padding ??
+              EdgeInsets.symmetric(
+                  horizontal: (prefixIcon != null ? 10 : 14),
+                  vertical: readOnly ? 2 : 10),
           enabledBorder: enabledBorder,
           disabledBorder: InputBorder.none,
           enabled: !readOnly,
-          floatingLabelBehavior: floatingLabelBehavior ?? (readOnly ? FloatingLabelBehavior.always : FloatingLabelBehavior.never),
-          floatingLabelStyle: Theme.of(context).textTheme.bodyLargePlaceholder.copyWith(fontSize: 17),
+          floatingLabelBehavior: floatingLabelBehavior ??
+              (readOnly
+                  ? FloatingLabelBehavior.always
+                  : FloatingLabelBehavior.never),
+          floatingLabelStyle: Theme.of(context)
+              .textTheme
+              .bodyLargePlaceholder
+              .copyWith(fontSize: 17),
           errorMaxLines: 3,
         ),
         style: textStyle ?? Theme.of(context).textTheme.bodyLarge,

@@ -3,10 +3,13 @@ plugins {
     // START: FlutterFire Configuration
     id 'com.google.gms.google-services'
     // END: FlutterFire Configuration
-    id "kotlin-android"
+    id "kotlin-android"  // Ensure this plugin is applied
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
+
+// Define the Kotlin version at the top
+ext.kotlin_version = '1.9.24'  // Update to the latest Kotlin verflutter cleansion
 
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file("local.properties")
@@ -36,6 +39,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_1_8
     }
 
+    kotlinOptions {
+        jvmTarget = "1.8"  // Set JVM target to 1.8 or the required version
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.gcect.tipapp"
@@ -61,8 +68,10 @@ flutter {
     source = "../.."
 }
 
-dependencies{
+dependencies {
     implementation 'com.facebook.android:facebook-login:latest.release'
     implementation 'com.facebook.android:facebook-android-sdk:latest.release'
     implementation 'com.android.support:multidex:1.0.3'
+    // Add the Kotlin standard library with the defined version
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 }

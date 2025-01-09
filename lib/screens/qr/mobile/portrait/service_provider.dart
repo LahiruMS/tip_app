@@ -10,7 +10,11 @@ class ServiceProvider extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        Branding(),
+        Branding(
+          width: 108.0,
+          height: 108.0,
+          text: 'The Tipping App',
+        ),
         SizedBox(height: 30),
         PageTitle(),
         SizedBox(height: 30),

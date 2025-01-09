@@ -11,7 +11,8 @@ class Themes {
   static final _light = ThemeData(
     brightness: Brightness.light,
     primaryColor: AppColors.primary,
-    colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.light),
+    colorScheme: const ColorScheme.light(
+        primary: AppColors.primary, brightness: Brightness.light),
     textTheme: lightTextTheme,
     primaryTextTheme: Typography(platform: TargetPlatform.iOS).black,
     appBarTheme: AppBarTheme(
@@ -19,7 +20,9 @@ class Themes {
       titleTextStyle: lightTextTheme.displayLarge,
       backgroundColor: AppColors.background,
       toolbarHeight: 60,
-      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.dark),
+      systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.dark),
     ),
     scaffoldBackgroundColor: AppColors.background,
     bottomAppBarTheme: const BottomAppBarTheme(
@@ -36,14 +39,17 @@ class Themes {
   static final _dark = ThemeData(
     brightness: Brightness.light,
     primaryColor: AppColors.primary,
-    colorScheme: const ColorScheme.light(primary: AppColors.primary, brightness: Brightness.light),
+    colorScheme: const ColorScheme.light(
+        primary: AppColors.primary, brightness: Brightness.light),
     textTheme: darkTextTheme,
     appBarTheme: AppBarTheme(
       elevation: 0,
       titleTextStyle: darkTextTheme.displayLarge,
       backgroundColor: Colors.black,
       toolbarHeight: 70,
-      systemOverlayStyle: const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.light),
+      systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light),
     ),
     scaffoldBackgroundColor: Colors.black,
     bottomAppBarTheme: const BottomAppBarTheme(

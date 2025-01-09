@@ -25,7 +25,7 @@ class _InfiniteScrollViewState extends State<InfiniteScrollView> {
         children: [
           Text(
             AppLocalizations.of(context)!.feedback,
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 13),
           ),
           const SizedBox(height: 15),
           PagedListView<int, Tip>(

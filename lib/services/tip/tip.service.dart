@@ -11,10 +11,11 @@ class TipService {
     required String? tipperID,
     String? serviceProviderID,
     required String date,
-    required int rating,
-    required String comment,
-    required double amount,
+    required int? rating,
+    required String? comment,
+    required double? amount,
     Currency currency = Currency.AED,
+    String? reviewImageUrl, // New field added here
   }) async {
     final response = await http.post("/tip-management", payload: {
       "TipperID": tipperID,
@@ -24,20 +25,29 @@ class TipService {
       "Review": comment,
       "Rating": rating,
       "Currency": currency.name,
+      "ReviewImageUrl": reviewImageUrl, // Include the new field in the payload
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
 
-  static Future<Tip?> addComment(int id, String comment) async {
-    final response = await http.patch("/tip-management/$id/add-comment", payload: {
+  static Future<Tip?> addComment(int id, String comment,
+      {String? reviewImageUrl}) async {
+    final response =
+        await http.patch("/tip-management/$id/add-comment", payload: {
       "comment": comment,
+      "ReviewImageUrl":
+          reviewImageUrl, // Include the new field in the comment update
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
 
-  static Future<PaginatedResponse<Tip>> getTipList(int page, int limit, {UserRole role = UserRole.TIPPER}) async {
-    final response = await http.get("/tip-management/${role == UserRole.SERVICE_PROVIDER ? "service-provider" : "tipper"}?page=$page&limit=$limit");
-    if (response != null && response['data'] != null && response['data'] is Map<String, dynamic>) {
+  static Future<PaginatedResponse<Tip>> getTipList(int page, int limit,
+      {UserRole role = UserRole.TIPPER}) async {
+    final response = await http.get(
+        "/tip-management/${role == UserRole.SERVICE_PROVIDER ? "service-provider" : "tipper"}?page=$page&limit=$limit");
+    if (response != null &&
+        response['data'] != null &&
+        response['data'] is Map<String, dynamic>) {
       return PaginatedResponse<Tip>.fromJson(response['data'], Tip.fromJson);
     }
     return PaginatedResponse<Tip>(items: const []);

@@ -39,9 +39,9 @@ class _TipBalanceState extends State<TipBalance> {
               Expanded(
                 child: CustomScrollView(
                   slivers: [
-                    CustomAppBar(
-                      onBackPress: Navigator.of(context).pop,
-                    ),
+                    // CustomAppBar(
+                    //   onBackPress: Navigator.of(context).pop,
+                    // ),
                     SliverList(
                       delegate: SliverChildListDelegate(
                         [

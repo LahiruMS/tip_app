@@ -9,6 +9,10 @@ class AppColors {
   static const systemGreen = Color.fromRGBO(52, 199, 89, 1);
   static const systemRed = Color.fromRGBO(255, 105, 97, 1);
   static const systemGold = Color.fromRGBO(244, 208, 27, 1);
+  static const systemRedcolor = Color(0xFFD71921);
+  static const systemWhite = Colors.white;
+  static const systemBrown = Color(0xFF760E13);
+  static const systemBrownsecond = Color(0xFF44090C);
 
   static const background = Color(0xFFF8F7FF);
   static const inputBackground = Colors.white;

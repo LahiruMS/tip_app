@@ -11,6 +11,7 @@ class AuthState extends Equatable {
   final User? currentUser;
   final UserRole? activeRole;
 
+
   const AuthState({this.currentUser, this.activeRole});
 
   AuthState copyWith({User? currentUser, UserRole? activeRole}) => AuthState(
@@ -20,4 +21,6 @@ class AuthState extends Equatable {
 
   @override
   List get props => [currentUser, activeRole];
+
+  get user => null;
 }

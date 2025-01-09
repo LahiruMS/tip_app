@@ -12,11 +12,15 @@ class TipAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
-        buildWhen: (previous, current) => previous.activeRole != current.activeRole,
+        buildWhen: (previous, current) =>
+            previous.activeRole != current.activeRole,
         builder: (context, state) {
           return GestureDetector(
             onTap: () {
-              Navigator.of(context).pushNamed(state.activeRole == UserRole.SERVICE_PROVIDER ? Routes.balance : Routes.history);
+              Navigator.of(context).pushNamed(
+                  state.activeRole == UserRole.SERVICE_PROVIDER
+                      ? Routes.balance
+                      : Routes.tipAndReview);
             },
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 68),
@@ -38,13 +42,23 @@ class TipAction extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        state.activeRole == UserRole.SERVICE_PROVIDER ? Icons.account_balance : Icons.history,
-                        size: (state.activeRole == UserRole.SERVICE_PROVIDER ? 32 : 36) / responsiveScaleFactor,
+                        state.activeRole == UserRole.SERVICE_PROVIDER
+                            ? Icons.account_balance
+                            : Icons.history,
+                        size: (state.activeRole == UserRole.SERVICE_PROVIDER
+                                ? 32
+                                : 36) /
+                            responsiveScaleFactor,
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        state.activeRole == UserRole.SERVICE_PROVIDER ? AppLocalizations.of(context)!.tipBalance : AppLocalizations.of(context)!.tipHistory,
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
+                        state.activeRole == UserRole.SERVICE_PROVIDER
+                            ? AppLocalizations.of(context)!.tipBalance
+                            : AppLocalizations.of(context)!.tipHistory,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .copyWith(fontSize: 13),
                       ),
                     ],
                   )),

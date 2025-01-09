@@ -26,7 +26,10 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const Branding(),
+        const Branding(
+          width: 120.0,
+          height: 120.0,
+        ),
         const SizedBox(height: 20),
         const PageTitle(),
         const SizedBox(height: 30),

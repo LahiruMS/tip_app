@@ -1,7 +1,7 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:equatable/equatable.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
@@ -23,43 +23,62 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
     initializeListeners();
     on<FetchNotifications>((event, emit) async {
-      await state.pagingController.processRequest(NotificationService.getNotifications, event.page,
-          transfomer: event.markAsRead
-              ? (NotificationItem item) {
-                  item.markAsRead();
-                  return item;
-                }
-              : null);
+      await state.pagingController
+          .processRequest(NotificationService.getNotifications, event.page,
+              transfomer: event.markAsRead
+                  ? (NotificationItem item) {
+                      item.markAsRead();
+                      return item;
+                    }
+                  : null);
       add(ForceReload());
     });
     on<OnNotificationTap>((event, emit) async {
       final authBloc = BlocProvider.of<AuthBloc>(event.context);
       final currentUser = authBloc.state.currentUser!;
       final activeRole = authBloc.state.activeRole!;
-      if (event.notification.title == "New Tip Received") {
-        if (currentUser.role == UserRole.SERVICE_PROVIDER || (currentUser.role == UserRole.BOTH && activeRole == UserRole.SERVICE_PROVIDER)) {
+
+      // Simplify the title to match the expected format
+      String notificationTitle = event.notification.title;
+      if (notificationTitle
+          .contains("Congratulations! You have received a Tip")) {
+        notificationTitle = "Congratulations! You have received a Tip";
+      }
+
+      if (notificationTitle == "Congratulations! You have received a Tip") {
+        if (currentUser.role == UserRole.SERVICE_PROVIDER ||
+            (currentUser.role == UserRole.BOTH &&
+                activeRole == UserRole.SERVICE_PROVIDER)) {
           Navigator.pushNamed(
             event.context,
             Routes.balance,
           );
         } else if (currentUser.role == UserRole.TIPPER) {
-          Toast.error(AppLocalizations.of(event.context)!.youShouldBeAServiceProvider);
-        } else if (currentUser.role == UserRole.BOTH && activeRole == UserRole.TIPPER) {
-          Toast.error(AppLocalizations.of(event.context)!.youShouldSwitchAsASPToOpenThisNotification);
+          Toast.error(
+              AppLocalizations.of(event.context)!.youShouldBeAServiceProvider);
+        } else if (currentUser.role == UserRole.BOTH &&
+            activeRole == UserRole.TIPPER) {
+          Toast.error(AppLocalizations.of(event.context)!
+              .youShouldSwitchAsASPToOpenThisNotification);
         }
-      } else if (event.notification.title == "New Comment Added") {
-        if (currentUser.role == UserRole.TIPPER || (currentUser.role == UserRole.BOTH && activeRole == UserRole.TIPPER)) {
+      } else if (notificationTitle == "New Comment Added") {
+        if (currentUser.role == UserRole.TIPPER ||
+            (currentUser.role == UserRole.BOTH &&
+                activeRole == UserRole.TIPPER)) {
           Navigator.pushNamed(
             event.context,
             Routes.reviews,
           );
         } else if (currentUser.role == UserRole.SERVICE_PROVIDER) {
           Toast.error(AppLocalizations.of(event.context)!.youShouldBeATipper);
-        } else if (currentUser.role == UserRole.BOTH && activeRole == UserRole.SERVICE_PROVIDER) {
-          Toast.error(AppLocalizations.of(event.context)!.youShouldSwitchAsATPToOpenThisNotification);
+        } else if (currentUser.role == UserRole.BOTH &&
+            activeRole == UserRole.SERVICE_PROVIDER) {
+          Toast.error(AppLocalizations.of(event.context)!
+              .youShouldSwitchAsATPToOpenThisNotification);
         }
       }
     });
+
     on<MarkAllAsRead>((event, emit) async {
       await NotificationService.markAllAsRead();
       add(ForceReload());

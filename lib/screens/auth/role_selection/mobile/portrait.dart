@@ -8,9 +8,12 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        Branding(),
+        Branding(
+          width: 120.0,
+          height: 120.0,
+        ),
         SizedBox(height: 30),
         PageTitle(),
         SizedBox(height: 40),
