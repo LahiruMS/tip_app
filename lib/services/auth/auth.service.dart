@@ -9,7 +9,8 @@ class AuthService {
   static Future<User?> getCurrentUser({bool useCache = true}) async {
     final result = await Cache.preserveJson(
       CacheService.authUserKey,
-      () async => http.get("/user-details/me", options: {"toast": false}).then((response) => response?["data"]),
+      () async => http.get("/user-details/me",
+          options: {"toast": false}).then((response) => response?["data"]),
       expiry: const Duration(minutes: 5),
       useCache: useCache,
     );
@@ -18,19 +19,23 @@ class AuthService {
   }
 
   static Future<LoginResponse?> login(String email, String password) async {
-    final response = await http.post("/auth/login", payload: {'email': email, 'password': password});
+    final response = await http
+        .post("/auth/login", payload: {'email': email, 'password': password});
     return response != null ? LoginResponse.fromJson(response) : null;
   }
 
   static Future<SignUpResponse?> initiateSocialLogin(String email) async {
-    final response = await http.post("/auth/sign-up-mobile", payload: {'email': email});
+    final response =
+        await http.post("/auth/sign-up-mobile", payload: {'email': email});
     if (response == null) return null;
     response["access_token"] = response["data"]?["id_token"];
     return SignUpResponse.fromJson(response);
   }
 
-  static Future<SignUpResponse?> initiateSignUp(String email, String password) async {
-    final response = await http.post("/auth/sign-up", payload: {'email': email, 'password': password});
+  static Future<SignUpResponse?> initiateSignUp(
+      String email, String password) async {
+    final response = await http
+        .post("/auth/sign-up", payload: {'email': email, 'password': password});
     return response != null ? SignUpResponse.fromJson(response) : null;
   }
 
@@ -67,6 +72,7 @@ class AuthService {
   }
 
   static Future resetPassword(String email, String otp, String password) {
-    return http.post("/auth/reset-password", payload: {'email': email, 'newPassword': password, 'otp': otp});
+    return http.post("/auth/reset-password",
+        payload: {'email': email, 'newPassword': password, 'otp': otp});
   }
 }

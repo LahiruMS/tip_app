@@ -31,6 +31,11 @@ class OnSubmit extends TipEvent {
   const OnSubmit(this.context);
 }
 
+class OnSkip extends TipEvent {
+  final BuildContext context;
+  const OnSkip(this.context);
+}
+
 class FetchServiceProviderTips extends TipEvent {
   final int? page;
   const FetchServiceProviderTips({this.page});
@@ -79,10 +84,7 @@ class OnNextButtonPressed extends TipEvent {
   OnNextButtonPressed({required this.context});
 }
 
-
-
 class ResetTipInputs extends TipEvent {}
-
 
 class ForceReload extends TipEvent {}
 

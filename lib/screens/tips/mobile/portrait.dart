@@ -13,13 +13,13 @@ class Portrait extends StatelessWidget {
     return const Column(
       children: [
         // Branding(),
-        SizedBox(height: 30),
+
         CustomAppBarRow(),
-        // SizedBox(height: 18),
+        SizedBox(height: 20),
         ProfileImage(),
-        SizedBox(height: 32),
+        SizedBox(height: 12),
         Text(
-          "Rate my service",
+          "Tip my service",
           style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 16,

@@ -12,6 +12,12 @@ class TipWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Display the widget only if tip.amount > 0
+    if (tip.amount <= 0) {
+      return const SizedBox
+          .shrink(); // Return an empty widget if the condition is not met
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -57,7 +63,8 @@ class TipWidget extends StatelessWidget {
                 const SizedBox(height: 5.0),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(DateFormat('dd.MM.yy').format(tip.createdAt), style: Theme.of(context).textTheme.bodySmallSecondary),
+                  child: Text(DateFormat('dd.MM.yy').format(tip.createdAt),
+                      style: Theme.of(context).textTheme.bodySmallSecondary),
                 ),
                 const SizedBox(height: 8.0),
               ],

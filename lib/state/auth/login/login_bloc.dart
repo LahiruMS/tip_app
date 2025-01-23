@@ -1,6 +1,6 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
@@ -14,25 +14,31 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     on<FormSubmit>((event, emit) async {
       final authbloc = BlocProvider.of<AuthBloc>(event.context);
       emit(state.copyWith(loading: true, attemptedType: event.type));
+      print('FormSubmit event triggered with type: ${event.type}');
       if (event.type == AuthType.EMAIL) {
         if (state.formKey!.currentState!.validate()) {
-          final result = await AuthService.login(state.emailController.text, state.passwordController.text);
+          final result = await AuthService.login(
+              state.emailController.text, state.passwordController.text);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
-            if (event.context.mounted) authbloc.add(Authenticate(event.context, result.user));
+            print('Email login successful');
+            authbloc.add(Authenticate(event.context, result.user));
             add(Reset());
           }
         }
       } else {
-        final userCredential = await AuthBloc.getSocialUserCredential(event.context, event.type);
+        final userCredential =
+            await AuthBloc.getSocialUserCredential(event.context, event.type);
         if (userCredential?.user != null && event.context.mounted) {
-          final result = await AuthService.initiateSocialLogin(userCredential!.user!.email!);
+          final result = await AuthService.initiateSocialLogin(
+              userCredential!.user!.email!);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
             User? user = await AuthService.getCurrentUser(useCache: false);
             user ??= result.user;
             if (event.context.mounted) {
-              authbloc.add(Authenticate(event.context, user.inflate(userCredential.user!)));
+              authbloc.add(Authenticate(
+                  event.context, user.inflate(userCredential.user!)));
             }
           }
         }

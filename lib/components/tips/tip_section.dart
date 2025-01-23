@@ -52,7 +52,7 @@ class _TipSectionState extends State<TipSection> {
           ),
           child: Column(
             children: [
-              const SizedBox(height: universalPadding),
+              const SizedBox(height: 35),
               Text(
                 AppLocalizations.of(context)!.amount,
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
@@ -61,7 +61,7 @@ class _TipSectionState extends State<TipSection> {
                     ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: BlocConsumer<TipBloc, TipState>(
                   buildWhen: (previous, current) =>
                       previous.tipAmount != current.tipAmount,
@@ -135,7 +135,7 @@ class _TipSectionState extends State<TipSection> {
             ],
           ),
         ),
-        SizedBox(height: 240),
+        const SizedBox(height: 270),
         SizedBox(
           width: 350,
           child: BlocBuilder<TipBloc, TipState>(

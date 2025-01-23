@@ -6,11 +6,13 @@ import 'rounded_text_button.dart';
 class ReusableNextButton extends StatelessWidget {
   final String title;
   final VoidCallback? onPressed;
+  final bool isDisabled; // New parameter for disabled state
 
   const ReusableNextButton({
     super.key,
     this.title = 'Next',
     this.onPressed,
+    this.isDisabled = false, // Default to not disabled
   });
 
   @override
@@ -22,13 +24,21 @@ class ReusableNextButton extends StatelessWidget {
       height: 52.0, // Set default height
       child: RoundedTextButton(
         title, // Set button title
-        onPressed: onPressed ?? () {}, // Default action
+        onPressed: isDisabled
+            ? () {}
+            : (onPressed ?? () {}), // Use an empty function if disabled or null
         type: ButtonType.primary, // Button style
         textStyle: Theme.of(context).textTheme.displaySmall?.copyWith(
-          fontSize: 18, // Optional style customization
-        ),
+              fontSize: 18, // Optional style customization
+              color: isDisabled
+                  ? Colors.grey // Change text color when disabled
+                  : null, // Use default color if enabled
+            ),
         borderRadius: BorderRadius.circular(8.0), // Rounded corners
         padding: EdgeInsets.zero, // Remove internal padding
+        color: isDisabled
+            ? Colors.grey.withOpacity(0.5) // Set background color when disabled
+            : null, // Use default background color if enabled
       ),
     );
   }

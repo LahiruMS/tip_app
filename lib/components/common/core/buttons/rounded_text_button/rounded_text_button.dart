@@ -37,7 +37,7 @@ class RoundedTextButton extends StatelessWidget {
     this.suffixIcon,
     this.loading = false,
     this.disabled = false,
-    this.height = 48.0, // Initialize height property
+    this.height = 50.0, // Initialize height property
     this.mainAxisAlignment,
     this.hasBlackBorder = false, // Default to no black border
     this.horizontalPadding = 0.0, // Default horizontal padding

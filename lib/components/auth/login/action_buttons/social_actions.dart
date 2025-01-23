@@ -10,7 +10,9 @@ class SocialActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LoginBloc, LoginState>(
-      buildWhen: (previous, current) => previous.loading != current.loading || previous.attemptedType != current.attemptedType,
+      buildWhen: (previous, current) =>
+          previous.loading != current.loading ||
+          previous.attemptedType != current.attemptedType,
       builder: (context, state) {
         final b = context.read<LoginBloc>();
         return Column(
@@ -32,7 +34,8 @@ class SocialActions extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             FacebookButton(
-              loading: state.loading && state.attemptedType == AuthType.FACEBOOK,
+              loading:
+                  state.loading && state.attemptedType == AuthType.FACEBOOK,
               disabled: state.loading,
               onPressed: () {
                 b.add(FormSubmit(context, AuthType.FACEBOOK));

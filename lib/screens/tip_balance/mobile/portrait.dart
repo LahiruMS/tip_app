@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tipapp/components/tip_balance/tip_balance.dart';
 
-import '../../../components/common/core/new_appbar.dart';
-
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
 
@@ -10,8 +8,7 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        SizedBox(height: 30),
-        CustomAppBarRow(),
+        SizedBox(height: 10),
         PageTitle(),
         SizedBox(height: 30),
         Balance(),

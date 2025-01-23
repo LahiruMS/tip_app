@@ -111,7 +111,7 @@ class CustomTabBar extends StatelessWidget {
                           width: 6,
                           height: 6,
                           decoration: const BoxDecoration(
-                            color: Colors.white,
+                            color: Colors.red,
                             shape: BoxShape.circle,
                           ),
                         ),

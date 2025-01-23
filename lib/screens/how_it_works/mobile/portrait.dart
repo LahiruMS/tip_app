@@ -10,7 +10,6 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        SizedBox(height: 30),
         CustomAppBarRow2(),
         SizedBox(height: 30),
         PageTitle(),

@@ -42,7 +42,7 @@ dependencies:
   infinite_scroll_pagination: 4.0.0
   intl: 0.19.0
   intl_phone_number_input: 0.7.4
-  json_annotation: 4.8.0
+  json_annotation: ^4.9.0
   optional: 6.1.0+1
   package_info_plus: 4.2.0
   page_transition: 2.0.9
@@ -59,15 +59,16 @@ dependencies:
   device_info_plus: ^11.2.0
 
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: 2.3.3
+  build_runner: ^2.4.14
   faker: 2.1.0
   flutter_launcher_icons: 0.13.1
   flutter_lints: 4.0.0
   flutter_native_splash: 2.2.19
-  json_serializable: 6.6.1
+  json_serializable: ^6.9.3
 
 flutter:
   uses-material-design: true

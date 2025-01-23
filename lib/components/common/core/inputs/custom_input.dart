@@ -63,8 +63,7 @@ class CustomInput extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
   final AutovalidateMode? autovalidateMode;
-  final Function(String)? onChanged;  // Add this line
-
+  final Function(String)? onChanged; // Add this line
 
   const CustomInput({
     super.key,

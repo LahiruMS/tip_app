@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io'; // Import File class
 
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 
 import '../../config/themes/colors.dart';
-import '../common/core/buttons/rounded_text_button/reusable_button.dart';
 import '../common/core/inputs/custom_input.dart';
 
 class ReviewInput extends StatelessWidget {
@@ -27,7 +27,7 @@ class ReviewInput extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               "Feedback",
               style: TextStyle(
                   fontWeight: FontWeight.w500,
@@ -104,17 +104,6 @@ class ReviewInput extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 10), // Add some space
-
-            SizedBox(height: isImageSelected ? 190 : 240),
-            ReusableNextButton(
-              onPressed: () {
-                // Dispatch the OnNextButtonPressed event
-                context
-                    .read<TipBloc>()
-                    .add(OnNextButtonPressed(context: context));
-              },
-            ),
-            SizedBox(height: 32),
           ],
         );
       },
@@ -123,138 +112,278 @@ class ReviewInput extends StatelessWidget {
 
   // Function to show the image source dialog
   Future<void> _showImageSourceDialog(BuildContext context) async {
+    File? selectedImage;
+    ValueNotifier<double> uploadProgress =
+        ValueNotifier(0); // To track upload progress
+    bool _isUploading = false;
+
     showDialog(
       context: context,
       builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 50),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const SizedBox(
-                        height: 5), // Adjust spacing for the SVG placement
-
-                    // Gallery button
-                    GestureDetector(
-                      onTap: () async {
-                        final File? image =
-                            await pickImage(ImageSource.gallery);
-                        if (image != null) {
-                          context.read<TipBloc>().add(UploadReviewImage(image));
-                        }
-                        Navigator.of(context).pop(); // Close the dialog
-                      },
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 30),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (selectedImage == null) ...[
+                          GestureDetector(
+                            onTap: () async {
+                              final File? image =
+                                  await pickImage(ImageSource.gallery);
+                              if (image != null) {
+                                setState(() {
+                                  selectedImage = image;
+                                });
+                              }
+                            },
+                            child: _buildUploadContainer('Upload an image',
+                                'assets/images/svg/upload_image.svg'),
+                          ),
+                          const SizedBox(height: 15),
+                          GestureDetector(
+                            onTap: () async {
+                              final File? image =
+                                  await pickImage(ImageSource.camera);
+                              if (image != null) {
+                                setState(() {
+                                  selectedImage = image;
+                                });
+                              }
+                            },
+                            child: _buildTakePictureButton(),
+                          ),
+                        ] else ...[
+                          Text(
+                            selectedImage!.path.split('/').last,
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w400),
+                          ),
+                          const SizedBox(height: 20),
+                          if (_isUploading)
+                            Column(
+                              children: [
+                                ValueListenableBuilder<double>(
+                                  valueListenable: uploadProgress,
+                                  builder: (context, progress, _) {
+                                    return Column(
+                                      children: [
+                                        SizedBox(
+                                          width: 250,
+                                          height: 10,
+                                          child: LinearProgressIndicator(
+                                            value: progress,
+                                            backgroundColor:
+                                                AppColors.grayMedium,
+                                            valueColor:
+                                                const AlwaysStoppedAnimation<
+                                                    Color>(Colors.black),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          '${(progress * 100).toInt()}%',
+                                          style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          if (!_isUploading)
+                            Column(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      _isUploading = true;
+                                    });
+                                    _simulateUpload(selectedImage!,
+                                        uploadProgress, context);
+                                  },
+                                  child: _buildUploadButton(),
+                                ),
+                                const SizedBox(height: 10),
+                                GestureDetector(
+                                  onTap: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: _buildCancelButton(),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    top: -60,
+                    left: 0,
+                    right: 0,
+                    child: Center(
                       child: Container(
-                        width: 248,
-                        height: 117,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 5, horizontal: 24),
+                        width: 60,
+                        height: 60,
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black, width: 1),
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            SvgPicture.asset(
-                              'assets/images/svg/upload_image.svg',
-                              width: 46,
-                              height: 46,
-                            ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'Upload an image',
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
+                          borderRadius: BorderRadius.circular(60),
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 15),
-
-                    // Camera button
-                    GestureDetector(
-                      onTap: () async {
-                        final File? image = await pickImage(ImageSource.camera);
-                        if (image != null) {
-                          context.read<TipBloc>().add(UploadReviewImage(image));
-                        }
-                        Navigator.of(context).pop(); // Close the dialog
-                      },
-                      child: Container(
-                        width: 250,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black, width: 1),
-                          borderRadius: BorderRadius.circular(8),
-                          color: Colors.black,
-                        ),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              'Take a picture',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
+                  ),
+                  Positioned(
+                    top: -60,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/images/svg/upload.svg',
+                        width: 84,
+                        height: 84,
                       ),
                     ),
-                  ],
-                ),
-              ),
-              // White Half-Circle
-              Positioned(
-                top: -60, // Adjust height above the dialog
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius:
-                          BorderRadius.circular(60), // Make it a half-circle
-                    ),
                   ),
-                ),
+                ],
               ),
-              // Upload Icon Positioned on the Half-Circle
-              Positioned(
-                top: -60, // Adjust overlap
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: SvgPicture.asset(
-                    'assets/images/svg/upload.svg',
-                    width: 84,
-                    height: 84,
-                  ),
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         );
       },
+    );
+  }
+
+// Helper function to simulate upload
+  void _simulateUpload(File image, ValueNotifier<double> progressNotifier,
+      BuildContext context) {
+    const int totalSteps = 100;
+    const Duration stepDuration = Duration(milliseconds: 50);
+    int currentStep = 0;
+
+    Timer.periodic(stepDuration, (timer) {
+      currentStep++;
+      progressNotifier.value = currentStep / totalSteps;
+
+      if (currentStep >= totalSteps) {
+        timer.cancel();
+        context.read<TipBloc>().add(UploadReviewImage(image));
+        Navigator.of(context).pop(); // Close dialog
+      }
+    });
+  }
+
+// Helper widgets
+  Widget _buildUploadContainer(String text, String assetPath) {
+    return Container(
+      width: 248,
+      height: 117,
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 24),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          SvgPicture.asset(assetPath, width: 46, height: 46),
+          const SizedBox(width: 10),
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.black,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTakePictureButton() {
+    return Container(
+      width: 250,
+      height: 36,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black,
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'Take a picture',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUploadButton() {
+    return Container(
+      width: 250,
+      height: 36,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black,
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'Upload',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCancelButton() {
+    return Container(
+      width: 250,
+      height: 36,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black, width: 1),
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.white,
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'Cancel',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: Colors.black,
+            ),
+          ),
+        ],
+      ),
     );
   }
 

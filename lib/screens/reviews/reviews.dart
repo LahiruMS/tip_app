@@ -8,6 +8,7 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/rating/rating_bloc.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 
+import '../../components/common/core/new_appbar.dart';
 import 'mobile/mobile.dart';
 
 class Reviews extends StatefulWidget {
@@ -40,47 +41,54 @@ class _ReviewsState extends State<Reviews> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocProvider(
-        create: (context) => RatingBloc()..add(FetchRatingSummary(context)),
-        child: Builder(builder: (context) {
-          return RefreshIndicator(
-            onRefresh: () async {
-              onRefresh();
-              context.read<RatingBloc>().add(FetchRatingSummary(context));
-            },
-            child: Column(
-              children: [
-                Expanded(
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverList(
-                        delegate: SliverChildListDelegate(
-                          [
-                            MediaQuery.removePadding(
-                              context: context,
-                              removeTop: true,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: universalPadding),
-                                child: ResponsiveSizer(builder:
-                                    (context, orientation, screenType) {
-                                  return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                                  // if (screenType == ScreenType.mobile) return const Mobile();
-                                  // return const Tablet();
-                                }),
-                              ),
-                            )
-                          ],
+      body: Column(
+        children: [
+          const CustomAppBarRow(
+            title: 'Reviews',
+            // Customize AppBar title if needed
+          ),
+          Expanded(
+            child: BlocProvider(
+              create: (context) =>
+                  RatingBloc()..add(FetchRatingSummary(context)),
+              child: Builder(
+                builder: (context) {
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      onRefresh();
+                      context
+                          .read<RatingBloc>()
+                          .add(FetchRatingSummary(context));
+                    },
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverList(
+                          delegate: SliverChildListDelegate(
+                            [
+                              MediaQuery.removePadding(
+                                context: context,
+                                removeTop: true,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: universalPadding),
+                                  child: ResponsiveSizer(builder:
+                                      (context, orientation, screenType) {
+                                    return const Mobile();
+                                  }),
+                                ),
+                              )
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const PrimaryAction(),
-              ],
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
-          );
-        }),
+          ),
+          const PrimaryAction(),
+        ],
       ),
     );
   }

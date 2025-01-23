@@ -8,8 +8,6 @@ import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
 
-import '../../../components/common/core/new_appbar2.dart';
-
 class Portrait extends StatefulWidget {
   const Portrait({super.key});
 
@@ -31,10 +29,6 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const SizedBox(height: 30),
-        const CustomAppBarRow2(
-          isProfileScreen: true,
-        ),
         const PageTitle(),
         const SizedBox(height: 5),
         Form(

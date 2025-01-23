@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:tipapp/components/common/branding.dart';
 
 import '../../../components/common/core/buttons/rounded_text_button/reusable_button.dart';
 import '../../../components/common/core/new_appbar.dart';
@@ -12,11 +11,7 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Branding(),
-        SizedBox(height: 30),
-        CustomAppBarRow(
-
-        ),
+        CustomAppBarRow(),
         SizedBox(height: 55),
         CircleAvatar(
           backgroundColor: Color(0xff14A823),
@@ -39,7 +34,7 @@ class Portrait extends StatelessWidget {
             Navigator.pushNamed(context, '/home');
           },
         ),
-
+        SizedBox(height: 32),
       ],
     );
   }

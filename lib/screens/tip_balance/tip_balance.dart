@@ -6,6 +6,7 @@ import 'package:tipapp/components/tip_balance/tip_balance.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 
+import '../../components/common/core/new_appbar.dart';
 import 'mobile/mobile.dart';
 
 class TipBalance extends StatefulWidget {
@@ -19,7 +20,11 @@ class _TipBalanceState extends State<TipBalance> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<TipBloc>().state.serviceProviderTipPagingController.refresh();
+      context
+          .read<TipBloc>()
+          .state
+          .serviceProviderTipPagingController
+          .refresh();
     });
     context.read<AuthBloc>().add(RefreshUser(context));
     super.initState();
@@ -31,29 +36,35 @@ class _TipBalanceState extends State<TipBalance> {
       body: TwoToneContainer(
         child: RefreshIndicator(
           onRefresh: () async {
-            context.read<TipBloc>().state.serviceProviderTipPagingController.refresh();
+            context
+                .read<TipBloc>()
+                .state
+                .serviceProviderTipPagingController
+                .refresh();
             context.read<AuthBloc>().add(RefreshUser(context));
           },
           child: Column(
             children: [
+              const CustomAppBarRow(
+                title: 'Tip Balance',
+                // onBackPress: () => Navigator.of(context).pop(),
+              ),
               Expanded(
                 child: CustomScrollView(
                   slivers: [
-                    // CustomAppBar(
-                    //   onBackPress: Navigator.of(context).pop,
-                    // ),
                     SliverList(
                       delegate: SliverChildListDelegate(
                         [
                           MediaQuery.removePadding(
                             context: context,
                             removeTop: true,
-                            child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                              return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                            child: ResponsiveSizer(
+                                builder: (context, orientation, screenType) {
+                              return const Mobile(); // TODO: Switch between mobile and tablet layouts if necessary
                               // if (screenType == ScreenType.mobile) return const Mobile();
                               // return const Tablet();
                             }),
-                          )
+                          ),
                         ],
                       ),
                     ),

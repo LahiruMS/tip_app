@@ -100,6 +100,7 @@ class TipBloc extends Bloc<TipEvent, TipState> {
           rating: state.rating.toInt(),
           comment: state.reviewController.text,
           amount: state.tipAmount,
+          reviewImageUrl: state.reviewImageUrl,
         );
 
         if (response != null) {

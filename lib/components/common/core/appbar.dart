@@ -23,7 +23,7 @@ class CustomAppBar extends StatelessWidget {
     return SliverAppBar(
       floating: true,
       scrolledUnderElevation: 0,
-      expandedHeight: 100,
+      expandedHeight: 70,
       backgroundColor: Colors.transparent,
       leading: onBackPress != null
           ? GestureDetector(

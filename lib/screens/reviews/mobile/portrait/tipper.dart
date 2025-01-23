@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:tipapp/components/reviews/tipper/tipper.dart';
 import 'package:tipapp/constants/constants.dart';
 
-import '../../../../components/common/core/new_appbar.dart';
-
 class Tipper extends StatelessWidget {
   const Tipper({super.key});
 
@@ -11,8 +9,7 @@ class Tipper extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        SizedBox(height: 30),
-        CustomAppBarRow(),
+        SizedBox(height: 10),
         PageTitle(),
         SizedBox(height: 30),
         InfiniteScrollView(),

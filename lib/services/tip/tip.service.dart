@@ -25,7 +25,8 @@ class TipService {
       "Review": comment,
       "Rating": rating,
       "Currency": currency.name,
-      "ReviewImageUrl": reviewImageUrl, // Include the new field in the payload
+      "FeedBackPictureURL":
+          reviewImageUrl, // Include the new field in the payload
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
@@ -35,7 +36,7 @@ class TipService {
     final response =
         await http.patch("/tip-management/$id/add-comment", payload: {
       "comment": comment,
-      "ReviewImageUrl":
+      "FeedBackPictureURL":
           reviewImageUrl, // Include the new field in the comment update
     });
     return response != null ? Tip.fromJson(response["data"]) : null;

@@ -37,15 +37,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       final authBloc = BlocProvider.of<AuthBloc>(event.context);
       final currentUser = authBloc.state.currentUser!;
       final activeRole = authBloc.state.activeRole!;
-
-      // Simplify the title to match the expected format
-      String notificationTitle = event.notification.title;
-      if (notificationTitle
-          .contains("Congratulations! You have received a Tip")) {
-        notificationTitle = "Congratulations! You have received a Tip";
-      }
-
-      if (notificationTitle == "Congratulations! You have received a Tip") {
+      if (event.notification.title == "New Tip Received") {
         if (currentUser.role == UserRole.SERVICE_PROVIDER ||
             (currentUser.role == UserRole.BOTH &&
                 activeRole == UserRole.SERVICE_PROVIDER)) {
@@ -61,7 +53,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
           Toast.error(AppLocalizations.of(event.context)!
               .youShouldSwitchAsASPToOpenThisNotification);
         }
-      } else if (notificationTitle == "New Comment Added") {
+      } else if (event.notification.title == "New Comment Added") {
         if (currentUser.role == UserRole.TIPPER ||
             (currentUser.role == UserRole.BOTH &&
                 activeRole == UserRole.TIPPER)) {
@@ -78,7 +70,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         }
       }
     });
-
     on<MarkAllAsRead>((event, emit) async {
       await NotificationService.markAllAsRead();
       add(ForceReload());

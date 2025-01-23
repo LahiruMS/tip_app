@@ -19,7 +19,7 @@ class Tip extends Equatable {
   final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;
-  final String? reviewImageUrl; // New field added here
+  final String reviewImageUrl;
 
   const Tip({
     required this.id,
@@ -35,7 +35,7 @@ class Tip extends Equatable {
     required this.isHidden,
     required this.createdAt,
     required this.updatedAt,
-    this.reviewImageUrl, // Initialize new field
+    reruired this.reviewImageUrl,
   });
 
   factory Tip.fromJson(Map<String, dynamic> json) => _$TipFromJson(json);
@@ -56,7 +56,7 @@ class Tip extends Equatable {
     bool? isHidden,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? reviewImageUrl, // Add new field in copyWith
+    String? reviewImageUrl,
   }) =>
       Tip(
         id: id ?? this.id,
@@ -72,8 +72,7 @@ class Tip extends Equatable {
         isHidden: isHidden ?? this.isHidden,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
-        reviewImageUrl:
-            reviewImageUrl ?? this.reviewImageUrl, // Use fallback for new field
+        reviewImageUrl: reviewImageUrl ?? this.reviewImageUrl,
       );
 
   @override
@@ -88,6 +87,6 @@ class Tip extends Equatable {
         review,
         rating,
         comment,
-        reviewImageUrl, // Include new field in props
+        reviewImageUrl,
       ];
 }

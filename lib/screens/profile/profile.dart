@@ -5,8 +5,8 @@ import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
 
+import '../../components/common/core/new_appbar2.dart'; // Import your custom app bar
 import 'mobile/mobile.dart';
-import 'tablet/tablet.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -29,33 +29,43 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: () async {
-        BlocProvider.of<AuthBloc>(context).add(RefreshUser(context));
-      },
-      child: BlocListener<AuthBloc, AuthState>(
-        listenWhen: (previous, current) => previous.currentUser != current.currentUser,
-        listener: (context, state) {
-          BlocProvider.of<ProfileBloc>(context).add(SyncCurrentUserDetails());
+    return Scaffold(
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(130), // Adjust the height as needed
+        child: CustomAppBarRow2(
+          isProfileScreen: true,
+        ), // Your custom app bar widget
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          BlocProvider.of<AuthBloc>(context).add(RefreshUser(context));
         },
-        child: CustomScrollView(
-          slivers: [
-            SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                      child: ResponsiveSizer(
-                        builder: (context, orientation, screenType) {
-                          return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                          // if (screenType == ScreenType.mobile) return const Mobile();
-                          // return const Tablet();
-                        },
-                      ))
-                ],
+        child: BlocListener<AuthBloc, AuthState>(
+          listenWhen: (previous, current) =>
+              previous.currentUser != current.currentUser,
+          listener: (context, state) {
+            BlocProvider.of<ProfileBloc>(context).add(SyncCurrentUserDetails());
+          },
+          child: CustomScrollView(
+            slivers: [
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: universalPadding),
+                        child: ResponsiveSizer(
+                          builder: (context, orientation, screenType) {
+                            return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                            // if (screenType == ScreenType.mobile) return const Mobile();
+                            // return const Tablet();
+                          },
+                        ))
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

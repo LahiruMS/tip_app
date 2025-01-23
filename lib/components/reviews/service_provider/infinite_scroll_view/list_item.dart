@@ -140,16 +140,28 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                           ),
                         ),
                         const SizedBox(width: 10.0),
-                        SizedBox(
-                          height: 49,
-                          width: 49,
-                          child: CustomNetworkImage(
-                            url: widget.tip.tipper!.profilePictureURL,
-                            placeholder:
-                                Image.asset('assets/images/person2.png'),
-                            size: 45,
-                          ),
-                        ),
+                        // SizedBox(
+                        //   height: 49,
+                        //   width: 49,
+                        //   child: CustomNetworkImage(
+                        //     url: widget.tip.reviewImageUrl,
+                        //     // placeholder:
+                        //     //     Image.asset('assets/images/person2.png'),
+                        //     size: 45,
+                        //   ),
+                        // ),
+                        widget.tip.reviewImageUrl != null &&
+                                widget.tip.reviewImageUrl!.isNotEmpty
+                            ? SizedBox(
+                                height: 49,
+                                width: 49,
+                                child: CustomNetworkImage(
+                                  url: widget.tip.reviewImageUrl!,
+                                  size: 45,
+                                ),
+                              )
+                            : SizedBox
+                                .shrink(), // This will hide the SizedBox when the condition is false.
                       ],
                     ),
                     const SizedBox(height: 5.0),
@@ -196,59 +208,99 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                       Row(
                         children: [
                           Expanded(
-                            child: SizedBox(
-                              height: 40,
-                              child: CustomInput(
-                                cursorColor: const Color.fromARGB(255, 0, 0, 0),
-                                controller: _replyController,
-                                hint: AppLocalizations.of(context)!
-                                    .typeYourReplyHere,
-                                filled: false,
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                  borderSide: const BorderSide(
-                                      color: AppColors.systemRedcolor),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 40,
+                                  child: TextField(
+                                    controller: _replyController,
+                                    cursorColor: Colors.black,
+                                    maxLength:
+                                        _maxReplyLength, // Set max length directly
+                                    decoration: InputDecoration(
+                                      hintText: AppLocalizations.of(context)!
+                                          .typeYourReplyHere,
+                                      hintStyle: const TextStyle(
+                                        color: AppColors.grayLight,
+                                        fontSize: 12.0,
+                                      ),
+                                      filled: false,
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                        borderSide: const BorderSide(
+                                            color: AppColors.systemRedcolor),
+                                      ),
+                                      counterText:
+                                          "", // Removes default counter to use custom UI
+                                    ),
+                                    onChanged: (text) {
+                                      setState(() {
+                                        // Update the UI on text change
+                                        if (text.length > _maxReplyLength) {
+                                          _replyController.text = text
+                                              .substring(0, _maxReplyLength);
+                                          _replyController.selection =
+                                              TextSelection.fromPosition(
+                                            TextPosition(
+                                                offset: _replyController
+                                                    .text.length),
+                                          );
+                                        }
+                                      });
+                                    },
+                                  ),
                                 ),
-                                onChanged: (text) {
-                                  if (text.length > _maxReplyLength) {
-                                    _replyController.text =
-                                        text.substring(0, _maxReplyLength);
-                                    _replyController.selection =
-                                        TextSelection.fromPosition(TextPosition(
-                                            offset:
-                                                _replyController.text.length));
-                                  }
-                                },
-                              ),
+                                // Character count display
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4.0),
+                                  child: Text(
+                                    '${_replyController.text.length} / $_maxReplyLength',
+                                    style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: _replyController.text.length >
+                                              _maxReplyLength
+                                          ? Colors.red
+                                          : Colors.grey,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           const SizedBox(width: 4.0),
-                          IconButton(
-                            icon: SvgPicture.asset(
-                              'assets/images/svg/reply.svg',
-                              fit: BoxFit.contain,
-                              width: 20.0, // Adjust size as needed
-                              height: 20.0, // Adjust size as needed
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              bottom: 18.0,
                             ),
-                            color: Colors.black,
-                            onPressed: () async {
-                              String reply = _replyController.text.trim();
-                              if (reply.isNotEmpty) {
-                                final response = await TipService.addComment(
-                                    widget.tip.id, reply);
-                                if (response != null && context.mounted) {
-                                  setState(() => _isReplyVisible = false);
-                                  Toast.success(
-                                      AppLocalizations.of(context)!.sentReply);
-                                  _replyController.clear();
-                                  context
-                                      .read<TipBloc>()
-                                      .state
-                                      .serviceProviderTipPagingController
-                                      .refresh();
+                            child: IconButton(
+                              icon: SvgPicture.asset(
+                                'assets/images/svg/reply.svg',
+                                fit: BoxFit.contain,
+                                width: 30.0,
+                                height: 30.0,
+                              ),
+                              color: Colors.black,
+                              onPressed: () async {
+                                String reply = _replyController.text.trim();
+                                if (reply.isNotEmpty) {
+                                  final response = await TipService.addComment(
+                                      widget.tip.id, reply);
+                                  if (response != null && context.mounted) {
+                                    setState(() => _isReplyVisible = false);
+                                    Toast.success(AppLocalizations.of(context)!
+                                        .sentReply);
+                                    _replyController.clear();
+                                    context
+                                        .read<TipBloc>()
+                                        .state
+                                        .serviceProviderTipPagingController
+                                        .refresh();
+                                  }
                                 }
-                              }
-                            },
+                              },
+                            ),
                           ),
                         ],
                       ),
