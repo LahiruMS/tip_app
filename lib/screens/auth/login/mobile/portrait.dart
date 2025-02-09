@@ -56,7 +56,12 @@ class _PortraitState extends State<Portrait> {
         const SocialActions(),
         const SizedBox(height: 4),
         const SignUpPrompt(),
-        const SizedBox(height: universalPadding),
+        SizedBox(
+          height: (Theme.of(context).platform == TargetPlatform.iOS &&
+                  MediaQuery.of(context).size.height < 700)
+              ? 30
+              : universalPadding,
+        ),
       ],
     );
   }

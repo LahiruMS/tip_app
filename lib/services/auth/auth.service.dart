@@ -75,4 +75,9 @@ class AuthService {
     return http.post("/auth/reset-password",
         payload: {'email': email, 'newPassword': password, 'otp': otp});
   }
+
+  static Future<bool> deleteAccount() async {
+    final response = await http.delete("/auth/user");
+    return response != null;
+  }
 }

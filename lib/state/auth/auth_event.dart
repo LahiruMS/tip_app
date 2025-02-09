@@ -32,4 +32,9 @@ class Logout extends AuthEvent {
   const Logout(this.context, {this.navigate = true});
 }
 
+class DeleteAccount extends AuthEvent {
+  final BuildContext context;
+  const DeleteAccount(this.context);
+}
+
 class Reset extends AuthEvent {}

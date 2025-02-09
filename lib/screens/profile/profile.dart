@@ -30,11 +30,18 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const PreferredSize(
+      appBar: PreferredSize(
         preferredSize: Size.fromHeight(130), // Adjust the height as needed
-        child: CustomAppBarRow2(
-          isProfileScreen: true,
-        ), // Your custom app bar widget
+        child: BlocBuilder<ProfileBloc, ProfileState>(
+          builder: (context, state) {
+            return CustomAppBarRow2(
+              showEditButton: true,
+              blocType: AppBarBlocType.profile,
+              isProfileScreen: true,
+              editMode: state.editMode, // Pass the editMode state
+            );
+          },
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -57,10 +64,8 @@ class _ProfileState extends State<Profile> {
                         child: ResponsiveSizer(
                           builder: (context, orientation, screenType) {
                             return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                            // if (screenType == ScreenType.mobile) return const Mobile();
-                            // return const Tablet();
                           },
-                        ))
+                        )),
                   ],
                 ),
               ),

@@ -11,7 +11,6 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 import 'package:tipapp/utils/size.dart';
 
-import '../../components/common/core/appbar.dart';
 import '../../services/user/model/user_role.dart';
 import 'mobile/mobile.dart';
 
@@ -150,7 +149,8 @@ class _HomeState extends State<Home> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: universalPadding),
                                   child: ResponsiveSizer(
-                                    builder: (context, orientation, screenType) {
+                                    builder:
+                                        (context, orientation, screenType) {
                                       return const Mobile();
                                       // TODO: Adjust for mobile and tablet layouts
                                     },
@@ -184,5 +184,4 @@ class _HomeState extends State<Home> {
       }),
     );
   }
-
 }

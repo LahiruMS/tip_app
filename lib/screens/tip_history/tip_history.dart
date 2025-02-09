@@ -5,6 +5,7 @@ import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart';
 
+import '../../components/common/core/new_appbar.dart';
 import 'mobile/mobile.dart';
 
 class TipHistory extends StatefulWidget {
@@ -31,23 +32,31 @@ class _TipHistoryState extends State<TipHistory> {
             context.read<TipBloc>().state.tipperTipPagingController.refresh();
             context.read<AuthBloc>().add(RefreshUser(context));
           },
-          child: CustomScrollView(
-            slivers: [
-              CustomAppBar(
-                onBackPress: Navigator.of(context).pop,
+          child: Column(
+            children: [
+              const CustomAppBarRow(
+                title: 'Tip History',
+                // onBackPress: () => Navigator.of(context).pop(),
               ),
-              SliverList(
-                delegate: SliverChildListDelegate(
-                  [
-                    MediaQuery.removePadding(
-                      context: context,
-                      removeTop: true,
-                      child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                        return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                        // if (screenType == ScreenType.mobile) return const Mobile();
-                        // return const Tablet();
-                      }),
-                    )
+              Expanded(
+                child: CustomScrollView(
+                  slivers: [
+                    SliverList(
+                      delegate: SliverChildListDelegate(
+                        [
+                          MediaQuery.removePadding(
+                            context: context,
+                            removeTop: true,
+                            child: ResponsiveSizer(
+                                builder: (context, orientation, screenType) {
+                              return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                              // if (screenType == ScreenType.mobile) return const Mobile();
+                              // return const Tablet();
+                            }),
+                          )
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),

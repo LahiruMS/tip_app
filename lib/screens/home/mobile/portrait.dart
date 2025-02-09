@@ -1,41 +1,59 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/home/home.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/user/model/user_role.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
-import 'package:tipapp/utils/size.dart';
 
 import '../../../components/qr/service_provider/qr_code.dart';
 
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
 
+  double getResponsiveScale(BuildContext context) {
+    if (Platform.isIOS) {
+      double screenWidth = MediaQuery.of(context).size.width;
+      if (screenWidth <= 375) {
+        return 0.9; // Small iPhones (4.0–4.7 inches)
+      } else if (screenWidth > 375 && screenWidth <= 414) {
+        return 1.0; // Medium iPhones (5.0–5.8 inches)
+      } else if (screenWidth > 414 && screenWidth <= 430) {
+        return 1.1; // Large iPhones (6.1–6.5 inches)
+      } else {
+        return 1.2; // Extra-Large iPhones (6.7 inches+)
+      }
+    }
+    return 1.0; // Default scale for Android
+  }
+
   @override
   Widget build(BuildContext context) {
+    double scaleFactor = getResponsiveScale(context);
+
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: 30 * responsiveScaleFactor),
+        SizedBox(height: (Platform.isIOS ? 25 : 30) * scaleFactor),
         const Welcome(),
-        SizedBox(height: 30 * responsiveScaleFactor),
-        // const QRAction(),
-        // SizedBox(height: 30 * responsiveScaleFactor),
+        SizedBox(height: (Platform.isIOS ? 20 : 30) * scaleFactor),
         BlocBuilder<AuthBloc, AuthState>(
           buildWhen: (previous, current) =>
               previous.activeRole != current.activeRole,
           builder: (context, state) {
-            // Set the height based on the activeRole
             double sizeBoxHeight = state.activeRole == UserRole.SERVICE_PROVIDER
-                ? 30 * responsiveScaleFactor
-                : 48 * responsiveScaleFactor; // Adjust for TIPPER role
+                ? (Platform.isIOS ? 22 : 30) * scaleFactor
+                : (Platform.isIOS ? 32 : 48) * scaleFactor;
 
             return Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 if (state.activeRole == UserRole.SERVICE_PROVIDER)
                   const QRCode()
                 else
                   const QRAction(),
-                SizedBox(height: sizeBoxHeight), // Dynamic SizedBox height
+                SizedBox(height: sizeBoxHeight),
                 const Row(
                   children: [
                     Expanded(child: TipAction()),
@@ -47,7 +65,7 @@ class Portrait extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: universalPadding),
+        SizedBox(height: universalPadding * scaleFactor),
       ],
     );
   }

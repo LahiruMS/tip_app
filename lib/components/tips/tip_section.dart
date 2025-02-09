@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -135,7 +137,9 @@ class _TipSectionState extends State<TipSection> {
             ],
           ),
         ),
-        const SizedBox(height: 270),
+        SizedBox(
+          height: Platform.isIOS ? 210 : 250,
+        ),
         SizedBox(
           width: 350,
           child: BlocBuilder<TipBloc, TipState>(
@@ -170,6 +174,10 @@ class _TipSectionState extends State<TipSection> {
                   // If tipAmount is 0, trigger Skip and navigate to FeedbackSuccess
                   if (tipAmount == 0) {
                     context.read<TipBloc>().add(OnSubmit(context));
+                    context.read<TipBloc>().add(ResetTipInputs());
+                    Toast.success(AppLocalizations.of(
+                            GlobalKeys.navigatorKey.currentContext!)!
+                        .feedbackSent);
                     Navigator.pushNamed(
                       context,
                       Routes
@@ -178,6 +186,8 @@ class _TipSectionState extends State<TipSection> {
                   } else {
                     // Otherwise, submit and navigate to Payment screen
                     context.read<TipBloc>().add(OnSubmit(context));
+                    context.read<TipBloc>().add(ResetTipInputs());
+
                     Navigator.pushNamed(
                       context,
                       Routes.payment, // Navigate to payment screen

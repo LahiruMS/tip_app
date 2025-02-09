@@ -20,7 +20,7 @@ class TipAction extends StatelessWidget {
               Navigator.of(context).pushNamed(
                   state.activeRole == UserRole.SERVICE_PROVIDER
                       ? Routes.balance
-                      : Routes.tipAndReview);
+                      : Routes.history);
             },
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 68),

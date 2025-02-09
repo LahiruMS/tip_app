@@ -44,6 +44,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             .youAlreadyHaveAnAccount);
       }
     });
+
+    on<DeleteAccount>((event, emit) async {
+      final response = await AuthService.deleteAccount();
+      if (response) {
+        Cache.clear();
+        GoogleService.logout();
+        FacebookService.logout();
+        firebase.FirebaseAuth.instance.signOut();
+        resetStates(event.context);
+        Navigator.pushReplacementNamed(event.context, Routes.login);
+        Toast.success(
+            AppLocalizations.of(event.context)!.accountDeletedSuccessfully);
+      } else {
+        Toast.error(AppLocalizations.of(event.context)!.accountDeletionFailed);
+      }
+    });
+
     on<SetCurrentUser>((event, emit) {
       CacheService.setAuthUser(event.user.toJson());
       emit(state.copyWith(currentUser: event.user));

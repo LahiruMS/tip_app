@@ -28,28 +28,23 @@ class _QRCodeState extends State<QRCode> {
   // Function to capture QR image and save to a file
   Future<void> _shareQRCode() async {
     try {
-      // Capture the QR code from the RepaintBoundary
       final RenderRepaintBoundary boundary =
           _qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
       final image = await boundary.toImage();
       final byteData = await image.toByteData(format: ImageByteFormat.png);
       final bytes = byteData!.buffer.asUint8List();
 
-      // Get temporary directory to save the image
       final tempDir = await getTemporaryDirectory();
       final file = File('${tempDir.path}/qr-code.png');
-
-      // Write the bytes to the file
       await file.writeAsBytes(bytes);
 
-      // Share the image
       await Share.shareXFiles([XFile(file.path)], text: 'Scan this QR code!');
     } catch (e) {
       // Toast.error(AppLocalizations.of(context)!.errorSharingQR);
     }
   }
 
-  // Function to download the QR code to gallery (as you already have this functionality)
+  // Function to download the QR code to gallery
   Future<void> _downloadQR() async {
     if (context.mounted) {
       final result = await ImageGallerySaver.saveImage(
@@ -67,22 +62,44 @@ class _QRCodeState extends State<QRCode> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double qrSize = 280.0;
+    double paddingHorizontal = 40;
+    double paddingVertical = 33;
+
+    if (Platform.isIOS) {
+      if (screenWidth <= 375) {
+        // Small iPhones (4.0–4.7 inches)
+        qrSize = 260.0;
+        paddingHorizontal = 20;
+        paddingVertical = 20;
+      } else if (screenWidth <= 414) {
+        // Medium iPhones (5.0–5.8 inches)
+        qrSize = 270.0;
+        paddingHorizontal = 30;
+        paddingVertical = 25;
+      } else if (screenWidth <= 430) {
+        // Large iPhones (6.1–6.5 inches)
+        qrSize = 280.0;
+      } else {
+        // Extra-Large iPhones (6.7 inches+)
+        qrSize = 320.0;
+      }
+    }
+
     return Column(
       children: [
-        // Container for the QR code with background and padding
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 40,
-            vertical: 33,
-          ), // Add padding around the QR code
+          padding: EdgeInsets.symmetric(
+            horizontal: paddingHorizontal,
+            vertical: paddingVertical,
+          ),
           decoration: BoxDecoration(
-            // color: Colors.white, // Set the background color to white
             color: Colors.white,
-
-            borderRadius: BorderRadius.circular(8), // Set the border radius
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: Colors.white, // Set the border color to white
-              width: 2.0, // Adjust the border width as needed
+              color: Colors.white,
+              width: 2.0,
             ),
           ),
           child: RepaintBoundary(
@@ -90,27 +107,23 @@ class _QRCodeState extends State<QRCode> {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius:
-                    BorderRadius.circular(8), // Border radius for QR image
+                borderRadius: BorderRadius.circular(8),
               ),
               child: QrImageView(
                 data:
                     "${Secrets.webUrl}/tip-provider/tip/${context.read<AuthBloc>().state.currentUser!.keyCloakID}",
                 version: QrVersions.auto,
-                size: 280.0,
+                size: qrSize,
                 embeddedImageStyle: const QrEmbeddedImageStyle(
                   size: Size(80, 90),
                 ),
-                // Customizing the data module style
                 dataModuleStyle: QrDataModuleStyle(
-                  color: Colors.red, // Change the color of the QR code dots
-                  dataModuleShape:
-                      QrDataModuleShape.square, // Change the shape to circles
+                  color: Colors.red,
+                  dataModuleShape: QrDataModuleShape.square,
                 ),
-                // Optionally customize the eye style
                 eyeStyle: QrEyeStyle(
-                  color: Colors.red, // Change the color of the QR code eye
-                  eyeShape: QrEyeShape.square, // Change the shape of the eyes
+                  color: Colors.red,
+                  eyeShape: QrEyeShape.square,
                 ),
                 errorCorrectionLevel: QrErrorCorrectLevel.H,
               ),
@@ -118,10 +131,8 @@ class _QRCodeState extends State<QRCode> {
           ),
         ),
         const SizedBox(height: 10),
-        // Download and Share Buttons outside the container
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.end, // Center the buttons horizontally
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
             CircleAvatar(
               radius: 23,
@@ -129,17 +140,15 @@ class _QRCodeState extends State<QRCode> {
               child: IconButton(
                 icon: SvgPicture.asset("assets/images/svg/download.svg"),
                 onPressed: _downloadQR,
-                // padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
               ),
             ),
-            const SizedBox(width: 16), // Add space between the buttons
+            const SizedBox(width: 16),
             CircleAvatar(
               radius: 23,
               backgroundColor: Colors.white,
               child: IconButton(
                 icon: SvgPicture.asset("assets/images/svg/share.svg"),
                 onPressed: _shareQRCode,
-                // padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
               ),
             ),
           ],

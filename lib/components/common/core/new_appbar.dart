@@ -23,7 +23,7 @@ class CustomAppBarRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        top: 15.0,
+        top: 25.0,
         bottom: 10.0,
         right: 10.0,
         left: 10.0,

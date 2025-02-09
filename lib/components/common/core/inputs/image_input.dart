@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,8 +17,19 @@ class ImageInput extends StatefulWidget {
   final Widget? placeholder;
   final double size;
   final bool circular;
-  const ImageInput(
-      {super.key, this.imageUrl, this.image, this.onImageSelected, this.onImageRemoved, this.readOnly = false, this.placeholder, this.size = 150, this.circular = false});
+  final bool showDelete;
+  const ImageInput({
+    super.key,
+    this.imageUrl,
+    this.image,
+    this.onImageSelected,
+    this.onImageRemoved,
+    this.readOnly = false,
+    this.placeholder,
+    this.size = 150,
+    this.circular = false,
+    this.showDelete = true,
+  });
 
   @override
   State<ImageInput> createState() => _ImageInputState();
@@ -63,8 +75,12 @@ class _ImageInputState extends State<ImageInput> {
         final file = File(image.path);
         final decodedImage = await decodeImageFromList(file.readAsBytesSync());
         final aspectRatio = decodedImage.width / decodedImage.height;
-        if (!(aspectRatio == 1 || aspectRatio == (3 / 4) || aspectRatio == (4 / 3))) {
-          if (context.mounted) Toast.show(AppLocalizations.of(context)!.pleaseSelectAnImageWithAspectRatio);
+        if (!(aspectRatio == 1 ||
+            aspectRatio == (3 / 4) ||
+            aspectRatio == (4 / 3))) {
+          if (context.mounted)
+            Toast.show(AppLocalizations.of(context)!
+                .pleaseSelectAnImageWithAspectRatio);
           return;
         } else {
           setImage(file);
@@ -85,31 +101,41 @@ class _ImageInputState extends State<ImageInput> {
             fit: StackFit.expand,
             children: [
               ClipRRect(
-                borderRadius: widget.circular ? BorderRadius.circular(widget.size / 2) : borderRadius,
+                borderRadius: widget.circular
+                    ? BorderRadius.circular(widget.size / 2)
+                    : borderRadius,
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: Border.all(
-                      color: _image == null ? AppColors.grayLight.withOpacity(0.5) : Colors.transparent,
+                      color: _image == null
+                          ? AppColors.grayLight.withOpacity(0.5)
+                          : Colors.transparent,
                       width: widget.placeholder != null ? 0 : 1,
                     ),
-                    borderRadius: widget.circular ? BorderRadius.circular(widget.size / 2) : borderRadius,
+                    borderRadius: widget.circular
+                        ? BorderRadius.circular(widget.size / 2)
+                        : borderRadius,
                   ),
                   child: _image == null
                       ? loading
                           ? Skeleton(width: screenWidth)
                           : widget.placeholder != null
                               ? GestureDetector(
-                                onTap: onTap,
+                                  onTap: onTap,
                                   child: widget.placeholder!,
                                 )
                               : Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.camera_alt_outlined, size: 40, color: AppColors.grayLight.withOpacity(0.5)),
+                                    Icon(Icons.camera_alt_outlined,
+                                        size: 40,
+                                        color: AppColors.grayLight
+                                            .withOpacity(0.5)),
                                     const SizedBox(height: 10),
                                     Text(
-                                      AppLocalizations.of(context)!.uploadPicture,
+                                      AppLocalizations.of(context)!
+                                          .uploadPicture,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -125,7 +151,7 @@ class _ImageInputState extends State<ImageInput> {
                         ),
                 ),
               ),
-              if (_image != null && !widget.readOnly)
+              if (_image != null && !widget.readOnly && widget.showDelete)
                 Positioned(
                   bottom: widget.circular ? 4 : 8,
                   right: widget.circular ? 4 : 8,
@@ -145,7 +171,8 @@ class _ImageInputState extends State<ImageInput> {
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.75),
                             shape: BoxShape.circle,
-                            border: Border.all(color: Colors.black.withOpacity(0.1), width: 1),
+                            border: Border.all(
+                                color: Colors.black.withOpacity(0.1), width: 1),
                           ),
                           child: const Icon(
                             Icons.delete,

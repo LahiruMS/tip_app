@@ -8,6 +8,7 @@ import 'package:tipapp/screens/auth/password_reset/password_reset_initiate/passw
 import 'package:tipapp/screens/auth/password_reset/password_reset_verify/password_reset_verify.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/screens/auth/sign_up/sign_up.dart';
+import 'package:tipapp/screens/delete_account/delete_account.dart';
 import 'package:tipapp/screens/feedack_sucsess/feedack_sucsess.dart';
 import 'package:tipapp/screens/give_reviews/give_review.dart';
 import 'package:tipapp/screens/home/home.dart';
@@ -53,6 +54,7 @@ class Routes {
   static const feedackSucsess = '/feedback-sucsess';
   static const payment = '/payment';
   static const tipScreen = '/tip_screen';
+  static const deleteAccount = '/delete-account';
 
   static PageTransition? onGenerateRoute(route) {
     switch (route.name) {
@@ -131,6 +133,9 @@ class Routes {
       case profile:
         return PageTransition(
             child: const Profile(), type: PageTransitionType.fade);
+      case deleteAccount:
+        return PageTransition(
+            child: const DeleteAccount(), type: PageTransitionType.fade);
       case aboutUs:
         return PageTransition(
             child: const AboutUs(), type: PageTransitionType.fade);

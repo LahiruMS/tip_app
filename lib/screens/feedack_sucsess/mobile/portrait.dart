@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -26,7 +28,11 @@ class Portrait extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
         ),
-        SizedBox(height: 349),
+        SizedBox(
+          height: Platform.isIOS && MediaQuery.of(context).size.height > 800
+              ? 330
+              : 349,
+        ),
         ReusableNextButton(
           title: "Back to Home",
           onPressed: () {

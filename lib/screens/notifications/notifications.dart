@@ -26,7 +26,9 @@ class _NotificationsState extends State<Notifications> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(130), // Adjust the height as needed
-        child: CustomAppBarRow2(), // Your custom app bar widget
+        child: CustomAppBarRow2(
+          showEditButton: false,
+        ), // Your custom app bar widget
       ),
       body: RefreshIndicator(
         onRefresh: () async =>

@@ -24,7 +24,7 @@ class Portrait extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: const PreferredSize(
-            preferredSize: Size.fromHeight(130), // Set the height of the AppBar
+            preferredSize: Size.fromHeight(140), // Set the height of the AppBar
             child: CustomAppBarRow(),
           ),
           body: const SingleChildScrollView(
@@ -36,13 +36,14 @@ class Portrait extends StatelessWidget {
                 Rating(),
                 SizedBox(height: 35),
                 ReviewInput(), // Keep ReviewInput inside the scrollable body
-                SizedBox(height: 10), // Add space for the next button
+                // SizedBox(height: 10), // Add space for the next button
               ],
             ),
           ),
           bottomNavigationBar: Padding(
             padding: const EdgeInsets.only(
-                bottom: 32.0), // Add padding for the button
+              bottom: 42.0,
+            ), // Add padding for the button
             child: ReusableNextButton(
               onPressed: () {
                 // Dispatch the OnNextButtonPressed event

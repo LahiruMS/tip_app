@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tipapp/components/auth/sign_up/step_three/step_three.dart';
-import 'package:tipapp/components/common/branding.dart';
-import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
 class Portrait extends StatefulWidget {
@@ -26,10 +24,6 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const Branding(
-          width: 120.0,
-          height: 120.0,
-        ),
         const SizedBox(height: 20),
         const PageTitle(),
         const SizedBox(height: 30),
@@ -42,9 +36,9 @@ class _PortraitState extends State<Portrait> {
               AccountNumberInput(),
               SizedBox(height: 15),
               IBANInput(),
-              SizedBox(height: 15),
+              SizedBox(height: 20),
               PrimaryAction(),
-              SizedBox(height: universalPadding),
+              SizedBox(height: 32),
             ],
           ),
         )

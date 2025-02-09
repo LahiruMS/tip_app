@@ -199,6 +199,9 @@
 
   "update": "Update",
   "profileUpdatedSuccessfully": "Profile updated successfully",
+  "accountDeletionFailed": "Failed to delete account. Please try again.",
+  "deleteAccount": "Delete Account",
+  "accountDeletedSuccessfully": "Account deleted successfully.",
 
   "@_NOTIFICATIONS": "--------------------------------------------------------------------------------------------",
 
@@ -235,6 +238,7 @@
   "thankYou": "Thank You!",
   "thankYouForUsingTippingApp": "Thank you for using the tipping app!",
   "skip": "Skip",
+  "feedbackSent": "Feedback sent Successfully",
 
   "@_REVIEWS": "--------------------------------------------------------------------------------------------",
 

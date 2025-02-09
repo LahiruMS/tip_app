@@ -19,7 +19,7 @@ class Tip extends Equatable {
   final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;
-  final String reviewImageUrl;
+  final String? reviewImageUrl;
 
   const Tip({
     required this.id,
@@ -35,7 +35,7 @@ class Tip extends Equatable {
     required this.isHidden,
     required this.createdAt,
     required this.updatedAt,
-    reruired this.reviewImageUrl,
+    this.reviewImageUrl,
   });
 
   factory Tip.fromJson(Map<String, dynamic> json) => _$TipFromJson(json);

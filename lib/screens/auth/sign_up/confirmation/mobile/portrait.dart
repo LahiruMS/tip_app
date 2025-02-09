@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/auth/sign_up/confirmation/confirmation.dart';
-import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/user/model/user.dart';
@@ -30,10 +29,6 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        const Branding(
-          width: 120.0,
-          height: 120.0,
-        ),
         const SizedBox(height: 20),
         Form(
           key: _formKey,

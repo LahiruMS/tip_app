@@ -54,6 +54,22 @@
           }
         },
         {
+          "client_id": "1009838864133-22nea0j45u9gels90vkgsej305lgdv3n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gcect.tipapp",
+            "certificate_hash": "83d2369b4e83da5107e60bd550ab5cd9d5422503"
+          }
+        },
+        {
+          "client_id": "1009838864133-ent3h2h960aenqbhpao846phsh0a8eub.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gcect.tipapp",
+            "certificate_hash": "35f3c4f014f60198559d2844b71b44e0f69be1e6"
+          }
+        },
+        {
           "client_id": "1009838864133-m9507mdev301s37t243n1b7mlt7oqkhs.apps.googleusercontent.com",
           "client_type": 3
         }

@@ -7,8 +7,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
-import 'package:tipapp/constants/constants.dart';
-import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
@@ -103,27 +101,27 @@ class TipBloc extends Bloc<TipEvent, TipState> {
           reviewImageUrl: state.reviewImageUrl,
         );
 
-        if (response != null) {
-          add(ResetTipInputs());
+        // if (response != null) {
+        //   add(ResetTipInputs());
 
-          if (event.context.mounted) {
-            if (state.tipAmount == 0) {
-              // Navigate to feedback success and show the appropriate toast
-              Navigator.pushNamedAndRemoveUntil(event.context,
-                  Routes.feedackSucsess, (route) => route.isFirst);
-              Toast.success(
-                  AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
-                      .reviews);
-            } else if (state.tipAmount > 0) {
-              // Navigate to payments and show the appropriate toast
-              Navigator.pushNamedAndRemoveUntil(
-                  event.context, Routes.payment, (route) => route.isFirst);
-              Toast.success(
-                  AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
-                      .tipSent);
-            }
-          }
-        }
+        // if (event.context.mounted) {
+        //   if (state.tipAmount == 0) {
+        //     // Navigate to feedback success and show the appropriate toast
+        //     Navigator.pushNamedAndRemoveUntil(
+        //         event.context, Routes.feedackSucsess, (route) => route.isFirst);
+        //     Toast.success(
+        //         AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
+        //             .feedbackSent);
+        //   } else if (state.tipAmount > 0) {
+        //     // Navigate to payments and show the appropriate toast
+        //     Navigator.pushNamedAndRemoveUntil(
+        //         event.context, Routes.payment, (route) => route.isFirst);
+        //     // Toast.success(
+        //     //     AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
+        //     //         .tipSent);
+        //   }
+        //   // }
+        // }
       } else {
         // Handle the case where the rating is not greater than 0, if needed
         // Uncomment the line below if you want to show an error message

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:tipapp/constants/keys.dart';
 
 import '../../../components/common/core/buttons/rounded_text_button/reusable_button.dart';
 import '../../../components/common/core/buttons/rounded_text_button/rounded_text_button.dart';
@@ -7,6 +9,7 @@ import '../../../components/common/core/buttons/rounded_text_button/variants.dar
 import '../../../components/common/core/custom_checkbox.dart';
 import '../../../components/common/core/inputs/custom_input.dart';
 import '../../../components/common/core/new_appbar.dart';
+import '../../../components/common/core/toast.dart';
 import '../../../config/themes/colors.dart';
 
 class Portrait extends StatefulWidget {
@@ -160,6 +163,9 @@ class _PortraitState extends State<Portrait> {
           title: "Proceed",
           onPressed: _selectedCheckbox != null
               ? () {
+                  Toast.success(AppLocalizations.of(
+                          GlobalKeys.navigatorKey.currentContext!)!
+                      .tipSent);
                   // Add the logic for when the button is pressed
                   print("Proceed button clicked with $_selectedCheckbox");
                   Navigator.pushNamed(context, '/feedback-sucsess');
