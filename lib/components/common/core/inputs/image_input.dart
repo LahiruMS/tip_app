@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/themes/colors.dart';
@@ -78,15 +79,29 @@ class _ImageInputState extends State<ImageInput> {
         if (!(aspectRatio == 1 ||
             aspectRatio == (3 / 4) ||
             aspectRatio == (4 / 3))) {
-          if (context.mounted)
+          if (context.mounted) {
             Toast.show(AppLocalizations.of(context)!
                 .pleaseSelectAnImageWithAspectRatio);
+          }
           return;
         } else {
-          setImage(file);
+          final croppedImage = await _cropImage(imageFile: File(image.path)); // Image Edit
+
+          if (croppedImage != null) {
+            setImage(croppedImage);
+          }
+
+          
         }
       }
     }
+  }
+
+  Future<File?> _cropImage({required File imageFile}) async {
+    CroppedFile? croppedImage =
+        await ImageCropper().cropImage(sourcePath: imageFile.path);
+    if (croppedImage == null) return null;
+    return File(croppedImage.path);
   }
 
   @override

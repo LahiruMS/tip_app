@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:tipapp/components/auth/login/login.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/login/login_bloc.dart';
+
+import '../../../../components/auth/login/remember_me_toggle.dart';
 
 class Portrait extends StatefulWidget {
   const Portrait({super.key});
@@ -28,6 +31,7 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
+       
         const Branding(
           height: 120.0,
           width: 120.0,
@@ -42,6 +46,7 @@ class _PortraitState extends State<Portrait> {
               EmailInput(),
               SizedBox(height: 15),
               PasswordInput(),
+              RememberMeToggle(),
               ForgotPasswordPrompt(),
               PrimaryAction(),
             ],

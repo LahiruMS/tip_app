@@ -7,21 +7,34 @@ import 'package:tipapp/utils/cache.dart';
 
 class AuthService {
   static Future<User?> getCurrentUser({bool useCache = true}) async {
-    final result = await Cache.preserveJson(
-      CacheService.authUserKey,
-      () async => http.get("/user-details/me",
-          options: {"toast": false}).then((response) => response?["data"]),
-      expiry: const Duration(minutes: 5),
-      useCache: useCache,
-    );
-    if (result == null) return null;
-    return User.fromJson(result);
+    try {
+      final result = await Cache.preserveJson(
+        CacheService.authUserKey,
+        () async => http.get("/user-details/me",
+            options: {"toast": false}).then((response) => response?["data"]),
+        expiry: const Duration(minutes: 5),
+        useCache: useCache,
+      );
+      if (result == null) return null;
+      return User.fromJson(result);
+    } catch (e, stackTrace) {
+      print('getCurrentUserError///////////////$stackTrace');
+    }
   }
 
   static Future<LoginResponse?> login(String email, String password) async {
-    final response = await http
-        .post("/auth/login", payload: {'email': email, 'password': password});
-    return response != null ? LoginResponse.fromJson(response) : null;
+    try {
+      print('result/////////////$email');
+      print('result/////////////$password');
+
+      final response = await http
+          .post("/auth/login", payload: {'email': email, 'password': password});
+      print('result///////////// response$response');
+
+      return response != null ? LoginResponse.fromJson(response) : null;
+    } catch (e) {
+      print('result/////////////$e');
+    }
   }
 
   static Future<SignUpResponse?> initiateSocialLogin(String email) async {
@@ -79,5 +92,32 @@ class AuthService {
   static Future<bool> deleteAccount() async {
     final response = await http.delete("/auth/user");
     return response != null;
+  }
+
+  static Future<bool> checkTokenExpired() async {
+    DateTime? expiryTime = await CacheService.getTokenExpiryTime();
+    if (expiryTime != null) {
+      bool isExpired = DateTime.now().isAfter(expiryTime);
+      if (isExpired) {
+        await Cache.clear();
+
+        return true;
+      } else {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  static Future<bool> isSessionValid() async {
+    final isTokenExpired = await checkTokenExpired();
+    final isRememberMe = (await CacheService.getRememberMe()) == 'true';
+
+    print('isSessionValid///////// isTokenExpired$isTokenExpired');
+    print('isSessionValid///////// isRememberMe$isRememberMe');
+
+    print('isSessionValid///////// both${!isTokenExpired && isRememberMe}');
+
+    return !isTokenExpired && isRememberMe;
   }
 }

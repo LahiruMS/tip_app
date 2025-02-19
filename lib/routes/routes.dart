@@ -25,6 +25,7 @@ import 'package:tipapp/screens/tip_success/tip_success.dart';
 import 'package:tipapp/screens/tips/give_tip.dart';
 import 'package:tipapp/screens/withdrawal_success/withdrawal_success.dart';
 
+
 class Routes {
   static const login = '/login';
   static const signUp = '/sign-up';
@@ -55,6 +56,7 @@ class Routes {
   static const payment = '/payment';
   static const tipScreen = '/tip_screen';
   static const deleteAccount = '/delete-account';
+
 
   static PageTransition? onGenerateRoute(route) {
     switch (route.name) {
@@ -166,6 +168,8 @@ class Routes {
       case settings:
         return PageTransition(
             child: Container(), type: PageTransitionType.fade);
+
+    
       default:
         return null;
     }

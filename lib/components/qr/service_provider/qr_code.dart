@@ -6,7 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
@@ -47,7 +47,7 @@ class _QRCodeState extends State<QRCode> {
   // Function to download the QR code to gallery
   Future<void> _downloadQR() async {
     if (context.mounted) {
-      final result = await ImageGallerySaver.saveImage(
+      final result = await ImageGallerySaverPlus.saveImage(
         await bufferFromRepaintBoundary(
             _qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary),
         name: AppLocalizations.of(context)!.tipappQRCode,

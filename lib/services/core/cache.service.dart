@@ -33,4 +33,27 @@ class CacheService {
   static Future<String?> getCurrentRole() {
     return Cache.retrieve(_currentRole);
   }
+
+  static Future setRememberMe(String rememeberMe) {
+    return Cache.setRememberMe(rememeberMe);
+  }
+
+  static Future<String?> getRememberMe() {
+    return Cache.getRememberMe();
+  }
+
+  static Future setAuthType(String authType) {
+    return Cache.setAuthType(authType);
+  }
+
+  static Future<String?> getAuthType() {
+    return Cache.getAuthType();
+  }
+ static Future setTokenExpiryTime() {
+    return Cache.setTokenExpiryTime();
+  }
+
+   static Future<DateTime?> getTokenExpiryTime() {
+    return Cache.getTokenExpiryTime();
+  }
 }

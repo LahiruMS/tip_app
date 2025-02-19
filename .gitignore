@@ -60,3 +60,6 @@ local.properties
 .vscode
 
 .env
+
+# FVM Version Cache
+.fvm/

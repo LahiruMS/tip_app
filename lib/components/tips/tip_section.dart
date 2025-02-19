@@ -137,9 +137,9 @@ class _TipSectionState extends State<TipSection> {
             ],
           ),
         ),
-        SizedBox(
-          height: Platform.isIOS ? 210 : 250,
-        ),
+        // SizedBox(
+        //   height: Platform.isIOS ? 210 : 250,
+        // ),
         SizedBox(
           width: 350,
           child: BlocBuilder<TipBloc, TipState>(
@@ -185,7 +185,7 @@ class _TipSectionState extends State<TipSection> {
                     );
                   } else {
                     // Otherwise, submit and navigate to Payment screen
-                    context.read<TipBloc>().add(OnSubmit(context));
+                    // context.read<TipBloc>().add(OnSubmit(context));
                     context.read<TipBloc>().add(ResetTipInputs());
 
                     Navigator.pushNamed(

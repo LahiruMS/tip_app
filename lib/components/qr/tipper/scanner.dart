@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/state/tip/tip_bloc.dart' as tip_bloc;

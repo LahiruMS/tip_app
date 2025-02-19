@@ -88,6 +88,8 @@ class TipBloc extends Bloc<TipEvent, TipState> {
     on<OnSubmit>((event, emit) async {
       emit(state.copyWith(isSubmitting: true));
 
+      print('//sent');
+
       if (state.rating > 0) {
         final currentUser = event.context.read<AuthBloc>().state.currentUser;
 

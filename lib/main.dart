@@ -14,6 +14,8 @@ import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
+import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
+import 'package:tipapp/screens/home/home.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
@@ -60,6 +62,23 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  bool isSessionValid = false;
+
+  void checkSessionValid() async {
+    bool valid = await AuthService.isSessionValid();
+    setState(() {
+      isSessionValid = valid;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    checkSessionValid();
+
+    print('isSessionValid///////// 0$isSessionValid');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Phoenix(
@@ -83,17 +102,30 @@ class _MyAppState extends State<MyApp> {
                   locale: Locale(globalState.locale),
                   onGenerateRoute: Routes.onGenerateRoute,
                   home: UpgradeAlert(
-                    upgrader: Upgrader(
-                        dialogStyle: Platform.isIOS
-                            ? UpgradeDialogStyle.cupertino
-                            : UpgradeDialogStyle.material),
+                    dialogStyle: Platform.isIOS
+                        ? UpgradeDialogStyle.cupertino
+                        : UpgradeDialogStyle.material,
+                    // upgrader: Upgrader(
+
+                    //     dialogStyle: Platform.isIOS
+                    //         ? UpgradeDialogStyle.cupertino
+                    //         : UpgradeDialogStyle.material),
                     child: Stack(
                       children: [
-                        Builder(
-                          builder: (context) {
-                            return const Login();
-                          },
-                        ),
+                        
+                        FutureBuilder(
+                            future: AuthService.isSessionValid(),
+                            builder: (context, snapshot) {
+                              if (!snapshot.hasData) {
+                                return const Center(
+                                    child:
+                                        CircularProgressIndicator()); // Show loader while checking session
+                              }
+                              bool isSessionValid = snapshot.data ?? false;
+                              return isSessionValid
+                                  ? const RoleSelection()
+                                  : const Login();
+                            }),
                         Container(),
                       ],
                     ),

@@ -56,8 +56,8 @@
 	<key>NSFaceIDUsageDescription
 </key>
 	<string>We need access to Face ID for Sign In with Apple.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to the photo library to save the QR code.</string>
+	<!-- <key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to the photo library to save the QR code.</string> -->
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
@@ -84,5 +84,12 @@
 	<array>
 		<string>$(AppIdentifierPrefix)com.gcect.tipapp</string>
 	</array>
+
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library to allow you to upload a profile photo and select images for your account.</string>
+
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need permission to save QR codes and other images to your photo library for your convenience.</string>
+
 </dict>
 </plist>

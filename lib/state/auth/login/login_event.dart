@@ -18,3 +18,8 @@ class SetFormKey extends LoginEvent {
 }
 
 class Reset extends LoginEvent {}
+
+class ToggleRememberMeEvent extends LoginEvent {
+  final bool isRememberMe;
+  const ToggleRememberMeEvent({required this.isRememberMe});
+}
