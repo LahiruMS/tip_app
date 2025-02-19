@@ -12,11 +12,14 @@ class PasswordInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PasswordResetBloc, PasswordResetState>(
-      buildWhen: (previous, current) => previous.passwordController != current.passwordController || previous.showPassword != current.showPassword,
+      buildWhen: (previous, current) =>
+          previous.passwordController != current.passwordController ||
+          previous.showPassword != current.showPassword,
       builder: (context, state) {
         return CustomInput(
           controller: state.passwordController,
-          onChange: (value) => context.read<PasswordResetBloc>().add(ForceReload()),
+          onChange: (value) =>
+              context.read<PasswordResetBloc>().add(ForceReload()),
           placeholder: AppLocalizations.of(context)!.typeYourPassword,
           prefixIcon: const Icon(
             Icons.lock,
@@ -26,12 +29,18 @@ class PasswordInput extends StatelessWidget {
               !state.showPassword ? Icons.visibility_off : Icons.visibility,
               color: const Color.fromARGB(255, 0, 0, 0),
             ),
-            onPressed: () => context.read<PasswordResetBloc>().add(ToggleShowPassword()),
+            onPressed: () =>
+                context.read<PasswordResetBloc>().add(ToggleShowPassword()),
           ),
           obscureText: !state.showPassword,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourPassword)
+          validator: ValidationBuilder(
+                  requiredMessage:
+                      AppLocalizations.of(context)!.pleaseEnterYourPassword)
               .required()
-              .regExp(Regex.password, AppLocalizations.of(context)!.passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast6CharactersLong)
+              .regExp(
+                  Regex.password,
+                  AppLocalizations.of(context)!
+                      .passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast8CharactersLong)
               .build(),
           autovalidateMode: AutovalidateMode.onUserInteraction,
         );

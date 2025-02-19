@@ -57,15 +57,15 @@ class ReviewInput extends StatelessWidget {
             if (tipState.reviewImageUrl != null &&
                 tipState.reviewImageUrl!.isNotEmpty)
               Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(9),
-                  color: Colors.white,
-                  border: Border.all(color: Colors.grey, width: 1),
-                ),
+                // decoration: BoxDecoration(
+                //   borderRadius: BorderRadius.circular(9),
+                //   color: Colors.white,
+                //   border: Border.all(color: Colors.grey, width: 1),
+                // ),
                 child: Padding(
                   padding: const EdgeInsets.all(2.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Stack(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // Display selected image
                       if (tipState.reviewImageUrl != null &&
@@ -76,28 +76,39 @@ class ReviewInput extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8.0),
                             child: Image.network(
                               tipState.reviewImageUrl!,
-                              width: 35,
-                              height: 35,
+                              width: 75,
+                              height: 75,
                               fit: BoxFit.cover,
                             ),
                           ),
                         ),
 
                       // Image URL text (if needed)
-                      Expanded(
-                        child: Text(
-                          tipState.reviewImageUrl!.split('/').last,
-                          style: Theme.of(context).textTheme.bodySmall!,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
+                      // Expanded(
+                      //   child: Text(
+                      //     tipState.reviewImageUrl!.split('/').last,
+                      //     style: Theme.of(context).textTheme.bodySmall!,
+                      //   ),
+                      // ),
+                      // const SizedBox(width: 5),
                       // Remove icon
-                      IconButton(
-                        icon: const Icon(Icons.close, color: Colors.black),
-                        onPressed: () {
-                          // Dispatch the event to remove the image
-                          context.read<TipBloc>().add(RemoveReviewImage());
-                        },
+                      // IconButton(
+                      //   icon: const Icon(Icons.close, color: Colors.black),
+                      //   onPressed: () {
+                      //     // Dispatch the event to remove the image
+                      //     context.read<TipBloc>().add(RemoveReviewImage());
+                      //   },
+                      // ),
+                      Positioned(
+                        top: -15,
+                        right: -15,
+                        child: IconButton(
+                          icon: const Icon(Icons.close, color: Colors.black),
+                          onPressed: () {
+                            // Dispatch the event to remove the image
+                            context.read<TipBloc>().add(RemoveReviewImage());
+                          },
+                        ),
                       ),
                     ],
                   ),

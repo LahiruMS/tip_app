@@ -6,34 +6,76 @@ import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/sign_up/sign_up_bloc.dart';
 
-class PasswordInput extends StatelessWidget {
+class PasswordInput extends StatefulWidget {
   const PasswordInput({super.key});
+
+  @override
+  _PasswordInputState createState() => _PasswordInputState();
+}
+
+class _PasswordInputState extends State<PasswordInput> {
+  bool _isPasswordValid = false;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.passwordController != current.passwordController || previous.showPassword != current.showPassword,
+      buildWhen: (previous, current) =>
+          previous.passwordController != current.passwordController ||
+          previous.showPassword != current.showPassword,
       builder: (context, state) {
-        return CustomInput(
-          controller: state.passwordController,
-          onChange: (value) => context.read<SignUpBloc>().add(ForceReload()),
-          placeholder: AppLocalizations.of(context)!.typeYourPassword,
-          prefixIcon: const Icon(
-            Icons.lock,
-          ),
-          suffixIcon: IconButton(
-            icon: Icon(
-              !state.showPassword ? Icons.visibility_off : Icons.visibility,
-              color: const Color.fromARGB(255, 0, 0, 0),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomInput(
+              controller: state.passwordController,
+              onChange: (value) {
+                context.read<SignUpBloc>().add(ForceReload());
+                setState(() {
+                  _isPasswordValid = ValidationBuilder()
+                          .regExp(
+                              Regex.password,
+                              AppLocalizations.of(context)!
+                                  .passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast8CharactersLong)
+                          .build()(value) ==
+                      null;
+                });
+              },
+              placeholder: AppLocalizations.of(context)!.typeYourPassword,
+              prefixIcon: const Icon(
+                Icons.lock,
+              ),
+              suffixIcon: IconButton(
+                icon: Icon(
+                  !state.showPassword ? Icons.visibility_off : Icons.visibility,
+                  color: const Color.fromARGB(255, 0, 0, 0),
+                ),
+                onPressed: () =>
+                    context.read<SignUpBloc>().add(ToggleShowPassword()),
+              ),
+              obscureText: !state.showPassword,
+              validator: ValidationBuilder(
+                      requiredMessage:
+                          AppLocalizations.of(context)!.pleaseEnterYourPassword)
+                  .required()
+                  .regExp(
+                      Regex.password,
+                      AppLocalizations.of(context)!
+                          .passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast8CharactersLong)
+                  .build(),
+              autovalidateMode: AutovalidateMode.onUserInteraction,
             ),
-            onPressed: () => context.read<SignUpBloc>().add(ToggleShowPassword()),
-          ),
-          obscureText: !state.showPassword,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourPassword)
-              .required()
-              .regExp(Regex.password, AppLocalizations.of(context)!.passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast6CharactersLong)
-              .build(),
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+            if (_isPasswordValid)
+              Row(
+                children: [
+                  Icon(Icons.check_circle, color: Colors.green),
+                  SizedBox(width: 8),
+                  Text(
+                    'Password OK',
+                    style: TextStyle(color: Colors.green),
+                  ),
+                ],
+              ),
+          ],
         );
       },
     );

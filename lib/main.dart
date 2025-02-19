@@ -15,7 +15,6 @@ import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/screens/auth/login/login.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
-import 'package:tipapp/screens/home/home.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
 import 'package:tipapp/services/core/firebase/fcm.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
@@ -112,7 +111,6 @@ class _MyAppState extends State<MyApp> {
                     //         : UpgradeDialogStyle.material),
                     child: Stack(
                       children: [
-                        
                         FutureBuilder(
                             future: AuthService.isSessionValid(),
                             builder: (context, snapshot) {

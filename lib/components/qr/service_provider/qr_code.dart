@@ -117,11 +117,11 @@ class _QRCodeState extends State<QRCode> {
                 embeddedImageStyle: const QrEmbeddedImageStyle(
                   size: Size(80, 90),
                 ),
-                dataModuleStyle: QrDataModuleStyle(
+                dataModuleStyle: const QrDataModuleStyle(
                   color: Colors.red,
                   dataModuleShape: QrDataModuleShape.square,
                 ),
-                eyeStyle: QrEyeStyle(
+                eyeStyle: const QrEyeStyle(
                   color: Colors.red,
                   eyeShape: QrEyeShape.square,
                 ),
