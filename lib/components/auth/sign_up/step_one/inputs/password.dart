@@ -65,13 +65,13 @@ class _PasswordInputState extends State<PasswordInput> {
               autovalidateMode: AutovalidateMode.onUserInteraction,
             ),
             if (_isPasswordValid)
-              Row(
+              const Row(
                 children: [
-                  Icon(Icons.check_circle, color: Colors.green),
+                  Icon(Icons.check, color: Colors.green, size: 12),
                   SizedBox(width: 8),
                   Text(
-                    'Password OK',
-                    style: TextStyle(color: Colors.green),
+                    'Password is correct',
+                    style: TextStyle(color: Colors.green, fontSize: 8),
                   ),
                 ],
               ),

@@ -12,7 +12,8 @@ class BioInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.bioController != current.bioController,
+      buildWhen: (previous, current) =>
+          previous.bioController != current.bioController,
       builder: (context, state) {
         return CustomInput(
           controller: state.bioController,
@@ -23,7 +24,7 @@ class BioInput extends StatelessWidget {
             color: AppColors.grayLight,
           ),
           textCapitalization: TextCapitalization.sentences,
-          maxLength: 200,
+          maxLength: 300,
           minLines: 1,
           maxLines: 7,
         );

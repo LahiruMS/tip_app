@@ -11,15 +11,23 @@ class AddressInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
-      buildWhen: (previous, current) => previous.addressController != current.addressController || previous.editMode != current.editMode,
+      buildWhen: (previous, current) =>
+          previous.addressController != current.addressController ||
+          previous.editMode != current.editMode,
       builder: (context, state) {
         return CustomInput(
           controller: state.addressController,
           placeholder: AppLocalizations.of(context)!.address,
           hint: AppLocalizations.of(context)!.notSpecifiedYet,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourAddress).required().build(),
+          validator: ValidationBuilder(
+                  requiredMessage:
+                      AppLocalizations.of(context)!.pleaseEnterYourAddress)
+              .required()
+              .build(),
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
+          minLines: 1,
+          maxLines: 5,
         );
       },
     );

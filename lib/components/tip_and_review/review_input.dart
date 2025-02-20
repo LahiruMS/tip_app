@@ -36,81 +36,140 @@ class ReviewInput extends StatelessWidget {
             ),
             // The Custom Input Field
             const SizedBox(height: 10),
-            CustomInput(
-              controller: tipState.reviewController,
-              hint: AppLocalizations.of(context)!.typeHere,
-              readOnly: false,
-              floatingLabelBehavior: FloatingLabelBehavior.always,
-              maxLength: 250,
-              minLines: 1,
-              maxLines: 7,
-              suffixIcon: IconButton(
-                icon: const Icon(Icons.attach_file),
-                onPressed: () async {
-                  // Trigger the image selection process with dialog box
-                  await _showImageSourceDialog(context);
-                },
-              ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomInput(
+                  controller: tipState.reviewController,
+                  hint: AppLocalizations.of(context)!.typeHere,
+                  readOnly: false,
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  maxLength: 250,
+                  minLines: 1,
+                  maxLines: 7,
+                  // suffixIcon: IconButton(
+                  //   icon: const Icon(Icons.attach_file),
+                  //   onPressed: () async {
+                  //     // Trigger the image selection process with dialog box
+                  //     await _showImageSourceDialog(context);
+                  //   },
+                  // ),
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                      icon: Transform.rotate(
+                          angle: 45 * (3.141592653589793 / 180),
+                          child: Icon(Icons.attach_file,
+                              color: Color(0xffD9D9D9))),
+                      onPressed: () async {
+                        // Trigger the image selection process with dialog box
+                        await _showImageSourceDialog(context);
+                      },
+                    ),
+                    // const SizedBox(width: 5),
+                    Text(
+                      'Attachment',
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Color(0xffD9D9D9),
+                          ),
+                    ),
+                  ],
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             // Display selected image with its name and remove icon
             if (tipState.reviewImageUrl != null &&
                 tipState.reviewImageUrl!.isNotEmpty)
-              Container(
-                // decoration: BoxDecoration(
-                //   borderRadius: BorderRadius.circular(9),
-                //   color: Colors.white,
-                //   border: Border.all(color: Colors.grey, width: 1),
-                // ),
-                child: Padding(
-                  padding: const EdgeInsets.all(2.0),
-                  child: Stack(
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Display selected image
-                      if (tipState.reviewImageUrl != null &&
-                          tipState.reviewImageUrl!.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.all(5),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8.0),
-                            child: Image.network(
-                              tipState.reviewImageUrl!,
-                              width: 75,
-                              height: 75,
-                              fit: BoxFit.cover,
+              Align(
+                alignment: Alignment.center,
+                child: Container(
+                  // decoration: BoxDecoration(
+                  //   borderRadius: BorderRadius.circular(9),
+                  //   color: Colors.white,
+                  //   border: Border.all(color: Colors.grey, width: 1),
+                  // ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(2.0),
+                    child: Stack(
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Display selected image
+                        if (tipState.reviewImageUrl != null &&
+                            tipState.reviewImageUrl!.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.all(25),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8.0),
+                              child: Image.network(
+                                tipState.reviewImageUrl!,
+                                width: 75,
+                                height: 75,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+
+                        // Image URL text (if needed)
+                        // Expanded(
+                        //   child: Text(
+                        //     tipState.reviewImageUrl!.split('/').last,
+                        //     style: Theme.of(context).textTheme.bodySmall!,
+                        //   ),
+                        // ),
+                        // const SizedBox(width: 5),
+                        // Remove icon
+                        // IconButton(
+                        //   icon: const Icon(Icons.close, color: Colors.black),
+                        //   onPressed: () {
+                        //     // Dispatch the event to remove the image
+                        //     context.read<TipBloc>().add(RemoveReviewImage());
+                        //   },
+                        // ),
+                        // Positioned(
+                        //   top: -15,
+                        //   right: -15,
+                        //   child: IconButton(
+                        //     icon: const Icon(Icons.close, color: Colors.black),
+                        //     onPressed: () {
+                        //       // Dispatch the event to remove the image
+                        //       context.read<TipBloc>().add(RemoveReviewImage());
+                        //     },
+                        //   ),
+                        // ),
+                        // ...existing code...
+                        // ...existing code...
+                        // ...existing code...
+                        Positioned(
+                          top: 12,
+                          right: 12,
+                          child: Container(
+                            width: 30, // Set the desired width
+                            height: 30, // Set the desired height
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xffD9D9D9), // Background color
+                            ),
+                            child: IconButton(
+                              iconSize: 16, // Adjust the icon size if needed
+                              padding:
+                                  EdgeInsets.zero, // Remove default padding
+                              icon:
+                                  const Icon(Icons.close, color: Colors.black),
+                              onPressed: () {
+                                // Dispatch the event to remove the image
+                                context
+                                    .read<TipBloc>()
+                                    .add(RemoveReviewImage());
+                              },
                             ),
                           ),
                         ),
-
-                      // Image URL text (if needed)
-                      // Expanded(
-                      //   child: Text(
-                      //     tipState.reviewImageUrl!.split('/').last,
-                      //     style: Theme.of(context).textTheme.bodySmall!,
-                      //   ),
-                      // ),
-                      // const SizedBox(width: 5),
-                      // Remove icon
-                      // IconButton(
-                      //   icon: const Icon(Icons.close, color: Colors.black),
-                      //   onPressed: () {
-                      //     // Dispatch the event to remove the image
-                      //     context.read<TipBloc>().add(RemoveReviewImage());
-                      //   },
-                      // ),
-                      Positioned(
-                        top: -15,
-                        right: -15,
-                        child: IconButton(
-                          icon: const Icon(Icons.close, color: Colors.black),
-                          onPressed: () {
-                            // Dispatch the event to remove the image
-                            context.read<TipBloc>().add(RemoveReviewImage());
-                          },
-                        ),
-                      ),
-                    ],
+                        // ...existing code...
+                      ],
+                    ),
                   ),
                 ),
               ),

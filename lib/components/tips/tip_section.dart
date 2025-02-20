@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -140,6 +138,9 @@ class _TipSectionState extends State<TipSection> {
         // SizedBox(
         //   height: Platform.isIOS ? 210 : 250,
         // ),
+        SizedBox(
+          height: 250,
+        ),
         SizedBox(
           width: 350,
           child: BlocBuilder<TipBloc, TipState>(

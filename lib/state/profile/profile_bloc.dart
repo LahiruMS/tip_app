@@ -1,8 +1,9 @@
 import 'dart:io';
+
+import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:equatable/equatable.dart';
 import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -61,7 +62,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         ));
         if (response != null && event.context.mounted) {
           authBloc.add(SetCurrentUser(response));
-          Toast.success(AppLocalizations.of(event.context)!.profileUpdatedSuccessfully);
+          Toast.success(
+              AppLocalizations.of(event.context)!.profileUpdatedSuccessfully);
           add(const ToggleEditMode());
         }
         emit(state.copyWith(loading: false));
@@ -71,17 +73,29 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(state.copyWith(formKey: event.key));
     });
     on<SyncCurrentUserDetails>((event, emit) {
-      final currentUser = BlocProvider.of<AuthBloc>(GlobalKeys.navigatorKey.currentContext!).state.currentUser;
+      final currentUser =
+          BlocProvider.of<AuthBloc>(GlobalKeys.navigatorKey.currentContext!)
+              .state
+              .currentUser;
       if (currentUser != null) {
         state.firstNameController.text = currentUser.firstName;
         state.lastNameController.text = currentUser.lastName;
-        state.addressController.text = currentUser.address;
+        // state.addressController.text = currentUser.address;
+
+        state.addressController.text = currentUser.address
+            .split(',')
+            .map((line) => line.trim())
+            .join('\n')
+            .trim();
+        // currentUser.address.split(',').join('\n');
+
         state.countryController.text = currentUser.country;
         state.cityController.text = currentUser.city;
         state.bioController.text = currentUser.bio;
         state.dobController.text = currentUser.dateOfBirth;
         state.bankNameController.text = currentUser.bankDetails?.bankName ?? "";
-        state.accountNumberController.text = currentUser.bankDetails?.accountNumber ?? "";
+        state.accountNumberController.text =
+            currentUser.bankDetails?.accountNumber ?? "";
         state.ibanController.text = currentUser.bankDetails?.ibanNumber ?? "";
         emit(state.copyWith(
           phone: currentUser.phone,
