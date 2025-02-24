@@ -47,14 +47,35 @@ class _ReviewWidgetState extends State<ReviewWidget> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // SizedBox(
+              //   height: 45,
+              //   width: 45,
+              //   child: CustomNetworkImage(
+              //     url: widget.tip.tipper!.profilePictureURL,
+              //     radius: BorderRadius.circular(25.0),
+              //     placeholder: Image.asset('assets/images/profile.png'),
+              //     size: 45,
+              //   ),
+              // ),
               SizedBox(
                 height: 45,
                 width: 45,
-                child: CustomNetworkImage(
-                  url: widget.tip.tipper!.profilePictureURL,
-                  radius: BorderRadius.circular(25.0),
-                  placeholder: Image.asset('assets/images/profile.png'),
-                  size: 45,
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: AppColors.systemRedColorForSP,
+                      width: 2.0,
+                    ),
+                    borderRadius: BorderRadius.circular(25.0),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(25.0),
+                    child: CustomNetworkImage(
+                      url: widget.tip.tipper!.profilePictureURL,
+                      placeholder: Image.asset('assets/images/profile.png'),
+                      size: 45,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: 10.0),

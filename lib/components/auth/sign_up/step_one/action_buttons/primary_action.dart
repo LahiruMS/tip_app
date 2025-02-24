@@ -11,7 +11,9 @@ class PrimaryAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.loading != current.loading || previous.attemptedType != current.attemptedType,
+      buildWhen: (previous, current) =>
+          previous.loading != current.loading ||
+          previous.attemptedType != current.attemptedType,
       builder: (context, state) {
         final b = context.read<SignUpBloc>();
         return Column(

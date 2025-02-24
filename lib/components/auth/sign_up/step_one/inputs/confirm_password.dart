@@ -13,7 +13,8 @@ class ConfirmPasswordInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
       buildWhen: (previous, current) =>
-          previous.confirmPasswordController != current.confirmPasswordController ||
+          previous.confirmPasswordController !=
+              current.confirmPasswordController ||
           previous.passwordController != current.passwordController ||
           previous.showConfirmPassword != current.showConfirmPassword ||
           previous.forceReload != current.forceReload,
@@ -26,15 +27,21 @@ class ConfirmPasswordInput extends StatelessWidget {
           ),
           suffixIcon: IconButton(
             icon: Icon(
-              !state.showConfirmPassword ? Icons.visibility_off : Icons.visibility,
+              !state.showConfirmPassword
+                  ? Icons.visibility_off
+                  : Icons.visibility,
               color: const Color.fromARGB(255, 0, 0, 0),
             ),
-            onPressed: () => context.read<SignUpBloc>().add(ToggleShowConfirmPassword()),
+            onPressed: () =>
+                context.read<SignUpBloc>().add(ToggleShowConfirmPassword()),
           ),
           obscureText: !state.showConfirmPassword,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseConfirmYourPassword)
+          validator: ValidationBuilder(
+                  requiredMessage:
+                      AppLocalizations.of(context)!.pleaseConfirmYourPassword)
               .required()
-              .equals(state.passwordController.text, AppLocalizations.of(context)!.passwordsDoNotMatch)
+              .equals(state.passwordController.text,
+                  AppLocalizations.of(context)!.passwordsDoNotMatch)
               .build(),
           autovalidateMode: AutovalidateMode.onUserInteraction,
         );

@@ -28,7 +28,7 @@ class CustomTabBar extends StatelessWidget {
     if (currentTabIndex == index) {
       return activeRole == UserRole.TIPPER
           ? AppColors.systemWhite
-          : AppColors.systemRedcolor;
+          : AppColors.systemRedColorForSP;
     }
     return AppColors.grayMedium;
   }
@@ -50,14 +50,14 @@ class CustomTabBar extends StatelessWidget {
         unselectedLabelColor: AppColors.grayMedium,
         labelColor: activeRole == UserRole.TIPPER
             ? AppColors.systemWhite
-            : AppColors.systemRedcolor,
+            : AppColors.systemRedColorForSP,
         labelPadding: const EdgeInsets.all(0),
         indicatorPadding: const EdgeInsets.all(0),
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: CircleTabIndicator(
           color: activeRole == UserRole.TIPPER
               ? AppColors.systemWhite
-              : AppColors.systemRedcolor,
+              : AppColors.systemRedColorForSP,
           radius: 3,
         ),
         splashBorderRadius: BorderRadius.zero,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:tipapp/components/auth/login/login.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/config/themes/themes.dart';
@@ -31,7 +30,6 @@ class _PortraitState extends State<Portrait> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-       
         const Branding(
           height: 120.0,
           width: 120.0,

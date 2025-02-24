@@ -57,23 +57,37 @@ class ReviewInput extends StatelessWidget {
                   // ),
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      icon: Transform.rotate(
-                          angle: 45 * (3.141592653589793 / 180),
-                          child: Icon(Icons.attach_file,
-                              color: Color(0xffD9D9D9))),
-                      onPressed: () async {
-                        // Trigger the image selection process with dialog box
-                        await _showImageSourceDialog(context);
-                      },
+                    Padding(
+                      padding: EdgeInsets.zero,
+                      child: IconButton(
+                        icon: Transform.rotate(
+                            angle: 45 * (3.141592653589793 / 180),
+                            child: const Icon(Icons.attach_file,
+                                color: Color.fromARGB(255, 135, 135, 135))),
+                        onPressed: () async {
+                          // Trigger the image selection process with dialog box
+                          await _showImageSourceDialog(context);
+                        },
+                      ),
                     ),
                     // const SizedBox(width: 5),
-                    Text(
-                      'Attachment',
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: Color(0xffD9D9D9),
-                          ),
+                    Padding(
+                      padding: EdgeInsets.zero,
+                      child: GestureDetector(
+                        onTap: () async {
+                          // Trigger the image selection process with dialog box
+                          await _showImageSourceDialog(context);
+                        },
+                        child: Text(
+                          'Attachment',
+                          style:
+                              Theme.of(context).textTheme.bodySmall!.copyWith(
+                                    color: Color.fromARGB(255, 135, 135, 135),
+                                  ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -102,11 +116,11 @@ class ReviewInput extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.all(25),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(8.0),
+                              borderRadius: BorderRadius.circular(12.0),
                               child: Image.network(
                                 tipState.reviewImageUrl!,
-                                width: 75,
-                                height: 75,
+                                width: 100,
+                                height: 100,
                                 fit: BoxFit.cover,
                               ),
                             ),

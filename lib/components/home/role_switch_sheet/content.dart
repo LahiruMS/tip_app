@@ -8,6 +8,8 @@ import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
+import '../../../config/themes/colors.dart';
+
 class RoleSwitchContent extends StatelessWidget {
   const RoleSwitchContent({
     super.key,
@@ -75,6 +77,8 @@ class RoleSwitchContent extends StatelessWidget {
                           suffixIcon: Icons.check_circle,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           horizontalPadding: 24.0, // Add horizontal padding
+                          textColor: AppColors.systemWhite,
+                          color: AppColors.systemRedColorForSP,
                         ),
                         RoundedTextButton(
                           state.currentUser!.role != UserRole.BOTH
@@ -85,6 +89,8 @@ class RoleSwitchContent extends StatelessWidget {
                           type: ButtonType.secondary,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           horizontalPadding: 24.0, // Add horizontal padding
+                          textColor: AppColors.systemRedColorForSP,
+                          outlineColor: AppColors.systemRedColorForSP,
                         ),
                       ]
                     : [

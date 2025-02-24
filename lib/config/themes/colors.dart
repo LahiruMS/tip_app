@@ -13,6 +13,7 @@ class AppColors {
   static const systemWhite = Colors.white;
   static const systemBrown = Color(0xFF760E13);
   static const systemBrownsecond = Color(0xFF44090C);
+  static const systemRedColorForSP = Color(0xFF9E2A2B);
 
   static const background = Color(0xFFF8F7FF);
   static const inputBackground = Colors.white;

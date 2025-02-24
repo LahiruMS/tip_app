@@ -10,7 +10,9 @@ class BioInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
-      buildWhen: (previous, current) => previous.bioController != current.bioController || previous.editMode != current.editMode,
+      buildWhen: (previous, current) =>
+          previous.bioController != current.bioController ||
+          previous.editMode != current.editMode,
       builder: (context, state) {
         return CustomInput(
           controller: state.bioController,
@@ -18,7 +20,7 @@ class BioInput extends StatelessWidget {
           hint: AppLocalizations.of(context)!.notSpecifiedYet,
           readOnly: !state.editMode,
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          maxLength: 200,
+          maxLength: 300,
           minLines: 1,
           maxLines: 7,
         );
