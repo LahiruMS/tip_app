@@ -35,6 +35,8 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
 
+    print('state.activeRole///////////${state.activeRole}');
+
     return DefaultTabController(
       length: 5,
       initialIndex: tabIndex,

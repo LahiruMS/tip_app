@@ -1,7 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tipapp/components/common/common.dart';
 
-class DateInput extends StatelessWidget {
+import '../../../../utils/formatters.dart';
+
+class DateInput extends StatefulWidget {
   final TextEditingController? controller;
   final String? initial;
   final Function(String)? onDateSelect;
@@ -28,36 +31,103 @@ class DateInput extends StatelessWidget {
       this.disableFutureDates = false});
 
   @override
+  State<DateInput> createState() => _DateInputState();
+}
+
+class _DateInputState extends State<DateInput> {
+  DateTime selectedDate = DateTime.now();
+  bool showPicker = false;
+
+  void _toggleDatePicker() {
+    setState(() {
+      showPicker = !showPicker;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return CustomInput(
-      controller: controller,
-      placeholder: placeholder,
-      hint: hint,
-      prefixIcon: prefixIcon,
-      suffixIcon: suffixIcon,
-      onTap: () {
-        String? date = initial;
-        if (date != null && date.isNotEmpty && date.split("-").first.length != 4) {
-          date = date.split("-").reversed.join("-");
-        }
-        showDatePicker(
-          context: context,
-          initialDate: date == null || date.isEmpty ? DateTime.now() : DateTime.parse(date),
-          firstDate: DateTime(1500),
-          lastDate: disableFutureDates ? DateTime.now() : DateTime(3000),
-        ).then((date) {
-          if (date != null) {
-            final parsed = date.toString().substring(0, 10);
-            onDateSelect?.call(parsed);
-            if (controller != null) {
-              controller!.text = parsed;
-            }
-          }
-        });
-      },
-      readOnly: readOnly,
-      isDatePicker: true,
-      floatingLabelBehavior: floatingLabelBehavior,
+    String? date = widget.initial;
+    return Column(
+      children: [
+        CustomInput(
+          controller: widget.controller,
+          placeholder: widget.placeholder,
+          hint: widget.hint,
+          prefixIcon: widget.prefixIcon,
+          suffixIcon: widget.suffixIcon,
+          onTap: () {
+            _toggleDatePicker();
+            // String? date = initial;
+            // if (date != null && date.isNotEmpty && date.split("-").first.length != 4) {
+            //   date = date.split("-").reversed.join("-");
+            // }
+            // showDatePicker(
+            //   context: context,
+            //   initialDate: date == null || date.isEmpty ? DateTime.now() : DateTime.parse(date),
+            //   firstDate: DateTime(1500),
+            //   lastDate: disableFutureDates ? DateTime.now() : DateTime(3000),
+            // ).then((date) {
+            //   if (date != null) {
+            //     final parsed = date.toString().substring(0, 10);
+            //     onDateSelect?.call(parsed);
+            //     if (controller != null) {
+            //       controller!.text = parsed;
+            //     }
+            //   }
+            // });
+          },
+          readOnly: widget.readOnly,
+          isDatePicker: true,
+          floatingLabelBehavior: widget.floatingLabelBehavior,
+        ),
+        if (showPicker)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Container(
+              height: 200,
+              width: double.maxFinite,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: CupertinoDatePicker(
+                      mode: CupertinoDatePickerMode.date,
+                      initialDateTime: date == null || date.isEmpty
+                          ? DateTime.now()
+                          : DateTime.parse(date),
+                      minimumDate: DateTime(2000),
+                      maximumDate: DateTime(2100),
+                      onDateTimeChanged: (DateTime newDate) {
+                        print('DateTime////////////$newDate');
+
+                        setState(() {
+                          widget.controller!.text = formatDate(newDate);
+                        });
+
+                        // setState(() {
+                        //   selectedDate = newDate;
+                        // });
+                      },
+                    ),
+                  ),
+                  CupertinoButton(
+                    child: const Text("Done"),
+                    onPressed: () {
+                      setState(() {
+                        showPicker = false;
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

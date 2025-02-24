@@ -12,41 +12,43 @@ class RoleSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (didPop, data) {
-        if (didPop) {
-          context.read<AuthBloc>().add(Logout(context, navigate: false));
-        }
-      },
-      child: Scaffold(
-        body: CustomScrollView(
-          slivers: [
-            CustomAppBar(
-              onBackPress: () {
-                context.read<AuthBloc>().add(Logout(context, navigate: false));
-                Navigator.of(context).pop();
-              },
+    return
+        //  PopScope(
+        //   onPopInvokedWithResult: (didPop, data) {
+        //     if (didPop) {
+        //       context.read<AuthBloc>().add(Logout(context, navigate: false));
+        //     }
+        //   },
+        Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          CustomAppBar(
+            onBackPress: () {
+              context.read<AuthBloc>().add(Logout(context, navigate: false));
+              Navigator.of(context).pop();
+            },
+          ),
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: universalPadding),
+                    child: ResponsiveSizer(
+                        builder: (context, orientation, screenType) {
+                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                      // if (screenType == ScreenType.mobile) return const Mobile();
+                      // return const Tablet();
+                    }),
+                  ),
+                )
+              ],
             ),
-            SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                      child: ResponsiveSizer(builder: (context, orientation, screenType) {
-                        return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                        // if (screenType == ScreenType.mobile) return const Mobile();
-                        // return const Tablet();
-                      }),
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

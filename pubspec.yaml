@@ -13,7 +13,7 @@ dependencies:
   cached_network_image: 3.4.1
   cupertino_icons: 1.0.6
   device_info_plus: ^11.2.0
-  enhanced_http: 4.2.3
+  enhanced_http: ^4.2.3
   equatable: ^2.0.7
   firebase_auth: 5.3.0
   firebase_core: 3.11.0

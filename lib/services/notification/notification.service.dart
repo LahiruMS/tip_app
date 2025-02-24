@@ -3,6 +3,8 @@ import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/notification/model/notification.dart';
 import 'package:tipapp/types/server_data.dart';
 
+import '../../utils/misc.dart';
+
 export 'model/notification.dart';
 
 class NotificationService {
@@ -11,11 +13,11 @@ class NotificationService {
     if (token == null) {
       return;
     }
-    // final deviceInfo = await getDeviceInfo();
+    final deviceInfo = await getDeviceInfo();
     await http.post("/device-info", payload: {
       'token': token,
-      // 'deviceUniqueId': deviceInfo.deviceId,
-      // 'deviceType': deviceInfo.deviceType,
+      'deviceUniqueId': deviceInfo.deviceId,
+      'deviceType': deviceInfo.deviceType,
       'UserID': userId,
     });
   }

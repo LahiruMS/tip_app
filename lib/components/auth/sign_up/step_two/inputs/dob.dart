@@ -13,12 +13,17 @@ class DOBInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpBloc, SignUpState>(
-      buildWhen: (previous, current) => previous.dobController != current.dobController,
+      buildWhen: (previous, current) =>
+          previous.dobController != current.dobController,
       builder: (context, state) {
         return DateInput(
           controller: state.dobController,
           placeholder: AppLocalizations.of(context)!.dob,
-          validator: ValidationBuilder(requiredMessage: AppLocalizations.of(context)!.pleaseEnterYourBirthday).required().build(),
+          validator: ValidationBuilder(
+                  requiredMessage:
+                      AppLocalizations.of(context)!.pleaseEnterYourBirthday)
+              .required()
+              .build(),
           prefixIcon: const Icon(
             FontAwesomeIcons.calendarWeek,
             size: 15,
