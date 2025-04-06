@@ -11,7 +11,7 @@ class Portrait extends StatelessWidget {
         SizedBox(height: 30),
         TipsSent(),
         SizedBox(height: 30),
-        InfiniteScrollView()
+        InfiniteScrollView(),
       ],
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tipapp/config/themes/themes.dart';
 
 import '../../../components/common/core/buttons/rounded_text_button/reusable_button.dart';
 import '../../../components/common/core/new_appbar.dart';
@@ -22,9 +23,9 @@ class Portrait extends StatelessWidget {
             tipState.reviewImageUrl!.isNotEmpty;
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.systemWhite,
           appBar: const PreferredSize(
-            preferredSize: Size.fromHeight(140), // Set the height of the AppBar
+            preferredSize: Size.fromHeight(140),
             child: CustomAppBarRow(),
           ),
           body: const SingleChildScrollView(
@@ -35,18 +36,16 @@ class Portrait extends StatelessWidget {
                 SizedBox(height: 35),
                 Rating(),
                 SizedBox(height: 35),
-                ReviewInput(), // Keep ReviewInput inside the scrollable body
-                // SizedBox(height: 10), // Add space for the next button
+                ReviewInput(),
               ],
             ),
           ),
           bottomNavigationBar: Padding(
             padding: const EdgeInsets.only(
               bottom: 42.0,
-            ), // Add padding for the button
+            ),
             child: ReusableNextButton(
               onPressed: () {
-                // Dispatch the OnNextButtonPressed event
                 context
                     .read<TipBloc>()
                     .add(OnNextButtonPressed(context: context));

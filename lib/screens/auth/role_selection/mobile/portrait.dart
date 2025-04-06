@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:tipapp/components/auth/role_selection/role_selection.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/constants/constants.dart';

@@ -115,6 +115,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../../../../config/themes/colors.dart';
 import 'variants.dart';
 
 class RoundedTextButton extends StatelessWidget {
@@ -170,7 +171,8 @@ class RoundedTextButton extends StatelessWidget {
           side: MaterialStateProperty.all<BorderSide>(
             BorderSide(
               color: hasBlackBorder
-                  ? Colors.black // Use black border if toggle is enabled
+                  ? AppColors
+                      .systemBlueColorForTipper // Use black border if toggle is enabled
                   : (outlineColor ?? color ?? buttonOutlineColor[type]!),
               width: 1.0,
             ),
@@ -209,7 +211,7 @@ class RoundedTextButton extends StatelessWidget {
                 style: (textStyle ?? Theme.of(context).textTheme.titleMedium!)
                     .copyWith(
                   color: textColor ?? buttonTextColor[type]!,
-                  fontWeight: FontWeight.w300,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),

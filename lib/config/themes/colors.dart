@@ -14,6 +14,9 @@ class AppColors {
   static const systemBrown = Color(0xFF760E13);
   static const systemBrownsecond = Color(0xFF44090C);
   static const systemRedColorForSP = Color(0xFF9E2A2B);
+  static const systemBlueColorForTipper = Color(0xFF0B538D);
+  static const containerBorder = Color(0xFFE0E0E0);
+  static const blackColor = Colors.black;
 
   static const background = Color(0xFFF8F7FF);
   static const inputBackground = Colors.white;

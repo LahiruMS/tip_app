@@ -22,12 +22,41 @@ class NotificationService {
     });
   }
 
-  static Future<PaginatedResponse<NotificationItem>> getNotifications(int page, int limit) async {
-    final response = await http.get("/notifications?page=$page&limit=$limit");
-    if (response['data'] != null && response['data'] is Map<String, dynamic>) {
-      return PaginatedResponse<NotificationItem>.fromJson(response['data'], NotificationItem.fromJson);
+  static Future<PaginatedResponse<NotificationItem>> getNotifications(
+      int page, int limit) async {
+    try {
+      // Set a timeout for the network request
+      final response = await http
+          .get("/notifications?page=$page&limit=$limit")
+          .timeout(Duration(seconds: 10));
+
+      // Log the entire response for debugging purposes
+      print('Response received: $response');
+
+      // Check if the response is valid and contains 'data' key
+      if (response != null) {
+        if (response.containsKey('data')) {
+          if (response['data'] is Map<String, dynamic>) {
+            // If data exists and is a Map, process it
+            return PaginatedResponse<NotificationItem>.fromJson(
+                response['data'], NotificationItem.fromJson);
+          } else {
+            print('Error: Response data is not a Map<String, dynamic>');
+          }
+        } else {
+          print('Error: Response does not contain "data" key');
+        }
+      } else {
+        print('Error: Response is null');
+      }
+
+      // If any of the above checks fail, return an empty list
+      return PaginatedResponse<NotificationItem>(items: const []);
+    } catch (e) {
+      // Catch any other errors, like network issues or unexpected exceptions
+      print('Error fetching notifications: $e');
+      return PaginatedResponse<NotificationItem>(items: const []);
     }
-    return PaginatedResponse<NotificationItem>(items: const []);
   }
 
   static Future<void> markAllAsRead() {

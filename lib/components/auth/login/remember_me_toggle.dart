@@ -13,7 +13,7 @@ class _RememberMeToggleState extends State<RememberMeToggle> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         BlocBuilder<LoginBloc, LoginState>(
           builder: (context, state) {

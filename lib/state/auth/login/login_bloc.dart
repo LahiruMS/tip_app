@@ -16,21 +16,23 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(state.copyWith(loading: true, attemptedType: event.type));
 
       try {
-        print('FormSubmit event triggered with type: ${event.type}');
         if (event.type == AuthType.EMAIL) {
           if (state.formKey!.currentState!.validate()) {
             final result = await AuthService.login(
                 state.emailController.text, state.passwordController.text);
 
-            print('result/////////////$result');
             if (result != null && event.context.mounted) {
               await CacheService.setAPIAccessToken(result.accessToken);
               await CacheService.setTokenExpiryTime();
-              await CacheService.setRememberMe(
-                  state.isRememberMe ? 'true' : 'false');
+              // await CacheService.setRememberMe(
+              //     state.isRememberMe ? 'true' : 'false');
+              await CacheService.setRememberMe('true');
+              await CacheService.setUserRole(result.user.role.toString());
+
+              print("Result2////: ${result.user.role.toString()}");
 
               // await CacheService.setAuthType('EMAIL');
-              print('Email login successful');
+
               authbloc.add(Authenticate(event.context, result.user));
               add(Reset());
             }
@@ -66,7 +68,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(LoginState());
     });
     on<ToggleRememberMeEvent>((event, emit) {
-      emit(state.copyWith(isRememberMe: event.isRememberMe));
+      emit(state.copyWith(isRememberMe: true));
     });
   }
 }

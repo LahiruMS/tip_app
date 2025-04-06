@@ -35,8 +35,6 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
 
-    print('state.activeRole///////////${state.activeRole}');
-
     return DefaultTabController(
       length: 5,
       initialIndex: tabIndex,
@@ -75,7 +73,6 @@ class _HomeState extends State<Home> {
                       width: screenWidth,
                       child: Stack(
                         children: [
-                          // First rotated rectangle
                           Positioned(
                             top: -60,
                             right: -330,
@@ -116,7 +113,17 @@ class _HomeState extends State<Home> {
                     bottom: 0,
                     child: Container(
                       decoration: const BoxDecoration(
-                        color: AppColors.primary,
+                        gradient: LinearGradient(
+                          colors: [
+                            Color(0xff201242),
+                            Color.fromARGB(255, 8, 56, 95),
+                            Color.fromARGB(255, 11, 60, 100),
+                            Color.fromARGB(255, 28, 98, 155),
+                            // Colors.blue,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(20),
                           topRight: Radius.circular(20),
@@ -127,11 +134,7 @@ class _HomeState extends State<Home> {
                     ),
                   ),
               NestedScrollView(
-                headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                  // CustomAppBar(
-                  //   actions: actionsForCurrentTab(tabIndex),
-                  // ),
-                ],
+                headerSliverBuilder: (context, innerBoxIsScrolled) => [],
                 body: TabBarView(
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
@@ -173,14 +176,37 @@ class _HomeState extends State<Home> {
               ),
             ],
           ),
-          bottomNavigationBar: BottomAppBar(
-            color: state.activeRole == UserRole.SERVICE_PROVIDER
-                ? Colors.transparent
-                : AppColors.primary,
-            child: CustomTabBar(
-              currentTabIndex: tabIndex,
-              activeRole: state.activeRole,
-            ),
+          bottomNavigationBar: Stack(
+            children: [
+              if (state.activeRole == UserRole.TIPPER && tabIndex == 0)
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    height: 130, // Adjust the height as needed
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Color.fromARGB(255, 8, 56, 95),
+                          Color.fromARGB(255, 14, 64, 105),
+                          Color.fromARGB(255, 28, 98, 155),
+                          // Colors.blue,
+                        ],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                      ),
+                    ),
+                  ),
+                ),
+              BottomAppBar(
+                color: Colors.transparent,
+                child: CustomTabBar(
+                  currentTabIndex: tabIndex,
+                  activeRole: state.activeRole,
+                ),
+              ),
+            ],
           ),
         );
       }),

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io'; // Import File class
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,14 +27,13 @@ class ReviewInput extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "Feedback",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.feedback,
+              style: const TextStyle(
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.primary),
             ),
-            // The Custom Input Field
             const SizedBox(height: 10),
             Column(
               mainAxisSize: MainAxisSize.min,
@@ -48,16 +47,10 @@ class ReviewInput extends StatelessWidget {
                   maxLength: 250,
                   minLines: 1,
                   maxLines: 7,
-                  // suffixIcon: IconButton(
-                  //   icon: const Icon(Icons.attach_file),
-                  //   onPressed: () async {
-                  //     // Trigger the image selection process with dialog box
-                  //     await _showImageSourceDialog(context);
-                  //   },
-                  // ),
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Padding(
                       padding: EdgeInsets.zero,
@@ -65,9 +58,8 @@ class ReviewInput extends StatelessWidget {
                         icon: Transform.rotate(
                             angle: 45 * (3.141592653589793 / 180),
                             child: const Icon(Icons.attach_file,
-                                color: Color.fromARGB(255, 135, 135, 135))),
+                                color: AppColors.grayMedium)),
                         onPressed: () async {
-                          // Trigger the image selection process with dialog box
                           await _showImageSourceDialog(context);
                         },
                       ),
@@ -77,14 +69,13 @@ class ReviewInput extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       child: GestureDetector(
                         onTap: () async {
-                          // Trigger the image selection process with dialog box
                           await _showImageSourceDialog(context);
                         },
                         child: Text(
-                          'Attachment',
+                          AppLocalizations.of(context)!.attachment,
                           style:
                               Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    color: Color.fromARGB(255, 135, 135, 135),
+                                    color: AppColors.grayMedium,
                                   ),
                         ),
                       ),
@@ -93,101 +84,53 @@ class ReviewInput extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-            // Display selected image with its name and remove icon
             if (tipState.reviewImageUrl != null &&
                 tipState.reviewImageUrl!.isNotEmpty)
               Align(
                 alignment: Alignment.center,
-                child: Container(
-                  // decoration: BoxDecoration(
-                  //   borderRadius: BorderRadius.circular(9),
-                  //   color: Colors.white,
-                  //   border: Border.all(color: Colors.grey, width: 1),
-                  // ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(2.0),
-                    child: Stack(
-                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Display selected image
-                        if (tipState.reviewImageUrl != null &&
-                            tipState.reviewImageUrl!.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(25),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12.0),
-                              child: Image.network(
-                                tipState.reviewImageUrl!,
-                                width: 100,
-                                height: 100,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-
-                        // Image URL text (if needed)
-                        // Expanded(
-                        //   child: Text(
-                        //     tipState.reviewImageUrl!.split('/').last,
-                        //     style: Theme.of(context).textTheme.bodySmall!,
-                        //   ),
-                        // ),
-                        // const SizedBox(width: 5),
-                        // Remove icon
-                        // IconButton(
-                        //   icon: const Icon(Icons.close, color: Colors.black),
-                        //   onPressed: () {
-                        //     // Dispatch the event to remove the image
-                        //     context.read<TipBloc>().add(RemoveReviewImage());
-                        //   },
-                        // ),
-                        // Positioned(
-                        //   top: -15,
-                        //   right: -15,
-                        //   child: IconButton(
-                        //     icon: const Icon(Icons.close, color: Colors.black),
-                        //     onPressed: () {
-                        //       // Dispatch the event to remove the image
-                        //       context.read<TipBloc>().add(RemoveReviewImage());
-                        //     },
-                        //   ),
-                        // ),
-                        // ...existing code...
-                        // ...existing code...
-                        // ...existing code...
-                        Positioned(
-                          top: 12,
-                          right: 12,
-                          child: Container(
-                            width: 30, // Set the desired width
-                            height: 30, // Set the desired height
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xffD9D9D9), // Background color
-                            ),
-                            child: IconButton(
-                              iconSize: 16, // Adjust the icon size if needed
-                              padding:
-                                  EdgeInsets.zero, // Remove default padding
-                              icon:
-                                  const Icon(Icons.close, color: Colors.black),
-                              onPressed: () {
-                                // Dispatch the event to remove the image
-                                context
-                                    .read<TipBloc>()
-                                    .add(RemoveReviewImage());
-                              },
+                child: Padding(
+                  padding: const EdgeInsets.all(2.0),
+                  child: Stack(
+                    children: [
+                      if (tipState.reviewImageUrl != null &&
+                          tipState.reviewImageUrl!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12.0),
+                            child: Image.network(
+                              tipState.reviewImageUrl!,
+                              width: 100,
+                              height: 100,
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
-                        // ...existing code...
-                      ],
-                    ),
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Container(
+                          width: 30,
+                          height: 30,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.grayLight,
+                          ),
+                          child: IconButton(
+                            iconSize: 16,
+                            padding: EdgeInsets.zero,
+                            icon: const Icon(Icons.close, color: Colors.black),
+                            onPressed: () {
+                              context.read<TipBloc>().add(RemoveReviewImage());
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            const SizedBox(height: 10), // Add some space
+            const SizedBox(height: 10),
           ],
         );
       },
@@ -197,8 +140,7 @@ class ReviewInput extends StatelessWidget {
   // Function to show the image source dialog
   Future<void> _showImageSourceDialog(BuildContext context) async {
     File? selectedImage;
-    ValueNotifier<double> uploadProgress =
-        ValueNotifier(0); // To track upload progress
+    ValueNotifier<double> uploadProgress = ValueNotifier(0);
     bool _isUploading = false;
 
     showDialog(
@@ -270,7 +212,9 @@ class ReviewInput extends StatelessWidget {
                                                 AppColors.grayMedium,
                                             valueColor:
                                                 const AlwaysStoppedAnimation<
-                                                    Color>(Colors.black),
+                                                        Color>(
+                                                    AppColors
+                                                        .systemBlueColorForTipper),
                                           ),
                                         ),
                                         const SizedBox(height: 5),
@@ -321,7 +265,7 @@ class ReviewInput extends StatelessWidget {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.systemWhite,
                           borderRadius: BorderRadius.circular(60),
                         ),
                       ),
@@ -333,7 +277,7 @@ class ReviewInput extends StatelessWidget {
                     right: 0,
                     child: Center(
                       child: SvgPicture.asset(
-                        'assets/images/svg/upload.svg',
+                        'assets/images/svg/upload1.svg',
                         width: 84,
                         height: 84,
                       ),
@@ -374,8 +318,8 @@ class ReviewInput extends StatelessWidget {
       height: 117,
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 24),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 1),
-        color: Colors.white,
+        border: Border.all(color: AppColors.primary, width: 1),
+        color: AppColors.systemWhite,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -387,7 +331,7 @@ class ReviewInput extends StatelessWidget {
             text,
             style: const TextStyle(
               fontSize: 16,
-              color: Colors.black,
+              color: AppColors.systemBlueColorForTipper,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -401,9 +345,9 @@ class ReviewInput extends StatelessWidget {
       width: 250,
       height: 36,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 1),
+        border: Border.all(color: AppColors.primary, width: 1),
         borderRadius: BorderRadius.circular(8),
-        color: Colors.black,
+        color: AppColors.systemBlueColorForTipper,
       ),
       child: const Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -413,7 +357,7 @@ class ReviewInput extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Colors.white,
+              color: AppColors.systemWhite,
             ),
           ),
         ],
@@ -426,9 +370,9 @@ class ReviewInput extends StatelessWidget {
       width: 250,
       height: 36,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 1),
+        border: Border.all(color: AppColors.primary, width: 1),
         borderRadius: BorderRadius.circular(8),
-        color: Colors.black,
+        color: AppColors.systemBlueColorForTipper,
       ),
       child: const Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -438,7 +382,7 @@ class ReviewInput extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Colors.white,
+              color: AppColors.systemWhite,
             ),
           ),
         ],
@@ -451,9 +395,9 @@ class ReviewInput extends StatelessWidget {
       width: 250,
       height: 36,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black, width: 1),
+        border: Border.all(color: AppColors.systemBlueColorForTipper, width: 1),
         borderRadius: BorderRadius.circular(8),
-        color: Colors.white,
+        color: AppColors.systemWhite,
       ),
       child: const Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -463,7 +407,7 @@ class ReviewInput extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: Colors.black,
+              color: AppColors.systemBlueColorForTipper,
             ),
           ),
         ],
@@ -471,7 +415,6 @@ class ReviewInput extends StatelessWidget {
     );
   }
 
-  // Function to pick an image using the image_picker package
   Future<File?> pickImage(ImageSource source) async {
     final ImagePicker picker = ImagePicker();
     final XFile? pickedFile = await picker.pickImage(source: source);
@@ -481,3 +424,7 @@ class ReviewInput extends StatelessWidget {
     return null;
   }
 }
+
+
+
+// AppLocalizations.of(context)!.feedback,

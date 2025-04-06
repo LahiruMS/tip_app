@@ -118,7 +118,7 @@ class _QRActionState extends State<QRAction> {
                           Navigator.of(context).pushNamed(Routes.qr);
                         },
                         child: Image.asset(
-                          "assets/images/qr-scan.png",
+                          "assets/images/qr-scan1.png",
                         ),
                       ),
               ),

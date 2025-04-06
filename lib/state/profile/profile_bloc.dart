@@ -80,7 +80,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       if (currentUser != null) {
         state.firstNameController.text = currentUser.firstName;
         state.lastNameController.text = currentUser.lastName;
-        // state.addressController.text = currentUser.address;
 
         state.addressController.text = currentUser.address
             .split(',')

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:tipapp/components/auth/login/login.dart';
 import 'package:tipapp/components/common/branding.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/login/login_bloc.dart';
-
-import '../../../../components/auth/login/remember_me_toggle.dart';
 
 class Portrait extends StatefulWidget {
   const Portrait({super.key});
@@ -18,11 +17,22 @@ class Portrait extends StatefulWidget {
 
 class _PortraitState extends State<Portrait> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final LocalAuthentication auth = LocalAuthentication();
+  bool _isBiometricAvailable = false;
 
   @override
   void initState() {
     context.read<LoginBloc>().add(SetFormKey(_formKey));
+    _checkBiometricAvailability();
     super.initState();
+  }
+
+  Future<void> _checkBiometricAvailability() async {
+    bool canAuthenticate = await auth.canCheckBiometrics;
+    bool isDeviceSupported = await auth.isDeviceSupported();
+    setState(() {
+      _isBiometricAvailable = canAuthenticate && isDeviceSupported;
+    });
   }
 
   @override
@@ -44,8 +54,24 @@ class _PortraitState extends State<Portrait> {
               EmailInput(),
               SizedBox(height: 15),
               PasswordInput(),
-              RememberMeToggle(),
-              ForgotPasswordPrompt(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      // child: RememberMeToggle(),
+                    ),
+                  ),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: ForgotPasswordPrompt(),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 25),
               PrimaryAction(),
             ],
           ),

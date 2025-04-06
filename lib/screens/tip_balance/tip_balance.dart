@@ -47,7 +47,6 @@ class _TipBalanceState extends State<TipBalance> {
             children: [
               const CustomAppBarRow(
                 title: 'Tip Balance',
-                // onBackPress: () => Navigator.of(context).pop(),
               ),
               Expanded(
                 child: CustomScrollView(

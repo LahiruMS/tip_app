@@ -87,6 +87,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<Reset>((event, emit) async {
       emit(const AuthState());
     });
+
+    on<NavigateRoleScreen>((event, emit) {
+      if (event.role == UserRole.BOTH ||
+          event.role == UserRole.NOT_REGISTERED ||
+          event.role == UserRole.UNKNOWN) {
+        Navigator.pushNamed(event.context, Routes.roleSelection);
+        // // if (event.user.role != UserRole.BOTH && !event.isSignUp) {
+        // //   Toast.error(AppLocalizations.of(event.context)!
+        // //       .pleaseCompleteYourRegistration);
+        // }
+      } else {
+        add(SetActiveRole(event.role));
+        Navigator.pushNamedAndRemoveUntil(
+            event.context, Routes.home, (route) => false);
+      }
+    });
   }
 
   static Future<firebase.UserCredential?> getSocialUserCredential(

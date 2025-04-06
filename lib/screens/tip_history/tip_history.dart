@@ -36,7 +36,6 @@ class _TipHistoryState extends State<TipHistory> {
             children: [
               const CustomAppBarRow(
                 title: 'Tip History',
-                // onBackPress: () => Navigator.of(context).pop(),
               ),
               Expanded(
                 child: CustomScrollView(

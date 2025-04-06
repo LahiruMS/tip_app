@@ -17,10 +17,14 @@ class RoleSwitchContent extends StatelessWidget {
 
   void onRoleSelected(BuildContext context, UserRole role) {
     final authBloc = context.read<AuthBloc>();
-    Navigator.of(context).pop(); // Close the RoleSwitchContent dialog first.
+    Navigator.of(context).pop();
     if (authBloc.state.activeRole != role) {
       showQuestionDialog(
         context,
+        imagePathOverride:
+            authBloc.state.currentUser!.role == UserRole.SERVICE_PROVIDER
+                ? 'assets/images/svg/popup.svg'
+                : 'assets/images/svg/popup_sp.svg',
         question: authBloc.state.currentUser!.role != UserRole.BOTH
             ? AppLocalizations.of(context)!
                 .doYouReallyWantToSignInAsA(role.localizedValue())
@@ -35,12 +39,10 @@ class RoleSwitchContent extends StatelessWidget {
             });
           }
           authBloc.add(SetActiveRole(role));
-          if (dialogContext.mounted)
-            Navigator.of(dialogContext).pop(); // Close dialog.
+          if (dialogContext.mounted) Navigator.of(dialogContext).pop();
         },
         onNo: (BuildContext dialogContext) {
-          if (dialogContext.mounted)
-            Navigator.of(dialogContext).pop(); // Close dialog.
+          if (dialogContext.mounted) Navigator.of(dialogContext).pop();
         },
       );
     }
@@ -101,6 +103,8 @@ class RoleSwitchContent extends StatelessWidget {
                           suffixIcon: Icons.check_circle,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           horizontalPadding: 24.0, // Add horizontal padding
+                          textColor: AppColors.systemWhite,
+                          color: AppColors.systemBlueColorForTipper,
                         ),
                         RoundedTextButton(
                           state.currentUser!.role != UserRole.BOTH
@@ -112,6 +116,8 @@ class RoleSwitchContent extends StatelessWidget {
                           type: ButtonType.secondary,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           horizontalPadding: 24.0, // Add horizontal padding
+                          textColor: AppColors.systemBlueColorForTipper,
+                          outlineColor: AppColors.systemBlueColorForTipper,
                         ),
                       ]),
                 Container(height: 10),

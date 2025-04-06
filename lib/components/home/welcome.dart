@@ -28,13 +28,24 @@ class Welcome extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(left: 40, top: 14),
-                      child: Branding(
-                        width: 120.0,
-                        height: 120.0,
-                        showText: false,
+                      padding: const EdgeInsets.only(left: 40, top: 14),
+                      child: BlocBuilder<AuthBloc, AuthState>(
+                        buildWhen: (previous, current) =>
+                            previous.activeRole != current.activeRole,
+                        builder: (context, authState) {
+                          final double brandingSize =
+                              authState.activeRole == UserRole.TIPPER
+                                  ? 100.0
+                                  : 120.0;
+
+                          return Branding(
+                            width: brandingSize,
+                            height: brandingSize,
+                            showText: false,
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -42,13 +53,12 @@ class Welcome extends StatelessWidget {
                     buildWhen: (previous, current) =>
                         previous.activeRole != current.activeRole,
                     builder: (context, authState) {
-                      // Determine the container color based on the active role
                       final containerColor =
                           authState.activeRole == UserRole.SERVICE_PROVIDER
                               ? AppColors.systemBrownsecond
                               : authState.activeRole == UserRole.TIPPER
-                                  ? AppColors.primary
-                                  : Colors.grey; // Default color
+                                  ? AppColors.systemBlueColorForTipper
+                                  : Colors.grey;
 
                       return Padding(
                         padding: const EdgeInsets.only(top: 20),
@@ -94,9 +104,9 @@ class Welcome extends StatelessWidget {
           builder: (context, state) {
             final welcomeTextColor =
                 state.activeRole == UserRole.SERVICE_PROVIDER
-                    ? Colors.white
+                    ? AppColors.systemWhite
                     : state.activeRole == UserRole.TIPPER
-                        ? Colors.black
+                        ? AppColors.primary
                         : Colors.grey;
 
             final roleTextColor = welcomeTextColor;
@@ -105,7 +115,7 @@ class Welcome extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "${AppLocalizations.of(context)!.welcome}",
+                  AppLocalizations.of(context)!.welcome,
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                         fontWeight: FontWeight.w600,
                         color: welcomeTextColor,
@@ -113,7 +123,9 @@ class Welcome extends StatelessWidget {
                       ),
                 ),
                 Text(
-                  "${state.activeRole?.localizedValue() ?? ""} !",
+                  state.activeRole == UserRole.TIPPER
+                      ? "Please Tip Generously !"
+                      : "${state.activeRole?.localizedValue() ?? ""} !",
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(
                         fontWeight: FontWeight.w600,
                         color: roleTextColor,

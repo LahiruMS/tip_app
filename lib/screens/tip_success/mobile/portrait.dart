@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tipapp/components/tip_success/tip_success.dart';
 import 'package:tipapp/components/common/branding.dart';
+import 'package:tipapp/components/tip_success/tip_success.dart';
 import 'package:tipapp/constants/constants.dart';
 
 class Portrait extends StatelessWidget {

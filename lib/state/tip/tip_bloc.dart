@@ -70,17 +70,13 @@ class TipBloc extends Bloc<TipEvent, TipState> {
 
     on<UploadReviewImage>((event, emit) async {
       try {
-        // Upload the image using StorageService
         final response = await StorageService.uploadFile(event.image);
         if (response != null) {
-          // Update the state with the image URL
           emit(state.copyWith(reviewImageUrl: response.fileUrl));
         } else {
-          // Handle failure case
           Toast.error("Image upload failed");
         }
       } catch (e) {
-        // Handle errors during upload
         Toast.error("An error occurred while uploading the image");
       }
     });
@@ -89,48 +85,25 @@ class TipBloc extends Bloc<TipEvent, TipState> {
       emit(state.copyWith(isSubmitting: true));
 
       print('//sent');
+      try {
+        if (state.rating > 0) {
+          final currentUser = event.context.read<AuthBloc>().state.currentUser;
 
-      if (state.rating > 0) {
-        final currentUser = event.context.read<AuthBloc>().state.currentUser;
-
-        final response = await TipService.createTip(
-          tipperID: currentUser!.keyCloakID,
-          serviceProviderID: state.scannedUser.data!.keyCloakID,
-          date: DateTime.now().toUtc().toIso8601String(),
-          rating: state.rating.toInt(),
-          comment: state.reviewController.text,
-          amount: state.tipAmount,
-          reviewImageUrl: state.reviewImageUrl,
-        );
-
-        // if (response != null) {
-        //   add(ResetTipInputs());
-
-        // if (event.context.mounted) {
-        //   if (state.tipAmount == 0) {
-        //     // Navigate to feedback success and show the appropriate toast
-        //     Navigator.pushNamedAndRemoveUntil(
-        //         event.context, Routes.feedackSucsess, (route) => route.isFirst);
-        //     Toast.success(
-        //         AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
-        //             .feedbackSent);
-        //   } else if (state.tipAmount > 0) {
-        //     // Navigate to payments and show the appropriate toast
-        //     Navigator.pushNamedAndRemoveUntil(
-        //         event.context, Routes.payment, (route) => route.isFirst);
-        //     // Toast.success(
-        //     //     AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
-        //     //         .tipSent);
-        //   }
-        //   // }
-        // }
-      } else {
-        // Handle the case where the rating is not greater than 0, if needed
-        // Uncomment the line below if you want to show an error message
-        // Toast.error(AppLocalizations.of(event.context)!.reviewStarSelectionIsRequired);
+          final response = await TipService.createTip(
+            tipperID: currentUser!.keyCloakID,
+            serviceProviderID: state.scannedUser.data!.keyCloakID,
+            date: DateTime.now().toUtc().toIso8601String(),
+            rating: state.rating.toInt(),
+            comment: state.reviewController.text,
+            amount: state.tipAmount,
+            reviewImageUrl: state.reviewImageUrl,
+          );
+        } else {}
+        emit(state.copyWith(isSubmitting: false));
+      } catch (e, stackTrace) {
+        print('stackrace///////:$e');
+        print('stackrace///////:$stackTrace');
       }
-
-      emit(state.copyWith(isSubmitting: false));
     });
 
     on<OnNextButtonPressed>((event, emit) async {

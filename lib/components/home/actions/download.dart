@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/utils/size.dart';
 
 class DownloadAction extends StatelessWidget {
@@ -12,7 +13,7 @@ class DownloadAction extends StatelessWidget {
       child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.systemWhite,
             borderRadius: BorderRadius.circular(100),
             boxShadow: [
               BoxShadow(
@@ -31,14 +32,6 @@ class DownloadAction extends StatelessWidget {
                 width: 16 / responsiveScaleFactor,
                 height: 16 / responsiveScaleFactor,
               ),
-              // const SizedBox(width: 12),
-              // Text(
-              //   AppLocalizations.of(context)!.reviews,
-              //   style: Theme.of(context)
-              //       .textTheme
-              //       .bodyLarge!
-              //       .copyWith(fontWeight: FontWeight.bold),
-              // ),
             ],
           )),
     );

@@ -27,7 +27,9 @@ class CustomTabBar extends StatelessWidget {
     }
     if (currentTabIndex == index) {
       return activeRole == UserRole.TIPPER
-          ? AppColors.systemWhite
+          ? (currentTabIndex == 0
+              ? AppColors.systemWhite
+              : AppColors.systemBlueColorForTipper)
           : AppColors.systemRedColorForSP;
     }
     return AppColors.grayMedium;
@@ -37,26 +39,36 @@ class CustomTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: activeRole == UserRole.SERVICE_PROVIDER
-            ? const Border(
-                top: BorderSide(
-                  color: AppColors.grayLight, // Color of the top border
-                  width: 0.5, // Thickness of the top border
-                ),
-              )
-            : null,
-      ),
+          border: activeRole == UserRole.SERVICE_PROVIDER
+              ? const Border(
+                  top: BorderSide(
+                    color: AppColors.grayLight,
+                    width: 0.5,
+                  ),
+                )
+              : (currentTabIndex != 0)
+                  ? Border(
+                      top: BorderSide(
+                        color: AppColors.grayLight,
+                        width: 0.5,
+                      ),
+                    )
+                  : null),
       child: TabBar(
         unselectedLabelColor: AppColors.grayMedium,
         labelColor: activeRole == UserRole.TIPPER
-            ? AppColors.systemWhite
+            ? (currentTabIndex == 0
+                ? AppColors.systemWhite
+                : AppColors.systemBlueColorForTipper)
             : AppColors.systemRedColorForSP,
         labelPadding: const EdgeInsets.all(0),
         indicatorPadding: const EdgeInsets.all(0),
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: CircleTabIndicator(
           color: activeRole == UserRole.TIPPER
-              ? AppColors.systemWhite
+              ? (currentTabIndex == 0
+                  ? AppColors.systemWhite
+                  : AppColors.systemBlueColorForTipper)
               : AppColors.systemRedColorForSP,
           radius: 3,
         ),

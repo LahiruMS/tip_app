@@ -10,9 +10,12 @@ class SignInPrompt extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          AppLocalizations.of(context)!.alreadyHaveAnAccount,
-          style: Theme.of(context).textTheme.bodyLargeQuaternary,
+        Flexible(
+          child: Text(
+            AppLocalizations.of(context)!.alreadyHaveAnAccount,
+            style: Theme.of(context).textTheme.bodyLargeQuaternary,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         TextButton(
           onPressed: Navigator.of(context).pop,
@@ -25,6 +28,7 @@ class SignInPrompt extends StatelessWidget {
                   fontWeight: FontWeight.w400,
                   decoration: TextDecoration.underline,
                 ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

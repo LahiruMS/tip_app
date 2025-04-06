@@ -10,7 +10,8 @@ class ListContainer extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(22), topRight: Radius.circular(22)),
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(22), topRight: Radius.circular(22)),
       ),
       child: child,
     );

@@ -12,10 +12,8 @@ class TipWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Display the widget only if tip.amount > 0
     if (tip.amount <= 0) {
-      return const SizedBox
-          .shrink(); // Return an empty widget if the condition is not met
+      return const SizedBox.shrink();
     }
 
     return Padding(

@@ -15,7 +15,7 @@ class TipService {
     required String? comment,
     required double? amount,
     Currency currency = Currency.AED,
-    String? reviewImageUrl, // New field added here
+    String? reviewImageUrl,
   }) async {
     final response = await http.post("/tip-management", payload: {
       "TipperID": tipperID,
@@ -25,8 +25,7 @@ class TipService {
       "Review": comment,
       "Rating": rating,
       "Currency": currency.name,
-      "FeedBackPictureURL":
-          reviewImageUrl, // Include the new field in the payload
+      "FeedBackPictureURL": reviewImageUrl,
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }
@@ -36,8 +35,7 @@ class TipService {
     final response =
         await http.patch("/tip-management/$id/add-comment", payload: {
       "comment": comment,
-      "FeedBackPictureURL":
-          reviewImageUrl, // Include the new field in the comment update
+      "FeedBackPictureURL": reviewImageUrl,
     });
     return response != null ? Tip.fromJson(response["data"]) : null;
   }

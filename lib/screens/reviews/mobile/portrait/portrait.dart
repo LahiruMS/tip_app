@@ -11,7 +11,8 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.read<AuthBloc>().state.activeRole == UserRole.SERVICE_PROVIDER) {
+    if (context.read<AuthBloc>().state.activeRole ==
+        UserRole.SERVICE_PROVIDER) {
       return const ServiceProvider();
     }
     return const Tipper();

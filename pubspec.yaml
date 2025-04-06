@@ -3,7 +3,7 @@ description: "Extremely simple mobile application for tipping"
 
 publish_to: "none"
 
-version: 1.0.1+5
+version: 1.0.2+3
 
 environment:
   sdk: ">=3.4.3 <4.0.0"
@@ -58,8 +58,10 @@ dependencies:
   share_plus: ^10.1.2
   shared_preferences: ^2.5.2
   shimmer: 2.0.0
-  sign_in_with_apple: 6.1.2
+  sign_in_with_apple: ^6.1.4
   upgrader: 11.3.1
+  local_auth: ^2.3.0
+  # device_preview: ^1.2.0
 
 
 dev_dependencies:

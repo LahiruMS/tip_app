@@ -1,8 +1,9 @@
 import 'dart:io';
+
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:equatable/equatable.dart';
 import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -25,22 +26,29 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       emit(state.copyWith(loading: true, attemptedType: event.type));
       if (event.type == AuthType.EMAIL) {
         if (state.step1FormKey!.currentState!.validate()) {
-          final result = await AuthService.initiateSignUp(state.emailController.text, state.passwordController.text);
+          final result = await AuthService.initiateSignUp(
+              state.emailController.text, state.passwordController.text);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
-            if (event.context.mounted) authbloc.add(Authenticate(event.context, result.user, isSignUp: true));
+            if (event.context.mounted)
+              authbloc.add(
+                  Authenticate(event.context, result.user, isSignUp: true));
           }
         }
       } else {
-        final userCredential = await AuthBloc.getSocialUserCredential(event.context, event.type);
+        final userCredential =
+            await AuthBloc.getSocialUserCredential(event.context, event.type);
         if (userCredential?.user != null && event.context.mounted) {
-          final result = await AuthService.initiateSocialLogin(userCredential!.user!.email!);
+          final result = await AuthService.initiateSocialLogin(
+              userCredential!.user!.email!);
           if (result != null && event.context.mounted) {
             await CacheService.setAPIAccessToken(result.accessToken);
             User? user = await AuthService.getCurrentUser(useCache: false);
             user ??= result.user;
             if (event.context.mounted) {
-              authbloc.add(Authenticate(event.context, user.inflate(userCredential.user!), isSignUp: true));
+              authbloc.add(Authenticate(
+                  event.context, user.inflate(userCredential.user!),
+                  isSignUp: true));
             }
           }
         }
@@ -107,7 +115,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
         role: authBloc.state.activeRole!,
       );
       if (authBloc.state.activeRole == UserRole.SERVICE_PROVIDER) {
-        user = user.copyWith(bankDetails: BankDetails(
+        user = user.copyWith(
+            bankDetails: BankDetails(
           accountNumber: state.accountNumberController.text,
           bankName: state.bankNameController.text,
           ibanNumber: state.ibanController.text,
@@ -116,8 +125,11 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       final response = await AuthService.completeSignUp(user);
       if (response != null) {
         authBloc.add(SetCurrentUser(response.user));
-        Navigator.of(GlobalKeys.navigatorKey.currentContext!).pushNamedAndRemoveUntil(Routes.home, (route) => false);
-        Toast.success(AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!.registeredSuccessfully);
+        Navigator.of(GlobalKeys.navigatorKey.currentContext!)
+            .pushNamedAndRemoveUntil(Routes.home, (route) => false);
+        Toast.success(
+            AppLocalizations.of(GlobalKeys.navigatorKey.currentContext!)!
+                .registeredSuccessfully);
         add(Reset());
       }
       emit(state.copyWith(loading: false));
@@ -142,6 +154,9 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     });
     on<Reset>((event, emit) {
       emit(SignUpState());
+    });
+    on<GetPasswordValidationStatus>((event, emit) {
+      emit(state.copyWith(isPasswordValid: event.isValidate));
     });
   }
 }

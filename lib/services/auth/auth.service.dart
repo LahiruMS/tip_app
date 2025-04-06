@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:tipapp/services/auth/dto/login.dart';
 import 'package:tipapp/services/auth/dto/sign_up.dart';
 import 'package:tipapp/services/core/api.service.dart';
@@ -112,12 +113,13 @@ class AuthService {
   static Future<bool> isSessionValid() async {
     final isTokenExpired = await checkTokenExpired();
     final isRememberMe = (await CacheService.getRememberMe()) == 'true';
+    final isCurrentuser = await _checkSignInStatus();
 
-    print('isSessionValid///////// isTokenExpired$isTokenExpired');
-    print('isSessionValid///////// isRememberMe$isRememberMe');
+    return !isTokenExpired || isCurrentuser;
+  }
 
-    print('isSessionValid///////// both${!isTokenExpired && isRememberMe}');
-
-    return !isTokenExpired && isRememberMe;
+  static Future<bool> _checkSignInStatus() async {
+    final user = firebase.FirebaseAuth.instance.currentUser;
+    return user != null;
   }
 }

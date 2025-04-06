@@ -5,7 +5,7 @@ import 'package:tipapp/constants/constants.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/profile/profile_bloc.dart';
 
-import '../../components/common/core/new_appbar2.dart'; // Import your custom app bar
+import '../../components/common/core/new_appbar2.dart';
 import 'mobile/mobile.dart';
 
 class Profile extends StatefulWidget {
@@ -31,14 +31,14 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(130), // Adjust the height as needed
+        preferredSize: Size.fromHeight(130),
         child: BlocBuilder<ProfileBloc, ProfileState>(
           builder: (context, state) {
             return CustomAppBarRow2(
               showEditButton: true,
               blocType: AppBarBlocType.profile,
               isProfileScreen: true,
-              editMode: state.editMode, // Pass the editMode state
+              editMode: state.editMode,
             );
           },
         ),

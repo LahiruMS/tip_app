@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Tip App</string>
+	<string>Tip-App</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -41,7 +41,7 @@
 	<key>FacebookClientToken</key>
 	<string>77b5f06f8d844722e13c1d52f426e4f5</string>
 	<key>FacebookDisplayName</key>
-	<string>Tip App</string>
+	<string>Tip-App</string>
 	<key>GIDClientID</key>
 	<string>1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
@@ -56,8 +56,8 @@
 	<key>NSFaceIDUsageDescription
 </key>
 	<string>We need access to Face ID for Sign In with Apple.</string>
-	<!-- <key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to the photo library to save the QR code.</string> -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to the photo library to save the QR code.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
@@ -90,6 +90,9 @@
 
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>We need permission to save QR codes and other images to your photo library for your convenience.</string>
+
+	<key>NSFaceIDUsageDescription</key>
+	<string>Why is my app authenticating using face id?</string>
 
 </dict>
 </plist>

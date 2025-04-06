@@ -100,8 +100,10 @@ class _DateInputState extends State<DateInput> {
                       initialDateTime: date == null || date.isEmpty
                           ? DateTime.now()
                           : DateTime.parse(date),
-                      minimumDate: DateTime(2000),
-                      maximumDate: DateTime(2100),
+                      minimumDate: DateTime(1920),
+                      maximumDate: DateTime.now(),
+                      // maximumDate:
+                      //     DateTime.now().subtract(Duration(days: 365 * 18)),
                       onDateTimeChanged: (DateTime newDate) {
                         print('DateTime////////////$newDate');
 

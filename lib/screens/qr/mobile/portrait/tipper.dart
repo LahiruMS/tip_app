@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tipapp/components/qr/tipper/tipper.dart';
 import 'package:tipapp/components/common/branding.dart';
+import 'package:tipapp/components/qr/tipper/tipper.dart';
 import 'package:tipapp/constants/constants.dart';
 
 class Tipper extends StatelessWidget {

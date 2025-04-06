@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class Cache {
@@ -36,11 +37,11 @@ class Cache {
   }
 
   static Future<void> clear() async {
-  await storage.deleteAll();
-}
+    await storage.deleteAll();
+  }
 
   static clearKey(String key) async {
-   await storage.delete(key: key);
+    await storage.delete(key: key);
   }
 
   static Future preserve(String key, Function() function,
@@ -92,6 +93,14 @@ class Cache {
     } else {
       return null;
     }
+  }
+
+  static Future setUserRole(String userRole) async {
+    await storage.write(key: 'userRole', value: userRole);
+  }
+
+  static Future<String?> getUserRole() async {
+    return await storage.read(key: 'userRole');
   }
 
   //   // Check token validity before each operation

@@ -73,26 +73,26 @@ class _ImageInputState extends State<ImageInput> {
     if (!widget.readOnly) {
       final image = await _picker.pickImage(source: ImageSource.gallery);
       if (image != null) {
-        final file = File(image.path);
-        final decodedImage = await decodeImageFromList(file.readAsBytesSync());
-        final aspectRatio = decodedImage.width / decodedImage.height;
-        if (!(aspectRatio == 1 ||
-            aspectRatio == (3 / 4) ||
-            aspectRatio == (4 / 3))) {
-          if (context.mounted) {
-            Toast.show(AppLocalizations.of(context)!
-                .pleaseSelectAnImageWithAspectRatio);
-          }
-          return;
-        } else {
-          final croppedImage = await _cropImage(imageFile: File(image.path)); // Image Edit
+        // final file = File(image.path);
+        // final decodedImage = await decodeImageFromList(file.readAsBytesSync());
+        // final aspectRatio = decodedImage.width / decodedImage.height;
+        // if (!(aspectRatio == 1 ||
+        //     aspectRatio == (3 / 4) ||
+        //     aspectRatio == (4 / 3))) {
+        //   if (context.mounted) {
+        //     Toast.show(AppLocalizations.of(context)!
+        //         .pleaseSelectAnImageWithAspectRatio);
+        //   }
+        //   return;
+        // } else {
+        final croppedImage =
+            await _cropImage(imageFile: File(image.path)); // Image Edit
 
-          if (croppedImage != null) {
-            setImage(croppedImage);
-          }
-
-          
+        if (croppedImage != null) {
+          setImage(croppedImage);
         }
+
+        // }
       }
     }
   }

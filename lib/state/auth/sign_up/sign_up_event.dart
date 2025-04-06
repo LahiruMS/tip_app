@@ -76,3 +76,8 @@ class SetConfirmationFormKey extends SignUpEvent {
 class ForceReload extends SignUpEvent {}
 
 class Reset extends SignUpEvent {}
+
+class GetPasswordValidationStatus extends SignUpEvent {
+  final bool? isValidate;
+  const GetPasswordValidationStatus(this.isValidate);
+}

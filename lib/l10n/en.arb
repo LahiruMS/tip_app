@@ -64,7 +64,7 @@
   "signInHere": "Sign In Here",
   "signUp": "Sign Up",
   "confirmYourPassword": "Confirm your password",
-  "passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast8CharactersLong": "Password must contain at lease one uppercase letter, one lowercase letter, one number and must be at lease 8 characters long",
+  "passwordMustContainAtLeastOneUppercaseLetterOneLowercaseLetterOneNumberAndBeAtLeast8CharactersLong": "At lease one uppercase letter, At lease one lowercase letter, At lease one number , at lease 8 characters long",
   "passwordsDoNotMatch": "Passwords do not match",
   "pleaseCompleteYourRegistration": "Please complete your registration",
   "pleaseConfirmYourPassword": "Please confirm your password",
@@ -97,6 +97,10 @@
   "accountNumber": "Account Number",
   "ibanNumber": "IBAN Number",
   "registeredSuccessfully": "Registered Successfully",
+  "passwordMustContainAtLeastOneUppercaseLetter": "AtLeast One Uppercase Letter",
+  "passwordMustContainAtLeastOneLowercaseLetter": "AtLeast One Lowercase Letter",
+  "passwordMustContainAtLeastOneNumber": "AtLeast One Number",
+  "passwordMustBeAtLeast8CharactersLong": "AtLeast 8 Characters Long",
 
   "@_FORGOT_PASSWORD": "--------------------------------------------------------------------------------------------",
 
@@ -121,8 +125,8 @@
   "switchAccounts": "Switch Accounts",
   "signInAsATipper": "Sign in as a Tipper",
   "signInAsAServiceProvider": "Sign in as a Service Provider",
-  "doYouReallyWantToSignInAsA": "Do you really want to sign in as a {role}",
-  "doYouReallyWantToSwitchTo": "Do you really want to switch to {role}",
+  "doYouReallyWantToSignInAsA": "Do you want to sign in as a {role}",
+  "doYouReallyWantToSwitchTo": "Do you want to switch to {role}",
   "doYouReallyWantToSignOut": "Do you really want to sign out?",
   "successfullyRegisteredAsA": "Successfully registered as a {role}",
   "scanQRCode": "Scan QR Code",
@@ -194,6 +198,10 @@
   "stars": "{starCount} stars",
   "feedback": "Feedback",
   "outOfNumber": "{rating} out of {maxRating}",
+  "attachment": "Attachment",
+  "upload": "Upload",
+  "cancel": "Cancel",
+  "takeapicture": "Take a picture",
 
   "@_PROFILE": "--------------------------------------------------------------------------------------------",
 
@@ -219,6 +227,7 @@
   "errorDownloadingQR": "Error downloading QR",
   "tipappQRCode": "Tip App QR",
   "backToHome": "Back to Home",
+  "scanThisQrCode": "Scan this QR code",
 
   "@_QR_SCAN_RESULT": "--------------------------------------------------------------------------------------------",
 

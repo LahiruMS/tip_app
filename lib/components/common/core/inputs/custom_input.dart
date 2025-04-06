@@ -292,6 +292,8 @@ class CustomInput extends StatelessWidget {
               .bodyLargePlaceholder
               .copyWith(fontSize: 17),
           errorMaxLines: 3,
+          counterStyle: const TextStyle(
+              color: Colors.green), // Set counter color to green
         ),
         style: textStyle ?? Theme.of(context).textTheme.bodyLarge,
         cursorColor: cursorColor,

@@ -25,7 +25,6 @@ import 'package:tipapp/screens/tip_success/tip_success.dart';
 import 'package:tipapp/screens/tips/give_tip.dart';
 import 'package:tipapp/screens/withdrawal_success/withdrawal_success.dart';
 
-
 class Routes {
   static const login = '/login';
   static const signUp = '/sign-up';
@@ -57,7 +56,6 @@ class Routes {
   static const tipScreen = '/tip_screen';
   static const deleteAccount = '/delete-account';
 
-
   static PageTransition? onGenerateRoute(route) {
     switch (route.name) {
       case login:
@@ -81,7 +79,8 @@ class Routes {
             child: const SignUpConfirmation(), type: PageTransitionType.fade);
       case roleSelection:
         return PageTransition(
-            child: const RoleSelection(), type: PageTransitionType.fade);
+            child: const RoleSelection(isSignUpFlow: true),
+            type: PageTransitionType.fade);
       case passwordResetInitiate:
         return PageTransition(
             child: const ForgotPasswordInitiate(),
@@ -169,7 +168,6 @@ class Routes {
         return PageTransition(
             child: Container(), type: PageTransitionType.fade);
 
-    
       default:
         return null;
     }

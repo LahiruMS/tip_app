@@ -49,11 +49,20 @@ class CacheService {
   static Future<String?> getAuthType() {
     return Cache.getAuthType();
   }
- static Future setTokenExpiryTime() {
+
+  static Future setTokenExpiryTime() {
     return Cache.setTokenExpiryTime();
   }
 
-   static Future<DateTime?> getTokenExpiryTime() {
+  static Future<DateTime?> getTokenExpiryTime() {
     return Cache.getTokenExpiryTime();
+  }
+
+  static Future setUserRole(String userRole) {
+    return Cache.setUserRole(userRole);
+  }
+
+  static Future<String?> getUserRole() {
+    return Cache.getUserRole();
   }
 }

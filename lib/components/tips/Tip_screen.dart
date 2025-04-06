@@ -22,16 +22,15 @@ class _TipScreenState extends State<TipScreen> {
             TextField(
               controller: amountController,
               keyboardType: TextInputType.number,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Enter Tip Amount',
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () async {
                 double amount = double.parse(amountController.text) * 100;
-                // await makePayment(amount.toInt());
               },
               child: Text('Pay Tip'),
             ),
@@ -41,13 +40,10 @@ class _TipScreenState extends State<TipScreen> {
     );
   }
 
-
-
-  Future<Map<String, dynamic>> createPaymentIntent(int amount, String currency) async {
-    // In real use, you would call your backend API to create a payment intent.
-    // This is only a demo and will not work without a backend.
+  Future<Map<String, dynamic>> createPaymentIntent(
+      int amount, String currency) async {
     return {
-      'client_secret': 'demo-secret', // Replace with real secret from Stripe backend
+      'client_secret': 'demo-secret',
     };
   }
 }

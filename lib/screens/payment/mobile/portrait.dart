@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tipapp/constants/keys.dart';
@@ -11,6 +12,7 @@ import '../../../components/common/core/inputs/custom_input.dart';
 import '../../../components/common/core/new_appbar.dart';
 import '../../../components/common/core/toast.dart';
 import '../../../config/themes/colors.dart';
+import '../../../state/tip/tip_bloc.dart';
 
 class Portrait extends StatefulWidget {
   const Portrait({super.key});
@@ -20,9 +22,8 @@ class Portrait extends StatefulWidget {
 }
 
 class _PortraitState extends State<Portrait> {
-  String? _selectedCheckbox; // Tracks the currently selected checkbox
+  String? _selectedCheckbox;
 
-  // Method to update the selected checkbox and ensure only one is selected
   void _updateSelection(String? selected) {
     setState(() {
       _selectedCheckbox = selected;
@@ -31,14 +32,13 @@ class _PortraitState extends State<Portrait> {
 
   @override
   Widget build(BuildContext context) {
-    // Check if arguments are passed
     final arguments =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ??
             {};
 
     return Column(
       children: [
-        CustomAppBarRow(),
+        const CustomAppBarRow(),
         const Text(
           "Payment",
           style: TextStyle(
@@ -46,7 +46,7 @@ class _PortraitState extends State<Portrait> {
               fontSize: 20,
               color: AppColors.primary),
         ),
-        SizedBox(height: 30),
+        const SizedBox(height: 30),
         Form(
             child: Column(
           children: [
@@ -61,21 +61,21 @@ class _PortraitState extends State<Portrait> {
                 }
               },
             ),
-            SizedBox(height: 6),
+            const SizedBox(height: 6),
             CustomInput(
               hint: "Visa ****6789",
               prefixIcon: SvgPicture.asset(
                 "assets/images/svg/Visa.svg",
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             CustomInput(
               hint: "David ****7809",
               prefixIcon: SvgPicture.asset(
                 "assets/images/svg/Master.svg",
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             RoundedTextButton(
               "Add a new card",
               textColor: Colors.grey,
@@ -110,7 +110,7 @@ class _PortraitState extends State<Portrait> {
                 ),
               ],
             ),
-            SizedBox(height: 17),
+            const SizedBox(height: 17),
             CustomCheckboxTile(
               title: "Paypal",
               value: _selectedCheckbox == "Paypal",
@@ -130,7 +130,7 @@ class _PortraitState extends State<Portrait> {
                   "assets/images/svg/Paypal.svg",
                 ),
               ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             CustomCheckboxTile(
               title: "Apple Pay",
               value: _selectedCheckbox == "Apple Pay",
@@ -142,7 +142,7 @@ class _PortraitState extends State<Portrait> {
                 }
               },
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             CustomCheckboxTile(
               title: "Samsung Pay",
               value: _selectedCheckbox == "Samsung Pay",
@@ -161,18 +161,21 @@ class _PortraitState extends State<Portrait> {
           isDisabled: _selectedCheckbox ==
               null, // Enable button only when a checkbox is selected
           title: "Proceed",
+
           onPressed: _selectedCheckbox != null
               ? () {
+                  context.read<TipBloc>().add(OnSubmit(context));
+                  context.read<TipBloc>().add(ResetTipInputs());
+
                   Toast.success(AppLocalizations.of(
                           GlobalKeys.navigatorKey.currentContext!)!
                       .tipSent);
-                  // Add the logic for when the button is pressed
-                  print("Proceed button clicked with $_selectedCheckbox");
+
                   Navigator.pushNamed(context, '/feedback-sucsess');
                 }
-              : null, // Button is disabled if no checkbox is selected
+              : null,
         ),
-        SizedBox(height: 32),
+        const SizedBox(height: 32),
       ],
     );
   }

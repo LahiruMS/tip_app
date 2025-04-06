@@ -31,7 +31,8 @@ class _InfiniteScrollViewState extends State<InfiniteScrollView> {
       builderDelegate: PagedChildBuilderDelegate<NotificationItem>(
         itemBuilder: (context, item, index) => NotificationWidget(
           notification: item,
-          onTap: (notification) => notificationBloc.add(OnNotificationTap(context, notification)),
+          onTap: (notification) =>
+              notificationBloc.add(OnNotificationTap(context, notification)),
         ),
         noItemsFoundIndicatorBuilder: (context) => const NoDataWidget(),
       ),

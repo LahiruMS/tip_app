@@ -12,10 +12,10 @@ class SignUpStepTwo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(130), // Adjust the height as needed
+        preferredSize: Size.fromHeight(130),
         child: CustomAppBarRow2(
           navigateToPrevious: true,
-        ), // Your custom app bar widget
+        ),
       ),
       body: CustomScrollView(
         slivers: [

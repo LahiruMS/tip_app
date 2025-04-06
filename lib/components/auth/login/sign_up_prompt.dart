@@ -11,21 +11,31 @@ class SignUpPrompt extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          AppLocalizations.of(context)!.dontHaveAnAccountYet,
-          style: Theme.of(context).textTheme.bodyLargeQuaternary,
-        ),
-        TextButton(
-          onPressed: () => Navigator.pushNamed(context, Routes.signUp),
-          style: TextButton.styleFrom(
-            overlayColor: Colors.transparent,
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              AppLocalizations.of(context)!.dontHaveAnAccountYet,
+              style: Theme.of(context).textTheme.bodyLargeQuaternary,
+            ),
           ),
-          child: Text(
-            AppLocalizations.of(context)!.signUpHere,
-            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  fontWeight: FontWeight.w400,
-                  decoration: TextDecoration.underline,
-                ),
+        ),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: TextButton(
+              onPressed: () => Navigator.pushNamed(context, Routes.signUp),
+              style: TextButton.styleFrom(
+                overlayColor: Colors.transparent,
+              ),
+              child: Text(
+                AppLocalizations.of(context)!.signUpHere,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.underline,
+                    ),
+              ),
+            ),
           ),
         ),
       ],

@@ -44,7 +44,8 @@ class Portrait extends StatelessWidget {
           builder: (context, state) {
             double sizeBoxHeight = state.activeRole == UserRole.SERVICE_PROVIDER
                 ? (Platform.isIOS ? 22 : 30) * scaleFactor
-                : (Platform.isIOS ? 32 : 48) * scaleFactor;
+                : (Platform.isIOS ? 32 : 56) *
+                    scaleFactor; // 48 used before for android
 
             return Column(
               mainAxisSize: MainAxisSize.min,

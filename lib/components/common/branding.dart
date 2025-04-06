@@ -9,29 +9,27 @@ class Branding extends StatelessWidget {
   final double? height;
   final String? text;
   final TextStyle? textStyle;
-  final bool showText; // New parameter to control text visibility
+  final bool showText;
 
-  // Removed 'const' from the constructor
   const Branding({
     super.key,
     this.width = 80.0,
     this.height = 80.0,
     this.text = 'The Tipping App',
     this.textStyle,
-    this.showText = true, // Default to true, text will be shown
+    this.showText = true,
   });
 
   @override
   Widget build(BuildContext context) {
     return BlocSelector<AuthBloc, AuthState, UserRole?>(
-      selector: (state) => state.activeRole, // Select the active role
+      selector: (state) => state.activeRole,
       builder: (context, activeRole) {
-        // Determine the imagePath based on the active role
         final String imagePath = activeRole == UserRole.SERVICE_PROVIDER
             ? 'assets/images/New-TipApp2.png'
             : activeRole == UserRole.TIPPER
-                ? 'assets/images/logo-rounded2.png'
-                : 'assets/images/logo-rounded.png'; // Default fallback
+                ? 'assets/images/tipper_logo1.png'
+                : 'assets/images/logo-rounded2.png';
 
         return Column(
           children: [
@@ -40,9 +38,7 @@ class Branding extends StatelessWidget {
               width: width,
               height: height,
             ),
-            if (showText &&
-                text != null &&
-                text!.isNotEmpty) // Conditionally show text
+            if (showText && text != null && text!.isNotEmpty)
               Text(
                 text!,
                 style: textStyle ??

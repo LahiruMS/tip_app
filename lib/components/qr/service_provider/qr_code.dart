@@ -12,6 +12,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/config/secrets.dart';
+import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/utils/utils.dart';
 
@@ -38,7 +39,8 @@ class _QRCodeState extends State<QRCode> {
       final file = File('${tempDir.path}/qr-code.png');
       await file.writeAsBytes(bytes);
 
-      await Share.shareXFiles([XFile(file.path)], text: 'Scan this QR code!');
+      await Share.shareXFiles([XFile(file.path)],
+          text: AppLocalizations.of(context)!.scanThisQrCode);
     } catch (e) {
       // Toast.error(AppLocalizations.of(context)!.errorSharingQR);
     }
@@ -95,10 +97,10 @@ class _QRCodeState extends State<QRCode> {
             vertical: paddingVertical,
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.systemWhite,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: Colors.white,
+              color: AppColors.systemWhite,
               width: 2.0,
             ),
           ),
@@ -106,7 +108,7 @@ class _QRCodeState extends State<QRCode> {
             key: _qrKey,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.systemWhite,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: QrImageView(
@@ -136,7 +138,7 @@ class _QRCodeState extends State<QRCode> {
           children: [
             CircleAvatar(
               radius: 23,
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.systemWhite,
               child: IconButton(
                 icon: SvgPicture.asset("assets/images/svg/download.svg"),
                 onPressed: _downloadQR,
@@ -145,7 +147,7 @@ class _QRCodeState extends State<QRCode> {
             const SizedBox(width: 16),
             CircleAvatar(
               radius: 23,
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.systemWhite,
               child: IconButton(
                 icon: SvgPicture.asset("assets/images/svg/share.svg"),
                 onPressed: _shareQRCode,

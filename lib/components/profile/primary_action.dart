@@ -62,8 +62,9 @@ class PrimaryAction extends StatelessWidget {
 
         // Define text and background colors based on the role
         final textColor = isServiceProvider ? AppColors.systemWhite : null;
-        final buttonColor =
-            isServiceProvider ? AppColors.systemRedColorForSP : null;
+        final buttonColor = isServiceProvider
+            ? AppColors.systemRedColorForSP
+            : AppColors.systemBlueColorForTipper;
 
         if (!state.editMode) return const SizedBox();
 

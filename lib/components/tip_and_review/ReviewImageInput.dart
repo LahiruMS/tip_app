@@ -12,22 +12,17 @@ class ReviewImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
       buildWhen: (previous, current) =>
-      previous.profileImage != current.profileImage, // Rebuild when profileImage changes
+          previous.profileImage != current.profileImage,
       builder: (context, state) {
         return ImageInput(
           image: state.profileImage,
-          imageUrl: "", // No URL in the ReviewImage widget; you can modify it later if needed
+          imageUrl: "",
           onImageSelected: (image) =>
               context.read<ProfileBloc>().add(SetProfileImage(image)),
           onImageRemoved: () =>
               context.read<ProfileBloc>().add(RemoveProfileImage()),
-          readOnly: false, // Always true (because editMode is always true)
-          // placeholder: Image.asset(
-          //   'assets/images/profile.png',
-          //   fit: BoxFit.contain,
-          // ),
+          readOnly: false,
           size: screenHeight * 0.15,
-          // circular: true,
         );
       },
     );

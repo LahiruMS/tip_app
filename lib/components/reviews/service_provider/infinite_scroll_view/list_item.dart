@@ -36,7 +36,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
       child: Container(
         width: 328,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.systemWhite,
           borderRadius: BorderRadius.circular(8.0),
         ),
         child: Padding(
@@ -47,16 +47,6 @@ class _ReviewWidgetState extends State<ReviewWidget> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // SizedBox(
-              //   height: 45,
-              //   width: 45,
-              //   child: CustomNetworkImage(
-              //     url: widget.tip.tipper!.profilePictureURL,
-              //     radius: BorderRadius.circular(25.0),
-              //     placeholder: Image.asset('assets/images/profile.png'),
-              //     size: 45,
-              //   ),
-              // ),
               SizedBox(
                 height: 45,
                 width: 45,
@@ -161,16 +151,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                           ),
                         ),
                         const SizedBox(width: 10.0),
-                        // SizedBox(
-                        //   height: 49,
-                        //   width: 49,
-                        //   child: CustomNetworkImage(
-                        //     url: widget.tip.reviewImageUrl,
-                        //     // placeholder:
-                        //     //     Image.asset('assets/images/person2.png'),
-                        //     size: 45,
-                        //   ),
-                        // ),
+
                         widget.tip.reviewImageUrl != null &&
                                 widget.tip.reviewImageUrl!.isNotEmpty
                             ? SizedBox(
@@ -181,7 +162,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                   size: 45,
                                 ),
                               )
-                            : SizedBox
+                            : const SizedBox
                                 .shrink(), // This will hide the SizedBox when the condition is false.
                       ],
                     ),
