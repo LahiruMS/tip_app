@@ -9,6 +9,8 @@ import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
 import '../../../config/themes/colors.dart';
+import '../../../services/core/cache.service.dart';
+import '../../../utils/mappers.dart';
 
 class RoleSwitchContent extends StatelessWidget {
   const RoleSwitchContent({
@@ -32,8 +34,12 @@ class RoleSwitchContent extends StatelessWidget {
                 .doYouReallyWantToSwitchTo(role.localizedValue()),
         onYes: (BuildContext dialogContext) async {
           if (authBloc.state.currentUser!.role != UserRole.BOTH) {
-            await UserService.updateCurrentUserRole(UserRole.BOTH).then((user) {
+            await UserService.updateCurrentUserRole(UserRole.BOTH)
+                .then((user) async {
               if (user != null) {
+                await CacheService.setUserRole(
+                    Mappers.userRoleToString(user.role));
+
                 authBloc.add(SetCurrentUser(user));
               }
             });

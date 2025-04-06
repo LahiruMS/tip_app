@@ -6,6 +6,8 @@ import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
+import '../../../utils/mappers.dart';
+
 part 'login_event.dart';
 part 'login_state.dart';
 
@@ -27,9 +29,12 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
               // await CacheService.setRememberMe(
               //     state.isRememberMe ? 'true' : 'false');
               await CacheService.setRememberMe('true');
-              await CacheService.setUserRole(result.user.role.toString());
+              await CacheService.setUserRole(
+                  Mappers.userRoleToString(result.user.role));
 
-              print("Result2////: ${result.user.role.toString()}");
+              print("Result2////: ${result.user.role}");
+
+              print("Result2////: ${result.user.role.runtimeType}");
 
               // await CacheService.setAuthType('EMAIL');
 
@@ -72,3 +77,4 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     });
   }
 }
+

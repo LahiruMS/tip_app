@@ -11,16 +11,19 @@ class AuthState extends Equatable {
   final User? currentUser;
   final UserRole? activeRole;
 
+  final bool isLoading;
 
-  const AuthState({this.currentUser, this.activeRole});
 
-  AuthState copyWith({User? currentUser, UserRole? activeRole}) => AuthState(
+  const AuthState({this.currentUser, this.activeRole, this.isLoading = false});
+
+  AuthState copyWith({User? currentUser, UserRole? activeRole,bool? isLoading}) => AuthState(
         currentUser: currentUser ?? this.currentUser,
         activeRole: activeRole ?? this.activeRole,
+        isLoading: isLoading?? this.isLoading
       );
 
   @override
-  List get props => [currentUser, activeRole];
+  List get props => [currentUser, activeRole,isLoading];
 
   get user => null;
 }

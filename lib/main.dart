@@ -13,6 +13,7 @@ import 'package:tipapp/config/firebase_options.dart';
 import 'package:tipapp/config/secrets.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
+import 'package:tipapp/main_screen.dart';
 import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
 import 'package:tipapp/services/auth/auth.service.dart';
@@ -49,9 +50,12 @@ void main() async {
       statusBarBrightness: Brightness.light));
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
-    runApp(MyApp(
-        authenticated: futureResults.last != null &&
-            (futureResults.last as User).absolute()));
+    runApp(MultiBlocProvider(
+      providers: rootBlocProviders,
+      child: MyApp(
+          authenticated: futureResults.last != null &&
+              (futureResults.last as User).absolute()),
+    ));
   });
 }
 
@@ -64,138 +68,42 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  bool isSessionValid = false;
-  bool _isBiometricAvailable = false;
-  final LocalAuthentication auth = LocalAuthentication();
+  // bool isSessionValid = false;
 
-  void checkSessionValid() async {
-    bool valid = await AuthService.isSessionValid();
-    setState(() {
-      isSessionValid = valid;
-    });
-  }
+  // void checkSessionValid() async {
+  //   bool valid = await AuthService.isSessionValid();
+  //   setState(() {
+  //     isSessionValid = valid;
+  //   });
+  // }
 
-  Future<void> _checkBiometricAvailability() async {
-    bool canAuthenticate = await auth.canCheckBiometrics;
-    bool isDeviceSupported = await auth.isDeviceSupported();
-    setState(() {
-      _isBiometricAvailable = canAuthenticate && isDeviceSupported;
-    });
-  }
-
-  Future<bool> _authenticate() async {
-    try {
-      return await auth.authenticate(
-        localizedReason: 'Please authenticate to access the app',
-        options: const AuthenticationOptions(
-          biometricOnly: true,
-        ),
-      );
-    } on PlatformException catch (e) {
-      print(e);
-      return false;
-    }
-  }
 
   @override
   void initState() {
     super.initState();
-    checkSessionValid();
-    _checkBiometricAvailability();
+    context.read<AuthBloc>().add(GetUserRoleFromLS());
+
+    // checkSessionValid();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Phoenix(
-      child: MultiBlocProvider(
-        providers: rootBlocProviders,
-        child: BlocBuilder<GlobalBloc, GlobalState>(
-          builder: (context, globalState) {
-            return BlocBuilder<AuthBloc, AuthState>(
-              builder: (context, authState) {
-                return MaterialApp(
-                  builder: FToastBuilder(),
-                  onGenerateTitle: (context) =>
-                      AppLocalizations.of(context)!.title,
-                  debugShowCheckedModeBanner: false,
-                  theme: Themes.list[globalState.theme],
-                  navigatorKey: GlobalKeys.navigatorKey,
-                  navigatorObservers: [routeObserver],
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
-                  supportedLocales: AppLocalizations.supportedLocales,
-                  locale: Locale(globalState.locale),
-                  onGenerateRoute: Routes.onGenerateRoute,
-                  home: UpgradeAlert(
-                    dialogStyle: Platform.isIOS
-                        ? UpgradeDialogStyle.cupertino
-                        : UpgradeDialogStyle.material,
-                    child: Stack(
-                      children: [
-                        FutureBuilder(
-                            future: AuthService.isSessionValid(),
-                            builder: (context, snapshot) {
-                              if (!snapshot.hasData) {
-                                return const Center(
-                                    child: CircularProgressIndicator());
-                              }
-                              bool isSessionValid = snapshot.data ?? false;
-                              if (isSessionValid) {
-                                if (_isBiometricAvailable) {
-                                  return FutureBuilder(
-                                      future: _authenticate(),
-                                      builder: (context, authSnapshot) {
-                                        if (!authSnapshot.hasData) {
-                                          return const Center(
-                                              child:
-                                                  CircularProgressIndicator());
-                                        }
-                                        bool isAuthenticated =
-                                            authSnapshot.data ?? false;
-                                        return isAuthenticated
-                                            ? NavigateRoleScreen(
-                                                context, authState.activeRole!)
-                                            : const Login();
-                                      });
-                                } else {
-                                  return RoleSelection(isSignUpFlow: false);
-                                  ;
-                                }
-                              } else {
-                                return const Login();
-                              }
-                            }),
-                        Container(),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-    );
+    return Phoenix(child: BlocBuilder<GlobalBloc, GlobalState>(
+      builder: (context, globalState) {
+        return MaterialApp(
+            builder: FToastBuilder(),
+            onGenerateTitle: (context) => AppLocalizations.of(context)!.title,
+            debugShowCheckedModeBanner: false,
+            theme: Themes.list[globalState.theme],
+            navigatorKey: GlobalKeys.navigatorKey,
+            navigatorObservers: [routeObserver],
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale(globalState.locale),
+            onGenerateRoute: Routes.onGenerateRoute,
+            home: MainScreen());
+      },
+    ));
   }
 }
 
-Widget NavigateRoleScreen(
-  BuildContext context,
-  UserRole role,
-) {
-  if (role == UserRole.BOTH ||
-      role == UserRole.NOT_REGISTERED ||
-      role == UserRole.UNKNOWN) {
-    return RoleSelection(isSignUpFlow: false);
-    // Navigator.pushNamed(context, Routes.roleSelection);
-    // // if (event.user.role != UserRole.BOTH && !event.isSignUp) {
-    // //   Toast.error(AppLocalizations.of(event.context)!
-    // //       .pleaseCompleteYourRegistration);
-    // }
-  } else {
-    // add(SetActiveRole(role));
-    // Navigator.pushNamedAndRemoveUntil(
-    //     context, Routes.home, (route) => false);
-    return const Home();
-  }
-}

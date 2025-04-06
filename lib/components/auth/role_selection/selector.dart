@@ -4,12 +4,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:tipapp/components/common/core/buttons/rounded_text_button/variants.dart';
 import 'package:tipapp/components/common/core/core.dart';
 import 'package:tipapp/routes/routes.dart';
-import 'package:tipapp/screens/auth/role_selection/role_selection.dart';
-import 'package:tipapp/screens/home/home.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
-
-import '../../../screens/auth/login/login.dart';
 
 class Selector extends StatelessWidget {
   const Selector({super.key});
@@ -66,15 +62,15 @@ class Selector extends StatelessWidget {
   }
 }
 
-Widget selectRolePage(String userRole, BuildContext context) {
-  if (userRole == 'UserRole.BOTH') {
-    return RoleSelection(isSignUpFlow: false);
-    ;
-  } else if (userRole == 'UserRole.TIPPER') {
-    return Home();
-  } else if (userRole == 'UserRole.SERVICE_PROVIDER') {
-    return Home();
-  } else {
-    return Login();
-  }
-}
+// Widget selectRolePage(String userRole, BuildContext context) {
+//   if (userRole == 'UserRole.BOTH') {
+//     return RoleSelection(isSignUpFlow: false);
+//     ;
+//   } else if (userRole == 'UserRole.TIPPER') {
+//     return Home();
+//   } else if (userRole == 'UserRole.SERVICE_PROVIDER') {
+//     return Home();
+//   } else {
+//     return Login();
+//   }
+// }

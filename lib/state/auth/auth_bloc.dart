@@ -16,6 +16,8 @@ import 'package:tipapp/services/user/model/user.dart';
 import 'package:tipapp/state/main.dart';
 import 'package:tipapp/utils/utils.dart';
 
+import '../../utils/mappers.dart';
+
 part 'auth_event.dart';
 part 'auth_state.dart';
 
@@ -102,6 +104,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         Navigator.pushNamedAndRemoveUntil(
             event.context, Routes.home, (route) => false);
       }
+    });
+
+    on<GetUserRoleFromLS>((event, emit) async {
+      // from Local Storage
+
+      emit(state.copyWith(isLoading: true));
+
+      final userRole = await CacheService.getUserRole();
+
+      print('checkUSeRRole 0/////$userRole');
+
+      add(SetActiveRole(Mappers.stringToUserRole(userRole ?? '')));
+
+      Future.delayed(const Duration(seconds: 2));
+      emit(state.copyWith(isLoading: false));
     });
   }
 

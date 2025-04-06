@@ -11,6 +11,7 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 import 'package:tipapp/utils/size.dart';
 
+import '../../services/core/cache.service.dart';
 import '../../services/user/model/user_role.dart';
 import 'mobile/mobile.dart';
 
@@ -34,6 +35,8 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AuthBloc>().state;
+
+    print('checkUSeRRole 2/////${state.activeRole}');
 
     return DefaultTabController(
       length: 5,
@@ -73,6 +76,7 @@ class _HomeState extends State<Home> {
                       width: screenWidth,
                       child: Stack(
                         children: [
+                         
                           Positioned(
                             top: -60,
                             right: -330,
@@ -104,6 +108,7 @@ class _HomeState extends State<Home> {
                               ),
                             ),
                           ),
+                          
                         ],
                       ),
                     ),
@@ -150,6 +155,7 @@ class _HomeState extends State<Home> {
                           SliverList(
                             delegate: SliverChildListDelegate(
                               [
+                               
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: universalPadding),

@@ -4,7 +4,10 @@ import 'package:tipapp/services/auth/dto/sign_up.dart';
 import 'package:tipapp/services/core/api.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
+import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/utils/cache.dart';
+
+import '../../utils/mappers.dart';
 
 class AuthService {
   static Future<User?> getCurrentUser({bool useCache = true}) async {
@@ -112,8 +115,11 @@ class AuthService {
 
   static Future<bool> isSessionValid() async {
     final isTokenExpired = await checkTokenExpired();
-    final isRememberMe = (await CacheService.getRememberMe()) == 'true';
     final isCurrentuser = await _checkSignInStatus();
+
+    // final userRole = await CacheService.getUserRole();
+    // authBloc.add(SetActiveRole(Mappers.stringToUserRole(userRole ?? '')));
+    await Future.delayed(const Duration(seconds: 2)); // simulate delay
 
     return !isTokenExpired || isCurrentuser;
   }

@@ -19,29 +19,31 @@ class SignUpConfirmation extends StatelessWidget {
           isProfileScreen: true,
         ),
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: universalPadding),
-                    child: ResponsiveSizer(
-                        builder: (context, orientation, screenType) {
-                      return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
-                      // if (screenType == ScreenType.mobile) return const Mobile();
-                      // return const Tablet();
-                    }),
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverList(
+              delegate: SliverChildListDelegate(
+                [
+                  MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: universalPadding),
+                      child: ResponsiveSizer(
+                          builder: (context, orientation, screenType) {
+                        return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
+                        // if (screenType == ScreenType.mobile) return const Mobile();
+                        // return const Tablet();
+                      }),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

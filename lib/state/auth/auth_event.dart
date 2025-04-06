@@ -21,6 +21,12 @@ class SetActiveRole extends AuthEvent {
   const SetActiveRole(this.role);
 }
 
+
+class GetUserRoleFromLS extends AuthEvent {
+}
+
+
+
 class NavigateRoleScreen extends AuthEvent {
   final BuildContext context;
   final UserRole role;

@@ -8,6 +8,7 @@ import 'package:tipapp/services/user/model/user_role.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 
 import '../../../components/qr/service_provider/qr_code.dart';
+import '../../../services/core/cache.service.dart';
 
 class Portrait extends StatelessWidget {
   const Portrait({super.key});
@@ -50,6 +51,11 @@ class Portrait extends StatelessWidget {
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                ElevatedButton(
+                    onPressed: () {
+                      CacheService.getUserRole();
+                    },
+                    child: Text('test')),
                 if (state.activeRole == UserRole.SERVICE_PROVIDER)
                   const QRCode()
                 else

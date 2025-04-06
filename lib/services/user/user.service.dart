@@ -1,6 +1,9 @@
 import 'package:tipapp/services/core/api.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
 
+import '../../utils/mappers.dart';
+import '../core/cache.service.dart';
+
 export "model/user.dart";
 
 class UserService {
@@ -42,6 +45,7 @@ class UserService {
 
   static Future<User?> updateCurrentUserRole(UserRole role) async {
     final response = await http.patch("/user-details", payload: {"Role": role.text});
+
     return response != null ? User.fromJson(response["data"]) : null;
   }
 }

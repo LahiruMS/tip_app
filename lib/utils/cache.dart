@@ -100,7 +100,10 @@ class Cache {
   }
 
   static Future<String?> getUserRole() async {
-    return await storage.read(key: 'userRole');
+    final user = await storage.read(key: 'userRole');
+    print('userinLocal////$user');
+
+    return user;
   }
 
   //   // Check token validity before each operation
