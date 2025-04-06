@@ -51,11 +51,11 @@ class Portrait extends StatelessWidget {
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ElevatedButton(
-                    onPressed: () {
-                      CacheService.getUserRole();
-                    },
-                    child: Text('test')),
+                // ElevatedButton(
+                //     onPressed: () {
+                //       CacheService.getUserRole();
+                //     },
+                //     child: Text('test')),
                 if (state.activeRole == UserRole.SERVICE_PROVIDER)
                   const QRCode()
                 else
