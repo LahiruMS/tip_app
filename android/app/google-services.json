@@ -1,99 +1,26 @@
 {
   "project_info": {
-    "project_number": "1009838864133",
-    "project_id": "tip-app-dev",
-    "storage_bucket": "tip-app-dev.appspot.com"
+    "project_number": "257537283199",
+    "project_id": "tip-app-dev-e1e97",
+    "storage_bucket": "tip-app-dev-e1e97.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1009838864133:android:28d13c4844b7c1a4ab696c",
+        "mobilesdk_app_id": "1:257537283199:android:d114bf0127b7fbb2f15b4a",
         "android_client_info": {
           "package_name": "com.gcect.tipapp"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "1009838864133-guvqeuqhk836qime1mcov7gtdl2og2d3.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "b290ca090020b834aaecb2c00ad46bd5d8722483"
-          }
-        },
-        {
-          "client_id": "1009838864133-p32jruubvdc9fivbfe55ekbs2rash8d3.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "48dce43169bb1ed4b5fe1d7fe894a12eabbe7adc"
-          }
-        },
-        {
-          "client_id": "1009838864133-tb92puokbv7cqficle13lbf0bc3nlu1q.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "a8a0ff95f5c28953e78cde955b5daa6614a090b2"
-          }
-        },
-        {
-          "client_id": "1009838864133-tvudr8b4vnuegoafqsq7i5sb34qvr0p1.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "23fa2510f95b8f7d65b0d5f10be7c6b3c6e1a2b3"
-          }
-        },
-        {
-          "client_id": "1009838864133-ujn5e20qj9dc0rbjdgeuacpudbmrqrsa.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "4fb8914603023301026356331782049cd033f451"
-          }
-        },
-        {
-          "client_id": "1009838864133-22nea0j45u9gels90vkgsej305lgdv3n.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "83d2369b4e83da5107e60bd550ab5cd9d5422503"
-          }
-        },
-        {
-          "client_id": "1009838864133-ent3h2h960aenqbhpao846phsh0a8eub.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.gcect.tipapp",
-            "certificate_hash": "35f3c4f014f60198559d2844b71b44e0f69be1e6"
-          }
-        },
-        {
-          "client_id": "1009838864133-m9507mdev301s37t243n1b7mlt7oqkhs.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAFXtpB-USNYM-P-2kKD9hiJw-l7kEmGNE"
+          "current_key": "AIzaSyAqSTI2nmYD_yBFZ3uKNd87dF32f5LDQmY"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "1009838864133-m9507mdev301s37t243n1b7mlt7oqkhs.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "1009838864133-6itm2m8tm43r0jack1n7jttqsjp17lg6.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.gcect.tipapp"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

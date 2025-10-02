@@ -11,7 +11,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:tipapp/config/firebase_options.dart';
 import 'package:tipapp/config/secrets.dart';
 import 'package:tipapp/config/themes/themes.dart';
 import 'package:tipapp/constants/constants.dart';
@@ -38,14 +37,23 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   bool _isBiometricAvailable = false;
+  bool _isBiometricChecked = false;
   final LocalAuthentication auth = LocalAuthentication();
 
   Future<void> _checkBiometricAvailability() async {
-    bool canAuthenticate = await auth.canCheckBiometrics;
-    bool isDeviceSupported = await auth.isDeviceSupported();
-    setState(() {
-      _isBiometricAvailable = canAuthenticate && isDeviceSupported;
-    });
+    try {
+      bool canAuthenticate = await auth.canCheckBiometrics;
+      bool isDeviceSupported = await auth.isDeviceSupported();
+      setState(() {
+        _isBiometricAvailable = canAuthenticate && isDeviceSupported;
+        _isBiometricChecked = true;
+      });
+    } catch (e) {
+      print("Biometric check error: $e");
+      setState(() {
+        _isBiometricChecked = true;
+      });
+    }
   }
 
   Future<bool> _authenticate() async {
@@ -57,7 +65,7 @@ class _MainScreenState extends State<MainScreen> {
         ),
       );
     } on PlatformException catch (e) {
-      print(e);
+      print("Authentication error: $e");
       return false;
     }
   }
@@ -84,21 +92,42 @@ class _MainScreenState extends State<MainScreen> {
                 : UpgradeDialogStyle.material,
             child: Stack(
               children: [
-                FutureBuilder(
+                FutureBuilder<bool>(
                     future: AuthService.isSessionValid(),
                     builder: (context, snapshot) {
                       print(
                           'connectionState/////////////${snapshot.connectionState}');
 
+                      // Show loading indicator while checking session
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(child: CircularProgressIndicator());
                       }
+                      
+                      // Handle errors gracefully
+                      if (snapshot.hasError) {
+                        print("Session validation error: ${snapshot.error}");
+                        return const Login();
+                      }
+                      
                       bool isSessionValid = snapshot.data ?? false;
                       if (isSessionValid) {
+                        // Only check biometrics if we've completed the check
+                        if (!_isBiometricChecked) {
+                          return const Center(child: CircularProgressIndicator());
+                        }
+                        
                         if (_isBiometricAvailable) {
-                          return FutureBuilder(
+                          return FutureBuilder<bool?>(
                               future: _authenticate(),
                               builder: (context, authSnapshot) {
+                                // Handle authentication errors
+                                if (authSnapshot.hasError) {
+                                  print("Authentication error: ${authSnapshot.error}");
+                                  return navigateRoleScreen(
+                                      context, authState.activeRole!);
+                                }
+                                
+                                // Show loading while authenticating
                                 if (!authSnapshot.hasData) {
                                   return const Center(
                                       child: CircularProgressIndicator());
@@ -128,6 +157,3 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 }
-
-
-
